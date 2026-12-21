@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f3ece6">
 <title>Friend Passport · กรอกข้อมูล</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Allura&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Allura&family=Fredoka:wght@700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3ece6;--card:#fffdf9;--ink:#3b2744;--mute:rgba(59,39,68,.6);--line:rgba(59,39,68,.14);--plum:#6d4f7a;--gold:#b8913f;--ease:cubic-bezier(.22,1,.36,1);--th:"IBM Plex Sans Thai",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -42,9 +42,9 @@ input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(10
 .covers label{margin:0;position:relative;cursor:pointer}
 .covers input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .mini{display:block;aspect-ratio:88/125;border-radius:6px;position:relative;overflow:hidden;box-shadow:0 8px 16px -10px rgba(0,0,0,.6),inset -3px 0 6px rgba(0,0,0,.18);transition:transform .2s var(--ease),box-shadow .2s}
-.mini:before{content:"";position:absolute;inset:6%;border:1px dashed rgba(255,255,255,.35);border-radius:4px}
-.mini b{position:absolute;left:0;right:0;top:22%;text-align:center;font:700 7.5px/1 "Cinzel",serif;letter-spacing:0;background:linear-gradient(115deg,#7a5a22,#f6e3a6 50%,#a98232);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mini i{position:absolute;left:30%;right:30%;top:42%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(233,207,134,.7)}
+.mini:before{content:"";position:absolute;inset:6%;border:1px dashed rgba(255,255,255,.9);border-radius:4px}
+.mini b{position:absolute;left:0;right:0;top:22%;text-align:center;font:700 8px/1 "Fredoka","IBM Plex Sans Thai",sans-serif;letter-spacing:0;color:#4a3a3f;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.mini i{position:absolute;left:30%;right:30%;top:42%;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(74,58,63,.55)}
 .covers small{display:block;text-align:center;font-size:12.5px;color:var(--mute);margin-top:6px}
 .covers input:checked+.mini{transform:translateY(-4px) scale(1.04);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--plum),0 14px 20px -12px rgba(0,0,0,.6)}
 .covers input:checked~small{color:var(--ink);font-weight:600}
@@ -108,7 +108,7 @@ input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(10
 </header>
 <form id="f" onsubmit="return false">
   <section class="sec"><h2><span class="n">1</span>ข้อมูลเพื่อน</h2>
-    <p class="hint">ขึ้นบนปกพาสปอร์ต หน้าข้อมูล และตั๋วเครื่องบิน</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/cover.jpg"><img src="guide/cover.jpg" alt="ชื่อ + ฉายา + วันบนปก" loading="lazy"><span>ชื่อ + ฉายา + วันบนปก</span></button><button type="button" class="seeI" data-src="guide/idp.jpg"><img src="guide/idp.jpg" alt="รูป + ชื่อในหน้าข้อมูล" loading="lazy"><span>รูป + ชื่อในหน้าข้อมูล</span></button><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="ชื่อคุณท้ายจดหมาย" loading="lazy"><span>ชื่อคุณท้ายจดหมาย</span></button></div></div>
+    <p class="hint">ขึ้นบนปกพาสปอร์ต หน้าข้อมูล และบัตรเชิญ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/cover.jpg"><img src="guide/cover.jpg" alt="ชื่อ + ฉายา + วันบนปก" loading="lazy"><span>ชื่อ + ฉายา + วันบนปก</span></button><button type="button" class="seeI" data-src="guide/idp.jpg"><img src="guide/idp.jpg" alt="รูป + ชื่อในหน้าข้อมูล" loading="lazy"><span>รูป + ชื่อในหน้าข้อมูล</span></button><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="ชื่อคุณท้ายจดหมาย" loading="lazy"><span>ชื่อคุณท้ายจดหมาย</span></button></div></div>
     <div class="row"><label><span>ชื่อเพื่อน</span><input type="text" name="to" maxlength="20" placeholder="มายด์"></label>
       <label><span>ฉายา <small>(ไม่ใส่ก็ได้)</small></span><input type="text" name="nick" maxlength="24" placeholder="ราชินีมาสาย"></label></div>
     <label><span>เป็นเพื่อนกันตั้งแต่ <small>(ทำเป็นบาร์โค้ดบนปก)</small></span><input type="date" name="since"></label>
@@ -118,7 +118,7 @@ input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(10
     <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
   </section>
   <section class="sec"><h2><span class="n">2</span>สีปกพาสปอร์ต</h2>
-    <p class="hint">เลือกสีที่เข้ากับเพื่อนคนนี้ ปกเป็นหนัง ตัวอักษรปั๊มทอง</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/color.jpg"><img src="guide/color.jpg" alt="สีปกที่เลือก" loading="lazy"><span>สีปกที่เลือก</span></button></div></div>
+    <p class="hint">เลือกสีที่เข้ากับเพื่อนคนนี้ ปกเป็นผ้าเย็บมือ สีพาสเทล</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/color.jpg"><img src="guide/color.jpg" alt="สีปกที่เลือก" loading="lazy"><span>สีปกที่เลือก</span></button></div></div>
     <div class="covers" id="covers"></div>
     <div class="big"><span class="mini" id="bigMini"><b>PASSPORT</b><i></i></span></div>
   </section>
@@ -126,12 +126,12 @@ input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(10
     <p class="hint">เพื่อนจะปั๊มตราทีละด่าน แตะตราแล้วพลิกเจอรูป + คำแซว</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/stamps.jpg"><img src="guide/stamps.jpg" alt="ชื่อด่านบนตรา" loading="lazy"><span>ชื่อด่านบนตรา</span></button><button type="button" class="seeI" data-src="guide/peek.jpg"><img src="guide/peek.jpg" alt="รูป + คำแซวหลังตรา" loading="lazy"><span>รูป + คำแซวหลังตรา</span></button></div></div>
     <div id="stages"></div>
   </section>
-  <section class="sec"><h2><span class="n">4</span>ของในกระเป๋า 3 ชิ้น</h2>
-    <p class="hint">เครื่อง X-Ray เจอของต้องสงสัย เลือกของแล้วเขียนคำแซว</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/bag.jpg"><img src="guide/bag.jpg" alt="ของ + คำแซว" loading="lazy"><span>ของ + คำแซว</span></button></div></div>
+  <section class="sec"><h2><span class="n">4</span>ของในกล่องจดหมาย 3 ชิ้น</h2>
+    <p class="hint">เปิดกล่องจดหมายหน้าบ้าน เจอของ 3 ชิ้น เลือกของแล้วเขียนคำแซว</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/bag.jpg"><img src="guide/bag.jpg" alt="ของ + คำแซว" loading="lazy"><span>ของ + คำแซว</span></button></div></div>
     <div id="bag"></div>
   </section>
   <section class="sec"><h2><span class="n">5</span>คูปองกวนๆ</h2>
-    <p class="hint">ฉีกหางตั๋วแล้วคูปองเด้งออกมา ใส่ 1–3 ใบ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/coupons.jpg"><img src="guide/coupons.jpg" alt="คูปองที่พิมพ์" loading="lazy"><span>คูปองที่พิมพ์</span></button></div></div>
+    <p class="hint">ฉีกหางบัตรเชิญแล้วคูปองเด้งออกมา ใส่ 1–3 ใบ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/coupons.jpg"><img src="guide/coupons.jpg" alt="คูปองที่พิมพ์" loading="lazy"><span>คูปองที่พิมพ์</span></button></div></div>
     <label><span>คูปองใบที่ 1</span><input type="text" name="cp0" maxlength="60" placeholder="คูปองเลี้ยงชาบู 1 มื้อ (ใช้ได้เมื่อคนส่งไม่ถังแตก)"></label>
     <label><span>คูปองใบที่ 2</span><input type="text" name="cp1" maxlength="60" placeholder="บัตรผ่านฟังบ่นฟรี 24 ชม."></label>
     <label><span>คูปองใบที่ 3</span><input type="text" name="cp2" maxlength="60" placeholder="สิทธิ์ลากไปเป็นเพื่อนได้ทุกที่ 1 ครั้ง"></label>
@@ -144,7 +144,7 @@ input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(10
     <label><span>ข้อความหน้าจบ</span><input type="text" name="end" maxlength="80" placeholder="ขอบคุณที่เป็นเพื่อนกันนะ เดินทางด้วยกันไปอีกนานๆ"></label>
   </section>
   <section class="sec"><h2><span class="n">8</span>เพลง</h2>
-    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนเพื่อนแตะด่านตม.</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/music.jpg"><img src="guide/music.jpg" alt="แตะครั้งแรก เพลงเริ่ม" loading="lazy"><span>แตะครั้งแรก เพลงเริ่ม</span></button></div></div>
+    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนเพื่อนกดกริ่งหน้าบ้าน</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/music.jpg"><img src="guide/music.jpg" alt="แตะครั้งแรก เพลงเริ่ม" loading="lazy"><span>แตะครั้งแรก เพลงเริ่ม</span></button></div></div>
     <label class="mfile" id="mfile"><input type="file" accept="video/*,audio/*" name="music"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>เลือกคลิป หรือไฟล์เพลง</b><small>MP4, MOV, MP3, M4A</small></span></label>
     <audio id="mprev" controls playsinline hidden></audio>
     <label><span>เริ่มเล่นที่ <small>(นาที:วินาที เช่น 1:05 ให้เริ่มตรงท่อนฮุก)</small></span><input type="text" name="trackAt" placeholder="0:00" inputmode="numeric"></label>
@@ -164,7 +164,7 @@ input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(10
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const COVERS={pink:['ชมพู','#9a3a57','#4d1529'],navy:['กรมท่า','#24356a','#0d1530'],wine:['ไวน์แดง','#7c1f33','#380a15'],forest:['เขียวป่า','#23543f','#0b261b'],lilac:['ม่วงไลแลค','#5a4688','#261a45'],black:['ดำ','#2e2d33','#0f0e12'],sky:['ฟ้า','#24618f','#0c2a47'],tan:['น้ำตาลหนัง','#7a4e2b','#38220f']};
+const COVERS={pink:['ชมพู','#f4b6c2','#e892a8'],navy:['น้ำเงินพาสเทล','#9fb4d8','#7d93bf'],wine:['ชมพูกุหลาบ','#e5a3a3','#c97f86'],forest:['เขียวเซจ','#a9c7a4','#86a982'],lilac:['ม่วงไลแลค','#c9b6e4','#a993cf'],black:['เทาอุ่น','#8e8a96','#6e6a78'],sky:['ฟ้า','#a8d5ec','#7fb8d9'],tan:['น้ำตาลคาราเมล','#e4c49a','#c9a374']};
 const ITEMS={tea:'ชานมไข่มุก',receipt:'ใบเสร็จหมูกระทะ',alarm:'นาฬิกาปลุก',phone:'มือถือแบตหมด',pillow:'หมอนรองคอ',noodle:'บะหมี่กึ่งสำเร็จรูป',glasses:'แว่นกันแดด',coffee:'กาแฟแก้วที่ 3'};
 const SPH=[['ด่านปั่นงานไฟไหม้','คืนก่อนส่งงาน นั่งปั่นด้วยกันจนฟ้าสว่าง'],['ด่านทริปหลงทาง','เปิดแมพอยู่แท้ๆ ยังหลงได้'],['ด่านกินดึก','ตีสองยังตามหาร้านที่เปิดอยู่'],['ด่านนั่งเม้าท์','เม้าท์ยาวสามชั่วโมง เรื่องเดียววนสิบรอบ']];
 const BPH=[['tea','ชานมแก้วที่ 3 ของวัน แต่ยังยืนยันว่าจะเลิกหวาน'],['receipt','ใบเสร็จหมูกระทะ หารกันแล้วยังติดเงินเราอยู่ 120 นะ'],['alarm','กดเลื่อนปลุก 5 รอบ แล้วบอกเราว่ารถติด']];
