@@ -188,6 +188,8 @@ html.sample .sbadge{display:block}
 .pcard .b b{font:700 15px/1.3 var(--th);color:#1c2033;margin-top:10px}
 .pcard .b p{font:500 14px/1.55 var(--th);color:#474b5c;margin:4px 0 0;overflow:auto;flex:1;padding-bottom:12px}
 .pcard.flip{transform:rotateY(180deg)}
+/* Safari ยุบ 3D ตอน opacity<1 → ตอนปิดเปลี่ยนเป็นการ์ดแบนด้านรูปก่อนจาง */
+.pcard.flat,.pcard.flat.flip{transform:none;transform-style:flat}.pcard.flat .f{display:none}.pcard.flat .b{transform:none}
 .peekx{position:absolute;bottom:max(4cqh,22px);left:50%;transform:translateX(-50%);opacity:0;transition:opacity .4s .4s}
 .peek.dim .peekx{opacity:1}
 .peekx:active{opacity:.8}
@@ -863,8 +865,8 @@ function peek(s){const i=+s.dataset.i,r=rel(s);peeking=s;s.classList.add('seen')
   pc.querySelector('.b').innerHTML=`<img alt="" src="${SPH[i]}"><b>${esc(DATA.stages[i].name)}</b><p>${esc(DATA.stages[i].cap)}</p>`;
   coach(null);stage.classList.add('peeking');const W=stage.offsetWidth,H=stage.offsetHeight,w=Math.min(W*.82,340),h=Math.min(H*.66,w*1.42);
   pc.style.transition='none';pc.classList.remove('flip');Object.assign(pc.style,{left:(W-w)/2+'px',top:(H-h)/2-20+'px',width:w+'px',height:h+'px'});peekEl.classList.add('on');void pc.offsetWidth;
-  pc.style.transition='';requestAnimationFrame(()=>{peekEl.classList.add('dim');setTimeout(()=>{if(peeking===s)pc.classList.add('flip')},350)})}
-function unpeek(){if(!peeking)return;peekEl.classList.remove('dim');SFX.page();peeking=null;setTimeout(()=>{peekEl.classList.remove('on');pc.style.transition='none';pc.classList.remove('flip');stage.classList.remove('peeking');coachStamp()},500)}
+  pc.style.transition='';requestAnimationFrame(()=>{peekEl.classList.add('dim');setTimeout(()=>{if(peeking===s)pc.classList.add('flip')},450)})}
+function unpeek(){if(!peeking)return;pc.style.transition='none';pc.classList.add('flat');void pc.offsetWidth;pc.style.transition='opacity .4s';peekEl.classList.remove('dim');SFX.page();peeking=null;setTimeout(()=>{peekEl.classList.remove('on');pc.style.transition='none';pc.classList.remove('flip','flat');pc.style.transition='';stage.classList.remove('peeking');coachStamp()},500)}
 $('#peekX').addEventListener('click',unpeek);peekEl.addEventListener('click',e=>{if(e.target===peekEl)unpeek()});
 $('#toBag').addEventListener('click',()=>{go('s-bag');SFX.page();runXray()});
 
