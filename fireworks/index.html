@@ -67,7 +67,7 @@ html[data-view=desktop] .key{width:50px;height:50px;font-size:22px}
 .skip{margin-top:10px;border:1px dashed rgba(255,216,138,.5);background:none;border-radius:999px;padding:6px 12px;font:500 11.5px var(--th);color:rgba(255,216,138,.85);display:none}
 html.preview:not(.order) .skip{display:inline-block}
 /* สแกนนิ้ว */
-.fp{position:relative;width:132px;height:160px;margin:12px 0 8px;border-radius:26px;cursor:pointer;touch-action:manipulation;
+.fp{position:relative;width:132px;height:160px;margin:12px 0 8px;border-radius:26px;cursor:pointer;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
   background:radial-gradient(80% 70% at 50% 52%,rgba(60,44,16,.55),rgba(8,7,6,.9) 78%);box-shadow:inset 0 0 0 1px rgba(255,216,138,.25),inset 0 0 30px rgba(0,0,0,.8),0 0 30px -6px rgba(255,216,138,.2)}
 .fp canvas{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
 #fpLit{clip-path:circle(0% at 50% 54%);-webkit-clip-path:circle(0% at 50% 54%);filter:drop-shadow(0 0 2.5px rgba(255,226,160,.95))}
@@ -142,7 +142,7 @@ html.preview .device-toggle{display:none}
       <button class="skip" type="button" id="skip">ข้ามรหัส (เฉพาะพรีวิว)</button></div>
     <div class="pv pv-scan"><div class="eyebrow">IGNITION · จุดพลุ</div>
       <div class="fp" id="pad"><div class="tapring"></div><canvas id="fpDim"></canvas><canvas id="fpLit"></canvas><i class="rip"></i><i class="rip"></i><i class="rip"></i><i class="core"></i></div>
-      <div class="fphint" id="padHint">แตะลายนิ้วมือ เพื่อจุดพลุ</div></div>
+      <div class="fphint" id="padHint">กดค้างที่ลายนิ้วมือ 2 วิ เพื่อจุดพลุ</div></div>
   </div>
 
   <section class="scene" id="s-sky">
@@ -229,7 +229,7 @@ let FS=8,CW=5,CH=8,COLS=0,ROWS=0,GW=0,GH=0,HZ=0,DY=0,HR=0,DR=0,U=4.4,UH=8,K=1;
 let fx,g,Lc,lx,lt,ltx,fxg,fxgg,gc,gx,stg,stb,gb,gbx,MASK,mx,phc,phx,phImg,rowOff=[];
 function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
 function maskRow(r){const y=r*CH*DPR;mx.clearRect(0,y,MASK.width,CH*DPR);let st=(r*COLS+rowOff[r])%CODE.length,t='';while(t.length<COLS+2){t+=CODE.slice(st,st+COLS+2-t.length);st=0}mx.fillText(t,0,y+(CH-FS)*.5*DPR)}
-function buildMask(){MASK=mk(COLS*CW*DPR,ROWS*CH*DPR);mx=MASK.getContext('2d');mx.font=`600 ${FS*DPR}px "IBM Plex Mono",ui-monospace,monospace`;mx.textBaseline='top';mx.fillStyle='#fff';
+function buildMask(){MASK=mk(COLS*CW*DPR,ROWS*CH*DPR);mx=MASK.getContext('2d');mx.font=`700 ${FS*DPR}px "IBM Plex Mono",ui-monospace,monospace`;mx.textBaseline='top';mx.fillStyle='#fff';
   rowOff=Array.from({length:ROWS},()=>Math.random()*CODE.length|0);for(let r=0;r<ROWS;r++)maskRow(r)}
 /* ฉากนิ่ง: ฟ้า ดาว เมือง สะพานขึง แม่น้ำ (วาดเป็นแสงก่อน แล้วย่อลงตาราง) */
 function drawStatic(){const CW=U,CH=UH,S=mk(GW,GH),sg=S.getContext('2d'),R=rng(9);
@@ -281,9 +281,33 @@ const SFX={
   ok(){[784,1047,1319].forEach((f,i)=>tone(f,i*.08,.7,'sine',.05))},
   scan(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.32,1.2,'sine',.035));noise(0,1.5,.035,1200,5200,'bandpass',.1)},
   verify(){[1047,1319,1568,2093].forEach((f,i)=>tone(f,i*.06,.9,'sine',.04))},
-  launch(d){noise(0,d,.11,500,2600,'bandpass',.3);const o=tone(700,0,d,'sine',.018);o.frequency.exponentialRampToValueAtTime(1900,ac().currentTime+d)},
-  boom(big=1,delay=0){noise(delay,1.8,.9*big,260,45,'lowpass',2.2);const o=tone(78,delay,.9,'sine',.45*big);o.frequency.exponentialRampToValueAtTime(30,ac().currentTime+delay+.8);noise(delay,.12,.35*big,3200,null,'highpass')},
-  crackle(delay=0,n=40,span=1.4){for(let i=0;i<n;i++)noise(delay+.25+Math.random()*span,.025,.05+Math.random()*.08,2500+Math.random()*4000,null,'bandpass')}};
+  /* หวีดฟี้ดขึ้นฟ้า */
+  launch(d){if(!sfxOn)return;const a=ac(),t=a.currentTime,pan=(Math.random()-.5)*.5,o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),g=a.createGain();
+    o.type='sine';o.frequency.setValueAtTime(1050,t);o.frequency.exponentialRampToValueAtTime(2900,t+d);lf.frequency.value=17;lg.gain.value=28;lf.connect(lg).connect(o.frequency);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.18);g.gain.setValueAtTime(.045,t+d*.8);g.gain.exponentialRampToValueAtTime(.001,t+d+.05);
+    o.connect(g).connect(out(pan,.25));o.start(t);lf.start(t);o.stop(t+d+.1);lf.stop(t+d+.1);
+    nz(0,d,.07,{f:1500,f2:4200,type:'bandpass',q:.9,pan,wet:.2,atk:d*.6,shape:'cut'})},
+  /* ระเบิดตูม + ก้อง */
+  boom(big=1,delay=0){if(!sfxOn)return;const a=ac(),t=a.currentTime+delay,pan=(Math.random()-.5)*.3;
+    nz(delay,.09,.55*big,{f:2200,type:'highpass',pan,wet:.3});
+    nz(delay,1.7,1.05*big,{f:1100,f2:70,type:'lowpass',q:.7,pan,wet:.6});
+    const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(30,t+.75);g.gain.setValueAtTime(.65*big,t);g.gain.exponentialRampToValueAtTime(.001,t+.95);o.connect(g).connect(out(pan,.4));o.start(t);o.stop(t+1);
+    nz(delay+.05,2.8,.32*big,{f:170,type:'lowpass',pan,wet:.9})},
+  /* เศษพลุแตกระยิบระยับ */
+  crackle(delay=0,n=40,span=1.4){if(!sfxOn)return;const a=ac();
+    for(let i=0;i<n;i++){const tt=delay+.3+Math.pow(Math.random(),.8)*span,pan=(Math.random()*2-1)*.85;
+      nz(tt,.012+Math.random()*.022,.06+Math.random()*.12,{f:2800+Math.random()*5200,type:'bandpass',q:2+Math.random()*3,pan,wet:.35});
+      if(Math.random()<.35){const t=a.currentTime+tt,o=a.createOscillator(),g=a.createGain();o.frequency.value=5200+Math.random()*3800;g.gain.setValueAtTime(.012,t);g.gain.exponentialRampToValueAtTime(.0005,t+.07);o.connect(g).connect(out(pan,.5));o.start(t);o.stop(t+.08)}}}};
+/* ช่องเสียงพลุ: แพน ซ้าย-ขวา + ห้องก้อง */
+let NB=null,RV=null;
+function out(pan,wet){const a=ac(),g=a.createGain();let n=g;if(a.createStereoPanner){const p=a.createStereoPanner();p.pan.value=pan;g.connect(p);n=p}n.connect(a.destination);
+  if(wet>0){if(!RV){const L=a.sampleRate*2.6|0,ir=a.createBuffer(2,L,a.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.4)}
+    RV=a.createConvolver();RV.buffer=ir;const rg=a.createGain();rg.gain.value=.45;RV.connect(rg).connect(a.destination)}const w=a.createGain();w.gain.value=wet;n.connect(w).connect(RV)}
+  return g}
+function nz(t0,d,v,{f=1000,f2,type='bandpass',q=1,pan=0,wet=0,atk=.003,shape='exp'}={}){const a=ac();if(!NB){NB=a.createBuffer(1,a.sampleRate*3,a.sampleRate);const c=NB.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+  const t=a.currentTime+t0,s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=NB;fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+atk);if(shape==='cut'){g.gain.setValueAtTime(v,t+d*.92);g.gain.linearRampToValueAtTime(0,t+d)}else g.gain.exponentialRampToValueAtTime(.0005,t+d);
+  s.connect(fl).connect(g).connect(out(pan,wet));s.start(t,Math.random()*1.5,d+.05)}
 const aud=$('#aud'),ST=DATA.music?DATA.musicStart:0;let muted=false,started=false;
 aud.src=DATA.music?srcOf(DATA.music):'../media/song.mp3';
 aud.addEventListener('ended',()=>{aud.currentTime=ST;aud.play().catch(()=>{})});
@@ -333,15 +357,31 @@ function makeFP(cv,rgb,alpha){const FW=232,FH=288;cv.width=FW;cv.height=FH;const
   x2.globalCompositeOperation='destination-in';x2.drawImage(Mk,0,0);x2.globalCompositeOperation='source-over'}
 makeFP($('#fpDim'),[170,130,70],.9);makeFP($('#fpLit'),[255,238,196],1);
 let scanned=false;
-$('#pad').addEventListener('click',async()=>{if(scanned)return;scanned=true;startMusic();const pad=$('#pad'),lit=$('#fpLit');
-  pad.classList.add('scan');$('#padHint').textContent='กำลังสแกน…';SFX.scan();vib(15);
-  /* แสงทองกระจายจากกลางลายนิ้วออกไปขอบ */
-  const t0=performance.now(),D=1600;await new Promise(res=>{const lp=t=>{const p=Math.min(1,(t-t0)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,c=`circle(${(e*78).toFixed(1)}% at 50% 54%)`;lit.style.clipPath=c;lit.style.webkitClipPath=c;p<1?requestAnimationFrame(lp):res()};requestAnimationFrame(lp)});
+/* กดค้าง 2 วิ: แสงทองกระจายจากกลางลายนิ้วออกไปขอบตามเวลาที่กด ปล่อยก่อน = แสงหดกลับ */
+const HOLD=2;let hold=0,holding=false,scanLoop=0,hum=null,lastS=0,tick=0;
+function humOn(){if(!sfxOn||hum)return;const a=ac(),o=a.createOscillator(),o2=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='triangle';o2.type='sine';f.type='lowpass';f.frequency.value=1800;
+  g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(.035,a.currentTime+.12);o.connect(f);o2.connect(f);f.connect(g).connect(a.destination);o.start();o2.start();hum={o,o2,g}}
+function humOff(){if(!hum)return;const a=ac(),h=hum;hum=null;h.g.gain.cancelScheduledValues(a.currentTime);h.g.gain.setTargetAtTime(0,a.currentTime,.05);h.o.stop(a.currentTime+.3);h.o2.stop(a.currentTime+.3)}
+function setLit(p){const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,c=`circle(${(e*78).toFixed(1)}% at 50% 54%)`,lit=$('#fpLit');lit.style.clipPath=c;lit.style.webkitClipPath=c}
+function scanStep(t){const dt=Math.min(.1,(t-(lastS||t))/1000);lastS=t;if(scanned)return;
+  hold=Math.max(0,Math.min(1,hold+(holding?dt/HOLD:-dt/.5)));setLit(hold);
+  if(hum){const a=ac();hum.o.frequency.setTargetAtTime(160+420*hold,a.currentTime,.05);hum.o2.frequency.setTargetAtTime(320+840*hold,a.currentTime,.05)}
+  const k=Math.floor(hold*4);if(holding&&k>tick&&k<4){tone(880+k*220,0,.25,'sine',.03);vib(8)}tick=holding?Math.max(tick,k):Math.min(tick,k);
+  if(hold>=1){finishScan();return}
+  if(!holding&&hold<=0){$('#pad').classList.remove('scan');scanLoop=0;lastS=0;return}
+  scanLoop=requestAnimationFrame(scanStep)}
+function startHold(e){if(scanned)return;if(e){e.preventDefault();try{$('#pad').setPointerCapture(e.pointerId)}catch(_){}}startMusic();holding=true;
+  $('#pad').classList.add('scan');$('#padHint').textContent='กำลังสแกน… ค้างไว้นะ';humOn();vib(15);if(!scanLoop)scanLoop=requestAnimationFrame(scanStep)}
+function endHold(){if(!holding||scanned)return;holding=false;humOff();if(hold<1)$('#padHint').textContent='ค้างไว้ 2 วิ ให้ครบนะ'}
+async function finishScan(){if(scanned)return;scanned=true;holding=false;humOff();hold=1;setLit(1);scanLoop=0;const pad=$('#pad');
   pad.classList.remove('scan');pad.classList.add('ok');$('#padHint').textContent='ยืนยันแล้ว · จุดพลุ';SFX.verify();vib([20,40,20]);
-  await wait(900);panel.classList.remove('on');go('s-sky');await wait(600);shoot(0)});
+  await wait(900);panel.classList.remove('on');go('s-sky');await wait(600);shoot(0)}
+$('#pad').addEventListener('pointerdown',startHold);
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('#pad').addEventListener(ev,endHold));
+$('#pad').addEventListener('contextmenu',e=>e.preventDefault());
 
 /* ===== เครื่องยนต์พลุ ===== */
-const COL={gold:[255,216,138],gold2:[255,241,193],white:[255,255,255],pink:[255,142,187],purple:[161,121,255],amber:[255,170,90],cyan:[130,225,255],rose:[255,96,140]};
+const COL={gold:[255,190,60],gold2:[255,226,130],white:[255,250,240],pink:[255,70,165],purple:[150,80,255],amber:[255,128,30],cyan:[40,200,255],rose:[255,40,110]};
 const SPR={};for(const k in COL){const c=mk(32,32);const x2=c.getContext('2d'),[r,gg,b]=COL[k],gr=x2.createRadialGradient(16,16,0,16,16,16);
   gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,`rgba(${r},${gg},${b},.95)`);gr.addColorStop(.6,`rgba(${r},${gg},${b},.3)`);gr.addColorStop(1,`rgba(${r},${gg},${b},0)`);x2.fillStyle=gr;x2.fillRect(0,0,32,32);SPR[k]=c}
 let QL=1;const MOB=()=>W<700;
@@ -429,7 +469,7 @@ function lightScene(dt){for(let i=lights.length-1;i>=0;i--){lights[i].t+=dt;if(l
   lx.setTransform(1,0,0,1,0,0);
   /* ฉาก × แสง (ของที่สว่างอยู่แล้วรับแสงมาก) + แสงอ่อนๆ ทั่วอากาศ */
   ltx.globalCompositeOperation='copy';ltx.drawImage(gc,0,0);ltx.globalCompositeOperation='multiply';ltx.imageSmoothingEnabled=true;ltx.drawImage(Lc,0,0,COLS,ROWS);
-  gx.globalCompositeOperation='lighter';gx.globalAlpha=1;for(let k=0;k<4;k++)gx.drawImage(lt,0,0);gx.globalAlpha=.26;gx.drawImage(Lc,0,0,COLS,ROWS);gx.globalAlpha=1}
+  gx.globalCompositeOperation='lighter';gx.globalAlpha=1;for(let k=0;k<4;k++)gx.drawImage(lt,0,0);gx.globalAlpha=.18;gx.drawImage(Lc,0,0,COLS,ROWS);gx.globalAlpha=1}
 function glints(dt){const water=ROWS-HR-1;if(water<2)return;
   let n=(MOB()?34:80)*dt;
   for(const l of lights){const I=lEnv(l);if(I<=.02)continue;let m=(MOB()?260:520)*I*dt;
@@ -474,7 +514,7 @@ function step(t){const rdt=Math.min(.25,(t-(lastT||t))/1000),dt=Math.min(.05,rdt
     g.strokeStyle=`rgba(${r},${gg},${bb},${al*.8})`;g.lineWidth=CW*.6;g.beginPath();
     for(const p of arr){if(p.kind===1&&p.age>.18&&p.age<p.hold)continue;g.moveTo(p.px,p.py);g.lineTo(p.x,p.y)}g.stroke();
     /* แกนประกาย: สีอมขาว วาดเป็นช่องคมๆ ในตารางเดียว */
-    const wk=lvl===2?.35:0;g.fillStyle=`rgba(${r+(255-r)*wk|0},${gg+(255-gg)*wk|0},${bb+(255-bb)*wk|0},${al})`;g.beginPath();
+    const wk=lvl===2?.15:0;g.fillStyle=`rgba(${r+(255-r)*wk|0},${gg+(255-gg)*wk|0},${bb+(255-bb)*wk|0},${al})`;g.beginPath();
     for(const p of arr){const s=(p.kind===1?1.25:1)*p.size;g.rect(p.x-s*CW/2,p.y-s*CH/2,s*CW,s*CH)}g.fill()}
   if(flyers.length){let left=0;
     for(const f of flyers){if(f.done)continue;f.t+=rdt;if(f.t<0){left++;continue}const p=Math.min(1,f.t/f.dur),e=1-Math.pow(1-p,3);
@@ -494,6 +534,8 @@ function step(t){const rdt=Math.min(.25,(t-(lastT||t))/1000),dt=Math.min(.05,rdt
   gx.globalAlpha=1;glints(dt);
   gx.globalAlpha=1;
   if(photoLayer(rdt))gx.drawImage(phc,0,0);
+  /* ตัวโค้ดเล็กมาก → เร่งความสว่างทั้งฉากให้สีชัด */
+  ltx.globalCompositeOperation='copy';ltx.drawImage(gc,0,0);gx.globalCompositeOperation='lighter';gx.globalAlpha=.6;gx.drawImage(lt,0,0);gx.globalAlpha=1;gx.globalCompositeOperation='source-over';
   /* ตัวโค้ด */
   cg.imageSmoothingEnabled=false;cg.globalCompositeOperation='copy';cg.drawImage(gc,0,0,code.width,code.height);cg.globalCompositeOperation='destination-in';cg.drawImage(MASK,0,0);
   if(frameNo%2===0){gbx.globalCompositeOperation='copy';gbx.drawImage(stb,0,0);gbx.globalCompositeOperation='lighter';gbx.drawImage(fxg,0,0,COLS,DR,0,0,COLS,DR);if(phase){gbx.globalAlpha=.35;gbx.drawImage(phc,0,0);gbx.globalAlpha=1}
@@ -539,7 +581,7 @@ addEventListener('resize',fit);
 requestAnimationFrame(step);
 /* พลุเล็กๆ ไกลๆ ระหว่างยังไม่จุด */
 (async()=>{while(stage.dataset.s!=='s-sky'){await wait(2400+Math.random()*2000);if(stage.dataset.s==='s-sky')break;const x=W*(.15+Math.random()*.7);launch(x,x,H*(.16+Math.random()*.16),Math.random()<.5?'peony':'chrys',{col:['gold','pink','gold2'][Math.random()*3|0],n:MOB()?120:220,speed:Math.min(W,H)*.15,big:.3,quiet:true,toWillow:Math.random()<.5})}})();
-if(/[?&]qa/.test(Q))window.__qa={go,toScan,shoot,openPanel,data:DATA,state:()=>({shotDone,awaiting,freeMode,parts:parts.length,flyers:flyers.length,phase,QL,COLS,ROWS}),scan:()=>$('#pad').click()};
+if(/[?&]qa/.test(Q))window.__qa={go,toScan,shoot,openPanel,data:DATA,state:()=>({shotDone,awaiting,freeMode,parts:parts.length,flyers:flyers.length,phase,QL,COLS,ROWS}),scan:()=>finishScan()};
 })();
 </script>
 </body>
