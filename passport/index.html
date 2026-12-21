@@ -497,6 +497,9 @@ if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__passportDraft}catch(
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:600 17px Mali,sans-serif;color:#4a3a3f;background:#fbf4e4"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}
+// ตัวอย่างหน้าร้าน = ออเดอร์จริง (ซินสั่ง 21 ธ.ค.) ถ้าโหลดไม่ได้ใช้ตัวอย่างวาดเอง
+const SAMPLE_CODE='21552951f3d4e53a';
+if(!PREVIEW&&!OCODE){try{const d=await getOrder(SAMPLE_CODE);if(d)applyDraft(d)}catch(e){}}
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?encodeURI(decodeURI(p)):`${window.NETUS.url}/storage/v1/object/public/media/${encodeURI(p)}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
 const CV=COVERS[DATA.cover];root.style.setProperty('--c1',CV[0]);root.style.setProperty('--c2',CV[1]);

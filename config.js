@@ -7,7 +7,8 @@ window.NETUS={
   price:{
     wish:  {normal:79, premium:159},
     gacha: {normal:69,premium:149},
-    ocean: {normal:89,premium:179}
+    ocean: {normal:89,premium:179},
+    passport: {normal:89,premium:179}
   },
   priceOf(tpl,plan){return Number(((this.price||{})[tpl]||{})[plan])||0}
 };
