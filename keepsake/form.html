@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1ebdd">
+<title>Our Memory Box · กรอกข้อมูล</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1ebdd;--card:#fffdf8;--ink:#3a2a26;--mute:rgba(58,42,38,.6);--line:rgba(58,42,38,.14);--plum:#8e2a25;--gold:#b0762f;--ease:cubic-bezier(.22,1,.36,1);--th:"IBM Plex Sans Thai",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:500 16px/1.6 var(--th);-webkit-tap-highlight-color:transparent;padding-bottom:120px;
+  background:repeating-radial-gradient(circle at 50% -20%,rgba(142,42,37,.05) 0 1px,transparent 1px 9px),var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 4px}
+.eyebrow{font:400 15px/1.4 "DM Serif Display",serif;letter-spacing:.16em;color:var(--plum)}
+h1{font:700 clamp(26px,7vw,34px)/1.35 var(--th);margin:4px 0 8px}
+.lead{color:var(--mute);margin:0}
+.sec{margin-top:20px;border-radius:22px;padding:22px 18px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px -22px rgba(58,42,38,.5)}
+.sec h2{font:600 19px/1.4 var(--th);margin:0 0 4px}
+.sec .hint{font-size:14px;color:var(--mute);margin:0 0 6px}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font:600 14px/1 var(--th);margin-right:8px;vertical-align:2px}
+label{display:block;margin:14px 0 0}
+label>span{display:block;font:500 14px/1.4 var(--th);margin-bottom:6px}
+label>span small{color:var(--mute);font-weight:400}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:500 16px/1.55 var(--th);color:var(--ink);background:#fbf7f2;border:1px solid var(--line);border-radius:14px;padding:11px 14px;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(58,42,38,.32)}
+input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(142,42,37,.12)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.file{position:relative;display:block;margin-top:10px;border:1.5px dashed rgba(142,42,37,.45);border-radius:16px;aspect-ratio:1;max-width:200px;overflow:hidden;background:#fbf7f2;cursor:pointer}
+.file.tall{aspect-ratio:3/4;max-width:180px}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+.file .lb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--plum);font:500 14px/1.3 var(--th)}
+.file .lb svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.4;display:block;margin:0 auto 6px}
+.file img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.file.ok{border-style:solid}
+/* รูป/ของ */
+.stage{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.stage:first-of-type{border-top:0;padding-top:0}
+.stage h3{font:600 15px/1.4 var(--th);margin:0;color:var(--plum)}
+.st2{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
+.code4{letter-spacing:.5em;font-family:"IBM Plex Mono",monospace!important;font-size:20px!important;max-width:200px}
+.st2 .file{margin-top:14px;max-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips label{margin:0;position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fbf7f2;font:500 14px var(--th);transition:background .2s,color .2s,transform .15s var(--ease)}
+.chips input:checked+span{background:var(--plum);border-color:var(--plum);color:#fff}
+.chips label:active span{transform:scale(.96)}
+.mfile{position:relative;display:flex;align-items:center;gap:14px;margin-top:10px;border:1.5px dashed rgba(142,42,37,.45);border-radius:16px;padding:14px;background:#fbf7f2;cursor:pointer}
+.mfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mfile .ic{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(142,42,37,.12);color:var(--plum)}
+.mfile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+.mfile b{display:block;font-weight:600}.mfile small{display:block;color:var(--mute);font-size:13px}
+.mfile.ok{border-style:solid}
+#mprev{width:100%;margin-top:10px}
+.sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(58,42,38,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .card{width:min(100%,400px);background:#fff;border-radius:24px;padding:26px 22px;text-align:center}
+.sheet h2{font:600 22px/1.4 var(--th);margin:4px 0}.sheet .mute{color:var(--mute);margin:0 0 14px}
+.pbar{height:6px;border-radius:999px;background:rgba(142,42,37,.14);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--plum);transition:width .3s}
+.code{font:600 30px var(--th);letter-spacing:.12em;color:var(--plum);margin:14px 0 6px}
+.err{color:#c0392b}
+#shDone .btn,#shErr .btn{margin-top:14px;flex:none;width:100%}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(241,235,221,.98) 60%,rgba(241,235,221,0))}
+.bar .wrap{display:flex;gap:10px;padding:0}
+.btn{flex:1;height:54px;border-radius:999px;border:1px solid var(--line);font:600 17px/1 var(--th);cursor:pointer;transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.96)}
+.btn.pri{border-color:transparent;background:var(--plum);color:#fff;box-shadow:0 10px 24px -12px rgba(142,42,37,.8)}
+.btn.ghost{flex:0 0 auto;padding:0 20px;background:#fff;color:var(--ink)}
+.live{position:fixed;inset:0;z-index:100;background:#17131c}.live iframe{width:100%;height:100%;border:0;display:block}
+.live-x{position:fixed;left:14px;top:calc(14px + env(safe-area-inset-top));z-index:101;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);font:600 14px var(--th)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:200;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font:500 14px var(--th);transition:.3s var(--ease);pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.see{margin:10px 0 14px}.seeT{display:block;font-size:12.5px;color:var(--mute,rgba(127,127,127,.9));margin-bottom:8px}
+.seeR{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.seeR::-webkit-scrollbar{display:none}
+.seeI{flex:0 0 auto;width:104px;border:0;background:none;padding:0;cursor:zoom-in;font:inherit;color:inherit;text-align:center;transition:transform .15s cubic-bezier(.22,1,.36,1)}.seeI:active{transform:scale(.96)}
+.seeI img{display:block;width:104px;height:225px;object-fit:cover;border-radius:16px;border:2px solid var(--line,rgba(127,127,127,.25));box-shadow:0 8px 20px -12px rgba(0,0,0,.45)}
+.seeR{align-items:flex-start}.seeI.w{width:240px}.seeI.w img{width:240px;height:111px}
+.seeI span{display:block;font-size:12px;line-height:1.35;margin-top:6px;color:var(--mute,rgba(127,127,127,.9))}
+.seeV{position:fixed;inset:0;z-index:2000;background:rgba(10,8,8,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
+.seeV.on{opacity:1}.seeV img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);border-radius:22px;transform:scale(.94);transition:transform .45s cubic-bezier(.22,1,.36,1)}.seeV.on img{transform:none}
+.seeV button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 15px/1 system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">OUR MEMORY BOX</div>
+  <h1>กล่องความทรงจำของเรา</h1>
+  <p class="lead">เว้นว่างได้ ช่องที่ไม่กรอกจะใช้ตัวอย่าง กด "ดูก่อน" เพื่อลองเล่นทันที</p>
+</header>
+<form id="f" onsubmit="return false">
+  <section class="sec"><h2><span class="n">1</span>ข้อมูลของเรา</h2>
+    <p class="hint">ชื่อติดบนฝากล่อง วันที่ใช้นับวันที่อยู่ด้วยกัน</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/box.jpg"><img src="guide/box.jpg" alt="ชื่อบนฝากล่อง" loading="lazy"><span>ชื่อบนฝากล่อง</span></button><button type="button" class="seeI" data-src="guide/days.jpg"><img src="guide/days.jpg" alt="นับวันที่อยู่ด้วยกัน" loading="lazy"><span>นับวันที่อยู่ด้วยกัน</span></button></div></div>
+    <div class="row"><label><span>ชื่อแฟน</span><input type="text" name="to" maxlength="20" placeholder="ฝน"></label>
+      <label><span>ชื่อคุณ</span><input type="text" name="from" maxlength="20" placeholder="เก่ง"></label></div>
+    <label><span>วันที่เริ่มคบกัน</span><input type="date" name="since"></label>
+    <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
+  </section>
+  <section class="sec"><h2><span class="n">2</span>รหัสเปิดกล่อง</h2>
+    <p class="hint">แฟนต้องหมุนเลขให้ตรงรหัสก่อนเปิดกล่อง ถ้าใส่ผิด 3 ครั้ง เว็บจะบอกรหัสให้</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/lock.jpg"><img src="guide/lock.jpg" alt="กุญแจรหัส + คำใบ้" loading="lazy"><span>กุญแจรหัส + คำใบ้</span></button></div></div>
+    <label><span>รหัส 4 หลัก <small>(ไม่ใส่ = วัน+เดือนที่เริ่มคบ เช่น 14 ก.พ. = 1402)</small></span><input type="text" class="code4" name="code" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="1402"></label>
+    <label><span>คำใบ้ <small>(ไม่ใส่ก็ได้)</small></span><input type="text" name="hint" maxlength="50" placeholder="วันที่เราเริ่มคบกัน (วัน+เดือน)"></label>
+  </section>
+  <section class="sec"><h2><span class="n">3</span>รูปความทรงจำ 8 รูป</h2>
+    <p class="hint">รูปอยู่บนแผ่นสไลด์ ฉายขึ้นจอทีละรูป แล้วไปเป็นหมุดบนเส้นทาง road trip เรียงจากรูปแรกถึงรูปล่าสุด</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/disc.jpg"><img src="guide/disc.jpg" alt="แผ่นสไลด์ 8 รูป" loading="lazy"><span>แผ่นสไลด์ 8 รูป</span></button><button type="button" class="seeI" data-src="guide/proj.jpg"><img src="guide/proj.jpg" alt="ชื่อ + ข้อความตอนฉาย" loading="lazy"><span>ชื่อ + ข้อความตอนฉาย</span></button><button type="button" class="seeI" data-src="guide/trip.jpg"><img src="guide/trip.jpg" alt="ชื่อ + วันที่บนหมุด" loading="lazy"><span>ชื่อ + วันที่บนหมุด</span></button></div></div>
+    <div id="photos"></div>
+  </section>
+  <section class="sec"><h2><span class="n">4</span>ของในกล่อง 3 ชิ้น</h2>
+    <p class="hint">แฟนคุ้ยกล่องแล้วแตะของ จะเห็นข้อความที่คุณเขียน</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/peek.jpg"><img src="guide/peek.jpg" alt="แตะของแล้วเห็นข้อความ" loading="lazy"><span>แตะของแล้วเห็นข้อความ</span></button></div></div>
+    <div id="notes"></div>
+  </section>
+  <section class="sec"><h2><span class="n">5</span>ข้อความลับบนตั๋ว</h2>
+    <p class="hint">ท้ายทริปมีตั๋วปิดทริป แฟนต้องขูดแถบเงินถึงจะเห็นข้อความนี้</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/ticket.jpg"><img src="guide/ticket.jpg" alt="ขูดแล้วเห็นข้อความลับ" loading="lazy"><span>ขูดแล้วเห็นข้อความลับ</span></button></div></div>
+    <label><span>ข้อความลับ</span><input type="text" name="secret" maxlength="80" placeholder="ถ้าย้อนเวลาได้ ก็จะเลือกเธอแบบเดิมทุกครั้ง"></label>
+  </section>
+  <section class="sec"><h2><span class="n">6</span>จดหมาย</h2><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="จดหมาย" loading="lazy"><span>จดหมาย</span></button></div></div>
+    <label><span>ข้อความ</span><textarea name="letter" style="min-height:150px" placeholder="สุขสันต์วันครบรอบนะ…"></textarea></label>
+  </section>
+  <section class="sec"><h2><span class="n">7</span>ฉากจบ</h2><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg"><img src="guide/end.jpg" alt="ข้อความหน้าจบ" loading="lazy"><span>ข้อความหน้าจบ</span></button></div></div>
+    <label><span>ข้อความหน้าจบ</span><input type="text" name="end" maxlength="80" placeholder="สุขสันต์วันครบรอบ ทริปของเรายังไม่จบนะ"></label>
+  </section>
+  <section class="sec"><h2><span class="n">8</span>เพลง</h2>
+    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนแฟนแตะจอครั้งแรก</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/music.jpg"><img src="guide/music.jpg" alt="แตะครั้งแรก เพลงเริ่ม" loading="lazy"><span>แตะครั้งแรก เพลงเริ่ม</span></button></div></div>
+    <label class="mfile" id="mfile"><input type="file" accept="video/*,audio/*" name="music"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>เลือกคลิป หรือไฟล์เพลง</b><small>MP4, MOV, MP3, M4A</small></span></label>
+    <audio id="mprev" controls playsinline hidden></audio>
+    <label><span>เริ่มเล่นที่ <small>(นาที:วินาที เช่น 1:05 ให้เริ่มตรงท่อนฮุก)</small></span><input type="text" name="trackAt" placeholder="0:00" inputmode="numeric"></label>
+  </section>
+</form>
+</div>
+<div class="bar"><div class="wrap"><button class="btn ghost" id="clear" type="button">ล้าง</button><button class="btn ghost" id="go" type="button">ดูก่อน</button><button class="btn pri" id="send" type="button">ส่งให้ร้าน</button></div></div>
+<div class="sheet" id="sheet"><div class="card">
+  <div class="eyebrow" id="shE">กำลังส่ง</div><h2 id="shT">เตรียมไฟล์</h2><p class="mute" id="shP">อย่าปิดหน้านี้ระหว่างส่ง</p>
+  <div class="pbar"><i id="shB"></i></div>
+  <div id="shDone" hidden><div class="code" id="shCode"></div><p class="mute">ร้านจะตรวจ แล้วส่งลิงก์ให้คุณทางแชต</p><button class="btn pri" id="shOk" type="button">เรียบร้อย</button></div>
+  <div id="shErr" hidden><p class="err" id="shErrT"></p><button class="btn pri" id="shRetry" type="button">ลองส่งอีกครั้ง</button><button class="btn ghost" id="shClose" type="button">ปิด</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="../config.js?v=1320"></script>
+<script src="../lib/supabase.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PH=[['ร้านกาแฟร้านแรก','14 ก.พ. 2023','วันแรกที่นั่งคุยกันจนกาแฟเย็นชืด'],['หนังเรื่องแรก','มี.ค. 2023','ดูไม่รู้เรื่องเลยสักฉาก เพราะมัวแต่แอบมองคนข้างๆ'],['ทะเลครั้งแรก','เม.ย. 2023','ลมแรงจนผมพันกันหมด แต่เป็นรูปที่ชอบที่สุด'],['ฝนตกหน้าเซเว่น','ก.ค. 2023','ร่มคันเดียว เปียกคนละครึ่ง'],['วันเกิดเธอ','ก.ย. 2023','เค้กเบี้ยวไปหน่อย แต่ตั้งใจทำเองทั้งคืน'],['ทริปภูเขา','ธ.ค. 2023','หนาวจนตัวสั่น เลยมีข้ออ้างได้กอดทั้งคืน'],['ครบรอบปีแรก','14 ก.พ. 2024','หนึ่งปีที่ผ่านไปไวมาก'],['วันนี้','ตอนนี้','และยังมีอีกหลายหน้า ที่เราจะเติมไปด้วยกัน']];
+const NT=[['ตั๋วหนังใบแรก','ตั๋วหนังใบแรกที่ดูด้วยกัน เก็บไว้ตั้งแต่วันนั้น'],['โน้ตพับ','โน้ตใบแรกที่เธอเขียนให้ "กินข้าวด้วยนะ"'],['ใบเสร็จมื้อแรก','ใบเสร็จมื้อแรก ชาไทยสองแก้ว ที่เธอแย่งจ่าย']];
+const PIC='<div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูป</div></div>';
+$('#photos').innerHTML=PH.map(([n,d,c],i)=>`<div class="stage"><h3>รูปที่ ${i+1}</h3><div class="st2"><label class="file"><input type="file" accept="image/*" name="p${i}">${PIC}</label><div>
+  <label><span>ชื่อสถานที่ / เหตุการณ์</span><input type="text" name="pn${i}" maxlength="22" placeholder="${esc(n)}"></label>
+  <label><span>วันที่ <small>(พิมพ์แบบไหนก็ได้)</small></span><input type="text" name="pd${i}" maxlength="20" placeholder="${esc(d)}"></label>
+  <label><span>ข้อความตอนฉายรูป</span><textarea name="pc${i}" maxlength="120" style="min-height:76px" placeholder="${esc(c)}"></textarea></label></div></div></div>`).join('');
+$('#notes').innerHTML=NT.map(([n,t],i)=>`<div class="stage"><h3>${n}</h3><label><span>ข้อความ</span><input type="text" name="nt${i}" maxlength="90" placeholder="${esc(t)}"></label></div>`).join('');
+const files={};const KEY='keepsake-draft';
+const V=n=>{const e=$(`[name="${n}"]:checked`)||$(`[name="${n}"]`);return e?e.value:''};
+const WO=(()=>{const q=new URLSearchParams(location.search),o=q.get('order'),t=q.get('t'),R=/^[0-9a-f-]{36}$/i;return o&&t&&R.test(o)&&R.test(t)?{o,t}:null})();
+if(WO){const l=$('[name="contact"]').closest('label');l.style.display='none'}
+function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
+function collect(){return{tpl:'keepsake',to:V('to'),from:V('from'),since:V('since'),code:V('code').replace(/\D/g,''),hint:V('hint'),
+  photos:[0,1,2,3,4,5,6,7].map(i=>({photo:files['p'+i]||null,place:V('pn'+i),date:V('pd'+i),cap:V('pc'+i)})),
+  notes:[0,1,2].map(i=>V('nt'+i)),secret:V('secret'),letter:V('letter'),end:V('end'),music:files.music||null,musicStart:secs(V('trackAt'))}}
+const TXT='#f input[type=text],#f input[type=tel],#f input[type=date],#f textarea';
+function save(){const d={};$$(TXT).forEach(e=>{d[e.name]=e.value});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');$$(TXT).forEach(e=>{if(typeof d[e.name]==='string')e.value=d[e.name]})}catch(e){}
+$('#f').addEventListener('input',e=>{if(e.target.name==='code')e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);save()});
+document.addEventListener('change',e=>{const i=e.target;if(i.type!=='file')return;const f=i.files[0];if(!f)return;files[i.name]=f;
+  if(i.name==='music'){const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false;return}
+  const l=i.closest('.file');let img=l.querySelector('img');if(!img){img=new Image();l.appendChild(img)}img.src=URL.createObjectURL(f);l.classList.add('ok')});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+$('#go').addEventListener('click',()=>{window.__keepsakeDraft=collect();save();
+  const L=document.createElement('div');L.className='live';
+  L.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">กลับไปแก้</button>';
+  document.body.appendChild(L);document.documentElement.style.overflow='hidden';
+  L.querySelector('.live-x').addEventListener('click',()=>{L.remove();document.documentElement.style.overflow=''})});
+$('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();Object.keys(files).forEach(k=>delete files[k]);
+  $$('.file').forEach(l=>{l.classList.remove('ok');const im=l.querySelector('img');im&&im.remove()});
+  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;save();toast('ล้างแล้ว')});
+/* ===== ส่งให้ร้าน ===== */
+let MB=null;const mb=async()=>MB||(MB=await import('../lib/mediabunny.min.js'));
+async function toAudio(file,start){
+  if(!('AudioEncoder' in window))return {blob:file,cut:false};
+  try{const M=await mb();
+    const input=new M.Input({source:new M.BlobSource(file),formats:M.ALL_FORMATS});
+    const at=await input.getPrimaryAudioTrack();if(!at)throw new Error('ไฟล์นี้ไม่มีเสียง');
+    const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:'in-memory'}),target:new M.BufferTarget()});
+    const opt={input,output,video:{discard:true},audio:{codec:'aac',bitrate:160e3}};if(start>0)opt.trim={start};
+    const conv=await M.Conversion.init(opt);if(!conv.isValid)return {blob:file,cut:false};
+    await conv.execute();const b=new Blob([output.target.buffer],{type:'audio/mp4'});
+    return b.size?{blob:b,cut:true}:{blob:file,cut:false};
+  }catch(e){if(/ไม่มีเสียง/.test(e.message))throw e;console.warn('audio',e);return {blob:file,cut:false}}}
+async function shrinkImage(file){
+  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+    const k=Math.min(1,2048/Math.max(bmp.width,bmp.height));if(k===1&&file.size<1.5e6)return file;
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));return b&&b.size<file.size?b:file}catch(e){return file}}
+const sh=(t,p,pct)=>{if(t!=null)$('#shT').textContent=t;if(p!=null)$('#shP').textContent=p;if(pct!=null)$('#shB').style.width=Math.round(pct*100)+'%'};
+let sending=false;
+async function send(){
+  if(sending)return;
+  const miss=[];if(!V('to').trim())miss.push('ชื่อแฟน');if(!V('from').trim())miss.push('ชื่อคุณ');if(!V('since'))miss.push('วันที่เริ่มคบกัน');if(V('code')&&!/^\d{4}$/.test(V('code')))miss.push('รหัสต้องเป็นตัวเลข 4 หลัก');if(!WO&&!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
+  if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
+  sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
+  const d=collect();
+  const id=WO?WO.o:(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+  const jobs=[];
+  d.photos.forEach((s,i)=>{if(s.photo)jobs.push({f:s.photo,k:'i',name:'p'+i,set:x=>{s.photo=x}})});
+  if(d.music)jobs.push({f:d.music,k:'a',name:'song',set:x=>{d.music=x}});
+  try{
+    const sb=window.supabase.createClient(NETUS.url,NETUS.key,{auth:{persistSession:false}});let n=0;
+    for(const j of jobs){n++;let blob=j.f,ext;
+      if(j.k==='a'){sh('เตรียมเพลง','กำลังดึงเสียงจากคลิป',(n-1)/jobs.length);const r=await toAudio(j.f,d.musicStart);blob=r.blob;if(r.cut)d.musicStart=0;
+        ext=blob.type==='audio/mp4'?'m4a':((j.f.name.split('.').pop()||'mp4').toLowerCase())}
+      else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+      sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+      const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
+      if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+      j.set(path)}
+    sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+    const data=JSON.parse(JSON.stringify(d,(k,v)=>v instanceof Blob?null:v));
+    const {data:no,error}=await (WO?sb.rpc('submit_paid',{p_id:id,p_token:WO.t,p_data:data}):sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact')}));
+    if(error)throw new Error(error.message);
+    $('#shE').textContent='ส่งแล้ว';sh('ร้านได้รับแล้ว','เลขออเดอร์ของคุณ',1);$('#shCode').textContent=String(no).toUpperCase();if(WO){$('#shDone .mute').textContent='ร้านจะตรวจงาน แล้วลิงก์จะขึ้นในหน้าออเดอร์ของคุณ';$('#shOk').textContent='กลับไปหน้าออเดอร์';$('#shOk').onclick=()=>{location.href='../order.html?o='+WO.o+'&t='+WO.t}}$('#shDone').hidden=false;
+  }catch(e){$('#shE').textContent='ส่งไม่สำเร็จ';sh('ลองอีกครั้งได้','',null);$('#shErrT').textContent=String(e.message||e);$('#shErr').hidden=false}
+  finally{sending=false}}
+$('#send').addEventListener('click',send);$('#shRetry').addEventListener('click',send);
+$('#shClose').addEventListener('click',()=>$('#sheet').classList.remove('on'));$('#shOk').addEventListener('click',()=>$('#sheet').classList.remove('on'));
+</script>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('.seeI');if(!b)return;const V=document.createElement('div');V.className='seeV';V.innerHTML='<img alt="" src="'+b.dataset.src+'"><button type="button">ปิด</button>';document.body.appendChild(V);requestAnimationFrame(()=>V.classList.add('on'));V.addEventListener('click',()=>{V.classList.remove('on');setTimeout(()=>V.remove(),300)})});
+</script>
+</body>
+</html>
