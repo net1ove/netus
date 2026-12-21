@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3ece6">
-<title>Friend Passport · กรอกข้อมูล</title>
+<title>Come Over · กรอกข้อมูล</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Allura&family=Fredoka:wght@700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -102,36 +102,36 @@ input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(10
 <body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">FRIEND PASSPORT</div>
-  <h1>พาสปอร์ตเพื่อนซี้</h1>
+  <div class="eyebrow">COME OVER</div>
+  <h1>แวะบ้านเพื่อนซี้</h1>
   <p class="lead">เว้นว่างได้ ช่องที่ไม่กรอกจะใช้ตัวอย่าง กด "ดูก่อน" เพื่อลองเล่นทันที</p>
 </header>
 <form id="f" onsubmit="return false">
   <section class="sec"><h2><span class="n">1</span>ข้อมูลเพื่อน</h2>
-    <p class="hint">ขึ้นบนปกพาสปอร์ต หน้าข้อมูล และบัตรเชิญ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/cover.jpg"><img src="guide/cover.jpg" alt="ชื่อ + ฉายา + วันบนปก" loading="lazy"><span>ชื่อ + ฉายา + วันบนปก</span></button><button type="button" class="seeI" data-src="guide/idp.jpg"><img src="guide/idp.jpg" alt="รูป + ชื่อในหน้าข้อมูล" loading="lazy"><span>รูป + ชื่อในหน้าข้อมูล</span></button><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="ชื่อคุณท้ายจดหมาย" loading="lazy"><span>ชื่อคุณท้ายจดหมาย</span></button></div></div>
+    <p class="hint">ขึ้นบนปกสมุดภาพ หน้าแรกของสมุด และท้ายจดหมาย</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/cover.jpg"><img src="guide/cover.jpg" alt="ชื่อ + ฉายา + วันบนปก" loading="lazy"><span>ชื่อ + ฉายา + วันบนปก</span></button><button type="button" class="seeI" data-src="guide/idp.jpg"><img src="guide/idp.jpg" alt="รูป + ชื่อในหน้าแรก" loading="lazy"><span>รูป + ชื่อในหน้าแรก</span></button><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="ชื่อคุณท้ายจดหมาย" loading="lazy"><span>ชื่อคุณท้ายจดหมาย</span></button></div></div>
     <div class="row"><label><span>ชื่อเพื่อน</span><input type="text" name="to" maxlength="20" placeholder="มายด์"></label>
       <label><span>ฉายา <small>(ไม่ใส่ก็ได้)</small></span><input type="text" name="nick" maxlength="24" placeholder="ราชินีมาสาย"></label></div>
-    <label><span>เป็นเพื่อนกันตั้งแต่ <small>(ทำเป็นบาร์โค้ดบนปก)</small></span><input type="date" name="since"></label>
-    <label><span>รูปเพื่อน <small>(ติดในหน้าข้อมูลพาสปอร์ต)</small></span></label>
+    <label><span>เป็นเพื่อนกันตั้งแต่ <small>(ขึ้นบนปกและหน้าแรก)</small></span><input type="date" name="since"></label>
+    <label><span>รูปเพื่อน <small>(ติดในหน้าแรกของสมุด)</small></span></label>
     <label class="file tall"><input type="file" accept="image/*" name="photo"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>เลือกรูป</div></div></label>
     <label><span>ชื่อคุณ <small>(ลงท้ายจดหมาย)</small></span><input type="text" name="from" maxlength="20" placeholder="เรา"></label>
     <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
   </section>
-  <section class="sec"><h2><span class="n">2</span>สีปกพาสปอร์ต</h2>
+  <section class="sec"><h2><span class="n">2</span>สีปกสมุดภาพ</h2>
     <p class="hint">เลือกสีที่เข้ากับเพื่อนคนนี้ ปกเป็นผ้าเย็บมือ สีพาสเทล</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/color.jpg"><img src="guide/color.jpg" alt="สีปกที่เลือก" loading="lazy"><span>สีปกที่เลือก</span></button></div></div>
     <div class="covers" id="covers"></div>
-    <div class="big"><span class="mini" id="bigMini"><b>PASSPORT</b><i></i></span></div>
+    <div class="big"><span class="mini" id="bigMini"><b>SCRAPBOOK</b><i></i></span></div>
   </section>
-  <section class="sec"><h2><span class="n">3</span>ด่านประทับตรา 4 ด่าน</h2>
-    <p class="hint">เพื่อนจะปั๊มตราทีละด่าน แตะตราแล้วพลิกเจอรูป + คำแซว</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/stamps.jpg"><img src="guide/stamps.jpg" alt="ชื่อด่านบนตรา" loading="lazy"><span>ชื่อด่านบนตรา</span></button><button type="button" class="seeI" data-src="guide/peek.jpg"><img src="guide/peek.jpg" alt="รูป + คำแซวหลังตรา" loading="lazy"><span>รูป + คำแซวหลังตรา</span></button></div></div>
+  <section class="sec"><h2><span class="n">3</span>รูปในสมุดภาพ 4 รูป</h2>
+    <p class="hint">เพื่อนลากรูปไปแปะในสมุดด้วยเทปกาว แตะรูปแล้วเห็นข้อความ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/stamps.jpg"><img src="guide/stamps.jpg" alt="ชื่อรูปในสมุด" loading="lazy"><span>ชื่อรูปในสมุด</span></button><button type="button" class="seeI" data-src="guide/peek.jpg"><img src="guide/peek.jpg" alt="แตะรูปแล้วเห็นข้อความ" loading="lazy"><span>แตะรูปแล้วเห็นข้อความ</span></button></div></div>
     <div id="stages"></div>
   </section>
-  <section class="sec"><h2><span class="n">4</span>ของในกล่องจดหมาย 3 ชิ้น</h2>
-    <p class="hint">เปิดกล่องจดหมายหน้าบ้าน เจอของ 3 ชิ้น เลือกของแล้วเขียนคำแซว</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/bag.jpg"><img src="guide/bag.jpg" alt="ของ + คำแซว" loading="lazy"><span>ของ + คำแซว</span></button></div></div>
+  <section class="sec"><h2><span class="n">4</span>โน้ตบนตู้เย็น 3 แผ่น</h2>
+    <p class="hint">ตู้เย็นในบ้านมีโน้ตแปะไว้ 3 แผ่น เลือกรูปบนโน้ตแล้วเขียนคำแซว</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/bag.jpg"><img src="guide/bag.jpg" alt="โน้ต + คำแซว" loading="lazy"><span>โน้ต + คำแซว</span></button></div></div>
     <div id="bag"></div>
   </section>
   <section class="sec"><h2><span class="n">5</span>คูปองกวนๆ</h2>
-    <p class="hint">ฉีกหางบัตรเชิญแล้วคูปองเด้งออกมา ใส่ 1–3 ใบ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/coupons.jpg"><img src="guide/coupons.jpg" alt="คูปองที่พิมพ์" loading="lazy"><span>คูปองที่พิมพ์</span></button></div></div>
+    <p class="hint">แกะกล่องของขวัญแล้วเจอคูปอง ใส่ 1–3 ใบ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/coupons.jpg"><img src="guide/coupons.jpg" alt="คูปองที่พิมพ์" loading="lazy"><span>คูปองที่พิมพ์</span></button></div></div>
     <label><span>คูปองใบที่ 1</span><input type="text" name="cp0" maxlength="60" placeholder="คูปองเลี้ยงชาบู 1 มื้อ (ใช้ได้เมื่อคนส่งไม่ถังแตก)"></label>
     <label><span>คูปองใบที่ 2</span><input type="text" name="cp1" maxlength="60" placeholder="บัตรผ่านฟังบ่นฟรี 24 ชม."></label>
     <label><span>คูปองใบที่ 3</span><input type="text" name="cp2" maxlength="60" placeholder="สิทธิ์ลากไปเป็นเพื่อนได้ทุกที่ 1 ครั้ง"></label>
@@ -141,7 +141,7 @@ input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(10
     <label><span>ข้อความ</span><textarea name="letter" style="min-height:150px" placeholder="ขอบคุณที่เป็นเพื่อนกันมาตลอดนะ…"></textarea></label>
   </section>
   <section class="sec"><h2><span class="n">7</span>ฉากจบ</h2><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg"><img src="guide/end.jpg" alt="ข้อความหน้าจบ" loading="lazy"><span>ข้อความหน้าจบ</span></button></div></div>
-    <label><span>ข้อความหน้าจบ</span><input type="text" name="end" maxlength="80" placeholder="ขอบคุณที่เป็นเพื่อนกันนะ เดินทางด้วยกันไปอีกนานๆ"></label>
+    <label><span>ข้อความหน้าจบ</span><input type="text" name="end" maxlength="80" placeholder="ขอบคุณที่เป็นเพื่อนกันนะ แวะมาบ้านเราได้ทุกเมื่อเลย"></label>
   </section>
   <section class="sec"><h2><span class="n">8</span>เพลง</h2>
     <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนเพื่อนกดกริ่งหน้าบ้าน</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/music.jpg"><img src="guide/music.jpg" alt="แตะครั้งแรก เพลงเริ่ม" loading="lazy"><span>แตะครั้งแรก เพลงเริ่ม</span></button></div></div>
@@ -166,14 +166,14 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COVERS={pink:['ชมพู','#f4b6c2','#e892a8'],navy:['น้ำเงินพาสเทล','#9fb4d8','#7d93bf'],wine:['ชมพูกุหลาบ','#e5a3a3','#c97f86'],forest:['เขียวเซจ','#a9c7a4','#86a982'],lilac:['ม่วงไลแลค','#c9b6e4','#a993cf'],black:['เทาอุ่น','#8e8a96','#6e6a78'],sky:['ฟ้า','#a8d5ec','#7fb8d9'],tan:['น้ำตาลคาราเมล','#e4c49a','#c9a374']};
 const ITEMS={tea:'ชานมไข่มุก',receipt:'ใบเสร็จหมูกระทะ',alarm:'นาฬิกาปลุก',phone:'มือถือแบตหมด',pillow:'หมอนรองคอ',noodle:'บะหมี่กึ่งสำเร็จรูป',glasses:'แว่นกันแดด',coffee:'กาแฟแก้วที่ 3'};
-const SPH=[['ด่านปั่นงานไฟไหม้','คืนก่อนส่งงาน นั่งปั่นด้วยกันจนฟ้าสว่าง'],['ด่านทริปหลงทาง','เปิดแมพอยู่แท้ๆ ยังหลงได้'],['ด่านกินดึก','ตีสองยังตามหาร้านที่เปิดอยู่'],['ด่านนั่งเม้าท์','เม้าท์ยาวสามชั่วโมง เรื่องเดียววนสิบรอบ']];
+const SPH=[['คืนปั่นงานไฟไหม้','คืนก่อนส่งงาน นั่งปั่นด้วยกันจนฟ้าสว่าง'],['ทริปหลงทาง','เปิดแมพอยู่แท้ๆ ยังหลงได้'],['มื้อดึก','ตีสองยังตามหาร้านที่เปิดอยู่'],['วงเม้าท์','เม้าท์ยาวสามชั่วโมง เรื่องเดียววนสิบรอบ']];
 const BPH=[['tea','ชานมแก้วที่ 3 ของวัน แต่ยังยืนยันว่าจะเลิกหวาน'],['receipt','ใบเสร็จหมูกระทะ หารกันแล้วยังติดเงินเราอยู่ 120 นะ'],['alarm','กดเลื่อนปลุก 5 รอบ แล้วบอกเราว่ารถติด']];
-const PIC='<div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปด่าน</div></div>';
-$('#covers').innerHTML=Object.entries(COVERS).map(([k,[n,a,b]],i)=>`<label><input type="radio" name="cover" value="${k}"${i?'':' checked'}><span class="mini" style="background:radial-gradient(120% 90% at 30% 20%,${a},${b})"><b>PASSPORT</b><i></i></span><small>${n}</small></label>`).join('');
-$('#stages').innerHTML=SPH.map(([n,c],i)=>`<div class="stage"><h3>ด่านที่ ${i+1}</h3><div class="st2"><label class="file"><input type="file" accept="image/*" name="s${i}">${PIC}</label><div>
-  <label><span>ชื่อด่าน</span><input type="text" name="sn${i}" maxlength="22" placeholder="${esc(n)}"></label>
-  <label><span>คำแซวหลังตรา</span><textarea name="sc${i}" maxlength="140" style="min-height:76px" placeholder="${esc(c)}"></textarea></label></div></div></div>`).join('');
-$('#bag').innerHTML=BPH.map(([k,t],i)=>`<div class="stage"><h3>ชิ้นที่ ${i+1}</h3><div class="chips">${Object.entries(ITEMS).map(([v,n])=>`<label><input type="radio" name="bi${i}" value="${v}"${v===k?' checked':''}><span>${n}</span></label>`).join('')}</div>
+const PIC='<div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูป</div></div>';
+$('#covers').innerHTML=Object.entries(COVERS).map(([k,[n,a,b]],i)=>`<label><input type="radio" name="cover" value="${k}"${i?'':' checked'}><span class="mini" style="background:radial-gradient(120% 90% at 30% 20%,${a},${b})"><b>SCRAPBOOK</b><i></i></span><small>${n}</small></label>`).join('');
+$('#stages').innerHTML=SPH.map(([n,c],i)=>`<div class="stage"><h3>รูปที่ ${i+1}</h3><div class="st2"><label class="file"><input type="file" accept="image/*" name="s${i}">${PIC}</label><div>
+  <label><span>ชื่อรูป</span><input type="text" name="sn${i}" maxlength="22" placeholder="${esc(n)}"></label>
+  <label><span>ข้อความตอนแตะรูป</span><textarea name="sc${i}" maxlength="140" style="min-height:76px" placeholder="${esc(c)}"></textarea></label></div></div></div>`).join('');
+$('#bag').innerHTML=BPH.map(([k,t],i)=>`<div class="stage"><h3>โน้ตแผ่นที่ ${i+1}</h3><div class="chips">${Object.entries(ITEMS).map(([v,n])=>`<label><input type="radio" name="bi${i}" value="${v}"${v===k?' checked':''}><span>${n}</span></label>`).join('')}</div>
   <label><span>คำแซว</span><input type="text" name="bt${i}" maxlength="90" placeholder="${esc(t)}"></label></div>`).join('');
 function bigMini(){const k=($('[name="cover"]:checked')||{}).value||'pink',[,a,b]=COVERS[k];$('#bigMini').style.background=`radial-gradient(120% 90% at 30% 20%,${a},${b})`}
 const files={};const KEY='passport-draft';
