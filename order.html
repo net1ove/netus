@@ -170,7 +170,7 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
 <div class="toast" id="toast"></div>
 <script src="config.js?v=1342"></script>
 <script src="lib/supabase.js"></script>
-<script src="lib/qrcode.js"></script>
+<script src="lib/qrcode.js"></script><script src="lib/ceramic.js?v=1347"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
@@ -308,9 +308,10 @@ async function drawQR(url,tpl){const T=QRT[tpl]||QRT.gacha;try{await document.fo
   [[70,70,1,1],[W-70,70,-1,1],[70,H-70,1,-1],[W-70,H-70,-1,-1]].forEach(([x,y,sx,sy])=>{g.beginPath();g.moveTo(x,y+sy*46);g.lineTo(x,y);g.lineTo(x+sx*46,y);g.stroke()});
   g.textAlign='center';g.fillStyle=T.ink;g.globalAlpha=.6;g.font='600 30px "IBM Plex Sans Thai",system-ui,sans-serif';if(g.letterSpacing!==undefined)g.letterSpacing='8px';g.fillText('A GIFT FOR YOU',W/2,168);if(g.letterSpacing!==undefined)g.letterSpacing='0px';g.globalAlpha=1;
   g.fillStyle=T.ac;fitText(g,T.n,W-200,84,700);g.fillText(T.n,W/2,268);
-  const qq=qrcode(0,'M');qq.addData(url);qq.make();const n=qq.getModuleCount(),box=600,pad=48,cell=Math.floor((box-pad*2)/n),qs=cell*n,bx=(W-box)/2,by=360;
-  g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#fff';rr(g,bx,by,box,box,40);g.fill();g.restore();
-  const ox=Math.round(bx+(box-qs)/2),oy=Math.round(by+(box-qs)/2);g.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qq.isDark(r,k))g.fillRect(ox+k*cell,oy+r*cell,cell,cell);
+  // QR ลายเซรามิก สีตามเทมเพลต (ซินสั่ง 22 ธ.ค.) · lib/ceramic.js
+  const box=600,bx=(W-box)/2,by=360,ct=QRT[tpl]?tpl:'gacha',cq=ceramicFor(url,ct),pc=CERAMIC[ct]||CERAMIC[''];
+  g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle=`rgb(${pc.paper})`;rr(g,bx,by,box,box,40);g.fill();g.restore();
+  g.save();rr(g,bx,by,box,box,40);g.clip();g.imageSmoothingQuality='high';g.drawImage(cq,bx,by,box,box);g.restore();
   g.fillStyle=T.ink;g.font='700 52px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('สแกนเพื่อเปิดของขวัญ',W/2,by+box+110);
   g.globalAlpha=.6;g.font='500 32px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('เปิดกล้องมือถือ แล้วส่องที่ QR',W/2,by+box+165);g.globalAlpha=.45;g.font='600 28px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('Net1ove',W/2,H-104);g.globalAlpha=1;return c}
 })();

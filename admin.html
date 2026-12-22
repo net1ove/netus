@@ -103,7 +103,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
 
 <script src="config.js?v=1342"></script>
 <script src="lib/supabase.js"></script>
-<script src="lib/qrcode.js"></script>
+<script src="lib/qrcode.js"></script><script src="lib/ceramic.js?v=1347"></script>
 <script>
 (function(){
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
@@ -182,10 +182,10 @@ async function drawQR(o){
   g.fillStyle=T.ac;fitText(g,T.n,W-200,84,700);g.fillText(T.n,W/2,268);
   if(d.to){g.fillStyle=T.ink;g.globalAlpha=.85;fitText(g,'ถึง '+d.to,W-240,46,500);g.fillText('ถึง '+d.to,W/2,334);g.globalAlpha=1}
   // QR
-  const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),box=600,pad=48,cell=Math.floor((box-pad*2)/n),qs=cell*n,bx=(W-box)/2,by=390;
-  g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#ffffff';rr(g,bx,by,box,box,40);g.fill();g.restore();
-  const ox=Math.round(bx+(box-qs)/2),oy=Math.round(by+(box-qs)/2);g.fillStyle='#111111';
-  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(ox+k*cell,oy+r*cell,cell,cell);
+  // QR ลายเซรามิก สีตามเทมเพลต (ซินสั่ง 22 ธ.ค.) · lib/ceramic.js
+  const box=600,bx=(W-box)/2,by=390,cq=ceramicFor(url,(d.tpl&&TPLDIR[d.tpl])?d.tpl:''),pc=CERAMIC[(d.tpl&&TPLDIR[d.tpl])?d.tpl:'']||CERAMIC[''];
+  g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle=`rgb(${pc.paper})`;rr(g,bx,by,box,box,40);g.fill();g.restore();
+  g.save();rr(g,bx,by,box,box,40);g.clip();g.imageSmoothingQuality='high';g.drawImage(cq,bx,by,box,box);g.restore();
   g.fillStyle=T.ink;g.font='700 52px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('สแกนเพื่อเปิดของขวัญ',W/2,by+box+110);
   g.globalAlpha=.6;g.font='500 32px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('เปิดกล้องมือถือ แล้วส่องที่ QR',W/2,by+box+165);g.globalAlpha=1;
   if(d.from){g.fillStyle=T.ac;fitText(g,'จาก '+d.from,W-240,40,600);g.fillText('จาก '+d.from,W/2,H-170)}
