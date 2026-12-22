@@ -1031,7 +1031,7 @@ const WQ=['s-disc','s-proj','s-trip','s-ticket','s-letter','s-end'],TEXK=['map',
 let lastIn=performance.now(),wNext=performance.now()+1500,wStep=0,wBusy=false,loading=true;
 ['pointerdown','pointermove','wheel'].forEach(t=>cv.addEventListener(t,()=>{lastIn=performance.now()},{passive:true}));
 function forceVis(g){const s=[];g.traverse(o=>{s.push([o,o.visible,o.frustumCulled]);o.visible=true;o.frustumCulled=false});return()=>s.forEach(([o,v,f])=>{o.visible=v;o.frustumCulled=f})}
-function warmTick(now){if(wBusy||!WQ.length||busy||now<wNext||now-lastIn<600)return false;const id=WQ[0];
+function warmTick(now){if(wBusy||!WQ.length||busy||now<wNext||now-lastIn<(EMBED?1500:600))return false;const id=WQ[0];
   if(id===cur||SC[id].warm){WQ.shift();return false}const g=SC[id].g;
   if(wStep===0){/* ขั้น 1: คอมไพล์ (ถ้าเบราว์เซอร์คอมไพล์ขนานได้ จะไม่ค้าง) */wBusy=true;const gv=g.visible;g.visible=true;const undo=forceVis(g);let pr;
     try{pr=R3.compileAsync(scene,cam)}catch(_){pr=Promise.resolve()}undo();g.visible=gv;
@@ -1057,7 +1057,9 @@ const nf=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 async function warmOne(id){const g=SC[id].g;if(SC[id].warm)return;
   {const gv=g.visible;g.visible=true;const undo=forceVis(g);let pr;try{pr=R3.compileAsync(scene,cam)}catch(_){pr=Promise.resolve()}undo();g.visible=gv;await Promise.race([pr,wait(4000)]).catch(()=>{})}
   await nf();wStep=1;wNext=0;lastIn=0;const b0=busy;busy=false;warmTick(performance.now()+1e6);busy=b0;await nf()}
-(async()=>{const t0=performance.now(),N=WQ.length;busy=true;await nf();await nf();
+/* หน้าร้าน (?embed): ไม่มีหน้าโหลด โชว์กล่องใส่รหัสทันที เตรียมฉากอื่นตอนไม่มีคนแตะจอ (ซินสั่ง) */
+if(EMBED){$('#load').classList.add('off');loading=false;wNext=performance.now()+2500;preset(P.lock,true);fadeTo(false)}
+else(async()=>{const t0=performance.now(),N=WQ.length;busy=true;await nf();await nf();
   while(WQ.length&&performance.now()-t0<7000){const id=WQ[0];if(id===cur||SC[id].warm){WQ.shift();continue}await warmOne(id);$('#loadBar').style.width=Math.round((N-WQ.length)/N*100)+'%'}
   wStep=0;wNext=performance.now()+1500;loading=false;busy=false;$('#loadBar').style.width='100%';await wait(RM?0:200);$('#load').classList.add('off');fadeTo(false);setTimeout(()=>{if(!unlocked)preset(P.lock)},RM?50:900)})();
 if(/[?&]qa/.test(Q))window.__qa={go,unlock,step,CODE,wv,items:ITEMS,checkDisc,openDisc:()=>{discReady=true;return openDisc()},setRot,enterDisc,enterProj,setFocus,showSlide,enterTrip,tripTo,enterTicket,reveal,typeLetter,enterLetter,buildEnd,makeShare,data:DATA,
