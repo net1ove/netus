@@ -20,8 +20,13 @@ html[data-view="desktop"]{--fb:84px}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-touch-callout:none;outline:none}
 .vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,3,10,.62))}
 .grain{position:absolute;inset:0;pointer-events:none;z-index:90;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#fade{position:absolute;inset:0;z-index:50;pointer-events:none;background:#01060f;opacity:1;transition:opacity .55s var(--ease)}
+#fade{position:absolute;inset:0;z-index:50;pointer-events:none;background:#01060f;opacity:1;transition:opacity .4s var(--ease)}
 #fade.off{opacity:0}
+.load{position:absolute;inset:0;z-index:51;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;transition:opacity .4s var(--ease)}
+.load span{font:400 14px var(--se);color:var(--glow);letter-spacing:.02em;opacity:.85}
+.load i{display:block;width:132px;height:2px;border-radius:2px;background:rgba(127,233,255,.16);overflow:hidden}
+.load b{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fe9ff,#ffd6e7);transition:width .3s var(--ease)}
+.load.off{opacity:0}
 
 /* แถบบน */
 .top{position:absolute;left:0;right:0;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0;pointer-events:none}
@@ -217,6 +222,7 @@ html.preview .device-toggle{display:none}
   <div class="peek" id="peek"><img id="peekArt" alt=""><div class="card" id="peekTx"></div><p>แตะที่ไหนก็ได้เพื่อปิด</p></div>
   <div class="share" id="share"><img id="shImg" alt="สรุปความทรงจำ"><p>กดค้างที่รูปเพื่อบันทึก หรือกดปุ่มด้านล่าง</p><div class="rw"><button class="btn pearl" id="shSave" type="button">บันทึก / แชร์</button><button class="btn ghost" id="shX" type="button">ปิด</button></div></div>
   <div id="fade"></div>
+  <div id="load" class="load"><span>กำลังเตรียมกล่องความทรงจำ</span><i><b id="loadBar"></b></i></div>
   <div class="grain"></div>
 </div>
 <nav class="device-toggle" aria-label="มุมมอง"><span class="pill" aria-hidden="true"></span>
@@ -387,7 +393,7 @@ function go(id){const prev=stage.dataset.s;$$('.scene').forEach(s=>s.classList.t
 function hint(id,t){const e=$(id),s=e.querySelector('span');if(s.textContent===t&&!e.classList.contains('fade'))return;e.classList.add('fade');clearTimeout(e._t);e._t=setTimeout(()=>{s.textContent=t;e.classList.remove('fade')},200)}
 function shake(el){vib(30);if(RM||!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 const fadeEl=$('#fade');
-const fadeTo=async on=>{fadeEl.classList.toggle('off',!on);await wait(RM?60:600)};
+const fadeTo=async on=>{fadeEl.classList.toggle('off',!on);await wait(RM?60:420)};
 async function swap(id,setup){if(busy)return;busy=true;try{await fadeTo(true);go(id);if(setup)await setup();snapCam();await wait(80)}finally{fadeTo(false);busy=false}}
 const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-Math.pow(1-t,3),easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const tween=(d,fn)=>new Promise(r=>{if(RM)d=Math.min(d,80);const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/d);fn(k);if(k<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
@@ -1005,22 +1011,44 @@ $('#again').addEventListener('click',()=>location.reload());
 
 /* ===== วนวาดภาพ ===== */
 let last=performance.now();
+/* เตรียมฉากถัดๆ ไปล่วงหน้าตอนผู้ใช้ไม่ได้แตะจอ (คอมไพล์ shader + อัปโหลดภาพ) กันจอค้างตอนกดเปลี่ยนฉาก */
+const WQ=['s-disc','s-proj','s-trip','s-ticket','s-letter','s-end'],TEXK=['map','emissiveMap','bumpMap','roughnessMap','normalMap','alphaMap','clearcoatNormalMap'];
+let lastIn=performance.now(),wNext=performance.now()+1500,wStep=0,wBusy=false,loading=true;
+['pointerdown','pointermove','wheel'].forEach(t=>cv.addEventListener(t,()=>{lastIn=performance.now()},{passive:true}));
+function forceVis(g){const s=[];g.traverse(o=>{s.push([o,o.visible,o.frustumCulled]);o.visible=true;o.frustumCulled=false});return()=>s.forEach(([o,v,f])=>{o.visible=v;o.frustumCulled=f})}
+function warmTick(now){if(wBusy||!WQ.length||busy||now<wNext||now-lastIn<600)return false;const id=WQ[0];
+  if(id===cur||SC[id].warm){WQ.shift();return false}const g=SC[id].g;
+  if(wStep===0){/* ขั้น 1: คอมไพล์ (ถ้าเบราว์เซอร์คอมไพล์ขนานได้ จะไม่ค้าง) */wBusy=true;const gv=g.visible;g.visible=true;const undo=forceVis(g);let pr;
+    try{pr=R3.compileAsync(scene,cam)}catch(_){pr=Promise.resolve()}undo();g.visible=gv;
+    Promise.race([pr,wait(4000)]).catch(()=>{}).then(()=>{wBusy=false;wStep=1;wNext=performance.now()+120});return false}
+  /* ขั้น 2: อัปโหลดภาพ + วาดฉากนั้น 1 ครั้งก่อนวาดฉากจริงในเฟรมเดียวกัน (มองไม่เห็น) */
+  g.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>{TEXK.forEach(k=>{if(m[k])R3.initTexture(m[k])});const u=m.uniforms;if(u)Object.values(u).forEach(x=>{if(x&&x.value&&x.value.isTexture)R3.initTexture(x.value)})})});
+  const others=Object.keys(SC).filter(k=>k!==id).map(k=>[SC[k].g,SC[k].g.visible]);others.forEach(([o])=>o.visible=false);
+  const gv=g.visible;g.visible=true;const undo=forceVis(g);R3.render(scene,cam);undo();g.visible=gv;others.forEach(([o,v])=>o.visible=v);
+  SC[id].warm=true;WQ.shift();wStep=0;wNext=performance.now()+250;return true}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tm+=dt;
   const mp=motes.geometry.attributes.position.array,sp=motes.userData.sp;for(let i=0;i<sp.length;i++){mp[i*3+1]+=sp[i][0]*dt*.35;mp[i*3]+=Math.sin(tm*.3+sp[i][1])*dt*.03;if(mp[i*3+1]>7)mp[i*3+1]=0}
   motes.geometry.attributes.position.needsUpdate=true;motes.position.copy(LR.position);
   rays.children.forEach(m=>{m.material.opacity=m.userData.o*(.6+.4*Math.sin(tm*.4+m.userData.ph))});rays.position.set(LR.position.x,0,LR.position.z);stars.rotation.y=tm*.004;
   updSpk(dt);const s=SC[cur];if(s&&s.upd)s.upd(dt,tm);if(cur==='s-end')SC['s-lock'].upd(dt,tm);
-  updCam(dt);R3.render(scene,cam);requestAnimationFrame(frame)}
+  updCam(dt);if(!loading)warmTick(now);R3.render(scene,cam);requestAnimationFrame(frame)}
 
 /* ===== เริ่ม ===== */
 const saved=(()=>{try{return localStorage.getItem('view')}catch(e){return null}})();
 setView(root.classList.contains('preview')?'mobile':(saved||(matchMedia('(hover:hover) and (pointer:fine)').matches?'desktop':'mobile')));
 resize();preset(P.intro,true);RIG.d*=1.5;RIG.pitch+=.25;go('s-lock');requestAnimationFrame(frame);
-requestAnimationFrame(()=>{fadeTo(false)});setTimeout(()=>{if(!unlocked)preset(P.lock)},RM?50:900);
+/* เปิดเว็บ: เตรียมทุกฉากหลังจอมืดก่อน (มีแถบโหลด) แล้วค่อยโชว์กล่อง · ถ้าเครื่องช้าเกิน 7 วิ โชว์ก่อนแล้วเตรียมที่เหลือตอนว่าง */
+const nf=()=>new Promise(r=>requestAnimationFrame(()=>r()));
+async function warmOne(id){const g=SC[id].g;if(SC[id].warm)return;
+  {const gv=g.visible;g.visible=true;const undo=forceVis(g);let pr;try{pr=R3.compileAsync(scene,cam)}catch(_){pr=Promise.resolve()}undo();g.visible=gv;await Promise.race([pr,wait(4000)]).catch(()=>{})}
+  await nf();wStep=1;wNext=0;lastIn=0;const b0=busy;busy=false;warmTick(performance.now()+1e6);busy=b0;await nf()}
+(async()=>{const t0=performance.now(),N=WQ.length;busy=true;await nf();await nf();
+  while(WQ.length&&performance.now()-t0<7000){const id=WQ[0];if(id===cur||SC[id].warm){WQ.shift();continue}await warmOne(id);$('#loadBar').style.width=Math.round((N-WQ.length)/N*100)+'%'}
+  wStep=0;wNext=performance.now()+1500;loading=false;busy=false;$('#loadBar').style.width='100%';await wait(RM?0:200);$('#load').classList.add('off');fadeTo(false);setTimeout(()=>{if(!unlocked)preset(P.lock)},RM?50:900)})();
 if(/[?&]qa/.test(Q))window.__qa={go,unlock,step,CODE,wv,items:ITEMS,checkDisc,openDisc:()=>{discReady=true;return openDisc()},setRot,enterDisc,enterProj,setFocus,showSlide,enterTrip,tripTo,enterTicket,reveal,typeLetter,enterLetter,buildEnd,makeShare,data:DATA,
   toScr,cur:()=>cur,busy:()=>busy,wheelScr:i=>toScr(WH[i].getWorldPosition(V3())),itemScr:k=>{const s=ITEMS.find(x=>x.k===k);return toScr(s.m.getWorldPosition(V3()))},disc0Scr:()=>toScr(disc0.getWorldPosition(V3())),
   view:n=>preset(P[n]),srect:n=>{const o={lock:lockG,lid:lidP,disc:disc2,screen:scr,ticket:tk,letter:G6.userData.p,pol:(STOPS.find(s=>s.done)||STOPS[0]).pol.children[0],car}[n];const b=new THREE.Box3().setFromObject(o);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<8;i++){const q=toScr(V3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z));x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}return{x:x0,y:y0,w:x1-x0,h:y1-y0}},pickAt:(x,y)=>{const h=pick({clientX:x,clientY:y});return h?(h.p.o===disc0?'disc':(ITEMS.find(s=>s.m===h.p.o)||{}).k||'other'):null},discScr,tkScr:(u,v)=>toScr(tk.localToWorld(V3((u-.5)*1.8,(v-.5)*3.2,0))),letterDone:()=>LT.done,tripState:()=>({tp,end:tripEnd,done:STOPS.filter(s=>s.done).length}),discReady:()=>discReady,
-  fps:()=>{let n=0;const t0=performance.now();return new Promise(r=>{const f=()=>{n++;if(performance.now()-t0<2000)requestAnimationFrame(f);else r(n/2)};requestAnimationFrame(f)})}};
+  warmLeft:()=>WQ.length,loading:()=>loading,fps:()=>{let n=0;const t0=performance.now();return new Promise(r=>{const f=()=>{n++;if(performance.now()-t0<2000)requestAnimationFrame(f);else r(n/2)};requestAnimationFrame(f)})}};
 })();
 </script>
 </body>
