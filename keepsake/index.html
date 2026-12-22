@@ -17,7 +17,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 html[data-view=desktop] #stage{width:1440px;height:900px}
 /* ===== พื้นหลังแต่ละฉาก ===== */
 .bg{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease);pointer-events:none}
-#stage[data-s=s-lock] #bgGrid,#stage[data-s=s-disc] #bgCream,#stage[data-s=s-proj] #bgDark,#stage:is([data-s=s-trip],[data-s=s-ticket]) #bgLined,#stage:is([data-s=s-letter],[data-s=s-end]) #bgVelvet{opacity:1}
+#stage[data-s=s-lock] #bgGrid,#stage[data-s=s-disc] #bgCream,#stage[data-s=s-proj] #bgDark,#stage[data-s=s-ticket] #bgLined,#stage:is([data-s=s-trip],[data-s=s-letter],[data-s=s-end]) #bgVelvet{opacity:1}
 #bgGrid{background-color:#f3eee1;background-image:var(--speck),linear-gradient(rgba(96,122,176,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(96,122,176,.2) 1px,transparent 1px);background-size:220px 220px,24px 24px,24px 24px}
 .rip{position:absolute;background:var(--maroon);background-image:var(--noise);background-size:160px}
 #ripA{left:-6%;top:-3%;width:46%;height:16cqh;rotate:-3deg;background-color:#b9463b}
@@ -68,8 +68,8 @@ html[data-view=desktop] #stage{width:1440px;height:900px}
 .tag{position:absolute;left:50%;top:max(1.4cqh,9px);transform:translateX(-50%);z-index:80;display:flex;gap:6px;pointer-events:none}
 .tag i{width:22px;height:5px;border-radius:5px;background:rgba(58,42,38,.22);transition:background .5s}
 .tag i.on{background:var(--maroon)}
-#stage:is([data-s=s-proj],[data-s=s-letter],[data-s=s-end]) .tag i{background:rgba(255,248,232,.25)}
-#stage:is([data-s=s-proj],[data-s=s-letter],[data-s=s-end]) .tag i.on{background:var(--gold)}
+#stage:is([data-s=s-proj],[data-s=s-trip],[data-s=s-letter],[data-s=s-end]) .tag i{background:rgba(255,248,232,.25)}
+#stage:is([data-s=s-proj],[data-s=s-trip],[data-s=s-letter],[data-s=s-end]) .tag i.on{background:var(--gold)}
 .sbadge{position:absolute;right:12px;top:max(1.4cqh,9px);z-index:81;font:700 12px/1 var(--th);color:#fff;background:var(--maroon);padding:6px 11px;border-radius:999px;display:none}
 html.sample .sbadge{display:block}
 .mus{position:absolute;right:12px;bottom:max(2cqh,12px);z-index:82;width:42px;height:42px;border-radius:50%;border:0;background:var(--paper);box-shadow:0 3px 0 #cdbf9c;display:none;place-items:center;color:var(--ink)}
@@ -151,6 +151,8 @@ html:not(.preview) #s-lock{--fb:calc(max(3cqh,16px) + 60px)}
 .it{position:absolute;left:0;top:0;touch-action:none;cursor:grab;z-index:2;opacity:0;will-change:transform}
 .it.in{opacity:1;transition:opacity .4s}
 .it.drag{cursor:grabbing;z-index:9}
+.it.unseen:after{content:"";position:absolute;right:-5px;top:-5px;width:14px;height:14px;border-radius:50%;background:#d6332b;box-shadow:0 0 0 3px rgba(255,250,240,.9);animation:upulse 1.3s ease-in-out infinite;pointer-events:none}
+@keyframes upulse{50%{transform:scale(1.3)}}
 .it>div{transition:transform .2s var(--ease);filter:drop-shadow(0 6px 6px rgba(30,20,10,.3))}
 .it.drag>div{transform:scale(1.06);filter:drop-shadow(0 14px 14px rgba(30,20,10,.35))}
 .it svg{display:block;width:100%;height:100%}
@@ -280,6 +282,10 @@ html:not(.preview) .thint{bottom:calc(max(3cqh,16px) + 60px)}
 .fin{position:absolute;left:0;right:0;text-align:center}
 .fin .h{display:block;font:700 clamp(30px,8cqw,42px)/1.1 var(--scr);color:var(--maroon);margin-bottom:6px}
 .fin p{margin:0 auto 18px;max-width:300px;font:600 15px/1.6 var(--th);color:rgba(58,42,38,.8)}
+/* road trip บนพื้นเขียวแบบฉากจบ */
+#s-trip .ttl .p,#s-trip .ttl .s{color:#fbf1e2;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+#s-trip .ttl .n,#s-trip .fin .h{color:var(--gold)}
+#s-trip .fin p{color:rgba(251,241,226,.85)}
 
 /* ===== 5 ตั๋วปิดทริป ===== */
 #s-ticket{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(5cqh,32px) 16px calc(max(3cqh,16px) + 70px)}
@@ -409,7 +415,7 @@ html.preview .device-toggle{display:none}
       <p class="hint" id="lHint"><i></i><span></span></p>
       <button class="btn" id="pull" type="button"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>ปลดล็อก</button>
     </div>
-    <div class="foot gone" id="digFoot"><p class="hint" id="dHint"><i></i><span>ลากของในกล่องออก หาแผ่นความทรงจำ</span></p></div>
+    <div class="foot gone" id="digFoot"><p class="hint" id="dHint"><i></i><span>แตะดูของที่มีจุดแดง แล้วลากออก</span></p></div>
     <div class="peek" id="peek"><div class="art" id="peekArt"></div><div class="card" id="peekTx"></div><p>แตะที่ไหนก็ได้เพื่อปิด</p></div>
   </section>
 
@@ -606,7 +612,7 @@ const SFX={
   /* ล้อรหัสหมุน: แกร๊ก */
   tick(){noise(0,.025,.16,4200,null,'highpass');tone(2300,0,.02,'square',.012)},
   /* ล้อรหัสทองเหลือง: กริ๊ก-แกร๊ก ชัดๆ */
-  wheel(){noise(0,.016,.55,3200,null,'bandpass');tone(1650,0,.035,'triangle',.07);tone(190,0,.06,'sine',.09);noise(.022,.03,.3,1400,500,'bandpass')},
+  wheel(){noise(0,.06,.32,1800,5200,'bandpass');noise(.045,.014,.6,3400,null,'bandpass');tone(1700,.045,.03,'triangle',.06);tone(200,.045,.05,'sine',.07)},
   wrong(){tone(196,0,.16,'square',.04);tone(165,.13,.22,'square',.04)},
   /* ปลดล็อก: เหล็กดีด */
   clunk(){noise(0,.06,.4,2800,800,'bandpass');tone(660,0,.14,'triangle',.06);noise(.13,.08,.35,1500,400,'bandpass');tone(330,.13,.22,'triangle',.05)},
@@ -636,7 +642,10 @@ aud.src=DATA.music?srcOf(DATA.music):'../media/song.mp3';
 aud.addEventListener('ended',()=>{aud.currentTime=ST;aud.play().catch(()=>{})});
 function startMusic(){if(started)return;started=true;try{ac().resume()}catch(e){}$('#mus').classList.add('on');aud.volume=.8;const sk=()=>{try{if(ST)aud.currentTime=ST}catch(e){}};if(aud.readyState>=1)sk();else aud.addEventListener('loadedmetadata',sk,{once:true});aud.play().catch(()=>{})}
 $('#mus').addEventListener('click',()=>{muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted});
-stage.addEventListener('pointerdown',startMusic,{capture:true});
+/* เพลงเริ่มตอนปลดล็อกรหัสได้ · แตะครั้งแรกแค่ปลดล็อกเสียง (iPhone/iPad ต้องแตะก่อนถึงเล่นเสียงได้) */
+let primed=false;function unlockAudio(){try{const a=ac(),b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}
+  if(primed||started)return;primed=true;aud.muted=true;const p=aud.play();const back=()=>{if(!started)aud.pause();aud.muted=muted};if(p&&p.then)p.then(back,back);else back()}
+['pointerdown','touchend','click'].forEach(ev=>stage.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 
 /* ===== ฉาก ===== */
 const STEP={'s-lock':0,'s-disc':1,'s-proj':2,'s-trip':3,'s-ticket':4,'s-letter':5,'s-end':5};
@@ -701,7 +710,7 @@ function tapes(k){const c=['w1','w2','w3','w4','w5'],a=c[k%5],b=c[(k+2)%5];
 /* ลายเส้นบนกระดาษ road trip: สุ่มวางในที่ว่าง ไม่ทับถนน รูป ป้าย */
 function tripDoods(W,H,S,boxes,off=0){const R=rng(77),out=[],used=[],sx=W/620;
   const NM=['heart','star','spark','flower','cloud','sun','mount','waves','leaf','tulip','swirl','smile','note','cam','moon','plane','dots','circ'],
-    CL=[PK,MU,BL,GR,MR,INK],WD=['road trip!','ไปด้วยกันนะ','xoxo','รักนะ','เที่ยวกัน!','happy us','จำได้ไหม','ไปต่อ!','yay!','ทริปของเรา'];
+    CL=[GD,CR,GD,'rgba(246,190,190,.55)'],WD=['road trip!','ไปด้วยกันนะ','xoxo','รักนะ','เที่ยวกัน!','happy us','จำได้ไหม','ไปต่อ!','yay!','ทริปของเรา'];
   const hit=(x,y,r)=>{for(const b of boxes)if(x+r>b[0]&&x-r<b[0]+b[2]&&y+r>b[1]&&y-r<b[1]+b[3])return true;
     for(let i=0;i<S.length;i+=3){const q=S[i];if((q[0]-x)**2+(q[1]-y)**2<(r+34)**2)return true}
     for(const u of used)if((u[0]-x)**2+(u[1]-y)**2<(r+u[2]+14)**2)return true;return x-r<4-off||x+r>W+off-4};
@@ -737,7 +746,7 @@ hint('#lHint','คำใบ้: '+HINT);
 $('#pull').addEventListener('click',()=>{if(unlocked)return;if(wv.join('')===CODE){unlock();return}
   tries++;SFX.wrong();const l=$('#lock');l.classList.remove('bad');void l.offsetWidth;l.classList.add('bad');vib([30,40,30]);
   hint('#lHint',tries>=3?'รหัสคือ '+CODE:'ยังไม่ถูก ลองใหม่นะ · คำใบ้: '+HINT)});
-async function unlock(){if(unlocked)return;unlocked=true;SFX.clunk();vib([20,40,20]);const l=$('#lock');l.classList.add('off');$('#lockFoot').classList.add('hide');
+async function unlock(){if(unlocked)return;unlocked=true;startMusic();SFX.clunk();vib([20,40,20]);const l=$('#lock');l.classList.add('off');$('#lockFoot').classList.add('hide');
   await wait(RM?50:500);l.classList.add('drop');await wait(RM?50:380);
   $('#s-lock').classList.add('open');$('#tin').classList.add('open');SFX.lid();await wait(RM?250:1300);
   $('#tin').classList.add('flat');tinOpen=true;l.classList.add('gone');$('#lockFoot').classList.add('gone');spawnItems();$('#digFoot').classList.remove('gone')}
@@ -753,7 +762,7 @@ let Z=10,moved=new Set();const ST_=[];
 function place(el,s){el.style.transform=`translate(${(s.x-s.w/2).toFixed(1)}px,${(s.y-s.h/2).toFixed(1)}px) rotate(${(s.r+(s.tilt||0)).toFixed(1)}deg)`}
 function spawnItems(){const tw=$('#tinwrap'),W=tw.offsetWidth,H=tw.offsetHeight;
   $('#disc0').innerHTML=discSVG(.0);
-  ITEMS.forEach((it,i)=>{const el=document.createElement('div');el.className='it'+(it.k==='pol'?' pol':'');const s={...it,w:it.w*W,h:it.h*W,x:it.x*W,y:it.y*H};
+  ITEMS.forEach((it,i)=>{const el=document.createElement('div');el.className='it'+(it.k==='pol'?' pol':'')+(it.n!=null?' unseen':'');const s={...it,w:it.w*W,h:it.h*W,x:it.x*W,y:it.y*H};
     el.style.width=s.w+'px';el.style.height=s.h+'px';el.innerHTML=it.k==='pol'?`<div class="pf"><img alt="" src="${PH[1]}"></div>`:`<div>${ART[it.k]}</div>`;
     $('#pile').appendChild(el);ST_.push(s);s.el=el;place(el,s);
     if(!RM&&el.animate)el.animate([{transform:el.style.transform.replace('translate(',`translate(0px,-40px) translate(`),opacity:0},{transform:el.style.transform,opacity:1}],{duration:520,delay:i*90,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'backwards'});
@@ -764,10 +773,11 @@ function bindItem(el,s){let d=null;
   el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}const p=ptr(e),t=performance.now();cancelAnimationFrame(s.raf);
     d={x0:p.x,y0:p.y,sx:s.x,sy:s.y,lx:p.x,ly:p.y,lt:t,vx:0,vy:0,mv:false};el.classList.add('drag');el.style.zIndex=++Z;SFX.rustle()});
   el.addEventListener('pointermove',e=>{if(!d)return;const p=ptr(e),t=performance.now(),dt=Math.max(1,t-d.lt);
-    if(Math.hypot(p.x-d.x0,p.y-d.y0)>6)d.mv=true;d.vx=d.vx*.5+(p.x-d.lx)/dt*.5;d.vy=d.vy*.5+(p.y-d.ly)/dt*.5;d.lx=p.x;d.ly=p.y;d.lt=t;
+    if(Math.hypot(p.x-d.x0,p.y-d.y0)>6)d.mv=true;if(s.n!=null&&!s.seen)return;d.vx=d.vx*.5+(p.x-d.lx)/dt*.5;d.vy=d.vy*.5+(p.y-d.ly)/dt*.5;d.lx=p.x;d.ly=p.y;d.lt=t;
     const b=bounds();s.x=clamp(d.sx+p.x-d.x0,b.x0,b.x1);s.y=clamp(d.sy+p.y-d.y0,b.y0,b.y1);s.tilt=clamp(d.vx*10,-14,14);place(el,s)});
   const up=()=>{if(!d)return;el.classList.remove('drag');const dd=d;d=null;
     if(!dd.mv){s.tilt=0;place(el,s);tapItem(s);return}
+    if(s.n!=null&&!s.seen){shake(el.firstChild);hint('#dHint','แตะดูของชิ้นนี้ก่อน แล้วค่อยหยิบออกนะ');return}
     moved.add(s.k);fling(s,dd.vx,dd.vy)};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
 function fling(s,vx,vy){const b=bounds();let last=performance.now();
@@ -781,7 +791,7 @@ function checkDisc(){if(discReady)return;const dr=rel($('#disc0')),A=dr.w*dr.h;l
   ST_.forEach(s=>{const r=rel(s.el);const ox=Math.max(0,Math.min(dr.x+dr.w,r.x+r.w)-Math.max(dr.x,r.x)),oy=Math.max(0,Math.min(dr.y+dr.h,r.y+r.h)-Math.max(dr.y,r.y));cov+=ox*oy*.7});
   if(cov/A<.22||moved.size>=4){discReady=true;$('#disc0').classList.add('ready');SFX.magic();hint('#dHint','เจอแล้ว! แตะแผ่นความทรงจำ')}}
 function tapItem(s){if(s.n==null){SFX.rustle();if(!RM&&s.el.animate)s.el.firstChild.animate([{transform:'rotate(0)'},{transform:'rotate(-5deg)'},{transform:'rotate(4deg)'},{transform:'rotate(0)'}],{duration:380});return}
-  SFX.page();$('#peekArt').innerHTML=ART[s.k];$('#peekTx').innerHTML=`<small>${esc(s.name)}</small>${esc(DATA.notes[s.n])}`;$('#peek').classList.add('on')}
+  s.seen=true;s.el.classList.remove('unseen');SFX.page();$('#peekArt').innerHTML=ART[s.k];$('#peekTx').innerHTML=`<small>${esc(s.name)}</small>${esc(DATA.notes[s.n])}`;$('#peek').classList.add('on')}
 $('#peek').addEventListener('click',()=>{$('#peek').classList.remove('on');SFX.rustle()});
 $('#disc0').addEventListener('click',async()=>{if(!discReady){hint('#dHint','ย้ายของที่ทับอยู่ออกก่อนนะ');shake($('#disc0'));return}
   SFX.click();$('#disc0').style.transform='scale(1.25) rotate(40deg)';await wait(320);enterDisc()});
