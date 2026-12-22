@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .note:before{content:"";position:absolute;left:50%;top:-13px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff5dc,#d9b67f 55%,#a77d47);box-shadow:0 4px 8px -3px rgba(120,70,40,.6)}
 .note .ph{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#f3dcd6;position:relative}
 .note .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.note .ph:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,250,245,.98),rgba(255,240,236,.9));opacity:1;transition:opacity 1.7s .25s ease}
+.note .ph:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,250,245,.98),rgba(255,240,236,.9));opacity:1;transition:opacity .4s .2s ease}
 .veil.on .note .ph:after{opacity:0}
 .note .k{font:italic 600 17px/1 var(--en);color:#9a703a;margin:13px 0 3px}
 .note h3{font:600 20px/1.35 var(--th);margin:0;color:var(--deep);overflow-wrap:anywhere}
@@ -114,6 +114,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </main>
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js?v=1320"></script>
+<script src="../lib/pop.js"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -173,6 +174,7 @@ let AC,OUT;const ac=()=>{if(!AC){AC=new(window.AudioContext||window.webkitAudioC
 const tone=(f,t,d,ty,v,f2)=>{try{const a=ac(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(OUT);o.start(n);o.stop(n+d+.03)}catch(e){}};
 let NB;const noise=(t,d,v,f1,f2,ty)=>{try{const a=ac(),n=a.currentTime+t;if(!NB){NB=a.createBuffer(1,a.sampleRate,a.sampleRate);const q=NB.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1}
   const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=NB;s.loop=true;f.type=ty||'bandpass';f.frequency.setValueAtTime(f1,n);f.frequency.exponentialRampToValueAtTime(f2||f1,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+Math.min(.03,d*.2));g.gain.exponentialRampToValueAtTime(.0001,n+d);s.connect(f);f.connect(g);g.connect(OUT);s.start(n,Math.random()*.5);s.stop(n+d+.02)}catch(e){}};
+const popS=()=>tone(330,0,.2,'sine',.09,880);
 const SFX={silk(){noise(0,.09,.035,2600,1800)},ribbon(){noise(0,.6,.12,3400,700);noise(.1,.4,.05,6000,3000,'highpass')},crack(){noise(0,.035,.2,2600,900);tone(210,0,.05,'triangle',.08,90)},
   snap(){noise(0,.12,.32,2000,500);tone(160,0,.13,'triangle',.2,60);for(let i=0;i<5;i++)noise(.07+i*.05,.03,.07,3600,2000)},
   paper(){for(let i=0;i<6;i++)noise(i*.07,.1,.07,2200+Math.random()*2600,1500)},lid(){noise(0,.4,.09,500,1200);tone(120,.05,.25,'sine',.12,80)},
@@ -395,7 +397,7 @@ async function spray(){if(busy)return;if(step==='end'){press();SFX.spray();vib(1
   if(n===0){formText([[DATA.to,textF,118]],2.8);await wait(RM?700:1900);SFX.chime();hint(`กลิ่นนี้ชื่อว่า "${DATA.to}"`);await wait(RM?900:3300);n=1;$('#tray').classList.add('on');hint('ข้างในมี 5 กลิ่น ฉีดต่อได้เลย');busy=false;bump();return}
   await wait(RM?200:1050);showNote(n-1,true)}
 HELP.spray=spray;
-function showNote(i,fresh){cur=i;const q=NOTES[i];$('#nI').src=q.src;$('#nK').textContent=LAYER[i];$('#nT').textContent=q.name;$('#nC').textContent=q.cap;$('#nC').hidden=!q.cap;$('#nX').textContent=fresh?'เก็บกลิ่นนี้ไว้':'ปิด';$('#vNote')._f=fresh;$('#vNote').classList.add('on');SFX.chime();
+function showNote(i,fresh){cur=i;const q=NOTES[i];$('#nI').src=q.src;$('#nK').textContent=LAYER[i];$('#nT').textContent=q.name;$('#nC').textContent=q.cap;$('#nC').hidden=!q.cap;$('#nX').textContent=fresh?'เก็บกลิ่นนี้ไว้':'ปิด';$('#vNote')._f=fresh;$('#vNote').classList.add('on');popPhoto($('#vNote'),'petal',popS);SFX.chime();
   if(fresh)burst(16,0,-300,240)}
 $('#nX').addEventListener('click',async()=>{const v=$('#vNote');if(!v.classList.contains('on'))return;v.classList.remove('on');SFX.pluck(660+cur*90);if(!v._f)return;v._f=false;
   const b=tb[cur];b.classList.add('ok');b.disabled=false;b.innerHTML=`<img alt="" src="${esc(NOTES[cur].src)}">`;b.onclick=()=>{if(!busy&&!open())showNote(tb.indexOf(b),false)};n++;
@@ -452,7 +454,7 @@ async function makeShare(){const c=document.createElement('canvas');c.width=1080
   const own=NOTES.filter(q=>q.photo),pick=(own.length?own:NOTES).slice(0,3),w=246;for(let i=0;i<pick.length;i++){const im=await img(pick[i].src,/^https?:/.test(pick[i].src));if(!im)continue;const px=540+(i-(pick.length-1)/2)*296;x.save();x.translate(px,1545);x.rotate([-.05,.02,.055][i]);x.shadowColor='rgba(120,50,62,.35)';x.shadowBlur=26;x.shadowOffsetY=14;x.fillStyle='#fffaf5';x.fillRect(-w/2-14,-170,w+28,350);x.shadowColor='transparent';const q=Math.max(w/im.width,290/im.height);x.beginPath();x.rect(-w/2,-156,w,290);x.clip();x.drawImage(im,-im.width*q/2,-11-im.height*q/2,im.width*q,im.height*q);x.restore()}
   T1('from '+DATA.from,'600 $px Mali',29,1776,'#8a4452');T1('Net1ove','600 $px Mali',28,1866,'#8f6733');return c}
 let blob=null;
-$('#save').addEventListener('click',async()=>{const b=$('#save');if(b.disabled)return;b.disabled=true;try{const c=await makeShare();$('#pI').src=c.toDataURL('image/jpeg',.92);c.toBlob(q=>blob=q,'image/jpeg',.92);$('#vPos').classList.add('on');SFX.heart()}catch(e){toast('สร้างรูปไม่สำเร็จ แคปหน้าจอแทนได้นะ')}b.disabled=false});
+$('#save').addEventListener('click',async()=>{const b=$('#save');if(b.disabled)return;b.disabled=true;try{const c=await makeShare();$('#pI').src=c.toDataURL('image/jpeg',.92);c.toBlob(q=>blob=q,'image/jpeg',.92);$('#vPos').classList.add('on');popPhoto($('#vPos'),'petal',popS);SFX.heart()}catch(e){toast('สร้างรูปไม่สำเร็จ แคปหน้าจอแทนได้นะ')}b.disabled=false});
 $('#pX').addEventListener('click',()=>$('#vPos').classList.remove('on'));
 $('#pS').addEventListener('click',async()=>{const f=blob&&new File([blob],'the-scent-of-you.jpg',{type:'image/jpeg'});try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=$('#pI').src;a.download='the-scent-of-you.jpg';document.body.appendChild(a);a.click();a.remove()});

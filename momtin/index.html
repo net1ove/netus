@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sty:after,.let:after{content:"";position:absolute;inset:6px;border:2px dashed var(--thr,#b23a35);border-radius:10px;opacity:.5;pointer-events:none}
 .sty .ph{aspect-ratio:1;border-radius:6px;overflow:hidden;background:#e9dcc4;position:relative}
 .sty .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.sty .ph:after{content:"";position:absolute;inset:0;background:#f7eedd;opacity:1;transition:opacity 1.9s .2s ease}
+.sty .ph:after{content:"";position:absolute;inset:0;background:#f7eedd;opacity:1;transition:opacity .4s .2s ease}
 .veil.on .sty .ph:after{opacity:0}
 .sty .k{font:500 14px/1 var(--th);color:#77694f;margin:13px 0 4px}
 .sty h3{font:600 21px/1.4 var(--hd);margin:0;color:var(--navy);overflow-wrap:anywhere}
@@ -101,6 +101,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </main>
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js?v=1320"></script>
+<script src="../lib/pop.js"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -159,6 +160,7 @@ const tone=(f,t,d,ty,v,f2)=>{try{const a=ac(),o=a.createOscillator(),g=a.createG
 let NB;const noise=(t,d,v,f1,f2,ty)=>{try{const a=ac(),n=a.currentTime+t;if(!NB){NB=a.createBuffer(1,a.sampleRate,a.sampleRate);const q=NB.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=R()*2-1}
   const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=NB;s.loop=true;f.type=ty||'bandpass';f.frequency.setValueAtTime(f1,n);f.frequency.exponentialRampToValueAtTime(f2||f1,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+Math.min(.03,d*.2));g.gain.exponentialRampToValueAtTime(.0001,n+d);s.connect(f);f.connect(g);g.connect(OUT);s.start(n,R()*.5);s.stop(n+d+.02)}catch(e){}};
 let rT=0;
+const popS=()=>tone(330,0,.2,'sine',.09,880);
 const SFX={tape(){noise(0,.07,.13,2400+R()*1500,1500)},tapeOff(){noise(0,.35,.16,1800,4600)},creak(){tone(310+R()*80,0,.06,'triangle',.05,250);noise(0,.04,.05,1900)},
   lid(){noise(0,.05,.22,900,400);[412,1013,1621,2487].forEach((f,i)=>tone(f,0,.9-i*.17,'sine',.07-i*.012))},
   rattle(v){const n=performance.now();if(n-rT<38)return;rT=n;const f=1700+R()*2600;tone(f,0,.05,'sine',.03*v);noise(0,.025,.07*v,f)},
@@ -383,7 +385,7 @@ ON.sew={down(p){sDrag='t';[nx,ny]=p;reach(p);sDrag=true},move(p){if(!sDrag)retur
 HELP.sew=async()=>{busy=true;$('#help').classList.remove('on');const s=SP[k];while(ni<s.p.length){const a=[nx,ny],b=s.p[ni];await tween(210,t=>{nx=lerp(a[0],b[0],t);ny=lerp(a[1],b[1],t)},E.io);ni++;SFX.stitch(ni);stitches(k,ni);s.f((ni-1)/(s.p.length-1));dots()}sewn()};
 async function sewn(){busy=true;sDrag=false;hint('');G('dots').innerHTML='';SFX.knot();vib([10,40,20]);burst(16,SP[k].c[0],SP[k].c[1],170);await tween(500,t=>{nx+=t*1.2;ny-=t*1.6});ndl.style.display='none';G('live').setAttribute('d','M0 0');G('liveS').setAttribute('d','M0 0');await wait(RM?50:450);showSty(k,true)}
 $('#prog').innerHTML=ST.map(()=>'<i></i>').join('');const pg=$$('#prog i');
-function showSty(i,fresh){const q=ST[i];$('#nI').src=q.src;$('#nK').textContent=`เรื่องที่ยังไม่เคยเล่า · ${i+1} จาก 5`;$('#nT').textContent=q.name;$('#nC').textContent=q.cap;$('#nC').hidden=!q.cap;$('#nX').textContent=fresh?(i<4?'เย็บต่อ':'เก็บเรื่องนี้ไว้'):'ปิด';const v=$('#vSty');v._f=fresh;v._i=i;v.classList.add('on');SFX.chime()}
+function showSty(i,fresh){const q=ST[i];$('#nI').src=q.src;$('#nK').textContent=`เรื่องที่ยังไม่เคยเล่า · ${i+1} จาก 5`;$('#nT').textContent=q.name;$('#nC').textContent=q.cap;$('#nC').hidden=!q.cap;$('#nX').textContent=fresh?(i<4?'เย็บต่อ':'เก็บเรื่องนี้ไว้'):'ปิด';const v=$('#vSty');v._f=fresh;v._i=i;v.classList.add('on');popPhoto($('#vSty'),'button',popS);SFX.chime()}
 $('#nX').addEventListener('click',async()=>{const v=$('#vSty');if(!v.classList.contains('on'))return;v.classList.remove('on');SFX.pluck(523+v._i*70);if(!v._f)return;v._f=false;const i=v._i;pg[i].classList.add('ok');pg[i].innerHTML=`<img alt="" src="${esc(ST[i].src)}">`;await wait(400);if(i<4)goSpot(i+1);else tailOut()});
 
 /* ⑤ จบหลอก: ด้ายยังเหลือ ดึงแล้วปักเอง */
@@ -448,7 +450,7 @@ async function makeShare(){const c=document.createElement('canvas');c.width=1080
   const own=ST.filter(q=>q.photo),pk=(own.length?own:ST).slice(0,3),w=258;for(let j=0;j<pk.length;j++){const m=await img(pk[j].src,/^https?:/.test(pk[j].src));if(!m)continue;x.save();x.translate(540+(j-(pk.length-1)/2)*318,1652);x.rotate([-.05,.02,.055][j]);x.shadowColor='rgba(50,28,10,.5)';x.shadowBlur=26;x.shadowOffsetY=12;x.fillStyle='#fffaf0';x.fillRect(-w/2-16,-145,w+32,w+44);x.shadowColor='transparent';x.strokeStyle=T[0];x.lineWidth=3;x.setLineDash([12,8]);x.strokeRect(-w/2-8,-137,w+16,w+28);const q=Math.max(w/m.width,w/m.height);x.beginPath();x.rect(-w/2,-129,w,w);x.clip();x.drawImage(m,-m.width*q/2,-m.height*q/2,m.width*q,m.height*q);x.restore()}
   T1('จาก '+DATA.from,'600 $px Mali',36,1862,'#fff4dc');T1('Net1ove','500 $px Mali',24,1900,'#f0d7ae');return c}
 let blob=null;
-$('#save').addEventListener('click',async()=>{const b=$('#save');if(b.disabled)return;b.disabled=true;try{const c=await makeShare();$('#pI').src=c.toDataURL('image/jpeg',.92);c.toBlob(q=>blob=q,'image/jpeg',.92);$('#vPos').classList.add('on');SFX.heart()}catch(e){toast('สร้างรูปไม่สำเร็จ แคปหน้าจอแทนได้นะ')}b.disabled=false});
+$('#save').addEventListener('click',async()=>{const b=$('#save');if(b.disabled)return;b.disabled=true;try{const c=await makeShare();$('#pI').src=c.toDataURL('image/jpeg',.92);c.toBlob(q=>blob=q,'image/jpeg',.92);$('#vPos').classList.add('on');popPhoto($('#vPos'),'button',popS);SFX.heart()}catch(e){toast('สร้างรูปไม่สำเร็จ แคปหน้าจอแทนได้นะ')}b.disabled=false});
 $('#pX').addEventListener('click',()=>$('#vPos').classList.remove('on'));
 $('#pS').addEventListener('click',async()=>{const f=blob&&new File([blob],'love-mom.jpg',{type:'image/jpeg'});try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=$('#pI').src;a.download='love-mom.jpg';document.body.appendChild(a);a.click();a.remove()});
