@@ -660,7 +660,7 @@ function galDraw(c){const C=CATS[c],g=$('#gphones');$('#galE').textContent=C.e;$
 function route(){const h=location.hash.slice(1),td=h.startsWith('t-')&&TCAT[h.slice(2)]?h.slice(2):null,c=CATS[h]?h:null,sc=SUBS[h]?h:null;
   const nx=td?gen:c?gal:sc?sub:cats;if(nx===cur&&c===curG&&sc===curS&&td===curD)return;
   const depth=v=>v===gen?2:v===cats?0:1,fwd=!cur||depth(nx)>=depth(cur);
-  if(cur&&cur!==nx)cur.classList.toggle('on',false);nx.classList.add('on');
+  $$('.view.on').forEach(v=>{if(v!==nx)v.classList.remove('on')});nx.classList.add('on');
   if(cur&&cur!==nx&&nx.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)nx.animate([{opacity:0,transform:`translateX(${fwd?28:-28}px)`},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});
   if(cur===gen&&nx!==gen){setFr('about:blank');curD=null}
   if(cur)scrollTo(0,0);cur=nx;
