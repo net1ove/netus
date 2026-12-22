@@ -659,14 +659,18 @@ const SFX={
 const aud=$('#aud'),ST=DATA.music?DATA.musicStart:0;let muted=false,started=false;
 aud.src=DATA.music?srcOf(DATA.music):'../media/song.mp3';
 aud.addEventListener('ended',()=>{aud.currentTime=ST;aud.play().catch(()=>{})});
-function startMusic(){if(started)return;started=true;try{ac().resume()}catch(e){}$('#mus').classList.add('on');aud.volume=.8;const sk=()=>{try{if(ST)aud.currentTime=ST}catch(e){}};if(aud.readyState>=1)sk();else aud.addEventListener('loadedmetadata',sk,{once:true});const p=aud.play();if(p&&p.catch)p.catch(()=>{started=false})}
-$('#mus').addEventListener('click',()=>{muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted});
+/* เริ่มเพลง: เรียกซ้ำได้ ถ้ายังไม่ได้เล่นจริง (iPhone/iPad ปฏิเสธ) จะลองใหม่ทุกครั้งที่แตะจอ */
+let seeked=false;function startMusic(){if(started&&!aud.paused)return;started=true;try{ac().resume()}catch(e){}$('#mus').classList.add('on');aud.volume=.8;aud.muted=muted;
+  if(!seeked){seeked=true;const sk=()=>{try{if(ST)aud.currentTime=ST}catch(e){}};if(aud.readyState>=1)sk();else aud.addEventListener('loadedmetadata',sk,{once:true})}
+  let p;try{p=aud.play()}catch(e){started=false}if(p&&p.catch)p.catch(()=>{started=false})}
+$('#mus').addEventListener('click',()=>{if(aud.paused&&!muted){startMusic();return}muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted;if(!muted&&aud.paused)startMusic()});
 /* เพลงเริ่มตอนปลดล็อกรหัสได้
    · ไม่โหลดเพลงล่วงหน้าตอนแตะครั้งแรกแล้ว (ไฟล์คลิปใหญ่ทำให้ iPad ค้างตอนเลื่อนรหัสตัวแรก)
    · iPhone/iPad เล่นเพลงได้เฉพาะตอนนิ้วยกจากจอ → พอรหัสถูก เริ่มเพลงตอนยกนิ้วครั้งนั้นเลย ถ้าไม่ทันก็เริ่มตอนแตะครั้งถัดไป */
 function unlockAudio(){if(AC&&AC.state==='running')return;try{const a=ac(),b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
 ['pointerup','touchend','click'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
-['pointerup','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{if(!started&&(unlocked||wv.join('')===CODE))startMusic()},{passive:true}));
+const tryMusic=e=>{if(muted||(e.target&&e.target.closest&&e.target.closest('#mus')))return;if((unlocked||wv.join('')===CODE)&&aud.paused)startMusic()};
+['pointerup','touchend','click'].forEach(ev=>{document.addEventListener(ev,tryMusic,{passive:true});document.addEventListener(ev,tryMusic,{capture:true,passive:true})});
 
 /* ===== ฉาก ===== */
 const STEP={'s-lock':0,'s-disc':1,'s-proj':2,'s-trip':3,'s-ticket':4,'s-letter':5,'s-end':5};
