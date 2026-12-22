@@ -994,13 +994,23 @@ async function buildEnd(){await swap('s-end',()=>{preset(P7);ITEMS.forEach(s=>s.
   $('#emsg').textContent=DATA.end;$('#estat').textContent=`${fmtN(DAYS)} วันที่เรามีกัน · ${NP} ความทรงจำ`});SFX.magic();burst(V3(0,BH+.5,0),120,1.6,1.4)}
 
 /* ===== รูปลงสตอรี่ ===== */
+/* รูปกล่องตอนต้นเรื่อง (ปิดฝา ล็อกอยู่) ถ่ายจากฉาก 3D จริง ไว้ใส่รูปลงสตอรี่ */
+function boxShot(w,h){const st={lid:lidP.rotation.x,lp:lockG.position.clone(),lr:lockG.rotation.clone(),lv:lockG.visible,sy:shk.position.y,wh:WH.map(x=>x.rotation.x),ig:inGlow.intensity,is:inSpr.material.opacity,
+    gv:Object.keys(SC).map(k=>[SC[k].g,SC[k].g.visible]),sp:SPK.m.visible,lr2:LR.position.clone(),p1:pool.position.clone(),p2:pool2.position.clone(),pr:R3.getPixelRatio(),ex:R3.toneMappingExposure};
+  try{lidP.rotation.x=0;lockG.position.set(0,.62,BD/2+.2);lockG.rotation.set(0,0,0);lockG.visible=true;shk.position.y=SHY;WH.forEach(x=>x.rotation.x=-Math.PI/10);inGlow.intensity=0;inSpr.material.opacity=0;
+    st.gv.forEach(([o])=>o.visible=false);G1.visible=true;SPK.m.visible=false;LR.position.set(0,0,0);pool.position.set(0,.004,0);pool2.position.set(0,.005,0);
+    const c2=new THREE.PerspectiveCamera(30,w/h,.1,300),yaw=-.32,pit=.3,d=8.4,t=V3(0,.62,.1);c2.position.set(t.x+Math.sin(yaw)*Math.cos(pit)*d,t.y+Math.sin(pit)*d,t.z+Math.cos(yaw)*Math.cos(pit)*d);c2.lookAt(t);
+    R3.setPixelRatio(1);R3.setSize(w,h,false);R3.render(scene,c2);return cnv(w,h,q=>q.drawImage(R3.domElement,0,0,w,h))}
+  finally{lidP.rotation.x=st.lid;lockG.position.copy(st.lp);lockG.rotation.copy(st.lr);lockG.visible=st.lv;shk.position.y=st.sy;WH.forEach((x,i)=>x.rotation.x=st.wh[i]);inGlow.intensity=st.ig;inSpr.material.opacity=st.is;
+    st.gv.forEach(([o,v])=>o.visible=v);SPK.m.visible=st.sp;LR.position.copy(st.lr2);pool.position.copy(st.p1);pool2.position.copy(st.p2);resize()}}
 async function makeShare(){await Promise.race([Promise.all(imgReady),wait(4000)]);const W=1080,H=1920;return cnv(W,H,(g)=>{
   const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#02091a');bg.addColorStop(.55,'#06203f');bg.addColorStop(1,'#020a18');g.fillStyle=bg;g.fillRect(0,0,W,H);
   const R_=rng(21);for(let i=0;i<260;i++){g.globalAlpha=.2+R_()*.7;g.fillStyle=i%3?'#ffffff':i%2?'#7fe9ff':'#ffd6e7';g.beginPath();g.arc(R_()*W,R_()*H,R_()*2.4+.4,0,7);g.fill()}g.globalAlpha=1;
   const rg=g.createRadialGradient(W/2,900,40,W/2,900,620);rg.addColorStop(0,'rgba(127,233,255,.32)');rg.addColorStop(.6,'rgba(255,154,200,.1)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
   g.textAlign='center';g.fillStyle='#7fe9ff';g.font=`italic 500 54px ${FT_IT}`;g.fillText('Our Memory Box',W/2,200);
   g.fillStyle='#ffd6e7';g.font=`italic 600 120px ${FT_IT}`;g.fillText('Happy',W/2,330);g.fillStyle='#eaf6ff';g.font=`600 40px ${FT_SA}`;g.fillText('A N N I V E R S A R Y',W/2,400);
-  const dc=cnv(760,760,q=>drawDisc(q,760));g.save();g.shadowColor='rgba(127,233,255,.55)';g.shadowBlur=80;g.drawImage(dc,(W-760)/2,520);g.restore();
+  const bs=boxShot(1080,860),m=cnv(1080,860,q=>{q.drawImage(bs,0,0);q.globalCompositeOperation='destination-in';const r=q.createRadialGradient(540,430,250,540,430,560);r.addColorStop(0,'#000');r.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=r;q.fillRect(0,0,1080,860)});
+  g.drawImage(m,0,460);
   g.fillStyle='#eaf6ff';g.font=`600 46px ${FT_SE}`;g.fillText(NAMES,W/2,1400);
   g.fillStyle='#ffd6e7';g.font=`italic 600 64px ${FT_IT}`;g.fillText(fmtN(DAYS)+' days of us',W/2,1490);
   g.fillStyle='rgba(234,246,255,.85)';g.font=`500 38px ${FT_SE}`;const ln=wrapTx(g,DATA.end,W-200).slice(0,3);ln.forEach((l,i)=>g.fillText(l,W/2,1590+i*60));
