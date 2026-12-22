@@ -136,7 +136,7 @@ html:not(.preview) #s-lock{--fb:calc(max(3cqh,16px) + 60px)}
 .lock .shk svg{width:100%;height:100%;overflow:visible}
 .lock .bd{position:relative;border-radius:14px;padding:10px 10px 12px;background:linear-gradient(160deg,#f2d58f,#c99a45 45%,#e8c374 60%,#a57a30);box-shadow:0 14px 22px -10px rgba(40,25,10,.8),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 6px rgba(90,60,20,.4)}
 .lock .wh{display:flex;justify-content:center;gap:6px}
-.wheel{position:relative;width:30px;height:46px;border-radius:6px;overflow:hidden;background:linear-gradient(90deg,#1c1a18,#4a4540 45%,#1c1a18);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.4);touch-action:none;cursor:ns-resize}
+.wheel{-webkit-touch-callout:none;position:relative;width:30px;height:46px;border-radius:6px;overflow:hidden;background:linear-gradient(90deg,#1c1a18,#4a4540 45%,#1c1a18);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.4);touch-action:none;cursor:ns-resize}
 .wheel .str{position:absolute;left:0;right:0;top:-46px}
 .wheel b{display:block;height:46px;line-height:46px;text-align:center;font:600 24px/46px var(--mono);color:#f6efe0}
 .wheel:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.75),transparent 34%,transparent 66%,rgba(0,0,0,.75));pointer-events:none}
@@ -149,7 +149,7 @@ html:not(.preview) #s-lock{--fb:calc(max(3cqh,16px) + 60px)}
 .disc0{position:absolute;left:50%;top:50%;width:calc(var(--H)*.74);height:calc(var(--H)*.74);margin:calc(var(--H)*-.37) 0 0 calc(var(--H)*-.37);border-radius:50%;cursor:pointer;transition:filter .5s,transform .6s var(--ease);z-index:1}
 .disc0.ready{animation:glow 1.8s infinite}
 @keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(241,195,107,0))}50%{filter:drop-shadow(0 0 16px rgba(241,195,107,.95))}}
-.it{position:absolute;left:0;top:0;touch-action:none;cursor:grab;z-index:2;opacity:0;will-change:transform}
+.it{-webkit-touch-callout:none;position:absolute;left:0;top:0;touch-action:none;cursor:grab;z-index:2;opacity:0;will-change:transform}
 .it.in{opacity:1;transition:opacity .4s}
 .it.drag{cursor:grabbing;z-index:9}
 .it.unseen:after{content:"";position:absolute;right:-5px;top:-5px;width:14px;height:14px;border-radius:50%;background:#d6332b;box-shadow:0 0 0 3px rgba(255,250,240,.9);animation:upulse 1.3s ease-in-out infinite;pointer-events:none}
@@ -763,7 +763,7 @@ function drawW(i,dir){const s=$$('.wheel')[i].firstChild,v=wv[i],b=s.children;b[
 wv.forEach((_,i)=>drawW(i));
 function step(i,d){if(unlocked)return;wv[i]=(wv[i]+d+10)%10;drawW(i,d);vib(6);if(wv.join('')===CODE){clearTimeout(step._t);step._t=setTimeout(()=>{if(wv.join('')===CODE)unlock()},380)}}
 $$('.wheel').forEach((w,i)=>{let y0=null,acc=0,moved=false;
-  w.addEventListener('pointerdown',e=>{if(unlocked)return;e.preventDefault();try{w.setPointerCapture(e.pointerId)}catch(_){}y0=ptr(e).y;acc=0;moved=false});
+  w.addEventListener('pointerdown',e=>{if(unlocked)return;if(e.pointerType==='mouse')e.preventDefault();try{w.setPointerCapture(e.pointerId)}catch(_){}y0=ptr(e).y;acc=0;moved=false});
   w.addEventListener('pointermove',e=>{if(y0==null)return;const y=ptr(e).y;acc+=y-y0;y0=y;while(acc<=-20){acc+=20;step(i,1);moved=true}while(acc>=20){acc-=20;step(i,-1);moved=true}});
   const up=()=>{if(y0==null)return;y0=null;if(!moved)step(i,1)};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',()=>{y0=null})});
 hint('#lHint','คำใบ้: '+HINT);
@@ -794,7 +794,7 @@ function spawnItems(){const tw=$('#tinwrap'),W=tw.offsetWidth,H=tw.offsetHeight;
 function bounds(){const tw=rel($('#tinwrap')),sw=stage.offsetWidth,sh=stage.offsetHeight;return{x0:-tw.x+24,x1:sw-tw.x-24,y0:-tw.y+70,y1:sh-tw.y-60}}
 function clampItems(){const b=bounds();ST_.forEach(s=>{s.x=clamp(s.x,b.x0,b.x1);s.y=clamp(s.y,b.y0,b.y1);place(s.el,s)})}
 function bindItem(el,s){let d=null;
-  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}const p=ptr(e),t=performance.now();cancelAnimationFrame(s.raf);
+  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}const p=ptr(e),t=performance.now();cancelAnimationFrame(s.raf);
     d={x0:p.x,y0:p.y,sx:s.x,sy:s.y,lx:p.x,ly:p.y,lt:t,vx:0,vy:0,mv:false};el.classList.add('drag');el.style.zIndex=++Z;SFX.rustle()});
   el.addEventListener('pointermove',e=>{if(!d)return;const p=ptr(e),t=performance.now(),dt=Math.max(1,t-d.lt);
     if(Math.hypot(p.x-d.x0,p.y-d.y0)>6)d.mv=true;if(s.n!=null&&!s.seen)return;d.vx=d.vx*.5+(p.x-d.lx)/dt*.5;d.vy=d.vy*.5+(p.y-d.ly)/dt*.5;d.lx=p.x;d.ly=p.y;d.lt=t;
@@ -815,8 +815,8 @@ function checkDisc(){if(discReady)return;const dr=rel($('#disc0')),A=dr.w*dr.h;l
   ST_.forEach(s=>{const r=rel(s.el);const ox=Math.max(0,Math.min(dr.x+dr.w,r.x+r.w)-Math.max(dr.x,r.x)),oy=Math.max(0,Math.min(dr.y+dr.h,r.y+r.h)-Math.max(dr.y,r.y));cov+=ox*oy*.7});
   if(cov/A<.22||moved.size>=4){discReady=true;$('#disc0').classList.add('ready');SFX.magic();hint('#dHint','เจอแล้ว! แตะแผ่นความทรงจำ')}}
 function tapItem(s){if(s.n==null){SFX.rustle();if(!RM&&s.el.animate)s.el.firstChild.animate([{transform:'rotate(0)'},{transform:'rotate(-5deg)'},{transform:'rotate(4deg)'},{transform:'rotate(0)'}],{duration:380});return}
-  s.seen=true;s.el.classList.remove('unseen');SFX.page();$('#peekArt').innerHTML=ART[s.k];$('#peekTx').innerHTML=`<small>${esc(s.name)}</small>${esc(DATA.notes[s.n])}`;$('#peek').classList.add('on')}
-$('#peek').addEventListener('click',()=>{$('#peek').classList.remove('on');SFX.rustle()});
+  s.seen=true;s.el.classList.remove('unseen');SFX.page();$('#peekArt').innerHTML=ART[s.k];$('#peekTx').innerHTML=`<small>${esc(s.name)}</small>${esc(DATA.notes[s.n])}`;$('#peek').classList.add('on');peekAt=performance.now()}
+let peekAt=0;$('#peek').addEventListener('click',()=>{if(performance.now()-peekAt<450)return;$('#peek').classList.remove('on');SFX.rustle()});
 $('#disc0').addEventListener('click',async()=>{if(!discReady){hint('#dHint','ย้ายของที่ทับอยู่ออกก่อนนะ');shake($('#disc0'));return}
   SFX.click();$('#disc0').style.transform='scale(1.25) rotate(40deg)';await wait(320);enterDisc()});
 /* แผ่นสไลด์ (SVG ใช้ทั้งในกล่องและตอนเซฟ) */
