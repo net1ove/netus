@@ -672,6 +672,21 @@ let primed=false,keepOn=false,priming=false;function unlockAudio(){try{const a=a
   if(primed||started||priming)return;priming=true;aud.muted=true;let p;try{p=aud.play()}catch(e){}
   const ok=()=>{priming=false;primed=true;if(!started)aud.pause();aud.muted=muted},no=()=>{priming=false;aud.muted=muted};if(p&&p.then)p.then(ok,no);else ok()}
 ['touchstart','pointerdown','pointerup','touchend','click'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+/* เสียงเลื่อนล้อรหัส: ทำเป็นไฟล์เสียงสั้นๆ ไว้ก่อน แล้วเล่นผ่าน <audio> หลายตัวสลับกัน
+   (iPad บางเครื่องเล่นเสียงที่สร้างสดช้า 1-2 วิ หรือเงียบ · ไฟล์ <audio> เล่นทันทีกว่า) */
+const WCLK=(()=>{const sr=44100,n=sr*.13|0,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  let pr=0,lp=0;const R=rng(5),T=Math.PI*2;
+  for(let i=0;i<n;i++){const t=i/sr,r=R()*2-1,hp=r-pr;pr=r;lp=lp*.6+hp*.4;let x=0;
+    if(t<.065)x+=lp*Math.sin(Math.PI*t/.065)*.55;
+    const c=t-.05;if(c>=0){const e=Math.exp(-c/.011);x+=(Math.sin(T*1750*c)*.5+hp*.45)*e+Math.sin(T*190*c)*Math.exp(-c/.03)*.55}
+    v.setInt16(44+i*2,Math.max(-1,Math.min(1,x*.5))*32767,true)}
+  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))})();
+const WPOOL=Array.from({length:6},()=>{const a=new Audio(WCLK);a.preload='auto';a.setAttribute('playsinline','');a._ok=false;return a});let wpi=0;
+function primeWheel(){WPOOL.forEach(a=>{if(a._ok||a._try)return;a._try=true;a.muted=true;let p;try{p=a.play()}catch(e){}
+  const ok=()=>{a._try=false;a._ok=true;a.pause();a.currentTime=0;a.muted=false},no=()=>{a._try=false;a.muted=false};if(p&&p.then)p.then(ok,no);else ok()})}
+['touchstart','pointerdown','pointerup','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{if(!unlocked)primeWheel()},{capture:true,passive:true}));
+function wheelSnd(){const a=WPOOL[wpi++%WPOOL.length];try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 
 /* ===== ฉาก ===== */
 const STEP={'s-lock':0,'s-disc':1,'s-proj':2,'s-trip':3,'s-ticket':4,'s-letter':5,'s-end':5};
@@ -762,7 +777,7 @@ $('#wheels').innerHTML=wv.map((_,i)=>`<div class="wheel" data-i="${i}" role="spi
 function drawW(i,dir){const s=$$('.wheel')[i].firstChild,v=wv[i],b=s.children;b[0].textContent=(v+9)%10;b[1].textContent=v;b[2].textContent=(v+1)%10;
   if(dir&&!RM&&s.animate)s.animate([{transform:`translateY(${dir>0?46:-46}px)`},{transform:'none'}],{duration:170,easing:'cubic-bezier(.22,1,.36,1)'})}
 wv.forEach((_,i)=>drawW(i));
-function step(i,d){if(unlocked)return;wv[i]=(wv[i]+d+10)%10;drawW(i,d);SFX.wheel();vib(6);if(wv.join('')===CODE){clearTimeout(step._t);step._t=setTimeout(()=>{if(wv.join('')===CODE)unlock()},380)}}
+function step(i,d){if(unlocked)return;wv[i]=(wv[i]+d+10)%10;drawW(i,d);wheelSnd();vib(6);if(wv.join('')===CODE){clearTimeout(step._t);step._t=setTimeout(()=>{if(wv.join('')===CODE)unlock()},380)}}
 $$('.wheel').forEach((w,i)=>{let y0=null,acc=0,moved=false;
   w.addEventListener('pointerdown',e=>{if(unlocked)return;e.preventDefault();try{w.setPointerCapture(e.pointerId)}catch(_){}y0=ptr(e).y;acc=0;moved=false});
   w.addEventListener('pointermove',e=>{if(y0==null)return;const y=ptr(e).y;acc+=y-y0;y0=y;while(acc<=-20){acc+=20;step(i,1);moved=true}while(acc>=20){acc-=20;step(i,-1);moved=true}});
