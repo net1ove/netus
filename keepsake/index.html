@@ -612,7 +612,7 @@ const SFX={
   /* ล้อรหัสหมุน: แกร๊ก */
   tick(){noise(0,.025,.16,4200,null,'highpass');tone(2300,0,.02,'square',.012)},
   /* ล้อรหัสทองเหลือง: กริ๊ก-แกร๊ก ชัดๆ */
-  wheel(){noise(0,.06,.32,1800,5200,'bandpass');noise(.045,.014,.6,3400,null,'bandpass');tone(1700,.045,.03,'triangle',.06);tone(200,.045,.05,'sine',.07)},
+  wheel(){noise(0,.06,.55,1800,5200,'bandpass');noise(.045,.016,.9,3400,null,'bandpass');tone(1700,.045,.035,'triangle',.12);tone(200,.045,.06,'sine',.12)},
   wrong(){tone(196,0,.16,'square',.04);tone(165,.13,.22,'square',.04)},
   /* ปลดล็อก: เหล็กดีด */
   clunk(){noise(0,.06,.4,2800,800,'bandpass');tone(660,0,.14,'triangle',.06);noise(.13,.08,.35,1500,400,'bandpass');tone(330,.13,.22,'triangle',.05)},
@@ -643,9 +643,16 @@ aud.addEventListener('ended',()=>{aud.currentTime=ST;aud.play().catch(()=>{})});
 function startMusic(){if(started)return;started=true;try{ac().resume()}catch(e){}$('#mus').classList.add('on');aud.volume=.8;const sk=()=>{try{if(ST)aud.currentTime=ST}catch(e){}};if(aud.readyState>=1)sk();else aud.addEventListener('loadedmetadata',sk,{once:true});aud.play().catch(()=>{})}
 $('#mus').addEventListener('click',()=>{muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted});
 /* เพลงเริ่มตอนปลดล็อกรหัสได้ · แตะครั้งแรกแค่ปลดล็อกเสียง (iPhone/iPad ต้องแตะก่อนถึงเล่นเสียงได้) */
-let primed=false;function unlockAudio(){try{const a=ac(),b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}
-  if(primed||started)return;primed=true;aud.muted=true;const p=aud.play();const back=()=>{if(!started)aud.pause();aud.muted=muted};if(p&&p.then)p.then(back,back);else back()}
-['pointerdown','touchend','click'].forEach(ev=>stage.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+/* iPhone/iPad: เสียงเอฟเฟกต์ (Web Audio) จะเงียบถ้าเครื่องเปิดโหมดเงียบ จนกว่าจะมี <audio> เล่นอยู่
+   → แตะครั้งแรกเปิดไฟล์เสียงเงียบวนไว้ (keep) ให้เสียงล้อรหัสดังก่อนเพลงเริ่ม */
+const keep=new Audio((()=>{const n=4000,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))})());keep.loop=true;keep.setAttribute('playsinline','');
+let primed=false,keepOn=false,priming=false;function unlockAudio(){try{const a=ac(),b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}
+  if(!keepOn){try{const p=keep.play();if(p&&p.then)p.then(()=>{keepOn=true},()=>{});else keepOn=true}catch(e){}}
+  if(primed||started||priming)return;priming=true;aud.muted=true;let p;try{p=aud.play()}catch(e){}
+  const ok=()=>{priming=false;primed=true;if(!started)aud.pause();aud.muted=muted},no=()=>{priming=false;aud.muted=muted};if(p&&p.then)p.then(ok,no);else ok()}
+['pointerdown','pointerup','touchend','click'].forEach(ev=>stage.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 
 /* ===== ฉาก ===== */
 const STEP={'s-lock':0,'s-disc':1,'s-proj':2,'s-trip':3,'s-ticket':4,'s-letter':5,'s-end':5};
