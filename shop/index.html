@@ -608,7 +608,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,stage=$('#stage'),vp=$('#viewport');
-const SRC={gacha:'../gacha/index.html',ocean:'../ocean/index.html?embed=1',wish:'../wish/index.html?embed=1',passport:'../passport/index.html?embed=1',keepsake:'../keepsake/index.html?embed=1'};
+const SRC={gacha:'../gacha/index.html',ocean:'../ocean/index.html?embed=1',wish:'../wish/index.html?embed=1',passport:'../passport/index.html?embed=1',keepsake:'../keepsake/index.html?embed=1&s=1'};
 
 /* สลับคอม/มือถือ */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
@@ -655,7 +655,7 @@ const TNAME={gacha:['Love Gachapon','ตู้กาชาปองความ�
 const gal=$('#gal');let curG=null,curD=null;
 function galDraw(c){const C=CATS[c],g=$('#gphones');$('#galE').textContent=C.e;$('#galH').textContent=C.h;$('#galL').textContent=C.l;
   g.classList.toggle('one',C.t.length<2);
-  g.innerHTML=C.t.map((t,i)=>{const n=NETUS.priceOf?NETUS.priceOf(t,'normal'):0;return `<button type="button" class="gp" data-t="${t}" style="--i:${i}"><span class="ph"><img src="cover/${t}.jpg?v=1288" alt="${TNAME[t][0]}" decoding="async"><span class="tap">แตะดูตัวอย่าง</span></span><b>${TNAME[t][1]}</b><small>${TNAME[t][0]}</small>${n>0?`<span class="pr">เริ่ม ฿${n.toLocaleString('th-TH')}</span>`:''}</button>`}).join('');
+  g.innerHTML=C.t.map((t,i)=>{const n=NETUS.priceOf?NETUS.priceOf(t,'normal'):0;return `<button type="button" class="gp" data-t="${t}" style="--i:${i}"><span class="ph"><img src="cover/${t}.jpg?v=1346" alt="${TNAME[t][0]}" decoding="async"><span class="tap">แตะดูตัวอย่าง</span></span><b>${TNAME[t][1]}</b><small>${TNAME[t][0]}</small>${n>0?`<span class="pr">เริ่ม ฿${n.toLocaleString('th-TH')}</span>`:''}</button>`}).join('');
   g.querySelectorAll('.gp').forEach(b=>b.addEventListener('click',()=>{play('soft');buzz(10);history.pushState({in:1},'','#t-'+b.dataset.t);route()}))}
 function route(){const h=location.hash.slice(1),td=h.startsWith('t-')&&TCAT[h.slice(2)]?h.slice(2):null,c=CATS[h]?h:null,sc=SUBS[h]?h:null;
   const nx=td?gen:c?gal:sc?sub:cats;if(nx===cur&&c===curG&&sc===curS&&td===curD)return;
