@@ -24,7 +24,8 @@ html[data-view=desktop] #stage{width:1440px;height:900px}
 #ripB{right:-8%;bottom:-2%;width:58%;height:22cqh;rotate:4deg}
 #ripC{right:-10%;top:30cqh;width:14%;height:40cqh;rotate:2deg;background-color:#d9c4a0}
 #bgCream{background:var(--noise),radial-gradient(120% 80% at 40% 30%,#f4eedf,#e6dcc4);background-size:160px,auto}
-#bgDark{background:radial-gradient(90% 60% at 50% 30%,#3a2f2a,#17120f 70%,#0b0908)}
+/* ห้องฉายหนัง: ผนังวอลเปเปอร์ลายดามัสก์สีไวน์ ไฟสลัว */
+#bgDark{background:radial-gradient(55% 38% at 50% 0,rgba(255,190,120,.14),transparent 70%),radial-gradient(120% 90% at 50% 42%,transparent 35%,rgba(0,0,0,.72)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='76'%3E%3Cg fill='none' stroke='%23f0c08a' stroke-opacity='.09' stroke-width='1.3'%3E%3Cpath d='M28 6c9 10 9 21 0 31c-9-10-9-21 0-31z'/%3E%3Cpath d='M28 37c10 4 16 12 14 23M28 37c-10 4-16 12-14 23'/%3E%3Ccircle cx='28' cy='66' r='2.4'/%3E%3Cpath d='M0 40c7-6 7-15 0-22M56 40c-7-6-7-15 0-22'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 28px),#2b0f12;background-size:auto,auto,56px 76px,auto,auto}
 #bgLined{background:var(--noise),repeating-linear-gradient(180deg,#fbfaf5 0 30px,rgba(120,160,210,.55) 30px 31.5px,#fbfaf5 31.5px 32px);background-size:160px,auto}
 #bgVelvet{background:var(--velvet),radial-gradient(80% 60% at 50% 40%,#577a3b,#35501f 60%,#1f3011);background-size:220px,auto;background-blend-mode:multiply,normal}
 /* ===== ลายเส้นวาดมือ + เทปวาชิ ===== */
@@ -203,10 +204,25 @@ html:not(.preview) #s-lock{--fb:calc(max(3cqh,16px) + 60px)}
 
 /* ===== 3 เครื่องฉาย ===== */
 #s-proj{display:flex;flex-direction:column;align-items:center;padding:max(6cqh,36px) 16px 0}
-.screen{position:relative;width:min(84cqw,520px,36cqh);aspect-ratio:4/5;background:#e9e3d4;border-radius:4px;box-shadow:0 0 0 6px #d9d0bc,0 0 60px 10px rgba(255,236,190,.14);overflow:hidden;z-index:2}
+.screen{position:relative;width:min(84cqw,520px,36cqh);aspect-ratio:4/5;background:#e9e3d4;border-radius:4px;box-shadow:0 0 0 5px #0d0a09,0 0 0 7px #8a6a2c,0 0 60px 10px rgba(255,236,190,.14);overflow:hidden;z-index:2}
 html[data-view=desktop] .screen{width:min(84cqw,520px,44cqh)}
 .scrw{position:relative;z-index:2;display:flex;flex-direction:column;min-height:0;flex:0 1 auto}
-.scrw .wt{z-index:6;opacity:.75;filter:brightness(.85)}
+.cine{position:absolute;inset:0;z-index:1;pointer-events:none}
+.cur{position:absolute;top:0;bottom:0;width:clamp(64px,24cqw,380px)}
+.cur.l{left:-2px}.cur.r{right:-2px;transform:scaleX(-1)}
+.cur svg{display:block;width:100%;height:100%;filter:drop-shadow(8px 0 14px rgba(0,0,0,.6))}
+.cur .tie{position:absolute;top:61.5%;left:3%;width:56%;height:9px;margin-top:-5px;border-radius:5px;background:repeating-linear-gradient(-60deg,rgba(255,240,200,.75) 0 2px,transparent 2px 5px),linear-gradient(#f6e2a8,#c0923a 55%,#7a5a1c);box-shadow:0 3px 6px rgba(0,0,0,.5);rotate:-6deg}
+.cur .tie:after{content:"";position:absolute;right:6%;top:8px;width:9px;height:26px;border-radius:2px 2px 5px 5px;background:repeating-linear-gradient(90deg,#e0bb64 0 1px,#9c7426 1px 2px);box-shadow:0 3px 4px rgba(0,0,0,.4)}
+.val{position:absolute;left:0;right:0;top:0;height:max(4cqh,30px);background:linear-gradient(#32070a,#7d1a20 75%,#5c1015);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.val:before{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;z-index:1;background:repeating-linear-gradient(90deg,#f3dca0 0 3px,#b8892f 3px 6px);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.val:after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;background:radial-gradient(ellipse 50% 100% at 50% 0,#6e161c,#4f0d11 96%,transparent 100%) 0 0/72px 20px repeat-x;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+.scn{display:none;position:absolute;top:34%;width:240px;height:240px;margin:-120px 0 0 -120px;background:radial-gradient(closest-side,rgba(255,196,120,.22),transparent);animation:bflick 2.6s infinite}
+.scn.l{left:30cqw}.scn.r{left:70cqw}
+.scn b{position:absolute;left:50%;top:50%;width:26px;height:18px;margin:-9px 0 0 -13px;background:linear-gradient(#fff1cf,#d9a952);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);box-shadow:0 0 18px rgba(255,210,140,.8)}
+.scn b:after{content:"";position:absolute;left:46%;top:100%;width:8%;height:14px;background:#a8823a}
+@container (min-width:900px){.scn{display:block}}
+@container (max-width:599px){.cur .tie{display:none}}
+.proj .ptab{position:absolute;left:-45%;right:-45%;bottom:-7px;height:13px;border-radius:3px;z-index:-1;background:repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 2px,transparent 2px 11px),linear-gradient(#a8703f,#6e4322 60%,#4a2b15);box-shadow:0 10px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,220,170,.35)}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(var(--b,14px)) sepia(.18) brightness(1.04) contrast(1.02);transform:scale(1.06);transition:filter .25s,opacity .25s}
 .screen.auto img{transition:filter .8s var(--ease),opacity .25s}
 .screen.dark img{opacity:0}
@@ -367,7 +383,7 @@ html.preview .device-toggle{display:none}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cfold" x1="0" x2="1"><stop offset="0" stop-color="#3e090c"/><stop offset=".08" stop-color="#8e1d24"/><stop offset=".17" stop-color="#560d12"/><stop offset=".27" stop-color="#a8262d"/><stop offset=".37" stop-color="#5e0f14"/><stop offset=".48" stop-color="#9a2229"/><stop offset=".59" stop-color="#550d12"/><stop offset=".71" stop-color="#a0252c"/><stop offset=".83" stop-color="#5a0e13"/><stop offset=".93" stop-color="#8a1c22"/><stop offset="1" stop-color="#3a080b"/></linearGradient><linearGradient id="cshd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs><filter id="wob" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter></svg>
 <div id="stage" data-s="s-lock">
   <div class="bg" id="bgGrid"><i class="rip" id="ripA"></i><i class="rip" id="ripB"></i><i class="rip" id="ripC"></i></div>
   <div class="bg" id="bgCream"></div>
@@ -438,14 +454,15 @@ html.preview .device-toggle{display:none}
 
   <!-- 3 เครื่องฉาย -->
   <section class="scene" id="s-proj">
+    <div class="cine" aria-hidden="true"><div class="cur l"><svg viewBox="0 0 100 1000" preserveAspectRatio="none"><path d="M0 0H100C97 190 86 390 56 600C54 612 54 622 57 634C72 760 80 890 84 1000H0Z" fill="url(#cfold)"/><path d="M0 0H100C97 190 86 390 56 600C54 612 54 622 57 634C72 760 80 890 84 1000H0Z" fill="url(#cshd)"/></svg><i class="tie"></i></div><div class="cur r"><svg viewBox="0 0 100 1000" preserveAspectRatio="none"><path d="M0 0H100C97 190 86 390 56 600C54 612 54 622 57 634C72 760 80 890 84 1000H0Z" fill="url(#cfold)"/><path d="M0 0H100C97 190 86 390 56 600C54 612 54 622 57 634C72 760 80 890 84 1000H0Z" fill="url(#cshd)"/></svg><i class="tie"></i></div><div class="val"></div><i class="scn l"><b></b></i><i class="scn r"><b></b></i></div>
     <div class="beam" id="beam"></div><canvas id="dust"></canvas>
-    <div class="scrw"><i class="wt w5" style="left:-14px;top:-4px;width:54px;height:18px;rotate:-34deg"></i><i class="wt w5" style="right:-14px;top:-4px;width:54px;height:18px;rotate:32deg"></i><div class="screen" id="screen"><img id="pImg" alt=""><span class="pno" id="pNo"></span><i class="flk"></i></div></div>
+    <div class="scrw"><div class="screen" id="screen"><img id="pImg" alt=""><span class="pno" id="pNo"></span><i class="flk"></i></div></div>
     <p class="pcap" id="pCap"></p>
     <div class="pctl">
       <p class="hint" id="pHint"><i></i><span>ลากปุ่มโฟกัส จนภาพชัด</span></p>
       <div class="focus" id="focus"><span class="lb">FOCUS</span><div class="ftr" id="ftr"><i></i><b class="knob" id="knob"></b></div></div>
       <div class="pnav hide" id="pnav"><button class="sm" id="pPrev" type="button" aria-label="ภาพก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="btn" id="pNext" type="button">ภาพถัดไป</button></div>
-      <div class="proj" id="proj"><svg viewBox="0 0 190 96"><ellipse cx="95" cy="92" rx="80" ry="5" fill="rgba(0,0,0,.45)"/><rect x="20" y="30" width="150" height="58" rx="12" fill="#7a2420"/><rect x="20" y="30" width="150" height="58" rx="12" fill="url(#pj)"/><rect x="32" y="44" width="56" height="30" rx="5" fill="#efe4cc"/><g stroke="#b9a986" stroke-width="2"><path d="M38 52h44M38 59h44M38 66h44"/></g><circle cx="128" cy="59" r="20" fill="#2b2420" stroke="#d9c79f" stroke-width="3"/><circle cx="128" cy="59" r="12" fill="url(#lens)"/><rect x="117" y="14" width="22" height="20" rx="3" fill="#cdb98f"/><ellipse cx="128" cy="12" rx="13" ry="5" fill="#fff6dc" opacity=".9"/><g class="rl"><circle cx="58" cy="22" r="18" fill="#efe8d6" stroke="#cbbd9c" stroke-width="2"/><g fill="#b9ab8b"><rect x="55" y="7" width="6" height="7" rx="1.5"/><rect x="55" y="30" width="6" height="7" rx="1.5"/><rect x="43" y="19" width="7" height="6" rx="1.5"/><rect x="66" y="19" width="7" height="6" rx="1.5"/></g><circle cx="58" cy="22" r="3.4" fill="#7a2420"/></g><defs><linearGradient id="pj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><radialGradient id="lens" cx=".35" cy=".35"><stop offset="0" stop-color="#fff8e0"/><stop offset=".5" stop-color="#b9a46c"/><stop offset="1" stop-color="#3a3020"/></radialGradient></defs></svg></div>
+      <div class="proj" id="proj"><i class="ptab"></i><svg viewBox="0 0 190 96"><ellipse cx="95" cy="92" rx="80" ry="5" fill="rgba(0,0,0,.45)"/><rect x="20" y="30" width="150" height="58" rx="12" fill="#7a2420"/><rect x="20" y="30" width="150" height="58" rx="12" fill="url(#pj)"/><rect x="32" y="44" width="56" height="30" rx="5" fill="#efe4cc"/><g stroke="#b9a986" stroke-width="2"><path d="M38 52h44M38 59h44M38 66h44"/></g><circle cx="128" cy="59" r="20" fill="#2b2420" stroke="#d9c79f" stroke-width="3"/><circle cx="128" cy="59" r="12" fill="url(#lens)"/><rect x="117" y="14" width="22" height="20" rx="3" fill="#cdb98f"/><ellipse cx="128" cy="12" rx="13" ry="5" fill="#fff6dc" opacity=".9"/><g class="rl"><circle cx="58" cy="22" r="18" fill="#efe8d6" stroke="#cbbd9c" stroke-width="2"/><g fill="#b9ab8b"><rect x="55" y="7" width="6" height="7" rx="1.5"/><rect x="55" y="30" width="6" height="7" rx="1.5"/><rect x="43" y="19" width="7" height="6" rx="1.5"/><rect x="66" y="19" width="7" height="6" rx="1.5"/></g><circle cx="58" cy="22" r="3.4" fill="#7a2420"/></g><defs><linearGradient id="pj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><radialGradient id="lens" cx=".35" cy=".35"><stop offset="0" stop-color="#fff8e0"/><stop offset=".5" stop-color="#b9a46c"/><stop offset="1" stop-color="#3a3020"/></radialGradient></defs></svg></div>
     </div>
   </section>
 
@@ -697,8 +714,7 @@ const DLAY={
     ['squig',50,19.6,74,-2,MR,'m'],['cloud',14,50,66,0,BL,'d'],['sun',86,66,50,0,MU,'d'],['heart',19,73,32,-14,PK,'d'],['mount',83,86,70,0,INK,'d'],['waves',16,85,66,0,BL,'d'],['leaf',90,44,50,20,GR,'d'],['spark',72,9,20,0,MU,'d'],['star',27,9,24,10,PK,'d'],['t:xoxo',84,52,30,-8,MR,'d']],
   's-disc':[['heart',10,67,28,-10,PK],['spark',89,63,22,0,MU],['star',21,75,24,12,MU],['flower',84,75,42,10,GR],['note',8,86,30,-6,INK],['heart',93,24,16,8,PK,'f'],['star',6,40,16,-8,MU,'f'],['spark',8,22,16,0,BL],
     ['cloud',13,40,74,0,BL,'d'],['heart',15,28,34,-8,PK,'d'],['spark',9,52,20,0,MU,'d'],['cam',16,84,48,-8,INK,'d'],['waves',87,52,70,0,BL,'d'],['star',90,86,26,0,MU,'d'],['leaf',81,40,52,-20,GR,'d'],['t:press play',22,62,30,-6,MR,'d']],
-  's-proj':[['star',8,9,24,0,CR],['spark',91,13,20,0,CR],['spark',13,33,14,0,CR],['star',89,42,18,10,CR],['heart',9,57,22,-8,CR],['spark',92,66,14,0,CR],['t:now showing',22,5.6,24,-5,CR,'m'],
-    ['film',85,24,52,12,CR,'d'],['moon',13,20,38,0,CR,'d'],['heart',88,62,30,0,CR,'d'],['spark',18,72,22,0,CR,'d'],['t:now showing',16,9,30,-6,CR,'d']],
+  's-proj':[['t:now showing',28.5,15,20,-6,GD,'d'],['spark',70,14,20,0,GD,'d'],['star',70,47,16,8,GD,'d'],['heart',30,47,18,-8,GD,'d']],
   's-ticket':[['plane',12,5,38,-10,BL],['trail',30,6,52,10,BL,'a'],['star',88,8,24,8,MU],['heart',5,50,24,-12,PK],['spark',95,44,18,0,MU],['flower',8,90,40,0,GR],
     ['sun',20,20,58,0,MU,'d'],['cloud',80,22,80,0,BL,'d'],['mount',18,76,84,0,INK,'d'],['waves',82,78,84,0,BL,'d'],['heart',84,52,36,10,PK,'d'],['swirl',15,50,52,0,MR,'d'],['t:bon voyage!',80,36,32,-6,MR,'d']],
   's-letter':[['star',8,8,24,0,GD],['spark',90,14,20,0,GD],['heart',91,87,26,-8,GD],['spark',7,81,18,0,GD],['heart',8,32,16,10,GD,'f'],
