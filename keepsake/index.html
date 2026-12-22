@@ -657,19 +657,29 @@ const SFX={
   key(){noise(0,.02,.05,3800,null,'highpass')},
   page(){noise(0,.45,.14,1800,500,'bandpass');noise(.05,.3,.08,4000,1500,'highpass')}};
 const aud=$('#aud'),ST=DATA.music?DATA.musicStart:0;let muted=false,started=false;
-aud.src=DATA.music?srcOf(DATA.music):'../media/song.mp3';
-aud.addEventListener('ended',()=>{aud.currentTime=ST;aud.play().catch(()=>{})});
+/* iPhone/iPad: ปลดล็อก <audio> ด้วยเสียงเงียบไฟล์เล็กตอนแตะครั้งแรก (ไม่โหลดเพลงจริง กันค้าง)
+   ปลดล็อกแล้ว ใส่เพลงจริงแล้วสั่งเล่นตอนไหนก็ได้ ไม่ต้องรอนิ้วแตะ */
+const REAL=DATA.music?srcOf(DATA.music):'../media/song.mp3',SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';let onReal=false,blessed=false;
+aud.src=SIL;
+/* ?dbg=1 → กล่องบันทึกเสียงมุมซ้ายบน ไว้ดูว่า iPad ปฏิเสธเพลงตอนไหน (ลูกค้าไม่เห็น) */
+const DBG=/[?&]dbg=1/.test(location.search);let dbgEl=null;function dlog(t){if(!DBG)return;if(!dbgEl){dbgEl=document.createElement('pre');dbgEl.style.cssText='position:fixed;left:4px;top:4px;z-index:9999;max-width:70vw;max-height:40vh;overflow:auto;margin:0;padding:6px;font:11px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.8);pointer-events:none;white-space:pre-wrap';document.body.appendChild(dbgEl)}dbgEl.textContent=(performance.now()/1000).toFixed(1)+' '+t+'\n'+dbgEl.textContent}
+if(DBG)['playing','pause','stalled','error','loadedmetadata'].forEach(ev=>aud.addEventListener(ev,()=>dlog('aud '+ev+(onReal?' (เพลง)':' (เงียบ)')+(ev==='error'&&aud.error?' code '+aud.error.code:''))));
+function bless(){if(blessed||onReal)return;let p;try{p=aud.play()}catch(e){return}if(p&&p.then)p.then(()=>{blessed=true;dlog('ปลดล็อกเสียงสำเร็จ');if(!onReal)aud.pause()}).catch(e=>dlog('ปลดล็อกไม่ผ่าน '+(e&&e.name)));else blessed=true}
+['touchend','click','pointerup','keydown'].forEach(ev=>document.addEventListener(ev,bless,{capture:true,passive:true}));
+aud.addEventListener('ended',()=>{if(!onReal)return;aud.currentTime=ST;aud.play().catch(()=>{})});
 /* เริ่มเพลง: เรียกซ้ำได้ ถ้ายังไม่ได้เล่นจริง (iPhone/iPad ปฏิเสธ) จะลองใหม่ทุกครั้งที่แตะจอ */
-let seeked=false;function startMusic(){if(started&&!aud.paused)return;started=true;try{ac().resume()}catch(e){}$('#mus').classList.add('on');aud.volume=.8;aud.muted=muted;
+let seeked=false;function startMusic(){if(started&&onReal&&!aud.paused)return;started=true;try{ac().resume()}catch(e){}$('#mus').classList.add('on');aud.volume=.8;aud.muted=muted;
+  if(!onReal){onReal=true;aud.src=REAL}
   if(!seeked){seeked=true;const sk=()=>{try{if(ST)aud.currentTime=ST}catch(e){}};if(aud.readyState>=1)sk();else aud.addEventListener('loadedmetadata',sk,{once:true})}
-  let p;try{p=aud.play()}catch(e){started=false}if(p&&p.catch)p.catch(()=>{started=false})}
-$('#mus').addEventListener('click',()=>{if(aud.paused&&!muted){startMusic();return}muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted;if(!muted&&aud.paused)startMusic()});
+  dlog('สั่งเล่นเพลง (ปลดล็อกแล้ว='+blessed+')');let p;try{p=aud.play()}catch(e){started=false;dlog('play error '+e)}if(p&&p.catch)p.catch(e=>{started=false;playing=false;dlog('เล่นไม่ได้ '+(e&&e.name))});if(p&&p.then)p.then(()=>{playing=true;dlog('เล่นได้')})}
+let playing=false;
+$('#mus').addEventListener('click',()=>{if(!playing&&!muted){startMusic();return}muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted;if(!muted&&aud.paused)startMusic()});
 /* เพลงเริ่มตอนปลดล็อกรหัสได้
    · ไม่โหลดเพลงล่วงหน้าตอนแตะครั้งแรกแล้ว (ไฟล์คลิปใหญ่ทำให้ iPad ค้างตอนเลื่อนรหัสตัวแรก)
    · iPhone/iPad เล่นเพลงได้เฉพาะตอนนิ้วยกจากจอ → พอรหัสถูก เริ่มเพลงตอนยกนิ้วครั้งนั้นเลย ถ้าไม่ทันก็เริ่มตอนแตะครั้งถัดไป */
 function unlockAudio(){if(AC&&AC.state==='running')return;try{const a=ac(),b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
 ['pointerup','touchend','click'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
-const tryMusic=e=>{if(muted||(e.target&&e.target.closest&&e.target.closest('#mus')))return;if((unlocked||wv.join('')===CODE)&&aud.paused)startMusic()};
+const tryMusic=e=>{if(muted||(e.target&&e.target.closest&&e.target.closest('#mus')))return;if((unlocked||wv.join('')===CODE)&&!playing)startMusic()};
 ['pointerup','touchend','click'].forEach(ev=>{document.addEventListener(ev,tryMusic,{passive:true});document.addEventListener(ev,tryMusic,{capture:true,passive:true})});
 
 /* ===== ฉาก ===== */
