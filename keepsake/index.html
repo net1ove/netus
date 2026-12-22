@@ -366,8 +366,14 @@ aud.src=SIL;
 /* ?dbg=1 → กล่องบันทึกเสียงมุมซ้ายบน ไว้ดูว่า iPad ปฏิเสธเพลงตอนไหน (ลูกค้าไม่เห็น) */
 const DBG=/[?&]dbg=1/.test(location.search);let dbgEl=null;function dlog(t){if(!DBG)return;if(!dbgEl){dbgEl=document.createElement('pre');dbgEl.style.cssText='position:fixed;left:4px;top:4px;z-index:9999;max-width:70vw;max-height:40vh;overflow:auto;margin:0;padding:6px;font:11px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.8);pointer-events:none;white-space:pre-wrap';document.body.appendChild(dbgEl)}dbgEl.textContent=(performance.now()/1000).toFixed(1)+' '+t+'\n'+dbgEl.textContent}
 if(DBG)['playing','pause','stalled','error','loadedmetadata'].forEach(ev=>aud.addEventListener(ev,()=>dlog('aud '+ev+(onReal?' (เพลง)':' (เงียบ)')+(ev==='error'&&aud.error?' code '+aud.error.code:''))));
-function bless(){if(blessed||onReal)return;let p;try{p=aud.play()}catch(e){return}if(p&&p.then)p.then(()=>{blessed=true;dlog('ปลดล็อกเสียงสำเร็จ');if(!onReal)aud.pause()}).catch(e=>dlog('ปลดล็อกไม่ผ่าน '+(e&&e.name)));else blessed=true}
+function bless(){if(blessed||onReal)return;let p;try{p=aud.play()}catch(e){return}if(p&&p.then)p.then(()=>{blessed=true;dlog('ปลดล็อกเสียงสำเร็จ');if(!onReal){aud.pause();primeSoon()}}).catch(e=>dlog('ปลดล็อกไม่ผ่าน '+(e&&e.name)));else blessed=true}
 ['touchend','click','pointerup','keydown'].forEach(ev=>document.addEventListener(ev,bless,{capture:true,passive:true}));
+/* โหลดเพลงจริงรอไว้ (ยังไม่เล่น) หลังปลดล็อกเสียงได้: หน้า 3D ทำงานหนัก ถ้าเพิ่งเริ่มโหลดตอนปลดล็อก เพลงมาช้าหลายวิ (วัดได้ 1.6–5 วิ)
+   · โหลดตอนนิ้วไม่ได้แตะจอเกิน 0.7 วิ (กันค้างตอนกำลังแตะล้อแบบรอบ 11) · ไฟล์เกิน 60MB ไม่โหลดก่อน */
+let touchAt=0;['pointerdown','pointerup','touchstart','touchend'].forEach(ev=>document.addEventListener(ev,()=>{touchAt=performance.now()},{capture:true,passive:true}));
+function primeSoon(){if(onReal||started)return;if(performance.now()-touchAt<700){setTimeout(primeSoon,250);return}prime()}
+function prime(){if(onReal||started)return;const m=DATA.music;if(m&&typeof m!=='string'&&m.size>6e7){dlog('ไฟล์เพลงใหญ่ ไม่โหลดก่อน');return}
+  onReal=true;aud.preload='auto';aud.src=REAL;try{aud.load()}catch(e){}dlog('โหลดเพลงรอไว้')}
 aud.addEventListener('ended',()=>{if(!onReal)return;aud.currentTime=ST;aud.play().catch(()=>{})});
 /* เริ่มเพลง: เรียกซ้ำได้ ถ้ายังไม่ได้เล่นจริง (iPhone/iPad ปฏิเสธ) จะลองใหม่ทุกครั้งที่แตะจอ */
 let seeked=false;function startMusic(){if(started&&onReal&&!aud.paused)return;started=true;try{ac().resume()}catch(e){}$('#mus').classList.add('on');aud.volume=.8;aud.muted=muted;
