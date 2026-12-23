@@ -115,7 +115,7 @@ const $=s=>document.querySelector(s);
 const root=document.documentElement,stage=$('#stage'),cv=$('#cv'),g=cv.getContext('2d');
 const Q=location.search,PREVIEW=/[?&]preview/.test(Q),EMBED=/[?&]embed/.test(Q),QA=/[?&]qa=1/.test(Q),OCODE=(Q.match(/[?&]o=([\w-]+)/)||[])[1];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NOW=new Date(),YEAR=String(NOW.getMonth()>=10?NOW.getFullYear()+1:NOW.getFullYear());
+const NOW=new Date();let YEAR=String(NOW.getMonth()>=10?NOW.getFullYear()+1:NOW.getFullYear());
 const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
@@ -123,7 +123,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1
 const SAMPLE_WISH=['ขอให้ปีหน้า เราได้ไปเที่ยวทะเลด้วยกันอีกนะ','ขอให้เธอยิ้มได้ทุกวัน แม้ในวันที่เหนื่อย','ขอให้เราทะเลาะกันน้อยลง แล้วกอดกันบ่อยขึ้น','ขอให้ทุกความฝันของเธอเป็นจริง','ขอให้ได้ข้ามปีด้วยกันแบบนี้ไปทุกปี'];
 const DATA={to:'ที่รัก',from:'เรา',lanterns:[],end:'',music:null,musicStart:0};
 const SAMPLE=!PREVIEW&&!OCODE;if(SAMPLE)root.classList.add('sample');
-function applyDraft(d){if(!d)return;['to','from','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=String(d[k]).trim()});
+function applyDraft(d){if(!d)return;{const y=String(d.year||'').trim();if(/^\d{4}$/.test(y))YEAR=y}['to','from','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=String(d[k]).trim()});
   if(Array.isArray(d.lanterns))DATA.lanterns=d.lanterns.filter(x=>x&&(x.photo||x.ink||(x.text&&String(x.text).trim()))).slice(0,5);
   if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
