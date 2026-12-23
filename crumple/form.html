@@ -114,8 +114,8 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(23
     <label class="nt"><i style="background:#ffc4d0"></i><input type="text" name="n1" maxlength="60" placeholder="ซื้อชานมไข่มุกไปง้อด้วย หวานน้อยแบบที่เธอชอบ"></label>
     <label class="nt"><i style="background:#c3e6ff"></i><input type="text" name="n2" maxlength="60" placeholder="ถ้ายังงอน เราจะรอตรงนี้ จนกว่าเธอจะยิ้มนะ"></label>
   </section>
-  <section class="sec"><h2><span class="n">4</span>คูปองตั๋วหนัง</h2>
-    <p class="hint">กด "หายงอนแล้ว" แล้วได้ตั๋วคูปอง แฟนฉีกหางตั๋วเก็บไว้ใช้กับคุณ</p>
+  <section class="sec"><h2><span class="n">4</span>คูปองโพสต์อิท</h2>
+    <p class="hint">กด "หายงอนแล้ว" แล้วมีโพสต์อิทแปะบนจดหมาย แฟนลอกออกมาเจอคูปองที่คุณเขียน</p>
     <div class="see" data-g="ticket"></div>
     <label><span>คูปองนี้คือ</span><input type="text" name="coupon" maxlength="40" placeholder="เลี้ยงตั๋วหนัง 1 เรื่อง เธอเลือกเองเลย"></label>
   </section>
@@ -151,7 +151,7 @@ if(WO){const c=$('[name="contact"]'),l=c&&c.closest('label');if(l)l.style.displa
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 /* ภาพบอกจุด */
-const GUIDE={to:[['to','ชื่อแฟนบนป้าย']],letter:[['letter','จดหมายพิมพ์ทีละตัว'],['hand','จดหมายลายมือ']],notes:[['notes','โน้ต 3 ใบ']],ticket:[['ticket','คูปองตั๋วหนัง']],end:[['end','ข้อความตอนจบ']],music:[['music','แตะแล้วเพลงเริ่ม']]};
+const GUIDE={to:[['to','ชื่อแฟนบนป้าย']],letter:[['letter','จดหมายพิมพ์ทีละตัว'],['hand','จดหมายลายมือ']],notes:[['notes','โน้ต 3 ใบ']],ticket:[['ticket','คูปองบนโพสต์อิท']],end:[['end','ข้อความตอนจบ']],music:[['music','แตะแล้วเพลงเริ่ม']]};
 $$('.see').forEach(s=>{const G=GUIDE[s.dataset.g]||[];s.innerHTML='<span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR">'+G.map(([f,t])=>`<button type="button" class="seeI" data-src="guide/${f}.jpg"><img src="guide/${f}.jpg" alt="${t}" loading="lazy"><span>${t}</span></button>`).join('')+'</div>'});
 /* จดหมาย: พิมพ์ดีด / ลายมือ */
 const X={el:$('#lsec'),mode:'type',ink:null,inkFull:null};
