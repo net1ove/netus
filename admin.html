@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Net1ove">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Great+Vibes&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Maitree:wght@400&family=Trirong:wght@400&family=Great+Vibes&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0c;--ink:#f3efe8;--mute:rgba(243,239,232,.58);--line:rgba(243,239,232,.12);--red:#d42a35;--ease:cubic-bezier(.22,1,.36,1);--f:"IBM Plex Sans Thai",system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -118,7 +118,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
 
 <script src="config.js?v=1357"></script>
 <script src="lib/supabase.js"></script>
-<script src="lib/qrcode.js"></script><script src="lib/ceramic.js?v=1364"></script>
+<script src="lib/qrcode.js"></script><script src="lib/ceramic.js?v=1365"></script>
 <script>
 (function(){
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
@@ -203,20 +203,7 @@ async function drawQR(o){
   return giftCard(linkOf(o),k,T.n);
 }
 async function qrCard(o){return showQR(await drawQR(o),`net1ove-qr-${o.id.slice(0,8)}.png`)}
-async function drawShop(){const url=base+'shop/';
-  try{await Promise.all([document.fonts.load('700 96px "IBM Plex Sans Thai"'),document.fonts.load('500 40px "IBM Plex Sans Thai"')])}catch(e){}
-  const W=1080,H=1440,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F='"IBM Plex Sans Thai",system-ui,sans-serif',BG='#f3efe8',INK='#1b1714',AC='#7a1f2b';
-  g.fillStyle=BG;g.fillRect(0,0,W,H);g.strokeStyle=AC+'55';g.lineWidth=2;rr(g,44,44,W-88,H-88,34);g.stroke();
-  g.strokeStyle=AC;g.lineWidth=5;g.lineCap='round';[[70,70,1,1],[W-70,70,-1,1],[70,H-70,1,-1],[W-70,H-70,-1,-1]].forEach(([x,y,sx,sy])=>{g.beginPath();g.moveTo(x,y+sy*46);g.lineTo(x,y);g.lineTo(x+sx*46,y);g.stroke()});
-  g.textAlign='center';g.fillStyle=INK;g.globalAlpha=.55;g.font='600 30px '+F;if(g.letterSpacing!==undefined)g.letterSpacing='8px';g.fillText('GIFT WEBSITES',W/2,168);if(g.letterSpacing!==undefined)g.letterSpacing='0px';g.globalAlpha=1;
-  g.font='700 96px '+F;const w1=g.measureText('Net').width,w2=g.measureText('1ove').width,x0=W/2-(w1+w2)/2;g.textAlign='left';g.fillStyle=INK;g.fillText('Net',x0,272);g.fillStyle=AC;g.fillText('1ove',x0+w1,272);g.textAlign='center';
-  g.fillStyle=INK;g.globalAlpha=.8;g.font='600 42px '+F;g.fillText('เว็บของขวัญ ให้คนที่คุณรัก',W/2,340);g.globalAlpha=1;
-  const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),box=600,pad=48,cell=Math.floor((box-pad*2)/n),qs=cell*n,bx=(W-box)/2,by=400;
-  g.save();g.shadowColor='rgba(27,23,20,.18)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#fff';rr(g,bx,by,box,box,40);g.fill();g.restore();
-  const ox=Math.round(bx+(box-qs)/2),oy=Math.round(by+(box-qs)/2);g.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(ox+k*cell,oy+r*cell,cell,cell);
-  g.fillStyle=INK;g.font='700 52px '+F;g.fillText('สแกนเพื่อดูแบบทั้งหมด',W/2,by+box+110);
-  g.globalAlpha=.6;g.font='500 32px '+F;g.fillText('เลือกแบบที่ชอบ กด "สั่งซื้อแบบนี้" สั่งในเว็บได้เลย',W/2,by+box+165);g.globalAlpha=1;
-  g.fillStyle=AC;g.font='600 30px '+F;g.fillText(url.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-120);return c}
+async function drawShop(){return shopCard(base+'shop/')} // การ์ดใหม่ใน lib/ceramic.js (ซินสั่ง 24 ธ.ค.)
 $('#shopQR').addEventListener('click',async()=>showQR(await drawShop(),'net1ove-shop-qr.png'));
 async function showQR(c,fname){
   const blob=await new Promise(r=>c.toBlob(r,'image/png')),u=URL.createObjectURL(blob);
