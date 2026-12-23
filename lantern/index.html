@@ -115,7 +115,10 @@ const $=s=>document.querySelector(s);
 const root=document.documentElement,stage=$('#stage'),cv=$('#cv'),g=cv.getContext('2d');
 const Q=location.search,PREVIEW=/[?&]preview/.test(Q),EMBED=/[?&]embed/.test(Q),QA=/[?&]qa=1/.test(Q),OCODE=(Q.match(/[?&]o=([\w-]+)/)||[])[1];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NOW=new Date();let YEAR=String(NOW.getMonth()>=10?NOW.getFullYear()+1:NOW.getFullYear());
+/* ตอนจบโคมเรียงเป็นคำ Happy New Year (ซินสั่ง 23 ธ.ค. ไม่มีตัวเลขปี ใช้ได้ทุกปี) */
+const SKY_W=400,SKY_H=230;function skyCanvas(){const c=off(SKY_W,SKY_H),x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+  let f=112;x.font=`700 ${f}px "IBM Plex Sans Thai",sans-serif`;const mw=Math.max(x.measureText('Happy').width,x.measureText('New Year').width);if(mw>384){f=Math.floor(f*384/mw);x.font=`700 ${f}px "IBM Plex Sans Thai",sans-serif`}
+  x.fillText('Happy',SKY_W/2,62);x.fillText('New Year',SKY_W/2,172);return x.getImageData(0,0,SKY_W,SKY_H).data}
 const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
@@ -123,7 +126,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1
 const SAMPLE_WISH=['ขอให้ปีหน้า เราได้ไปเที่ยวทะเลด้วยกันอีกนะ','ขอให้เธอยิ้มได้ทุกวัน แม้ในวันที่เหนื่อย','ขอให้เราทะเลาะกันน้อยลง แล้วกอดกันบ่อยขึ้น','ขอให้ทุกความฝันของเธอเป็นจริง','ขอให้ได้ข้ามปีด้วยกันแบบนี้ไปทุกปี'];
 const DATA={to:'ที่รัก',from:'เรา',lanterns:[],end:'',music:null,musicStart:0};
 const SAMPLE=!PREVIEW&&!OCODE;if(SAMPLE)root.classList.add('sample');
-function applyDraft(d){if(!d)return;{const y=String(d.year||'').trim();if(/^\d{4}$/.test(y))YEAR=y}['to','from','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=String(d[k]).trim()});
+function applyDraft(d){if(!d)return;['to','from','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=String(d[k]).trim()});
   if(Array.isArray(d.lanterns))DATA.lanterns=d.lanterns.filter(x=>x&&(x.photo||x.ink||(x.text&&String(x.text).trim()))).slice(0,5);
   if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
@@ -311,9 +314,8 @@ let SND=[];function layoutSenders(){const N=LAN.length,sz=Math.min(W*.2,H*.13),w
     l.fxx=W*(.5+(fx-.5)*(wide?.8:.92));l.fxy=H*.5+(i%2?H*.025:0);l.fs=sz*.62})}
 const AMB=[];function spawnAmb(init){return{x:Math.random()*W,y:init?HZ-Math.random()*HZ*.95:HZ-2-Math.random()*8,vy:6+Math.random()*10,s:4+Math.random()*7,p:Math.random()*7,a:0}}
 for(let i=0;i<(RM?10:28);i++)AMB.push(spawnAmb(true));
-let YT=[],YL=[];function buildYear(){const c=off(400,160),x=c.getContext('2d');x.fillStyle='#fff';x.font='600 150px "IBM Plex Sans Thai",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(YEAR,200,84);
-  const d=x.getImageData(0,0,400,160).data,pts=[],st=W<600?9:7;for(let yy=0;yy<160;yy+=st)for(let xx=0;xx<400;xx+=st)if(d[(yy*400+xx)*4+3]>140)pts.push([xx,yy]);
-  const fw=Math.min(W*.84,H*.62),k=fw/330,cx=W/2,cy=H*.26;YT=pts.map(([a,b])=>({x:cx+(a-200)*k,y:cy+(b-84)*k}));S.yk=k}
+let YT=[],YL=[];function buildYear(){const d=skyCanvas(),pts=[],st=W<600?7:6;for(let yy=0;yy<SKY_H;yy+=st)for(let xx=0;xx<SKY_W;xx+=st)if(d[(yy*SKY_W+xx)*4+3]>140)pts.push([xx,yy]);
+  const fw=Math.min(W*.86,H*.56),k=fw/380,cx=W/2,cy=H*.25;YT=pts.map(([a,b])=>({x:cx+(a-SKY_W/2)*k,y:cy+(b-SKY_H/2)*k}));S.yk=k}
 const SHOOT={on:false,t:0};
 
 /* ===== UI ===== */
@@ -438,7 +440,7 @@ function closeCard(){if(cardI<0||performance.now()-peekAt<450)return;const l=LAN
 $('#card').addEventListener('click',closeCard);
 HELP[5]=()=>{const i=LAN.findIndex(l=>!l.seen);if(i>=0)openCard(i,senderPos(LAN[i]))};
 /* 6: ฉากจบ */
-function finale(){SFX.finale();YL=YT.map((p,i)=>({tx:p.x,ty:p.y,x:Math.random()*W,y:HZ-2,t0:S.t+Math.random()*2.6+i*.012,d:3.2+Math.random()*1.8,s:Math.max(7,S.yk*7.2)}));
+function finale(){SFX.finale();YL=YT.map((p,i)=>({tx:p.x,ty:p.y,x:Math.random()*W,y:HZ-2,t0:S.t+Math.random()*2.6+i*Math.min(.012,3/Math.max(1,YT.length)),d:3.2+Math.random()*1.8,s:Math.max(6,S.yk*6.2)}));
   LAN.forEach(l=>{l.f0=S.t});ML.fin0=S.t;
   setTimeout(()=>{$('#hny').textContent='Happy New Year';$('#nm').textContent=DATA.from+' & '+DATA.to;$('#endTx').textContent=END;$('#end').classList.add('on')},5200)}
 $('#again').addEventListener('click',()=>{$('#end').classList.remove('on');YL=[];LAN.forEach(l=>{l.on=false;l.seen=false;l.f0=null});seen=0;$('#wish').value='';renderWish();go(0)});
@@ -525,8 +527,7 @@ function frame(ts){const t=ts/1000,dt=Math.min(.05,t-(S.last||t));S.last=t;S.t+=
 async function saveStory(){const w=1080,h=1920,c=off(w,h),x=c.getContext('2d'),B=buildBg(w,h,1),hz=B.hz;
   x.drawImage(B.sky,0,0);x.drawImage(B.wat,0,hz);x.drawImage(B.dk,0,B.deck);
   rnd=31;for(let i=0;i<40;i++){const px=R()*w,py=hz-R()*hz*.9,s=8+R()*12;x.globalAlpha=.5+R()*.5;x.drawImage(SPR,px-s*.8,py-s*1.1,s*1.6,s*2.1)}x.globalAlpha=1;
-  const cc=off(400,160),cx=cc.getContext('2d');cx.fillStyle='#fff';cx.font='600 150px "IBM Plex Sans Thai",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(YEAR,200,84);
-  const d=cx.getImageData(0,0,400,160).data,k=w*.84/330;for(let yy=0;yy<160;yy+=6)for(let xx=0;xx<400;xx+=6)if(d[(yy*400+xx)*4+3]>140){const px=w/2+(xx-200)*k,py=h*.25+(yy-84)*k,s=20;x.drawImage(SPR,px-s*.8,py-s*1.1,s*1.6,s*2.1)}
+  const d=skyCanvas(),k=w*.86/380;for(let yy=0;yy<SKY_H;yy+=6)for(let xx=0;xx<SKY_W;xx+=6)if(d[(yy*SKY_W+xx)*4+3]>140){const px=w/2+(xx-SKY_W/2)*k,py=h*.25+(yy-SKY_H/2)*k,s=20;x.drawImage(SPR,px-s*.8,py-s*1.1,s*1.6,s*2.1)}
   LAN.forEach((l,i)=>{const fx=(i+.5)/LAN.length;drawLantern(x,w*(.5+(fx-.5)*.86),h*.5+(i%2?28:0),150,{glow:1,inflate:1,photo:l.pimg,flick:i})});
   drawLantern(x,w/2,h*.075+70,70,{glow:1,inflate:1,ink:myInk});
   x.textAlign='center';x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=24;
