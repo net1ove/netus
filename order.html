@@ -95,7 +95,7 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 /* เวลาทำการ + ติดตามออเดอร์ (ซินสั่ง 16 ธ.ค.) */
 .hours{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;margin-top:14px;border-radius:18px;padding:13px 15px;background:#eef5f1;border:1px solid #c7e2d3;color:#1f4a35;font-size:14px}
 .hours svg{width:26px;height:26px;fill:none;stroke:#2f8a5b;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
-.hours b{display:block;font:700 16px/1.4 var(--f);color:#1f5e3d}
+.hours a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}.hours b{display:block;font:700 16px/1.4 var(--f);color:#1f5e3d}
 .pin{width:100%;font:700 26px/1 var(--f);letter-spacing:.5em;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 0 12px .5em;outline:none;color:var(--ink)}
 .pin:focus{border-color:var(--gold)}
 .nocp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nocp .btn{min-height:38px;padding:0 14px;font-size:14px}
@@ -141,7 +141,7 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
   <!-- 1) สั่งซื้อใหม่ ?tpl= -->
   <section id="buy" hidden>
     <h1>สั่งซื้อ</h1><p class="mute">จ่ายเงิน ส่งสลิป แล้วกรอกข้อมูลได้เลย</p>
-    <div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>ร้านเปิด 09:00 – 21:00 น. ทุกวัน</b>ในเวลาทำการ ร้านจะอนุมัติออเดอร์ภายใน 1 ชั่วโมง ถ้าเกิน 1 ชั่วโมง ทักร้านในแชตหน้าออเดอร์ได้เลย</div></div>
+    <div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>ร้านเปิด 09:00 – 21:00 น. ทุกวัน</b>ในเวลาทำการ ร้านจะอนุมัติออเดอร์ภายใน 1 ชั่วโมง หากเกิน 1 ชั่วโมง ทักแชทร้านหน้าออเดอร์หรือทัก <span class="nw">IG: <a href="https://www.instagram.com/net1ove/" target="_blank" rel="noopener">net1ove</a></span> ได้เลยนะคะ</div></div>
     <div class="card"><div class="tpl"><div><div class="mute">แบบที่เลือก</div><b id="bName"></b><span class="sw" id="bSw"></span></div></div></div>
     <div class="card"><h2><span class="num">1</span>เลือกแพ็กเกจ</h2>
       <div class="plans" id="plans">
@@ -166,9 +166,9 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
         <div class="pt">ฝากไว้นิดนึงนะ <svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
         <ol>
           <li id="mDue">รบกวนกรอกข้อมูลของขวัญให้เสร็จภายใน 1 ชั่วโมง <span class="hl" id="mDueT"></span></li>
-          <li>ร้านจะอนุมัติภายใน 1 ชั่วโมง <span class="nw">(ร้านเปิด 09:00–21:00 น.)</span></li>
-          <li>แคปหน้าจอเลขออเดอร์ <b id="mNo2"></b> หรือกด "คัดลอก" เก็บไว้นะ</li>
-          <li>อยากกลับมาดู: ไปที่หน้าร้าน กด <b>ติดตามออเดอร์</b> มุมขวาบน แล้วใส่เลขออเดอร์ + รหัส 4 หลัก</li>
+          <li>ร้านอนุมัติออเดอร์ภายใน 1 ชั่วโมง <span class="nw">(เวลาทำการ 9:00 - 21:00 น.)</span> หากนอกเหนือเวลาทำการ ร้านรันคิวอนุมัติตอน 9:00 น. ค่ะ</li>
+          <li>แคปหน้าจอเลขออเดอร์ <b id="mNo2"></b> หรือกด "คัดลอก" เก็บไว้ด้วยนะคะ</li>
+          <li>ติดตามสถานะออเดอร์: ไปที่หน้าร้าน กด <b>ติดตามออเดอร์</b> มุมขวาบน แล้วใส่เลขออเดอร์ + รหัส 4 หลัก</li>
         </ol></div>
       <ol class="steps" id="mSteps"></ol>
       <div class="note bad" id="mBad" hidden>ร้านตรวจแล้ว สลิปไม่ถูกต้อง ส่งสลิปใหม่ได้ด้านล่าง หรือทักร้านในแชต
