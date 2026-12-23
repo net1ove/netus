@@ -166,13 +166,13 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
         <div class="pt">ฝากไว้นิดนึงนะ <svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
         <ol>
           <li id="mDue">รบกวนกรอกข้อมูลของขวัญให้เสร็จภายใน 1 ชั่วโมง <span class="hl" id="mDueT"></span></li>
+          <li>ร้านจะอนุมัติภายใน 1 ชั่วโมง <span class="nw">(ร้านเปิด 09:00–21:00 น.)</span></li>
           <li>แคปหน้าจอเลขออเดอร์ <b id="mNo2"></b> หรือกด "คัดลอก" เก็บไว้นะ</li>
           <li>อยากกลับมาดู: ไปที่หน้าร้าน กด <b>ติดตามออเดอร์</b> มุมขวาบน แล้วใส่เลขออเดอร์ + รหัส 4 หลัก</li>
         </ol></div>
       <ol class="steps" id="mSteps"></ol>
       <div class="note bad" id="mBad" hidden>ร้านตรวจแล้ว สลิปไม่ถูกต้อง ส่งสลิปใหม่ได้ด้านล่าง หรือทักร้านในแชต
         <label class="file" style="margin-top:10px;min-height:90px"><input type="file" accept="image/*" id="reslip"><span>แตะเพื่อส่งสลิปใหม่</span></label></div>
-      <div id="mHours" class="oinfo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ร้านจะอนุมัติภายใน 1 ชั่วโมง · <span class="nw">ร้านเปิด 09:00–21:00 น.</span></span></div>
       <a class="btn gold full" id="mForm" hidden>กรอกข้อมูลของขวัญ</a>
       <div id="mDone" hidden>
         <div class="note" style="background:#eaf6ef;border-color:#bfe3cd;color:#1f5e3d">เสร็จแล้ว ส่งลิงก์หรือการ์ด QR ให้คนพิเศษของคุณได้เลย</div>
@@ -278,7 +278,7 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
     $('#mSteps').innerHTML=S.map(([s,c])=>`<li class="${c}"><i></i><span>${s}</span></li>`).join('');
     $('#mBad').hidden=!bad;
     const canFill=O.status==='paid'||O.status==='pending';const f=$('#mForm');f.hidden=!canFill;f.textContent=filled?'แก้ข้อมูลของขวัญ':'กรอกข้อมูลของขวัญ';f.href=`${O.tpl}/form.html?order=${id}&t=${tok}`;
-    $('#mDone').hidden=!(appr&&O.code);$('#mHours').hidden=appr;
+    $('#mDone').hidden=!(appr&&O.code);
     /* โพสต์อิท (ซินสั่ง 24 ธ.ค.): ขึ้นจนกว่าร้านอนุมัติ · ข้อกรอกภายใน 1 ชม. ขึ้นเฉพาะยังไม่กรอก */
     $('#mNote').hidden=appr;const due=O.status==='paid'&&!filled;$('#mDue').hidden=!due;
     if(due)$('#mDueT').textContent='(ก่อน '+new Date(new Date(O.created_at).getTime()+36e5).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.)';
