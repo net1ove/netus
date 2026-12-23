@@ -66,6 +66,13 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .send{display:flex;gap:8px;align-items:flex-end}.send textarea{resize:none;min-height:48px;max-height:140px}
 .send .btn{min-height:48px;padding:0 18px}
 .list a{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+/* ลบออเดอร์ออกจากรายการในเครื่องนี้ (ซินสั่ง 24 ธ.ค.) */
+.list .li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.list .li a{flex:1;min-width:0;border-bottom:0}
+.list .li.out{opacity:0;transform:translateX(-12px)}
+.list .del{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:transform .15s var(--ease),color .2s,border-color .2s}
+.list .del:active{transform:scale(.92)}.list .del:hover{color:var(--ink);border-color:rgba(243,239,232,.3)}
+.list .del svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 /* แจ้งลูกค้าหลังส่งสลิป (ซินสั่ง 16 ธ.ค.): กรอกภายใน 1 ชม. / อย่าออกจากหน้า / คัดลอกลิงก์เก็บไว้ */
 .warn{margin-top:14px;border-radius:18px;padding:14px 16px;background:#fff3e0;border:1.5px solid #f2b45c;color:#5a3a10}
 .warn b{display:block;font:700 17px/1.4 var(--f);color:#b5471b}.warn .dl{font:700 22px/1.2 var(--f);color:#c22b3d;margin:4px 0 2px}
@@ -293,7 +300,12 @@ else{const L=mine();$('#list').hidden=false;
     if(data.err){toast('เลขออเดอร์หรือรหัสไม่ถูก');return}
     remember({o:data.o,t:data.t,no:n.toUpperCase(),at:Date.now()});location.href=`order.html?o=${data.o}&t=${data.t}`}
   $('#tGo').onclick=track;tPin.addEventListener('keydown',e=>{if(e.key==='Enter')track()});
-  $('#lItems').innerHTML=L.length?L.map(x=>`<a href="order.html?o=${esc(x.o)}&t=${esc(x.t)}"><span><b>#${esc(x.no||x.o.slice(0,8).toUpperCase())}</b><br><span class="mute">${esc((T[x.tpl]||{}).n||'')}</span></span><span class="mute">ดู ›</span></a>`).join(''):'<p class="mute" style="margin:0">ยังไม่มีออเดอร์ในเครื่องนี้</p>'}
+  const EMPTY='<p class="mute" style="margin:0">ยังไม่มีออเดอร์ในเครื่องนี้</p>';
+  $('#lItems').innerHTML=L.length?L.map(x=>`<div class="li"><a href="order.html?o=${esc(x.o)}&t=${esc(x.t)}"><span><b>#${esc(x.no||x.o.slice(0,8).toUpperCase())}</b><br><span class="mute">${esc((T[x.tpl]||{}).n||'')}</span></span><span class="mute">ดู ›</span></a><button type="button" class="del" data-o="${esc(x.o)}" aria-label="ลบออกจากเครื่องนี้" title="ลบออกจากเครื่องนี้"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join(''):EMPTY;
+  $('#lItems').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;const o=b.dataset.o,x=mine().find(y=>y.o===o),no=x&&(x.no||o.slice(0,8).toUpperCase());
+    if(!confirm(`ลบ #${no} ออกจากรายการในเครื่องนี้?\n\nออเดอร์ไม่ได้ถูกยกเลิก ยังดูได้ด้วยเลขออเดอร์ + รหัส 4 หลัก`))return;
+    try{localStorage.setItem(KEY,JSON.stringify(mine().filter(y=>y.o!==o)))}catch(_){}
+    const row=b.closest('.li');row.classList.add('out');setTimeout(()=>{row.remove();if(!$('#lItems .li'))$('#lItems').innerHTML=EMPTY},300);toast(`ลบ #${no} ออกจากเครื่องนี้แล้ว`)})}
 
 /* การ์ด QR (แบบเดียวกับหลังบ้าน) */
 const QRT={gacha:{n:'Love Gachapon',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e23a4c'},
