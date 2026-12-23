@@ -92,7 +92,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
 
   <div id="app" hidden>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1>ออเดอร์</h1><button class="btn gh" id="shopQR" type="button">QR หน้าร้าน</button></div><p class="mute">ตรวจงาน เลือกแพ็กเกจ แล้วกดอนุมัติ เพื่อได้การ์ด QR (และลิงก์) ส่งให้ลูกค้า</p>
-    <input type="search" id="q" placeholder="ค้นหา: เบอร์ ไลน์ เลขออเดอร์ ชื่อ" autocomplete="off" enterkeyhint="search" style="margin-top:16px">
+    <input type="search" id="q" placeholder="ค้นหา: เบอร์โทร เลขออเดอร์ ชื่อ" autocomplete="off" enterkeyhint="search" style="margin-top:16px">
     <div class="tabs" id="tabs"><button data-f="web" class="on">สั่งจากเว็บ<span class="bd" id="bdWeb"></span></button><button data-f="pending">รอตรวจ</button><button data-f="approved">อนุมัติแล้ว</button><button data-f="rejected">ไม่ผ่าน</button><button data-f="all">ทั้งหมด</button><button data-f="hidden">ออเดอร์เจ้าของร้าน</button></div>
     <div class="payqr" id="pushBox"><div style="flex:1"><b style="font-size:15px">แจ้งเตือนเด้งเข้ามือถือ</b><div class="mute" id="pushT">กำลังตรวจ…</div></div><button class="btn gh" id="pushBtn" type="button" hidden>เปิดแจ้งเตือน</button><button class="btn gh" id="pushTest" type="button" hidden>ทดสอบ</button></div>
     <div class="payqr" id="junkBox"><div class="jh"><div style="flex:1"><b style="font-size:15px">ไฟล์ขยะ</b><div class="mute" id="junkT">กำลังตรวจ…</div></div><button class="btn gh" id="junkRe" type="button">ตรวจอีกครั้ง</button></div><div id="junkL"></div></div>
