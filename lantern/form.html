@@ -20,7 +20,6 @@ h1{font:600 clamp(25px,7vw,32px)/1.35 var(--th);margin:4px 0 8px}
 .lead{color:var(--mute);margin:0}
 .sec{margin-top:20px;border-radius:22px;padding:22px 18px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(0,0,0,.8)}
 .sec h2{font:600 19px/1.4 var(--th);margin:0 0 4px}
-.yhint{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
 .sec .hint{font-size:14px;color:var(--mute);margin:0 0 6px}
 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#2a1608;font:600 14px/1 var(--th);margin-right:8px;vertical-align:2px}
 label{display:block;margin:14px 0 0}
@@ -99,7 +98,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(23
 </header>
 <form id="f" onsubmit="return false">
   <section class="sec"><h2><span class="n">1</span>ชื่อ</h2>
-    <div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/to.jpg"><img src="guide/to.jpg" alt="ชื่อแฟนบนป้ายโคม" loading="lazy"><span>ชื่อแฟนบนป้ายโคม</span></button><button type="button" class="seeI" data-src="guide/end.jpg"><img src="guide/end.jpg" alt="ชื่อสองคนตอนจบ" loading="lazy"><span>ชื่อสองคนตอนจบ</span></button></div></div>
+    <div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/to.jpg"><img src="guide/to.jpg" alt="ชื่อแฟนบนป้ายโคม" loading="lazy"><span>ชื่อแฟนบนป้ายโคม</span></button><button type="button" class="seeI" data-src="guide/end.jpg?v=1361"><img src="guide/end.jpg?v=1361" alt="ชื่อสองคนตอนจบ" loading="lazy"><span>ชื่อสองคนตอนจบ</span></button></div></div>
     <div class="row"><label><span>ชื่อแฟน</span><input type="text" name="to" maxlength="20" placeholder="ที่รัก"></label>
       <label><span>ชื่อคุณ</span><input type="text" name="from" maxlength="20" placeholder="เรา"></label></div>
     <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
@@ -110,10 +109,9 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(23
     <div id="lans"></div>
     <button type="button" class="add" id="add">+ เพิ่มโคมอีกดวง</button>
   </section>
-  <section class="sec"><h2><span class="n">3</span>ปีบนฟ้า + ข้อความตอนจบ</h2>
-    <p class="hint">ตอนจบโคมทั้งหมดจะเรียงเป็นตัวเลขปีบนฟ้า ข้อความขึ้นใต้ชื่อสองคน</p>
-    <div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg"><img src="guide/end.jpg" alt="ข้อความตอนจบ" loading="lazy"><span>ข้อความตอนจบ</span></button></div></div>
-    <label><span>ปีที่โคมเรียงบนฟ้า (ตัวเลข 4 หลัก)</span><input type="text" name="year" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="2027"><small class="yhint">ไม่ใส่ = ปีใหม่ที่กำลังจะถึง</small></label>
+  <section class="sec"><h2><span class="n">3</span>ข้อความตอนจบ</h2>
+    <p class="hint">ขึ้นใต้ชื่อสองคน ตอนโคมทั้งหมดเรียงเป็นคำว่า Happy New Year บนฟ้า</p>
+    <div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg?v=1361"><img src="guide/end.jpg?v=1361" alt="ข้อความตอนจบ" loading="lazy"><span>ข้อความตอนจบ</span></button></div></div>
     <label><span>ข้อความ</span><input type="text" name="end" maxlength="90" placeholder="ปีใหม่นี้ ขอให้มีเธออยู่ในทุกคำอธิษฐานของเรานะ"></label>
   </section>
   <section class="sec"><h2><span class="n">4</span>เพลง</h2>
@@ -192,13 +190,12 @@ let svT=0;function save(){clearTimeout(svT);svT=setTimeout(async()=>{const d={};
   d.lans=await Promise.all(L.map(async x=>({text:x.el.querySelector('textarea').value,mode:x.mode,ink:x.inkFull?await b2d(x.inkFull):null})));
   try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){d.lans.forEach(l=>l.ink=null);try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}}},300)}
 let D={};try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-{const n=new Date(),yi=document.querySelector('input[name=year]');yi.placeholder=String(n.getMonth()>=10?n.getFullYear()+1:n.getFullYear());yi.addEventListener('input',()=>{const v=yi.value.replace(/\D/g,'').slice(0,4);if(v!==yi.value)yi.value=v})}
 $$('#f input[type=text]').forEach(e=>{if(typeof D[e.name]==='string')e.value=D[e.name]});
 (Array.isArray(D.lans)&&D.lans.length>=MINL?D.lans:[0,0,0]).slice(0,MAXL).forEach(s=>addLan(s||null));
 $('#f').addEventListener('input',e=>{if(e.target.type==='text')save()});
 document.addEventListener('change',e=>{const i=e.target;if(i.name!=='music')return;const f=i.files[0];if(!f)return;files.music=f;const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false});
 function wishOf(x){const t=x.el.querySelector('textarea').value.trim();return x.mode==='hand'?{text:'',ink:x.ink}:{text:t,ink:null}}
-function collect(){return{tpl:'lantern',to:V('to').trim(),from:V('from').trim(),end:V('end').trim(),year:V('year').trim(),
+function collect(){return{tpl:'lantern',to:V('to').trim(),from:V('from').trim(),end:V('end').trim(),
   lanterns:L.map(x=>{const w=wishOf(x);return{photo:x.photo||null,text:w.text,ink:w.ink}}).filter(l=>l.photo||l.text||l.ink),music:files.music||null,musicStart:secs(V('trackAt'))}}
 $('#go').addEventListener('click',()=>{window.__lanternDraft=collect();save();
   const Lv=document.createElement('div');Lv.className='live';
@@ -230,7 +227,7 @@ const sh=(t,p,pct)=>{if(t!=null)$('#shT').textContent=t;if(p!=null)$('#shP').tex
 let sending=false;
 async function send(){
   if(sending)return;
-  const d=collect(),miss=[];if(!d.to)miss.push('ชื่อแฟน');if(d.year&&!/^\d{4}$/.test(d.year))miss.push('ปี (ตัวเลข 4 หลัก)');if(!d.from)miss.push('ชื่อคุณ');if(!WO&&!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
+  const d=collect(),miss=[];if(!d.to)miss.push('ชื่อแฟน');if(!d.from)miss.push('ชื่อคุณ');if(!WO&&!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
   const nW=d.lanterns.filter(l=>l.text||l.ink).length;if(nW<MINL)miss.push(`คำอธิษฐานอย่างน้อย ${MINL} ดวง (ตอนนี้ ${nW})`);
   if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
   sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
