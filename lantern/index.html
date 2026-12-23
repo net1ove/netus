@@ -131,6 +131,9 @@ if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__lanternDraft}catch(e
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px \'IBM Plex Sans Thai\',sans-serif;color:#f6eedf;background:#070c26"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}
+/* ตัวอย่างหน้าร้าน = ออเดอร์จริง (ซินสั่ง 23 ธ.ค.) โหลดไม่ได้ใช้ตัวอย่างวาดเอง */
+const SAMPLE_CODE='ed7ee016036c6f19';
+if(SAMPLE){try{const d=await getOrder(SAMPLE_CODE);if(d)applyDraft(d)}catch(e){}}
 const END=DATA.end||'ปีใหม่นี้ ขอให้มีเธออยู่ในทุกคำอธิษฐานของเรานะ';
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${String(p).split('/').map(encodeURIComponent).join('/')}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
