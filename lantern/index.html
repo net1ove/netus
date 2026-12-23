@@ -98,7 +98,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
     <div class="btns" id="btns"></div>
     <button class="help" id="help" type="button">ช่วยหน่อย</button>
     <div class="end" id="end"><div class="hny" id="hny"></div><div class="nm" id="nm"></div><div class="tx" id="endTx"></div>
-      <div class="row"><button class="b pri" id="save" type="button">เก็บภาพลงสตอรี่</button><button class="b" id="again" type="button">ปล่อยโคมอีกครั้ง</button></div></div>
+      <div class="row"><button class="b pri" id="again" type="button">ปล่อยโคมอีกครั้ง</button></div></div>
     <div class="card" id="card"><div><div class="cin"><span class="tg" id="cTg"></span><div class="ph"><img id="cImg" alt=""></div><div class="wish" id="cWish"></div><div class="no" id="cNo"></div></div>
       <div style="display:grid"><button class="b cls" id="cCls" type="button">ปล่อยโคมกลับขึ้นฟ้า</button></div></div></div>
     <div class="wbox" id="wbox"><div class="lb">พิมพ์คำอธิษฐานของเธอ</div><div class="sm">คำที่พิมพ์จะขึ้นบนโคม ไม่มีใครเห็นนอกจากฟ้า</div><textarea id="wish" maxlength="60" rows="2" enterkeyhint="done" placeholder="ขอให้…"></textarea></div>
@@ -439,7 +439,6 @@ function finale(){SFX.finale();YL=YT.map((p,i)=>({tx:p.x,ty:p.y,x:Math.random()*
   LAN.forEach(l=>{l.f0=S.t});ML.fin0=S.t;
   setTimeout(()=>{$('#hny').textContent='Happy New Year';$('#nm').textContent=DATA.from+' & '+DATA.to;$('#endTx').textContent=END;$('#end').classList.add('on')},5200)}
 $('#again').addEventListener('click',()=>{$('#end').classList.remove('on');YL=[];LAN.forEach(l=>{l.on=false;l.seen=false;l.f0=null});seen=0;$('#wish').value='';renderWish();go(0)});
-$('#save').addEventListener('click',saveStory);
 
 /* ===== ของลับ: กระทง + ดาวตก ===== */
 const KR=[];function krInit(){KR.length=0;for(let i=0;i<3;i++)KR.push({x:Math.random()*W,f:.25+i*.22,v:5+Math.random()*4,boost:0})}
