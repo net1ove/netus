@@ -71,6 +71,7 @@ html.sample .sbadge{display:block}
 .hd.hide,.ft.hide{opacity:0;pointer-events:none}
 
 /* ฉาก 1 */
+#lockHd .eyebrow{font-size:clamp(24px,5.8cqmin,33px)}
 .names{margin:6px 0 0;font:500 13px/1.4 var(--sa);color:var(--mute);letter-spacing:.02em}
 .names b{color:var(--pearl);font-weight:500}
 
@@ -161,7 +162,7 @@ html.preview .device-toggle{display:none}
 
   <!-- 1 กล่อง: ไขรหัส → ดูของ → เจอแผ่น -->
   <section class="scene" id="s-lock">
-    <div class="hd" id="lockHd"><p class="eyebrow">Our Memory Box</p><p class="names" id="lNames"></p></div>
+    <div class="hd" id="lockHd"><p class="eyebrow">Our Memory Box</p></div>
     <div class="ft" id="lockFoot">
       <p class="hint" id="lHint"><i></i><span></span></p>
       <button class="btn" id="pull" type="button"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>ปลดล็อก</button>
@@ -652,7 +653,6 @@ const WH=[-.36,-.12,.12,.36].map((x,i)=>{const w=mesh(WG,WM);w.position.set(x,0,
     move(e){const y=ptr(e).y;this.acc+=y-this.y0;this.y0=y;while(this.acc<=-22){this.acc+=22;step(i,1);this.mv=true}while(this.acc>=22){this.acc-=22;step(i,-1);this.mv=true}},
     up(){if(!this.mv)step(i,1)}});return w});
 function step(i,d){if(unlocked)return;wv[i]=(wv[i]+d+10)%10;WH[i].userData.tgt-=d*Math.PI/5;vib(6);if(wv.join('')===CODE){clearTimeout(step._t);step._t=setTimeout(()=>{if(wv.join('')===CODE)unlock()},380)}}
-$('#lNames').innerHTML=`ถึง <b>${esc(DATA.to)}</b> · จาก <b>${esc(DATA.from)}</b>`;
 hint('#lHint','คำใบ้: '+HINT);
 $('#pull').addEventListener('click',()=>{if(unlocked)return;if(wv.join('')===CODE){unlock();return}
   tries++;SFX.wrong();vib([30,40,30]);const x0=lockG.position.x;tween(420,k=>{lockG.position.x=x0+Math.sin(k*Math.PI*6)*(1-k)*.05});
