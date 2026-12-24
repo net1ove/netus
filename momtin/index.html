@@ -103,6 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js?v=1320"></script>
 <script src="../lib/pop.js?v=2"></script>
+<script src="../lib/endmenu.js?v=1"></script>
 <script src="../lib/frame.js?v=2"></script>
 <script src="../lib/light.js?v=4"></script>
 <script>
@@ -466,7 +467,7 @@ $('#pX').addEventListener('click',()=>$('#vPos').classList.remove('on'));
 $('#pS').addEventListener('click',async()=>{const f=blob&&new File([blob],'love-mom.jpg',{type:'image/jpeg'});try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=$('#pI').src;a.download='love-mom.jpg';document.body.appendChild(a);a.click();a.remove()});
 $('#reply').addEventListener('click',async()=>{const text=`${DATA.from} ${M}เปิดกล่องคุกกี้แล้วนะ ${M}ก็รักลูกเหมือนกัน`;try{if(navigator.share){await navigator.share({text});return}await navigator.clipboard.writeText(text);toast('คัดลอกแล้ว เอาไปวางในแชตได้เลย')}catch(e){if(!e||e.name!=='AbortError')toast('แชร์ไม่ได้ ลองพิมพ์ตอบในแชตนะ')}});
-$('#again').addEventListener('click',()=>location.reload());
+endMenu($('#endb'));$('#again').addEventListener('click',()=>location.reload());
 stage.addEventListener('contextmenu',e=>{if(e.target.id!=='pI')e.preventDefault()});
 head('กล่องคุกกี้ของ'+M);$('#tP').textContent='จาก '+DATA.from;$('#title').classList.add('on');hint('ลอกเทปออกนะ'+M+' ข้างในมีคำที่เก็บไว้นานแล้ว');
 if(/[?&]qa/.test(Q))window.__qa={st:()=>({step,busy,k,ni,ndF,open:open(),found:found.size}),help:()=>HELP[step]&&HELP[step](),scr,wrl,sp:SP,it:IT,data:DATA,makeShare,ending,L};
