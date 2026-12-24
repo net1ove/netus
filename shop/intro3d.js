@@ -189,14 +189,13 @@ export async function start(host,{play,buzz,mobile}){
   /* ===== กล้อง + ขนาดจอ ===== */
   let W=1,H=1,D=17,TY=2.5,near=6;const size=()=>{W=host.clientWidth||innerWidth;H=host.clientHeight||innerHeight;rn.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();const t=Math.tan(15*PI/180);D=Math.max(4.35/(2*t*cam.aspect),8.6/(2*t));D=Math.min(D,27);const vis=2*t*D;TY=vis*.5-1.25-Math.max(0,(vis-8.6)*.12);near=Math.max(1.42/(2*t*cam.aspect),2.75/(2*t));tw.forEach(m=>m.uniforms.h.value=H*pr/(2*t))};
   canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;opacity:0;transition:opacity .7s ease';host.prepend(canvas);size();
-  const px={x:0,y:0,tx:0,ty:0};host.addEventListener('pointermove',e=>{px.tx=(e.clientX/innerWidth-.5)*2;px.ty=(e.clientY/innerHeight-.5)*2});addEventListener('resize',size);
+  addEventListener('resize',size);/* กล้องขยับเองอย่างเดียว ไม่หมุนตามนิ้ว/เมาส์ (บังสั่ง 24 ธ.ค.) */
 
   let t0=null,clock=0,last=0,dead=false,cb=null,acc=0,cnt=0,fired={};const once=(k,f)=>{if(!fired[k]){fired[k]=1;f()}};
   const V=new T.Vector3(),target=new T.Vector3(),P1=new T.Vector3(),P2=new T.Vector3(),tmp=new T.Vector3();
   function pose(dt){clock+=dt;const s=t0===null?-1:clock-t0;tw.forEach(m=>m.uniforms.t.value=clock);
-    px.x+=(px.tx-px.x)*Math.min(1,dt*3);px.y+=(px.ty-px.y)*Math.min(1,dt*3);
-    const a=(Math.sin(clock*.42)*.13+px.x*.2)*(s<0?1:1-.85*ss(.4,2,s)),dl=s<0?0:ss(.2,1.8,s),d=mix(D,D*.93,dl);
-    target.set(0,TY+(s<0?0:.12*dl),0);cam.position.set(Math.sin(a)*d,TY+.75-px.y*.5+Math.sin(clock*.3)*.1,Math.cos(a)*d);cam.lookAt(target);cam.updateMatrixWorld();
+    const a=(Math.sin(clock*.42)*.13)*(s<0?1:1-.85*ss(.4,2,s)),dl=s<0?0:ss(.2,1.8,s),d=mix(D,D*.93,dl);
+    target.set(0,TY+(s<0?0:.12*dl),0);cam.position.set(Math.sin(a)*d,TY+.75+Math.sin(clock*.3)*.1,Math.cos(a)*d);cam.lookAt(target);cam.updateMatrixWorld();
     {const p=fall.geometry.attributes.position;for(let i=0;i<sn;i++){let y=p.getY(i)-dt*(.5+(i%7)*.09);if(y<0)y=9;p.setY(i,y);p.setX(i,sp[i][0]+Math.sin(clock*.7+i)*.3)}p.needsUpdate=true}
     const fk=.85+.15*Math.sin(clock*9)*Math.sin(clock*5.3);lf1.material.opacity=.7*fk;lamp1.intensity=5*fk;trees.forEach((g,i)=>g.rotation.z=Math.sin(clock*.8+i)*.008);
     /* จดหมายที่ช่องหยอด: ก่อนแตะโผล่ๆ → แตะแล้วเลื่อนเข้าตู้ */
