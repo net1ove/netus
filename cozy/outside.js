@@ -267,4 +267,5 @@ return{size,frame,down,move,up,help,
     wrap(x,0,y+10,1,1.5);litDraw(2,{x:158,y:y+20,s:.86},(cc,kk)=>F.cat(cc,{x:0,y:0,s:kk,f:1,pose:'back',w:1,t:0}));T();
     x.fillStyle='rgba(255,122,150,.96)';heart(x,4,y-222,12);heart(x,24,y-250,7);heart(x,-12,y-262,5);
     SN.forEach(f=>{if(f.y>y-215&&f.y<y&&Math.abs(f.x)<130)return;x.fillStyle=`rgba(255,255,255,${.4+f.z*.5})`;el(x,f.x,f.y,f.r,f.r)});WIRE.forEach(w=>{x.strokeStyle='#2c2440';x.lineWidth=2.2;x.beginPath();w.forEach((b,i)=>i?x.lineTo(b.x,b.y):x.moveTo(b.x,b.y));x.stroke();bulbs(x,w,1)});
+    /* แสงจันทร์ แสงจากจอ ฝุ่นประกาย ชั้นเดียวกับที่เห็นบนจอ */{const l=LT.snap&&LT.snap(OWx,OHy,(a,b)=>[PW/2-ox+a*U,b*U-oy,U]);if(l){x.setTransform(1,0,0,1,0,0);x.drawImage(l,0,0,OWx,OHy);T()}}
     draw(x,{HW:OWx/2/U,top:TOP,bot:TOP+OHy/U})}finally{QD=q;QX=QY=0;PST=0;OS.length=0;LV.v=s.lv;({W,H,DR,U,HW,nar,SC,LY,WIRE,TB,FB,TW,SN,LAN,PX,PY,VL}=s)}return c}}};

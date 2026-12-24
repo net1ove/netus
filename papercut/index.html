@@ -13,7 +13,7 @@
 </head>
 <body>
 <div id="stage"></div>
-<script src="../config.js"></script><script src="../lib/pop.js"></script><script src="../lib/frame.js?v=2"></script><script>window.FRM='paper'</script><script src="../lib/keep.js?v=3"></script><script src="../lib/three-hand.min.js"></script><script src="../lib/hand3.js"></script><script src="../lib/light.js?v=1"></script>
+<script src="../config.js"></script><script src="../lib/pop.js"></script><script src="../lib/frame.js?v=2"></script><script>window.FRM='paper'</script><script src="../lib/keep.js?v=3"></script><script src="../lib/three-hand.min.js"></script><script src="../lib/hand3.js"></script><script src="../lib/light.js?v=4"></script>
 <script src="../lib/hand.js"></script>
 <script>
 const PC=['#d9402f','#ee8ba2','#f8efdd','#e4ab3a','#3d9c95','#8567ba'],PN=['แดง','ชมพู','ขาวครีม','ทอง','เขียวน้ำทะเล','ม่วง'];
@@ -23,7 +23,7 @@ const HE=(x,y,s,n=20)=>[...Array(n)].map((_,i)=>{const a=i/n*6.283;return[x+s*Ma
 const CUTS=[HE(.5,.66,.105),OV(.5,.36,.032,.085),OV(.42,.47,.02,.055,.35),OV(.58,.47,.02,.055,-.35),DI(.5-.21,.52,.05,.08),DI(.5+.21,.52,.05,.08),OV(.5,.88,.028,.045),OV(.385,.85,.024,.06,.25),OV(.615,.85,.024,.06,-.25),HE(.5-.33,.8,.07),HE(.5+.33,.8,.07),OV(.5,1.0,.075,.05),OV(.3,.965,.05,.045),OV(.7,.965,.05,.045),OV(.5,.17,.018,.05),DI(.5-.11,.265,.022,.05),DI(.5+.11,.265,.022,.05)];
 const WORD=[[[.03,.55],[.1,.34],[.12,.13],[.085,.13],[.075,.48],[.11,.64],[.16,.6]],[[.27,.38],[.2,.42],[.19,.56],[.26,.64],[.33,.55],[.32,.42],[.27,.38]],[[.38,.4],[.44,.63],[.51,.4]],[[.56,.52],[.67,.5],[.66,.4],[.6,.38],[.55,.5],[.59,.63],[.68,.6]],HE(.86,.5,.09,16).map(p=>[p[0],1-p[1]]).concat([[.86,.44]])];
 const SAMPLE={c:PK(CUTS),k:0,w:PK(WORD)};
-HAND({key:'papercut',song:'../media/papercut-song.mp3',pop:'spark',fonts:['400 30px "Chonburi"','400 18px "Mali"'],
+HAND({key:'papercut',live:{dy:.065,zm:1.03},song:'../media/papercut-song.mp3',pop:'spark',fonts:['400 30px "Chonburi"','400 18px "Mali"'],
 data:{to:'มายด์',from:'ต้น',make:SAMPLE,lines:['ตอนพับ มันก็แค่กระดาษแผ่นหนึ่ง','ตอนตัด เราไม่รู้หรอกว่าจะออกมาเป็นลายอะไร','เหมือนวันที่เจอเธอ ไม่รู้เลยว่าจะสวยขนาดนี้'],letter:'เราตัดกระดาษแผ่นนี้เองทุกรอย\nตัดพลาดไปหลายที่ด้วย\n\nแต่พอคลี่ออกมา รอยที่พลาด\nกลับกลายเป็นส่วนที่สวยที่สุด\n\nขอบคุณที่อยู่ด้วยกันทั้งวันที่สวย\nและวันที่เราตัดพลาด\n\nคืนนี้เปิดโคมไว้นะ จะได้รู้ว่าเราอยู่ตรงนี้',sign:null,secret:'ในหลอดไฟเขียนไว้ตัวเล็กๆ ว่า: ถ้าวันไหนไฟดับ เราจะเป็นคนจุดให้เธอเอง',end:'ลายนี้ในโลกมีแค่แผ่นเดียว',music:null,musicStart:0}},
 async(K,mode)=>{const {D,A,clamp,lerp,ss,wait,tween,E,mk,rnd,rr,path,area}=K,R=Math.random,PI=Math.PI,Q=PI/4;
 const rect=(c,q,x,y,w,h,r=0)=>{c.fillStyle=q;c.beginPath();r?rr(c,x,y,w,h,r):c.rect(x,y,w,h);c.fill()};
