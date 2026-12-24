@@ -747,7 +747,7 @@ const SND={
 function play(n,...a){if(!musicOn||!ensure())return;try{SND[n](...a)}catch(e){}}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 /* --- เพลงหน้าร้าน: แตะตู้จดหมายปุ๊บ เพลงขึ้นทันที แล้ววน (เปลี่ยนเพลง = เปลี่ยนไฟล์ในบรรทัด SONG) --- */
-const SONG='../media/shop-xmas.mp3',bgmA=new Audio();bgmA.preload='auto';bgmA.loop=true;bgmA.src=SONG;let bgmW=false;
+const SONG='../media/shop-xmas2.mp3',bgmA=new Audio();bgmA.preload='auto';bgmA.loop=true;bgmA.src=SONG;let bgmW=false;
 function startBgm(){if(bgmSrc||!ac)return;try{bgmSrc=ac.createMediaElementSource(bgmA);bgmSrc.connect(bgmG)}catch(e){bgmSrc=bgmA}}
 const BGM_VOL=.32;
 function applyBgm(){if(!ac||!started)return;const want=musicOn&&!frTouched&&!document.hidden,first=bgmA.currentTime<.05;bgmW=want;if(want)bgmA.play().catch(()=>{});else setTimeout(()=>{if(!bgmW)bgmA.pause()},700);const t=ac.currentTime;bgmG.gain.cancelScheduledValues(t);bgmG.gain.setValueAtTime(bgmG.gain.value,t);bgmG.gain.linearRampToValueAtTime(want?BGM_VOL:0,t+(want?first?.25:1.4:.6));
