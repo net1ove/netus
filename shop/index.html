@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e8e6e2">
+<link rel="modulepreload" href="./intro3d.js?v=2"><link rel="modulepreload" href="../lib/three.min.js">
 <title>Net1ove · เลือกแบบเว็บของขวัญ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -357,6 +358,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="intro" role="button" aria-label="แตะตู้ไปรษณีย์เพื่อเข้าร้าน">
+  <script>/* ซ่อนตู้ 2 มิติก่อนวาดหน้าจอครั้งแรก (เดิมซ่อนท้ายหน้า ตู้เก่าเลยโผล่แวบระหว่างโหลด) */(()=>{let gl=false;try{const c=document.createElement('canvas'),g=c.getContext('webgl2');gl=!!g;g&&g.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}window.__gl3=gl&&!/[?&]no3d/.test(location.search);if(window.__gl3)document.getElementById('intro').classList.add('i3')})()</script>
   <div class="stars"></div><div class="moon"></div>
   <div class="ly" id="lyFar"></div><div class="ly mid" id="mtL"></div><div class="ly mid" id="mtR"></div><div class="ly side" id="hsL"></div><div class="ly side" id="hsR"></div>
   <div class="ihead"><small>MERRY CHRISTMAS</small><b>Net<i style="font-variant-numeric:lining-nums">1ove</i></b><span>เว็บของขวัญ ให้คนที่คุณรัก</span></div>
@@ -917,8 +919,7 @@ $$('.device-toggle button').forEach(b=>b.addEventListener('click',()=>play('soft
 const intro=$('#intro');let entered=false;
 /* ตู้ไปรษณีย์ — แตะ → ประตูเปิด จดหมายบินออกมาเป็นพัด ซองใหญ่ลอยมากลางจอแล้วเปิด → ซูมเข้าจดหมาย */
 let I3=null;
-const i3P=(()=>{let gl=false;try{const c=document.createElement('canvas'),g=c.getContext('webgl2');gl=!!g;g&&g.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}
-  if(!gl||/[?&]no3d/.test(location.search))return null;intro.classList.add('i3');const off=()=>{if(!I3&&!entered)intro.classList.remove('i3')};
+const i3P=(()=>{if(!window.__gl3)return null;intro.classList.add('i3');const off=()=>{if(!I3&&!entered)intro.classList.remove('i3')};
   const p=import('./intro3d.js?v=2').then(m=>m.start(intro,{play,buzz,mobile:innerWidth<900})).then(a=>{if(!intro.isConnected||!intro.classList.contains('i3')){a.dispose();return null}I3=a;window.__i3=a;intro.classList.add('ok');return a}).catch(e=>{console.warn('intro3d',e);off();return null});
   setTimeout(off,12000);return p})();
 function open3(a){const end=()=>{root.classList.remove('intro');intro.classList.add('bye');setTimeout(()=>{done();a.dispose()},800)};
