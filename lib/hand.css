@@ -20,10 +20,11 @@ button.chip{pointer-events:auto;min-height:40px}
 #hint{font:500 max(16px,calc(var(--s,1)*18px))/1.45 var(--th);text-align:center;text-wrap:balance;max-width:94%;padding:7px 17px;border-radius:22px;background:var(--ui);color:var(--uink);transition:opacity .35s}
 #hint.fade{opacity:0}#hint.nudge{animation:nd .9s var(--ease)}@keyframes nd{35%{transform:translateY(-6px)}70%{transform:translateY(2px)}}
 #tools,#btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:440px}
+#tools{pointer-events:auto;touch-action:none;padding:5px 9px;margin:-5px 0;gap:9px}
 #tools:empty,#btns:empty{display:none}
-#tools button{pointer-events:auto;min-width:46px;height:46px;padding:3px;border-radius:15px;border:2px solid transparent;background:var(--ui);color:var(--uink);display:grid;place-items:center;font:600 14px/1.1 var(--th);transition:transform .15s var(--ease),border-color .2s}
+#tools button{pointer-events:auto;touch-action:none;min-width:50px;height:50px;padding:3px;border-radius:15px;border:2px solid transparent;background:var(--ui);color:var(--uink);display:grid;place-items:center;font:600 14px/1.1 var(--th);transition:transform .15s var(--ease),border-color .2s}
 #tools button.on{border-color:var(--acc)}#tools button:active{transform:scale(.92)}
-#tools i{display:block;width:34px;height:34px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}#tools canvas{display:block;width:34px;height:34px;border-radius:10px}#tools b{padding:0 9px;font-weight:600}
+#tools i{display:block;width:40px;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}#tools canvas{display:block;width:40px;height:40px;border-radius:10px}#tools b{padding:0 9px;font-weight:600}
 .pri,.ghost{pointer-events:auto;display:inline-grid;place-items:center;min-height:46px;padding:0 19px;border-radius:99px;font:600 16px/1.2 var(--th);text-decoration:none;transition:transform .15s var(--ease)}
 .pri{border:0;background:var(--acc);color:var(--accink,#fff);box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}.ghost{border:1px solid var(--line);background:var(--ui);color:var(--uink)}
 .pri:active,.ghost:active{transform:scale(.95)}.pri:disabled{opacity:.45}
