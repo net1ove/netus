@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Net1ove · สั่งซื้อ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Great+Vibes&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* หน้าสั่งซื้อ + หน้าออเดอร์ของลูกค้า (ซินสั่ง 15 ธ.ค.) — ธีมเดียวกับหน้าร้าน: เทาอ่อนมุก ทอง แดง */
 :root{--bg:#e8e6e2;--ink:#25211e;--mute:rgba(37,33,30,.62);--line:rgba(37,33,30,.13);--gold:#a87d36;--red:#c22b3d;--ok:#2f8a5b;--ease:cubic-bezier(.22,1,.36,1);--f:"IBM Plex Sans Thai",system-ui,sans-serif}
@@ -66,6 +66,13 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .send{display:flex;gap:8px;align-items:flex-end}.send textarea{resize:none;min-height:48px;max-height:140px}
 .send .btn{min-height:48px;padding:0 18px}
 .list a{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+/* ลบออเดอร์ออกจากรายการในเครื่องนี้ (ซินสั่ง 24 ธ.ค.) */
+.list .li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.list .li a{flex:1;min-width:0;border-bottom:0}
+.list .li.out{opacity:0;transform:translateX(-12px)}
+.list .del{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:transform .15s var(--ease),color .2s,border-color .2s}
+.list .del:active{transform:scale(.92)}.list .del:hover{color:var(--ink);border-color:rgba(243,239,232,.3)}
+.list .del svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 /* แจ้งลูกค้าหลังส่งสลิป (ซินสั่ง 16 ธ.ค.): กรอกภายใน 1 ชม. / อย่าออกจากหน้า / คัดลอกลิงก์เก็บไว้ */
 .warn{margin-top:14px;border-radius:18px;padding:14px 16px;background:#fff3e0;border:1.5px solid #f2b45c;color:#5a3a10}
 .warn b{display:block;font:700 17px/1.4 var(--f);color:#b5471b}.warn .dl{font:700 22px/1.2 var(--f);color:#c22b3d;margin:4px 0 2px}
@@ -88,10 +95,34 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 /* เวลาทำการ + ติดตามออเดอร์ (ซินสั่ง 16 ธ.ค.) */
 .hours{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;margin-top:14px;border-radius:18px;padding:13px 15px;background:#eef5f1;border:1px solid #c7e2d3;color:#1f4a35;font-size:14px}
 .hours svg{width:26px;height:26px;fill:none;stroke:#2f8a5b;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
-.hours b{display:block;font:700 16px/1.4 var(--f);color:#1f5e3d}
+.hours a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}.hours b{display:block;font:700 16px/1.4 var(--f);color:#1f5e3d}
 .pin{width:100%;font:700 26px/1 var(--f);letter-spacing:.5em;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 0 12px .5em;outline:none;color:var(--ink)}
 .pin:focus{border-color:var(--gold)}
 .nocp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nocp .btn{min-height:38px;padding:0 14px;font-size:14px}
+/* หน้าออเดอร์แบบเรียบ (ซินสั่ง 24 ธ.ค.) */
+.ocard .olab{font-size:13px;color:var(--mute);letter-spacing:.02em}
+.ocard .nocp{justify-content:space-between;flex-wrap:nowrap}
+.ocard .ono{font-size:clamp(28px,8vw,34px)}
+.cpy{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13.5px var(--f);cursor:pointer;transition:transform .15s var(--ease),background .2s}
+.cpy:active{transform:scale(.95)}.cpy svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ocard .otpl{font-size:13.5px;margin-top:2px}
+.nw{white-space:nowrap}
+.thx{margin:18px 0 2px;padding:16px 14px 4px;border-top:1px dashed var(--line);text-align:center;font:600 16px/1.75 Mali,var(--f);color:#8a5a2b}
+.postit{position:relative;margin:18px 4px 8px;padding:22px 18px 16px;background:linear-gradient(170deg,#fff6b8 0%,#ffe98a 100%);color:#5a4216;border-radius:3px 3px 18px 3px;transform:rotate(-1.2deg);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 12px 22px -14px rgba(120,90,20,.55),0 2px 4px rgba(120,90,20,.12);font-family:Mali,var(--f)}
+.postit::after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(135deg,#f3d66a 50%,transparent 50%);border-radius:0 0 18px 0;opacity:.55}
+.postit .tape{position:absolute;top:-11px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.postit .pt{display:flex;align-items:center;gap:6px;font:700 18px/1.3 Mali,var(--f);color:#b5471b;margin-bottom:6px}
+.postit .hrt{width:18px;height:18px;fill:#e2566a;transform:rotate(8deg)}
+.postit ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.postit li{position:relative;padding:5px 0 5px 30px;font:500 15px/1.6 Mali,var(--f)}
+.postit li[hidden]{display:none}
+.postit li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:7px;width:21px;height:21px;border:1.5px solid #c98a2a;border-radius:50% 45% 52% 48%;display:grid;place-items:center;font:700 12px/1 Mali,var(--f);color:#a86a14}
+.postit b{font-weight:700;color:#3e2c0c;white-space:nowrap}
+.postit .hl{background:linear-gradient(transparent 55%,rgba(255,140,120,.45) 55%);font-weight:700;color:#b5302b;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.postit{transform:none}}
+.oinfo{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;color:var(--mute)}
+.oinfo svg{flex:0 0 auto;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ocard .gold{margin-top:16px}
 .plans{display:grid;gap:10px}
 .plans label{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .plans input{width:20px;height:20px;accent-color:var(--red);margin:0}
@@ -111,7 +142,7 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
   <!-- 1) สั่งซื้อใหม่ ?tpl= -->
   <section id="buy" hidden>
     <h1>สั่งซื้อ</h1><p class="mute">จ่ายเงิน ส่งสลิป แล้วกรอกข้อมูลได้เลย</p>
-    <div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>ร้านเปิด 09:00 – 21:00 น. ทุกวัน</b>ในเวลาทำการ ร้านจะอนุมัติออเดอร์ภายใน 1 ชั่วโมง ถ้าเกิน 1 ชั่วโมง ทักร้านในแชตหน้าออเดอร์ได้เลย</div></div>
+    <div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>ร้านเปิด 09:00 – 21:00 น. ทุกวัน</b>ในเวลาทำการ ร้านจะอนุมัติออเดอร์ภายใน 1 ชั่วโมง หากเกิน 1 ชั่วโมง ทักแชทร้านหน้าออเดอร์หรือทัก <span class="nw">IG: <a href="https://www.instagram.com/net1ove/" target="_blank" rel="noopener">net1ove</a></span> ได้เลยนะคะ</div></div>
     <div class="card"><div class="tpl"><div><div class="mute">แบบที่เลือก</div><b id="bName"></b><span class="sw" id="bSw"></span></div></div></div>
     <div class="card"><h2><span class="num">1</span>เลือกแพ็กเกจ</h2>
       <div class="plans" id="plans">
@@ -131,24 +162,27 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
 
   <!-- 2) หน้าออเดอร์ ?o=&t= -->
   <section id="mine" hidden>
-    <div class="card" style="margin-top:6px"><div class="mute">เลขออเดอร์</div><div class="nocp"><div class="ono" id="mNo"></div><button class="btn gh" type="button" id="mNoCopy">คัดลอกเลข</button></div><div class="mute" id="mTpl"></div>
+    <div class="card ocard" style="margin-top:6px"><div class="olab">เลขออเดอร์</div><div class="nocp"><div class="ono" id="mNo"></div><button class="cpy" type="button" id="mNoCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span>คัดลอก</span></button></div><div class="mute otpl" id="mTpl"></div>
+      <div class="postit" id="mNote" hidden><i class="tape" aria-hidden="true"></i>
+        <div class="pt">ฝากไว้นิดนึงนะ <svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+        <ol>
+          <li id="mDue">รบกวนกรอกข้อมูลของขวัญให้เสร็จภายใน 1 ชั่วโมง <span class="hl" id="mDueT"></span></li>
+          <li>ร้านอนุมัติออเดอร์ภายใน 1 ชั่วโมง <span class="nw">(เวลาทำการ 9:00 - 21:00 น.)</span> หากนอกเหนือเวลาทำการ ร้านรันคิวอนุมัติตอน 9:00 น. ค่ะ</li>
+          <li>แคปหน้าจอเลขออเดอร์ <b id="mNo2"></b> หรือกด "คัดลอก" เก็บไว้ด้วยนะคะ</li>
+          <li>ติดตามสถานะออเดอร์: ไปที่หน้าร้าน กด <b>ติดตามออเดอร์</b> มุมขวาบน แล้วใส่เลขออเดอร์ + รหัส 4 หลัก</li>
+        </ol></div>
       <ol class="steps" id="mSteps"></ol>
       <div class="note bad" id="mBad" hidden>ร้านตรวจแล้ว สลิปไม่ถูกต้อง ส่งสลิปใหม่ได้ด้านล่าง หรือทักร้านในแชต
         <label class="file" style="margin-top:10px;min-height:90px"><input type="file" accept="image/*" id="reslip"><span>แตะเพื่อส่งสลิปใหม่</span></label></div>
-      <div class="warn" id="mWarn" hidden><b>สำคัญ: กรอกข้อมูลให้เสร็จภายใน 1 ชั่วโมง</b><div class="dl" id="mDl"></div><div>ถ้าไม่กรอกภายในเวลา ร้านอาจลบออเดอร์นี้</div>
-        <ul><li>จำเลขออเดอร์และรหัส 4 หลักไว้ หรือคัดลอกเก็บไว้ ถ้าเผลอออกจากหน้า กลับมาได้ที่ปุ่ม "ติดตามออเดอร์" หน้าร้าน</li><li>อย่าปิดหรือออกจากหน้านี้ จนกว่าจะกรอกข้อมูลเสร็จ</li><li>คัดลอกลิงก์หน้านี้เก็บไว้ ใช้ติดตามงาน และรับลิงก์ของขวัญตอนเสร็จ</li></ul>
-        <button class="btn gh full" type="button" id="mWarnCopy" style="margin-top:10px">คัดลอกลิงก์หน้านี้เก็บไว้</button></div>
-      <div id="mHours"><div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>ร้านเปิด 09:00 – 21:00 น. ทุกวัน</b>ในเวลาทำการ ร้านจะอนุมัติออเดอร์ภายใน 1 ชั่วโมง ถ้าเกิน 1 ชั่วโมง ทักร้านในแชตหน้าออเดอร์ได้เลย</div></div></div>
       <a class="btn gold full" id="mForm" hidden>กรอกข้อมูลของขวัญ</a>
       <div id="mDone" hidden>
         <div class="note" style="background:#eaf6ef;border-color:#bfe3cd;color:#1f5e3d">เสร็จแล้ว ส่งลิงก์หรือการ์ด QR ให้คนพิเศษของคุณได้เลย</div>
         <div class="keep"><input type="text" readonly id="mLink"><button class="btn gh" type="button" id="mCopy">คัดลอก</button></div>
         <button class="btn pri full" type="button" id="mQR">การ์ด QR</button>
         <p class="mute" id="mExp" style="margin:8px 0 0"></p>
+        <p class="thx">ขอบคุณสำหรับการสั่งซื้อ<br>เทศกาลหน้าฝากร้าน net1ove ไว้ในอ้อมอกอ้อมใจด้วยนะคะ 💛</p>
       </div>
     </div>
-    <div class="card"><h2>เก็บหน้านี้ไว้</h2><p class="mute" style="margin:0">กลับมาดูสถานะ กรอกข้อมูล และคุยกับร้านได้จากลิงก์นี้ หรือใช้เลขออเดอร์ + รหัส 4 หลัก ที่ปุ่ม "ติดตามออเดอร์" หน้าร้าน</p>
-      <div class="keep"><input type="text" readonly id="mSelf"><button class="btn gh" type="button" id="mSelfCopy">คัดลอก</button></div></div>
     <div class="card"><h2>คุยกับร้าน</h2>
       <div class="chat" id="chat"></div>
       <div class="send"><textarea id="msg" rows="1" maxlength="1000" placeholder="พิมพ์ข้อความถึงร้าน"></textarea><button class="btn pri" type="button" id="sendBtn">ส่ง</button></div></div>
@@ -168,9 +202,9 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
 </div>
 <div class="busy" id="busy"><div id="busyT">กำลังส่ง…</div></div>
 <div class="toast" id="toast"></div>
-<script src="config.js?v=1320"></script>
+<script src="config.js?v=1357"></script>
 <script src="lib/supabase.js"></script>
-<script src="lib/qrcode.js"></script>
+<script src="lib/qrcode.js"></script><script src="lib/ceramic.js?v=1365"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
@@ -181,7 +215,10 @@ const base=location.href.replace(/order\.html.*$/,'');
 const T={gacha:{n:'Love Gachapon',c:['#e23a4c','#ff9fb6','#ffd77a'],p:'000'},
   ocean:{n:'Deep Blue Love',c:['#01060f','#7fe9ff','#ffd6e7'],p:'000'},
   wish:{n:'Make a Wish',c:['#5b3a2e','#f6b3c3','#e8637d'],p:'000'},
-  passport:{n:'Come Over',c:['#e9758c','#fbf4e4','#9dc9b0'],p:'000'}};
+  passport:{n:'Come Over',c:['#e9758c','#fbf4e4','#9dc9b0'],p:'000'},
+  keepsake:{n:'Our Memory Box',c:['#0b1d4a','#7fe9ff','#ffd6e7'],p:'000'},
+  lantern:{n:'Wish Lantern',c:['#0b1d3a','#ffc773','#ffe9b0'],p:'000'},
+  crumple:{n:'Smooth It Out',c:['#b8844f','#ffe27a','#ffc4d0'],p:'000'}};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 const busy=(on,t)=>{$('#busy').classList.toggle('on',on);if(t)$('#busyT').textContent=t};
 const KEY='net1ove-orders';const mine=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
@@ -229,14 +266,12 @@ if(q.get('tpl')&&T[q.get('tpl')]){
 /* ===== 2) หน้าออเดอร์ ===== */
 else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
   const id=q.get('o'),tok=q.get('t');$('#mine').hidden=false;let O=null,lastN=-1;
-  const self=`${base}order.html?o=${id}&t=${tok}`;$('#mSelf').value=self;$('#mSelfCopy').onclick=()=>copy($('#mSelf'));
   async function load(){const {data,error}=await sb.rpc('my_order',{p_id:id,p_token:tok});
     if(error||!data){if(!O){$('#mine').innerHTML='<div class="card"><b>ไม่พบออเดอร์นี้</b><p class="mute">ลิงก์อาจไม่ครบ ลองเปิดจากลิงก์ที่เก็บไว้อีกครั้ง</p></div>'}return}
     O=data;remember({o:id,t:tok,tpl:O.tpl,no:O.no,at:Date.now()});draw()}
   function draw(){const t=T[O.tpl]||{n:O.tpl};
-    const due=O.status==='paid'&&O.pay!=='bad';$('#mWarn').hidden=!due;
-    if(due){const d=new Date(new Date(O.created_at).getTime()+36e5);$('#mDl').textContent='ภายใน '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น. · '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})}
-    if(q.get('new')==='1'&&!draw.sheet){draw.sheet=1;history.replaceState(null,'',`order.html?o=${id}&t=${tok}`);sheet(O)}$('#mNo').textContent='#'+O.no;$('#mTpl').textContent=`${t.n} · ${O.plan==='premium'?'ถาวร':'30 วัน'}${O.amount!=null?' · โอน '+(Number(O.amount)>0?'฿'+Number(O.amount).toLocaleString('th-TH'):'฿000'):''} · สั่งเมื่อ ${fmt(O.created_at)}`;
+    /* ส่งสลิปเสร็จ (new=1) ไม่มีหน้าต่างเด้งแล้ว ซินสั่ง 24 ธ.ค. แค่แจ้งสั้นๆ */
+    if(q.get('new')==='1'&&!draw.sheet){draw.sheet=1;history.replaceState(null,'',`order.html?o=${id}&t=${tok}`);toast('ได้รับสลิปแล้ว')}$('#mNo').textContent='#'+O.no;$('#mNo2').textContent='#'+O.no;$('#mTpl').textContent=`${t.n} · ${O.plan==='premium'?'ถาวร':'30 วัน'}${O.amount!=null?' · โอน '+(Number(O.amount)>0?'฿'+Number(O.amount).toLocaleString('th-TH'):'฿000'):''} · สั่งเมื่อ ${fmt(O.created_at)}`;
     const payOk=O.pay==='ok',bad=O.pay==='bad',filled=O.filled,appr=O.status==='approved',rej=O.status==='rejected';
     const S=[['ส่งสลิปแล้ว','done'],[bad?'สลิปไม่ถูกต้อง':(payOk?'ร้านยืนยันเงินเข้าแล้ว':'ร้านกำลังตรวจสลิป'),bad?'bad':(payOk?'done':'now')],
       [filled?'กรอกข้อมูลแล้ว (แก้ได้จนกว่าร้านอนุมัติ)':'กรอกข้อมูลของขวัญ',filled?'done':'now'],
@@ -245,25 +280,15 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
     $('#mSteps').innerHTML=S.map(([s,c])=>`<li class="${c}"><i></i><span>${s}</span></li>`).join('');
     $('#mBad').hidden=!bad;
     const canFill=O.status==='paid'||O.status==='pending';const f=$('#mForm');f.hidden=!canFill;f.textContent=filled?'แก้ข้อมูลของขวัญ':'กรอกข้อมูลของขวัญ';f.href=`${O.tpl}/form.html?order=${id}&t=${tok}`;
-    $('#mDone').hidden=!(appr&&O.code);$('#mHours').hidden=appr;
+    $('#mDone').hidden=!(appr&&O.code);
+    /* โพสต์อิท (ซินสั่ง 24 ธ.ค.): ขึ้นจนกว่าร้านอนุมัติ · ข้อกรอกภายใน 1 ชม. ขึ้นเฉพาะยังไม่กรอก */
+    $('#mNote').hidden=appr;const due=O.status==='paid'&&!filled;$('#mDue').hidden=!due;
+    if(due)$('#mDueT').textContent='(ก่อน '+new Date(new Date(O.created_at).getTime()+36e5).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.)';
     if(appr&&O.code){$('#mLink').value=`${base}${O.tpl}/?o=${O.code}`;$('#mExp').textContent=O.plan==='premium'?'เก็บถาวร':(O.expires_at?'ใช้ได้ถึง '+new Date(O.expires_at).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}):'')}
     const M=O.msgs||[];if(M.length!==lastN){const ch=$('#chat'),atEnd=ch.scrollHeight-ch.scrollTop-ch.clientHeight<40||lastN<0;lastN=M.length;
       ch.innerHTML=M.length?M.map(m=>`<div class="msg ${m.who}">${esc(m.body)}<small>${m.who==='s'?'ร้าน · ':''}${fmt(m.at)}</small></div>`).join(''):'<div class="empty">มีคำถามอะไร พิมพ์ถึงร้านได้เลย</div>';
       if(atEnd)ch.scrollTop=ch.scrollHeight}}
-  $('#mCopy').onclick=()=>copy($('#mLink'));$('#mNoCopy').onclick=()=>{if(O)copyT('#'+O.no)};
-  $('#mWarnCopy').onclick=()=>copy($('#mSelf'));
-  function sheet(O){const d=new Date(new Date(O.created_at).getTime()+36e5).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
-    const S=document.createElement('div');S.className='sheet';
-    S.innerHTML=`<div class="in" role="dialog" aria-modal="true"><h3>ได้รับสลิปแล้ว</h3><div class="mute">เลขออเดอร์ของคุณ</div><div class="no">#${esc(O.no)}</div>
-      <div class="it"><i>1</i><div><b>กรอกข้อมูลให้เสร็จภายใน 1 ชั่วโมง (ก่อน ${d} น.)</b><span>ถ้าไม่กรอกภายในเวลา ร้านอาจลบออเดอร์นี้</span></div></div>
-      <div class="it"><i>2</i><div><b>อย่าออกจากหน้านี้ จนกว่าจะกรอกเสร็จ</b><span>กรอกเสร็จแล้วจะกลับมาหน้านี้ให้เอง</span></div></div>
-      <div class="it"><i>3</i><div><b>จำเลขออเดอร์ #${esc(O.no)} และรหัส 4 หลักที่ตั้งไว้</b><span>หรือคัดลอกเก็บไว้ ถ้าเผลอออกจากหน้า กลับมาได้ที่ปุ่ม "ติดตามออเดอร์" หน้าร้าน</span></div></div>
-      <div class="it"><i>4</i><div><b>คัดลอกลิงก์หน้านี้เก็บไว้</b><span>ใช้ติดตามงาน คุยกับร้าน และรับลิงก์ของขวัญตอนเสร็จ</span></div></div>
-      <div class="it"><i>5</i><div><b>ร้านเปิด 09:00 – 21:00 น.</b><span>ในเวลาทำการ ร้านอนุมัติภายใน 1 ชั่วโมง เกิน 1 ชั่วโมงทักร้านในแชตได้เลย</span></div></div>
-      <button class="btn gh full" type="button" data-s="n">คัดลอกเลขออเดอร์</button>
-      <button class="btn gh full" type="button" data-s="c" style="margin-top:10px">คัดลอกลิงก์เก็บไว้</button><button class="btn pri full" type="button" data-s="x" style="margin-top:10px">เข้าใจแล้ว ไปกรอกข้อมูล</button></div>`;
-    document.body.appendChild(S);
-    S.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s==='c'){copy($('#mSelf'));b.textContent='คัดลอกแล้ว';return}if(b.dataset.s==='n'){copyT('#'+O.no);b.textContent='คัดลอกเลขแล้ว';return}S.remove();const f=$('#mForm');if(!f.hidden)f.scrollIntoView({behavior:'smooth',block:'center'})})}
+  $('#mCopy').onclick=()=>copy($('#mLink'));$('#mNoCopy').onclick=()=>{if(!O)return;copyT(O.no);const b=$('#mNoCopy span');b.textContent='คัดลอกแล้ว';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent='คัดลอก',1800)};
   $('#mQR').onclick=async()=>{const c=await drawQR($('#mLink').value,O.tpl);const blob=await new Promise(r=>c.toBlob(r,'image/png')),u=URL.createObjectURL(blob),file=new File([blob],`net1ove-qr-${O.no}.png`,{type:'image/png'});
     const V=document.createElement('div');V.className='qrv';V.innerHTML=`<img alt="การ์ด QR" src="${u}"><p>กดค้างที่รูปเพื่อบันทึกก็ได้</p><div style="display:flex;gap:8px"><button class="btn pri" data-q="s">บันทึก / ส่งต่อ</button><button class="btn gh" data-q="x">ปิด</button></div>`;
     document.body.appendChild(V);V.addEventListener('click',async e=>{const b=e.target.closest('[data-q]');if(!b){if(e.target===V)V.remove();return}if(b.dataset.q==='x'){V.remove();return}
@@ -290,27 +315,23 @@ else{const L=mine();$('#list').hidden=false;
     if(data.err){toast('เลขออเดอร์หรือรหัสไม่ถูก');return}
     remember({o:data.o,t:data.t,no:n.toUpperCase(),at:Date.now()});location.href=`order.html?o=${data.o}&t=${data.t}`}
   $('#tGo').onclick=track;tPin.addEventListener('keydown',e=>{if(e.key==='Enter')track()});
-  $('#lItems').innerHTML=L.length?L.map(x=>`<a href="order.html?o=${esc(x.o)}&t=${esc(x.t)}"><span><b>#${esc(x.no||x.o.slice(0,8).toUpperCase())}</b><br><span class="mute">${esc((T[x.tpl]||{}).n||'')}</span></span><span class="mute">ดู ›</span></a>`).join(''):'<p class="mute" style="margin:0">ยังไม่มีออเดอร์ในเครื่องนี้</p>'}
+  const EMPTY='<p class="mute" style="margin:0">ยังไม่มีออเดอร์ในเครื่องนี้</p>';
+  $('#lItems').innerHTML=L.length?L.map(x=>`<div class="li"><a href="order.html?o=${esc(x.o)}&t=${esc(x.t)}"><span><b>#${esc(x.no||x.o.slice(0,8).toUpperCase())}</b><br><span class="mute">${esc((T[x.tpl]||{}).n||'')}</span></span><span class="mute">ดู ›</span></a><button type="button" class="del" data-o="${esc(x.o)}" aria-label="ลบออกจากเครื่องนี้" title="ลบออกจากเครื่องนี้"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join(''):EMPTY;
+  $('#lItems').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;const o=b.dataset.o,x=mine().find(y=>y.o===o),no=x&&(x.no||o.slice(0,8).toUpperCase());
+    if(!confirm(`ลบ #${no} ออกจากรายการในเครื่องนี้?\n\nออเดอร์ไม่ได้ถูกยกเลิก ยังดูได้ด้วยเลขออเดอร์ + รหัส 4 หลัก`))return;
+    try{localStorage.setItem(KEY,JSON.stringify(mine().filter(y=>y.o!==o)))}catch(_){}
+    const row=b.closest('.li');row.classList.add('out');setTimeout(()=>{row.remove();if(!$('#lItems .li'))$('#lItems').innerHTML=EMPTY},300);toast(`ลบ #${no} ออกจากเครื่องนี้แล้ว`)})}
 
 /* การ์ด QR (แบบเดียวกับหลังบ้าน) */
 const QRT={gacha:{n:'Love Gachapon',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e23a4c'},
  ocean:{n:'Deep Blue Love',bg:'#04142a',bg2:'#01060f',ink:'#eaf8ff',ac:'#7fe9ff'},wish:{n:'Make a Wish',bg:'#fff4e8',bg2:'#ffe1e7',ink:'#5b3a2e',ac:'#e8637d'},
- passport:{n:'Come Over',bg:'#fbf4e4',bg2:'#f6dbe0',ink:'#4a3a3f',ac:'#e9758c'}};
+ passport:{n:'Come Over',bg:'#fbf4e4',bg2:'#f6dbe0',ink:'#4a3a3f',ac:'#e9758c'},
+ keepsake:{n:'Our Memory Box',bg:'#0b1d4a',bg2:'#050b1f',ink:'#eaf6ff',ac:'#ffd6e7'},
+ lantern:{n:'Wish Lantern',bg:'#0f1f3f',bg2:'#050b1a',ink:'#fbf3e4',ac:'#ffc773'},
+ crumple:{n:'Smooth It Out',bg:'#3a2418',bg2:'#1a1006',ink:'#fbf3e4',ac:'#ffe27a'}};
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function fitText(g,t,max,size,w){let s=size;do{g.font=`${w} ${s}px "IBM Plex Sans Thai",system-ui,sans-serif`;s-=2}while(g.measureText(t).width>max&&s>20)}
-async function drawQR(url,tpl){const T=QRT[tpl]||QRT.gacha;try{await document.fonts.load('700 60px "IBM Plex Sans Thai"')}catch(e){}
-  const W=1080,H=1440,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,T.bg);bg.addColorStop(1,T.bg2);g.fillStyle=bg;g.fillRect(0,0,W,H);
-  const gl=g.createRadialGradient(W/2,640,40,W/2,640,620);gl.addColorStop(0,T.ac+'38');gl.addColorStop(1,T.ac+'00');g.fillStyle=gl;g.fillRect(0,0,W,H);
-  g.strokeStyle=T.ac+'80';g.lineWidth=2;rr(g,44,44,W-88,H-88,34);g.stroke();g.strokeStyle=T.ac;g.lineWidth=5;g.lineCap='round';
-  [[70,70,1,1],[W-70,70,-1,1],[70,H-70,1,-1],[W-70,H-70,-1,-1]].forEach(([x,y,sx,sy])=>{g.beginPath();g.moveTo(x,y+sy*46);g.lineTo(x,y);g.lineTo(x+sx*46,y);g.stroke()});
-  g.textAlign='center';g.fillStyle=T.ink;g.globalAlpha=.6;g.font='600 30px "IBM Plex Sans Thai",system-ui,sans-serif';if(g.letterSpacing!==undefined)g.letterSpacing='8px';g.fillText('A GIFT FOR YOU',W/2,168);if(g.letterSpacing!==undefined)g.letterSpacing='0px';g.globalAlpha=1;
-  g.fillStyle=T.ac;fitText(g,T.n,W-200,84,700);g.fillText(T.n,W/2,268);
-  const qq=qrcode(0,'M');qq.addData(url);qq.make();const n=qq.getModuleCount(),box=600,pad=48,cell=Math.floor((box-pad*2)/n),qs=cell*n,bx=(W-box)/2,by=360;
-  g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#fff';rr(g,bx,by,box,box,40);g.fill();g.restore();
-  const ox=Math.round(bx+(box-qs)/2),oy=Math.round(by+(box-qs)/2);g.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qq.isDark(r,k))g.fillRect(ox+k*cell,oy+r*cell,cell,cell);
-  g.fillStyle=T.ink;g.font='700 52px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('สแกนเพื่อเปิดของขวัญ',W/2,by+box+110);
-  g.globalAlpha=.6;g.font='500 32px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('เปิดกล้องมือถือ แล้วส่องที่ QR',W/2,by+box+165);g.globalAlpha=.45;g.font='600 28px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('Net1ove',W/2,H-104);g.globalAlpha=1;return c}
+async function drawQR(url,tpl){const k=QRT[tpl]?tpl:'gacha';return giftCard(url,k,QRT[k].n)}
 })();
 </script>
 </body>

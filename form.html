@@ -109,7 +109,7 @@ input:focus,textarea:focus{border-color:rgba(212,42,53,.8);box-shadow:0 0 0 4px 
     <label><span>ชื่อแฟน</span><input type="text" name="to" placeholder="เช่น มายด์" maxlength="30"></label>
   </div>
   <label><span>วันที่เริ่มคบกัน <small>ใช้นับว่าคบกันมากี่วัน</small></span><input type="date" name="since"></label>
-  <label><span>ไลน์ หรือเบอร์ของคุณ <small>ให้ร้านส่งลิงก์กลับ</small></span><input type="text" name="contact" placeholder="เช่น ไลน์ @bung หรือ 08x-xxx-xxxx" maxlength="80"></label>
+  <label><span>เบอร์โทรของคุณ <small>(ใช้ติดต่อกลับ และค้นออเดอร์ถ้าลิงก์หาย)</small></span><input type="text" name="contact" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="08x-xxx-xxxx"></label>
 </section>
 
 <section class="sec">
@@ -314,7 +314,7 @@ const sh=(t,p,pct)=>{if(t!=null)$('#shT').textContent=t;if(p!=null)$('#shP').tex
 let sending=false;
 async function send(){
   if(sending)return;
-  const miss=[];if(!V('from').trim()||!V('to').trim())miss.push('ชื่อของคุณสองคน');if(V('pin').length!==4)miss.push('รหัส 4 หลัก');if(!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
+  const miss=[];if(!V('from').trim()||!V('to').trim())miss.push('ชื่อของคุณสองคน');if(V('pin').length!==4)miss.push('รหัส 4 หลัก');{const ph=V('contact').replace(/\D/g,'');if(!ph)miss.push('เบอร์โทรของคุณ');else if(!/^0\d{8,9}$/.test(ph))miss.push('เบอร์โทรให้ถูก (ตัวเลข 9–10 หลัก ขึ้นต้นด้วย 0)')}
   if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
   if(!NETUS.key){toast('ระบบส่งยังไม่พร้อม');return}
   sending=true;const S=$('#sheet');S.classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
@@ -337,7 +337,7 @@ async function send(){
     }
     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
     const data=JSON.parse(JSON.stringify(d,(k,v)=>v instanceof Blob?null:v));
-    const {data:no,error}=await sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact')});
+    const {data:no,error}=await sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact').replace(/\D/g,'')});
     if(error)throw new Error(error.message);
     $('#shE').textContent='ส่งแล้ว';sh('ร้านได้รับแล้ว','',1);$('#shP').textContent='เลขออเดอร์ของคุณ';$('#shCode').textContent=String(no).toUpperCase();$('#shDone').hidden=false;
   }catch(e){

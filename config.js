@@ -8,7 +8,10 @@ window.NETUS={
     wish:  {normal:79, premium:159},
     gacha: {normal:69,premium:149},
     ocean: {normal:89,premium:179},
-    passport: {normal:89,premium:179}
+    passport: {normal:89,premium:179},
+    keepsake: {normal:99,premium:199},
+    lantern: {normal:49,premium:99},
+    crumple: {normal:49,premium:99}
   },
   priceOf(tpl,plan){return Number(((this.price||{})[tpl]||{})[plan])||0}
 };
