@@ -141,9 +141,9 @@ function rs(){DPR=Math.min(2,devicePixelRatio||1);CW=innerWidth;CH=innerHeight;c
   WK=S0*DPR;base=document.createElement('canvas');base.width=Math.ceil((WX1-WX0)*WK);base.height=Math.ceil((WY1-WY0)*WK);drawBase(base.getContext('2d'),WX0,WX1,WY0,WY1);
   dark=document.createElement('canvas');dark.width=Math.ceil(cv.width/2);dark.height=Math.ceil(cv.height/2);dg=dark.getContext('2d')}
 const V=(x,y)=>[OX+x*S,OY+y*S]; // virtual → css px
-/* แสงมีชีวิต (../lib/light.js): แสงจันทร์ลอดหน้าต่าง ไฟเตาผิงวูบไหว โคม ต้นไม้ ไม้ขีดในมือ ฝุ่นประกาย */
+/* แสงมีชีวิต (../lib/light.js): ไฟเตาผิงวูบไหว โคม ต้นไม้ ไม้ขีดในมือ ฝุ่นประกาย */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,L=Light(document.body,{before:document.getElementById('pd'),z:3,map:(x,y)=>[OX+x*S,OY+y*S,S]});L.cv.style.position='fixed';
-L.set({shade:0,sc:'#120a18',beam:.12,bc:'#a9c2ff',ang:62,w:.17,far:.8,leaf:.25,pane:1,dust:1.5,touch:.1,tc:'#ffdfae',tr:120},0);
+L.set({shade:0,sc:'#120a18',beam:0,leaf:0,pane:0,dust:1.5,touch:.1,tc:'#ffdfae',tr:120},0); // ไม่มีลำแสงลอดหน้าต่าง (บังสั่งเอาออก มันพาดทับฝั่งขวา)
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 /* ---------- รูปตัวอย่าง ---------- */
@@ -383,8 +383,7 @@ function frame(now){
   if(GF.step===0&&!(drag&&drag.k==='bow')){GF.bx*=.8;GF.by*=.8}
   if(GF.step===2&&!(drag&&drag.k==='lid')&&GF.lift>0)GF.lift=Math.max(0,GF.lift-6);
   fireBoost*=.96;
-  {const n=(lv.string+lv.fire+lv.tree+lv.lamp)/4;L.put(0,{x:190,y:730,r:430,k:lv.fire*(.26+fireBoost*.12),c:'#ff9238',fl:1.5}).put(1,{x:638,y:740,r:330,k:lv.lamp*(cut.on?.06:.17),c:'#ffd08a',fl:.3}).put(2,{x:825,y:540,r:300,k:lv.tree*.16*Math.min(1,treeSweep),c:'#ffd9a0',fl:.5}).put(3,{x:M.x,y:M.y,r:150,k:M.lit?.34*Math.min(1,M.life):0,c:'#ffb04e',fl:2});
-    if((frame.n=(frame.n||0)+1)%30===1)L.set({sx:(OX+470*S)/CW,sy:(OY+250*S)/CH,w:Math.min(.5,120*S/Math.min(CW,CH*.75)),beam:.17-.09*n},.6)}
+  {L.put(0,{x:190,y:730,r:430,k:lv.fire*(.26+fireBoost*.12),c:'#ff9238',fl:1.5}).put(1,{x:638,y:740,r:330,k:lv.lamp*(cut.on?.06:.17),c:'#ffd08a',fl:.3}).put(2,{x:825,y:540,r:300,k:lv.tree*.16*Math.min(1,treeSweep),c:'#ffd9a0',fl:.5}).put(3,{x:M.x,y:M.y,r:150,k:M.lit?.34*Math.min(1,M.life):0,c:'#ffb04e',fl:2});}
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';g.fillRect(0,0,cv.width,cv.height);
   g.setTransform(DPR*S,0,0,DPR*S,DPR*OX,DPR*OY);g.drawImage(base,WX0,WY0,base.width/WK,base.height/WK);
   // หน้าต่าง: ท้องฟ้าหิมะ + ฝ้า
@@ -754,17 +753,18 @@ function cutUpdate(t,dt){const ct=(performance.now()-cut.t0)/1000;
 const _dg=drawGlass;drawGlass=function(c,t){if(ROCK.fly)drawRock(c,ROCK.fx,ROCK.fy,.8);_dg(c,t)};
 
 /* ---------- เพลง: เพลงเดียววนตลอด · ตอนกล้องพ้นหน้าต่าง ค่อยๆ เบาลงจนเงียบ (เหมือนกลั้นหายใจ) แล้วเล่นต่อเมื่อเจอแสงจันทร์ ---------- */
-// ตัวอย่าง: ในห้อง media/dream.mp3 (กล่องดนตรี) · ตอนหนังฉาย media/cozy-night.mp3 (แต่งเองทั้งคู่ ไม่ใช่เพลงค่าย)
+// ตัวอย่าง: ในห้อง media/dream.mp3 (กล่องดนตรี) · ตอนหนังฉาย media/cozy-song.mp3 (ไฟล์ที่บังส่งและสั่งให้ใช้) · cozy-night.mp3 = เพลงแต่งเอง ไว้สลับใช้ได้
 const aud=$('aud');let MG=null;
 const VOL=.7,VOLBG=.32,MST=()=>+DATA.musicStart||0;
+const HOOK=31; // ท่อนฮุกของ cozy-song.mp3 (เล่นจากต้น จบแล้ววนกลับมาท่อนนี้)
 const M2={held:false,
   // บังสั่ง 16 ธ.ค. ดึก: ในห้อง = เพลงคลอเบาๆ (dream.mp3 กล่องดนตรี) → ออกหน้าต่างแล้ววิดีโอขึ้น = เพลงของลูกค้า (ตัวอย่าง cozy-song.mp3 วนท่อนฮุก)
   phase:'room',
   start(){const a=ac();aud.crossOrigin='anonymous';aud.loop=true;aud.src='../media/dream.mp3';
     try{const s=a.createMediaElementSource(aud);MG=a.createGain();MG.gain.value=VOLBG;s.connect(MG);MG.connect(a.destination)}catch(e){MG=null;aud.volume=VOLBG}
-    aud.addEventListener('ended',()=>{if(M2.phase!=='song')return;try{aud.currentTime=DATA.music?MST():0}catch(e){}if(!M2.held)aud.play().catch(()=>{})});
+    aud.addEventListener('ended',()=>{if(M2.phase!=='song')return;try{aud.currentTime=DATA.music?MST():HOOK}catch(e){}if(!M2.held)aud.play().catch(()=>{})});
     aud.play().catch(()=>{})},
-  song(){this.phase='song';aud.pause();aud.loop=false;aud.src=DATA.music||'../media/cozy-night.mp3';const st=DATA.music?MST():0;
+  song(){this.phase='song';aud.pause();aud.loop=false;aud.src=DATA.music||'../media/cozy-song.mp3';const st=DATA.music?MST():0;
     if(st)aud.addEventListener('loadedmetadata',()=>{try{aud.currentTime=st}catch(e){}},{once:true})},
   // กลั้นหายใจ: ค่อยๆ เบาลงจนเงียบ (ไม่หยุดกะทันหัน) แล้วพักไว้
   hold(ms=1600){this.held=true;
