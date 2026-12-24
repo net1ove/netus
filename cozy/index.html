@@ -120,7 +120,7 @@ const tx=v=>v!=null&&String(v).trim()?String(v):'';
 function applyDraft(d){if(!d)return;
   if(tx(d.from))DATA.from=String(d.from);if(tx(d.letter))DATA.letter=String(d.letter);if(tx(d.end))DATA.end=String(d.end);
   if(Array.isArray(d.photos))d.photos.slice(0,3).forEach((x,i)=>{if(!x)return;if(x.photo){DATA.photos[i]={photo:srcOf(x.photo),cap:tx(x.cap)}}else if(tx(x.cap))DATA.photos[i].cap=String(x.cap)});
-  if(Array.isArray(d.videos)){const v=d.videos.filter(x=>x&&x.src).slice(0,5).map(x=>({src:srcOf(x.src),cap:tx(x.cap)}));if(v.length)DATA.videos=v}
+  if(Array.isArray(d.videos)){const v=d.videos.filter(x=>x&&x.src).slice(0,5).map(x=>({src:srcOf(x.src),cap:tx(x.cap)}));DATA.videos=v.length?v:[{src:'',cap:''}]}
   if(d.music){DATA.music=srcOf(d.music);DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__cozyDraft}catch(e){}applyDraft(d)}
