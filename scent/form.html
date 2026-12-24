@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fbeee8">
 <title>The Scent of You · กรอกข้อมูล</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Mali:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Mali:wght@400;500;600;700&family=Charm:wght@700&family=Mitr:wght@500&family=Trirong:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbeee8;--card:#fff;--ink:#6a3d44;--mute:rgba(106,61,68,.6);--line:rgba(106,61,68,.14);--rose:#b95b6b;--pink:#e2a0a9;--ease:cubic-bezier(.22,1,.36,1);--th:"Mali",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -36,8 +36,8 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(18
 .rels span{display:grid;place-items:center;height:50px;margin:0;border-radius:14px;border:1px solid var(--line);background:#fffaf6;font:600 15px var(--th);transition:background .2s,border-color .2s,color .2s,transform .15s var(--ease)}
 .rels input:checked+span{background:var(--rose);border-color:var(--rose);color:#fff}
 .rels label:active span{transform:scale(.96)}
-.tints{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.tints label{margin:0;position:relative;text-align:center}.tints input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.tints span{margin:0;padding:12px 4px 9px;border:1px solid var(--line);border-radius:14px;background:#fffaf6;transition:border-color .2s,box-shadow .2s}.tints i{display:block;width:34px;height:34px;border-radius:10px;margin:0 auto 7px;border:2px solid #fff;box-shadow:0 4px 10px -4px rgba(106,61,68,.5)}.tints input:checked+span{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose)}.tints input:focus-visible+span{outline:2px solid var(--ink)}
+.dsg{position:relative;display:block;width:100%;margin:12px 0 4px;padding:14px 10px 16px;border:0;border-radius:20px;background:linear-gradient(#f9e2dc,#f3cfc9 78%,#fdf1ea 78.300%,#f3dbd2);cursor:pointer;color:inherit;font:inherit;transition:transform .16s var(--ease);overflow:hidden}.dsg:active{transform:scale(.985)}
+.dsg svg{display:block;width:100%;height:260px}.dsg b{display:inline-block;margin-top:10px;padding:11px 22px;border-radius:99px;background:var(--rose);color:#fff;font:600 16px/1.2 var(--th)}
 .sc{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.sc:first-of-type{border-top:0}.sc .file{margin:0;max-width:none}.sc>div>label:first-child{margin-top:0}.sc textarea{min-height:74px}
 .sign{position:relative;margin-top:10px;border:1.5px dashed var(--pink);border-radius:16px;background:#fffaf6;overflow:hidden}.sign canvas{display:block;width:100%;height:150px;touch-action:none;cursor:crosshair}.sign button{position:absolute;right:8px;top:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 13px var(--th);color:var(--ink)}
 .file{position:relative;display:block;margin-top:10px;border:1.5px dashed var(--pink);border-radius:16px;aspect-ratio:4/5;max-width:260px;overflow:hidden;background:#fffaf6;cursor:pointer}
@@ -90,18 +90,20 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(18
 </header>
 <form id="f" onsubmit="return false">
   <section class="sec"><h2><span class="n">1</span>ชื่อบนขวด</h2>
-    <p class="hint">ชื่อแฟนจะเป็นชื่อน้ำหอม อยู่บนป้ายของขวัญ ฉลาก และลอยขึ้นมาจากละออง</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/box.jpg"><img src="guide/box.jpg" alt="ชื่อบนป้ายของขวัญ" loading="lazy"><span>ชื่อบนป้ายของขวัญ</span></button><button type="button" class="seeI" data-src="guide/label.jpg"><img src="guide/label.jpg" alt="ชื่อ + วันเกิดบนฉลาก" loading="lazy"><span>ชื่อ + วันเกิดบนฉลาก</span></button><button type="button" class="seeI" data-src="guide/name.jpg"><img src="guide/name.jpg" alt="ชื่อจากละอองน้ำหอม" loading="lazy"><span>ชื่อจากละอองน้ำหอม</span></button></div></div>
+    <p class="hint">ชื่อแฟนจะเป็นชื่อน้ำหอม อยู่บนป้ายของขวัญ ป้ายขวด และลอยขึ้นมาจากละออง</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/box.jpg"><img src="guide/box.jpg" alt="ชื่อบนป้ายของขวัญ" loading="lazy"><span>ชื่อบนป้ายของขวัญ</span></button><button type="button" class="seeI" data-src="guide/label.jpg"><img src="guide/label.jpg" alt="ชื่อ + วันเกิดบนฉลาก" loading="lazy"><span>ชื่อ + วันเกิดบนฉลาก</span></button><button type="button" class="seeI" data-src="guide/name.jpg"><img src="guide/name.jpg" alt="ชื่อจากละอองน้ำหอม" loading="lazy"><span>ชื่อจากละอองน้ำหอม</span></button></div></div>
     <label><span>ชื่อแฟน</span><input type="text" name="to" maxlength="14" placeholder="ฝน"></label>
     <div class="row"><label><span>วันเกิดบนฉลาก <small>(ไม่ใส่ก็ได้)</small></span><input type="text" name="bday" maxlength="12" placeholder="14.02"></label>
       <label><span>ครบอายุ</span><input type="tel" name="age" maxlength="3" inputmode="numeric" pattern="[0-9]*" placeholder="25"></label></div>
     <label><span>ชื่อคุณ <small>(ลงท้ายจดหมาย)</small></span><input type="text" name="from" maxlength="20" placeholder="เก่ง"></label>
-    <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
+    <label><span>เบอร์โทรของคุณ <small>(ใช้ติดต่อกลับ และค้นออเดอร์ถ้าลิงก์หาย)</small></span><input type="text" name="contact" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="08x-xxx-xxxx"></label>
   </section>
-  <section class="sec"><h2><span class="n">2</span>สีน้ำหอม</h2>
-    <p class="hint">เปลี่ยนสีน้ำหอม จุกหัวใจ และละออง</p><div class="tints"><label><input type="radio" name="tint" value="rose" checked><span><i style="background:linear-gradient(#fbd3d2,#eb98a3)"></i>กุหลาบ</span></label><label><input type="radio" name="tint" value="peach"><span><i style="background:linear-gradient(#fde0c6,#f1ab84)"></i>พีช</span></label><label><input type="radio" name="tint" value="lilac"><span><i style="background:linear-gradient(#e9daf3,#bfa0d6)"></i>ไลแลค</span></label><label><input type="radio" name="tint" value="mint"><span><i style="background:linear-gradient(#d8ecdd,#93c3a6)"></i>มิ้นต์</span></label></div>
+  <section class="sec"><h2><span class="n">2</span>ออกแบบขวดน้ำหอม</h2>
+    <p class="hint">ขวดนี้มีใบเดียวในโลก เลือกทรงขวด สี จุก ป้าย ใส่รูปของเราบนป้าย แปะสติกเกอร์ หรือเขียนด้วยนิ้วลงบนแก้วได้เลย</p>
+    <button type="button" class="dsg" id="dsg" aria-label="แต่งขวดน้ำหอม"><span id="dsgV"></span><b>แตะเพื่อแต่งขวด</b></button>
+    <div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/label.jpg"><img src="guide/label.jpg" alt="ขวดที่คุณออกแบบ" loading="lazy"><span>ขวดที่คุณออกแบบ</span></button></div></div>
   </section>
-  <section class="sec"><h2><span class="n">3</span>5 กลิ่นความทรงจำ</h2>
-    <p class="hint">ฉีด 1 ครั้ง เจอ 1 กลิ่น ตั้งชื่อกลิ่นจากวันที่อยู่ด้วยกันได้เลย</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/note.jpg"><img src="guide/note.jpg" alt="รูป + ชื่อกลิ่น + ข้อความ" loading="lazy"><span>รูป + ชื่อกลิ่น + ข้อความ</span></button><button type="button" class="seeI" data-src="guide/tray.jpg"><img src="guide/tray.jpg" alt="เก็บครบ 5 กลิ่น" loading="lazy"><span>เก็บครบ 5 กลิ่น</span></button></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p0" aria-label="รูปกลิ่นที่ 1"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 1</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n0" maxlength="32" placeholder="กลิ่นกาแฟเดทแรก"></label><label><span>ข้อความใต้รูป</span><textarea name="c0" maxlength="140" placeholder="หอมจนจำได้ถึงวันนี้"></textarea></label></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p1" aria-label="รูปกลิ่นที่ 2"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 2</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n1" maxlength="32" placeholder="กลิ่นฝนในร่มคันเดียว"></label><label><span>ข้อความใต้รูป</span><textarea name="c1" maxlength="140" placeholder="เปียกไปคนละครึ่ง"></textarea></label></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p2" aria-label="รูปกลิ่นที่ 3"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 3</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n2" maxlength="32" placeholder="กลิ่นเสื้อที่เธอยืมไป"></label><label><span>ข้อความใต้รูป</span><textarea name="c2" maxlength="140" placeholder="ไม่ต้องคืนนะ เธอใส่แล้วน่ารักกว่า"></textarea></label></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p3" aria-label="รูปกลิ่นที่ 4"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 4</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n3" maxlength="32" placeholder="กลิ่นทะเลวันนั้น"></label><label><span>ข้อความใต้รูป</span><textarea name="c3" maxlength="140" placeholder="ลมแรง ผมยุ่ง แต่ยิ้มทั้งวัน"></textarea></label></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p4" aria-label="รูปกลิ่นที่ 5"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 5</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n4" maxlength="32" placeholder="กลิ่นบ้าน"></label><label><span>ข้อความใต้รูป</span><textarea name="c4" maxlength="140" placeholder="คือกลิ่นตอนที่เธออยู่ข้างๆ"></textarea></label></div></div>
+  <section class="sec"><h2><span class="n">3</span>3 กลิ่นความทรงจำ</h2>
+    <p class="hint">ฉีด 1 ครั้ง เจอ 1 กลิ่น ตั้งชื่อกลิ่นจากวันที่อยู่ด้วยกันได้เลย</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/note.jpg"><img src="guide/note.jpg" alt="รูป + ชื่อกลิ่น + ข้อความ" loading="lazy"><span>รูป + ชื่อกลิ่น + ข้อความ</span></button><button type="button" class="seeI" data-src="guide/tray.jpg"><img src="guide/tray.jpg" alt="เก็บครบ 3 กลิ่น" loading="lazy"><span>เก็บครบ 3 กลิ่น</span></button></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p0" aria-label="รูปกลิ่นที่ 1"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 1</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n0" maxlength="32" placeholder="กลิ่นกาแฟเดทแรก"></label><label><span>ข้อความใต้รูป</span><textarea name="c0" maxlength="140" placeholder="หอมจนจำได้ถึงวันนี้"></textarea></label></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p1" aria-label="รูปกลิ่นที่ 2"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 2</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n1" maxlength="32" placeholder="กลิ่นฝนในร่มคันเดียว"></label><label><span>ข้อความใต้รูป</span><textarea name="c1" maxlength="140" placeholder="เปียกไปคนละครึ่ง"></textarea></label></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p2" aria-label="รูปกลิ่นที่ 3"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 3</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n2" maxlength="32" placeholder="กลิ่นบ้าน"></label><label><span>ข้อความใต้รูป</span><textarea name="c2" maxlength="140" placeholder="คือกลิ่นตอนที่เธออยู่ข้างๆ"></textarea></label></div></div>
   </section>
   <section class="sec"><h2><span class="n">4</span>จดหมาย</h2>
     <p class="hint">หมดขวดแล้วให้แฟนเขย่า น้ำหอมจะเต็มขึ้นมาใหม่ แล้วเจอจดหมายนี้</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="จดหมาย + ลายมือคุณ" loading="lazy"><span>จดหมาย + ลายมือคุณ</span></button></div></div>
@@ -134,8 +136,10 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(18
   <div id="shErr" hidden><p class="err" id="shErrT"></p><button class="btn pri" id="shRetry" type="button">ลองส่งอีกครั้ง</button><button class="btn ghost" id="shClose" type="button">ปิด</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
-<script src="../config.js"></script>
+<script src="../config.js?v=1357"></script>
 <script src="../lib/supabase.js"></script>
+<script src="../lib/light.js?v=1"></script>
+<script src="bottle.js?v=3"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ลายมือ */
@@ -150,16 +154,19 @@ function signBlob(){const w=sg.width,h=sg.height,D=sx.getImageData(0,0,w,h).data
   if(c-a<12)return null;a=Math.max(0,a-10);b=Math.max(0,b-10);c=Math.min(w,c+12);d=Math.min(h,d+12);const o=document.createElement('canvas');o.width=c-a;o.height=d-b;o.getContext('2d').drawImage(sg,-a,-b);const s=atob(o.toDataURL('image/png').split(',')[1]);return new Blob([Uint8Array.from(s,q=>q.charCodeAt(0))],{type:'image/png'})}
 const files={};const KEY='scent-draft';
 const V=n=>{const e=$(`[name="${n}"]:checked`)||$(`[name="${n}"]`);return e?e.value:''};
-/* สั่งซื้อในเว็บ (ซินสั่ง 15 ธ.ค.): เปิดจากหน้าออเดอร์ ?order=<id>&t=<token> → ส่งเข้าออเดอร์ที่จ่ายแล้ว ไม่ต้องกรอกไลน์/เบอร์ */
+/* สั่งซื้อในเว็บ (ซินสั่ง 15 ธ.ค.): เปิดจากหน้าออเดอร์ ?order=<id>&t=<token> → ส่งเข้าออเดอร์ที่จ่ายแล้ว */
 const WO=(()=>{const q=new URLSearchParams(location.search),o=q.get('order'),t=q.get('t'),R=/^[0-9a-f-]{36}$/i;return o&&t&&R.test(o)&&R.test(t)?{o,t}:null})();
-if(WO){const c=document.querySelector('[name="contact"]'),l=c&&c.closest('label');if(l)l.style.display='none'}
-const tint=()=>($('[name="tint"]:checked')||{}).value||'rose';
+/* ขวดที่ออกแบบ: DES = แบบขวด PICT = รูปบนป้าย {file,href,ar} (รูปไม่จำข้ามการปิดหน้า เหมือนรูปอื่น) */
+let DES=BOTTLE.clean({}),PICT=null;const INFO=()=>({name:V('to').trim()||'ฝน',sub:V('bday').trim()||(DES.lab==='heart'?'':V('to').trim()?'with love':'14.02')});
+const showB=()=>{const d={...DES,pic:PICT&&PICT.href};$('#dsgV').innerHTML=BOTTLE.svg(d,INFO(),{id:'fm',href:PICT&&PICT.href,ar:PICT&&PICT.ar});BOTTLE.fit($('#dsgV'))};
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
-function collect(){return{tpl:'scent',to:V('to'),bday:V('bday'),age:V('age'),from:V('from'),tint:tint(),notes:[0,1,2,3,4].map(i=>({photo:files['p'+i]||null,name:V('n'+i),cap:V('c'+i)})),letter:V('letter'),sign:inked?sBlob:null,secret:V('secret'),end:V('end'),music:files.music||null,musicStart:secs(V('trackAt'))}}
-function save(){const d={tint:tint()};$$('#f input[type=text],#f input[type=tel],#f textarea').forEach(e=>{d[e.name]=e.value});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function collect(){return{tpl:'scent',to:V('to'),bday:V('bday'),age:V('age'),from:V('from'),tint:DES.tint,design:{...DES,pic:null},pic:PICT?PICT.file:null,notes:[0,1,2].map(i=>({photo:files['p'+i]||null,name:V('n'+i),cap:V('c'+i)})),letter:V('letter'),sign:inked?sBlob:null,secret:V('secret'),end:V('end'),music:files.music||null,musicStart:secs(V('trackAt'))}}
+function save(){const d={des:{...DES,pic:null}};$$('#f input[type=text],#f input[type=tel],#f textarea').forEach(e=>{d[e.name]=e.value});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');$$('#f input[type=text],#f input[type=tel],#f textarea').forEach(e=>{if(typeof d[e.name]==='string')e.value=d[e.name]});
-  if(d.tint){const r=$(`[name="tint"][value="${d.tint}"]`);r&&(r.checked=true)}}catch(e){}
-$('#f').addEventListener('input',e=>{if(e.target.name==='age')e.target.value=e.target.value.replace(/\D/g,'').slice(0,3);save()});
+  if(d.des)DES=BOTTLE.clean(d.des);else if(d.tint)DES=BOTTLE.clean({tint:d.tint})}catch(e){}
+showB();document.fonts&&document.fonts.ready.then(showB);
+$('#dsg').addEventListener('click',()=>{document.documentElement.style.overflow='hidden';BOTTLE.editor({design:DES,pic:PICT,info:INFO,title:'แต่งขวดของเรา',done(d,p){DES=d;PICT=p;document.documentElement.style.overflow='';showB();save()}})});
+$('#f').addEventListener('input',e=>{if(e.target.name==='age')e.target.value=e.target.value.replace(/\D/g,'').slice(0,3);if(e.target.name==='to'||e.target.name==='bday')showB();save()});
 document.addEventListener('change',e=>{const i=e.target;if(i.type!=='file')return;const f=i.files[0];if(!f)return;files[i.name]=f;
   if(i.name==='music'){const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false;return}
   const l=i.closest('.file');let img=l.querySelector('img');if(!img){img=new Image();l.appendChild(img)}img.src=URL.createObjectURL(f);l.classList.add('ok')});
@@ -169,7 +176,7 @@ $('#go').addEventListener('click',()=>{window.__scentDraft=collect();save();
   L.innerHTML='<iframe src="index.html?preview=1" allow="autoplay; accelerometer; gyroscope; web-share; clipboard-write"></iframe><button type="button" class="live-x">กลับไปแก้</button>';
   document.body.appendChild(L);document.documentElement.style.overflow='hidden';
   L.querySelector('.live-x').addEventListener('click',()=>{L.remove();document.documentElement.style.overflow=''})});
-$('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();Object.keys(files).forEach(k=>delete files[k]);
+$('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();DES=BOTTLE.clean({});PICT=null;showB();Object.keys(files).forEach(k=>delete files[k]);
   $$('.file').forEach(pf=>{pf.classList.remove('ok');const im=pf.querySelector('img');im&&im.remove()});sgSize();
   const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;save();toast('ล้างแล้ว')});
 /* ===== ส่งให้ร้าน ===== */
@@ -195,13 +202,14 @@ const sh=(t,p,pct)=>{if(t!=null)$('#shT').textContent=t;if(p!=null)$('#shP').tex
 let sending=false;
 async function send(){
   if(sending)return;
-  const miss=[];if(!V('to').trim())miss.push('ชื่อแฟน');if(!V('from').trim())miss.push('ชื่อคุณ');if(!WO&&!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
+  const miss=[];if(!V('to').trim())miss.push('ชื่อแฟน');if(!V('from').trim())miss.push('ชื่อคุณ');{const ph=V('contact').replace(/\D/g,'');if(!ph)miss.push('เบอร์โทรของคุณ');else if(!/^0\d{8,9}$/.test(ph))miss.push('เบอร์โทรให้ถูก (ตัวเลข 9–10 หลัก ขึ้นต้นด้วย 0)')}
   if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
   sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
   const d=collect();
   const id=WO?WO.o:(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
   const jobs=[];
   d.notes.forEach((q,i)=>{if(q.photo)jobs.push({f:q.photo,k:'i',name:'p'+i,set:x=>{q.photo=x}})});
+  if(d.pic)jobs.push({f:d.pic,k:'i',name:'pic',set:x=>{d.pic=x}});
   if(d.sign)jobs.push({f:d.sign,k:'s',name:'sign',set:x=>{d.sign=x}});
   if(d.music)jobs.push({f:d.music,k:'a',name:'song',set:x=>{d.music=x}});
   try{
@@ -218,7 +226,7 @@ async function send(){
       j.set(path)}
     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
     const data=JSON.parse(JSON.stringify(d,(k,v)=>v instanceof Blob?null:v));
-    const {data:no,error}=await (WO?sb.rpc('submit_paid',{p_id:id,p_token:WO.t,p_data:data}):sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact')}));
+    const {data:no,error}=await (WO?sb.rpc('submit_paid',{p_id:id,p_token:WO.t,p_data:data,p_contact:V('contact').replace(/\D/g,'')}):sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact').replace(/\D/g,'')}));
     if(error)throw new Error(error.message);
     $('#shE').textContent='ส่งแล้ว';sh('ร้านได้รับแล้ว','เลขออเดอร์ของคุณ',1);$('#shCode').textContent=String(no).toUpperCase();if(WO){$('#shDone .mute').textContent='ร้านจะตรวจงาน แล้วลิงก์จะขึ้นในหน้าออเดอร์ของคุณ';$('#shOk').textContent='กลับไปหน้าออเดอร์';$('#shOk').onclick=()=>{location.href='../order.html?o='+WO.o+'&t='+WO.t}}$('#shDone').hidden=false;
   }catch(e){$('#shE').textContent='ส่งไม่สำเร็จ';sh('ลองอีกครั้งได้','',null);$('#shErrT').textContent=String(e.message||e);$('#shErr').hidden=false}

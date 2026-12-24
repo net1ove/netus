@@ -922,7 +922,7 @@ const intro=$('#intro');let entered=false;
 let I3=null;
 const i3P=(()=>{let gl=false;try{const c=document.createElement('canvas'),g=c.getContext('webgl2');gl=!!g;g&&g.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}
   if(!gl||/[?&]no3d/.test(location.search))return null;intro.classList.add('i3');const off=()=>{if(!I3&&!entered)intro.classList.remove('i3')};
-  const p=import('./intro3d.js?v=1').then(m=>m.start(intro,{play,buzz,mobile:innerWidth<900})).then(a=>{if(!intro.isConnected||!intro.classList.contains('i3')){a.dispose();return null}I3=a;window.__i3=a;intro.classList.add('ok');return a}).catch(e=>{console.warn('intro3d',e);off();return null});
+  const p=import('./intro3d.js?v=2').then(m=>m.start(intro,{play,buzz,mobile:innerWidth<900})).then(a=>{if(!intro.isConnected||!intro.classList.contains('i3')){a.dispose();return null}I3=a;window.__i3=a;intro.classList.add('ok');return a}).catch(e=>{console.warn('intro3d',e);off();return null});
   setTimeout(off,12000);return p})();
 function open3(a){const end=()=>{root.classList.remove('intro');intro.classList.add('bye');setTimeout(()=>{done();a.dispose()},800)};
   if(RM){end();return}a.open({flash:()=>intro.classList.add('zoom'),end});setTimeout(()=>intro.addEventListener('click',()=>a.skip()),900)}

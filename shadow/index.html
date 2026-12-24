@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div id="title"><h1 id="tE"></h1><p id="tP"></p></div>
   <div id="line"></div>
   <div id="hint" aria-live="polite" class="fade"><span></span></div>
-  <button class="ghost" id="help" type="button">ช่วยทำให้หน่อย</button>
+  <button class="ghost" id="help" type="button">ให้เราช่วยนะ</button>
   <div id="endb"><button class="pri" id="save" type="button">เซฟเป็นรูป</button><button class="ghost" id="reply" type="button">ตอบกลับ</button><button class="ghost" id="again" type="button">ปิดไฟ เล่นอีกครั้ง</button><a class="ghost" id="shop" href="../shop/" target="_blank" rel="noopener">ทำให้คนอื่นบ้าง</a></div>
   <div class="veil" id="vSty"><div class="card sty"><div class="ph"><img id="nI" alt=""></div><div class="k" id="nK"></div><h3 id="nT"></h3><p id="nC"></p><button class="pri" id="nX" type="button">เก็บไว้</button></div></div>
   <div class="veil" id="vLet"><div class="card let"><h2 id="lH"></h2><div id="ltxt"></div><div id="lsig"></div><button class="pri" id="lX" type="button">พับเก็บไว้</button></div></div>
@@ -88,6 +88,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js?v=1320"></script>
 <script src="../lib/pop.js"></script>
+<script src="../lib/light.js?v=1"></script>
 <script src="scenes.js"></script>
 <script>
 (async()=>{
@@ -206,7 +207,7 @@ async function initGL(){obI=await load(uri(X.pile()));const at=new Uint8Array((T
  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);tx(0);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,TN*4,TN*4,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,at);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);tx(1);const oc=mk(1290,600);if(obI)oc.getContext('2d').drawImage(obI,0,0,1290,600);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,oc);tx(2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,anC);
  gl.uniform1i(U.uAt,0);gl.uniform1i(U.uOb,1);gl.uniform1i(U.uAn,2);gl.uniform2fv(U.uS,X.SEED.flatMap(s=>[s[0]+TC[0],s[1]+TC[1]]));glOK=true}
 /* สถานะแสงและเงา */
-const V={x:-34,y:262,lit:0,amb:1,day:0,al:0,at:0,rel:1,T:null,fin:0,fx:0,fy:-60,kiss:0,sh:1},bump3=X.OBJ.map(()=>0),done=new Set();let vd=999,vm=0,vT=0;
+const V={x:-34,y:262,lit:0,amb:1,day:0,al:0,at:0,rel:1,T:null,fin:0,fx:0,fy:-60,kiss:0,sh:1},bump3=X.OBJ.map(()=>0),done=new Set();let vd=999,vm=0,vT=0,LT=null,dayL=0;
 const uP=new Float32Array(28),uD=new Float32Array(28);
 function solve(){let j=V.T,d;if(j==null){d=1e9;for(let i=0;i<6;i++){if(done.has(i))continue;const q=Math.hypot(V.x-SPOT[i][0],(V.y-SPOT[i][1])*1.05);if(q<d){d=q;j=i}}if(j==null)j=0}else d=Math.hypot(V.x-SPOT[j][0],V.y-SPOT[j][1]);
  vT=j;vd=d;vm=ss(60,22,d)*V.rel;const wob=V.lit&&!RM?Math.sin(tm*2.1)*.9+Math.sin(tm*5.3)*.5:0,dx=V.x-SPOT[j][0]+wob*(1-V.al),dy=V.y-SPOT[j][1];
@@ -229,7 +230,7 @@ function drawFx(dt){fc.clearRect(0,0,W,H);const L=Math.max(V.lit*.55,V.day*.8,V.
 
 /* ===== ขั้นตอน ===== */
 let step='match',busy=false,act=Date.now(),nud=0;const HELP={},ON={},hEl=$('#hint');
-const open=()=>!!$('.veil.on');let hT=0;function hint(t){clearTimeout(hT);hEl.classList.add('fade');if(t)hT=setTimeout(()=>{hEl.firstElementChild.textContent=t;hEl.classList.remove('fade')},hEl.firstElementChild.textContent?260:0)}
+const open=()=>!!$('.veil.on');/* ตัดบรรทัดตรงช่องไฟระหว่างวลี ไม่ตัดกลางคำ */const phr=(e,t)=>{e.textContent='';String(t).split(' ').forEach((w,i)=>{if(i)e.append(' ');const b=document.createElement('b');b.style.cssText='display:inline-block;font:inherit';b.textContent=w;e.append(b)})};let hT=0;function hint(t){clearTimeout(hT);hEl.classList.add('fade');if(t)hT=setTimeout(()=>{phr(hEl.firstElementChild,t);hEl.classList.remove('fade')},hEl.firstElementChild.textContent?260:0)}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
 const bump=()=>{act=Date.now();nud=0;$('#help').classList.remove('on')};
 stage.addEventListener('pointerdown',e=>{if(e.target.id!=='help')bump()},{capture:true});
@@ -247,15 +248,15 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 
 /* ① ขีดไม้ขีด แล้วจุดเทียน */
 let mLit=false,mD=0,mx=4,my=318;const mtTo=(x,y)=>{mx=x;my=y;G('mt').setAttribute('transform',`translate(${x} ${y}) rotate(${mLit?24:-24})`)};
-function ignite(){if(mLit)return;mLit=true;SFX.flare();vib([10,20,25]);spark(26,mx,my,120,'#ffd27a',160);tween(260,t=>G('mf').setAttribute('opacity',t));V.fin=.001;hint('เอาไฟไปแตะที่ไส้เทียน')}
+function ignite(){if(mLit)return;mLit=true;SFX.flare();vib([10,20,25]);spark(26,mx,my,120,'#ffd27a',160);tween(260,t=>G('mf').setAttribute('opacity',t));V.fin=.001;hint('แตะไฟที่ไส้เทียน แล้วดูว่าใครอยู่ข้างเธอ')}
 async function light(){if(step!=='match'||busy)return;busy=true;SFX.wick();vib(18);hint('');$('#title').classList.remove('on');V.fin=0;spark(14,V.x,V.y-62,60,'#ffe2a0',-40);const a=[mx,my];tween(700,t=>{G('mt').setAttribute('opacity',1-t);mtTo(a[0]+t*30,a[1]+t*50)});tween(900,t=>{G('mb').setAttribute('opacity',1-t)});
- await tween(1500,t=>{V.lit=t;G('fm').setAttribute('opacity',Math.min(1,t*2));G('rings').setAttribute('opacity',t*.95)},E.io);G('mt').style.display=G('mb').style.display='none';hint('ของรกๆ กองนึง… แต่ดูที่กำแพงสิ');step='look';await wait(RM?400:2600);hint('ลากเทียนไปรอบๆ โต๊ะ หาเงาที่ซ่อนอยู่');$('#prog').classList.add('on');step='seek';busy=false;bump()}
-ON.match={down(p){mD=0;if(mLit)mtTo(p[0],p[1]-6)},move(p,dx,dy){mtTo(p[0],p[1]-6);if(!mLit){if(Math.abs(p[0]-84)<66&&Math.abs(p[1]-298)<46){const d=Math.hypot(dx,dy);mD+=d;if(d>2){SFX.scratch();vib(4);spark(2,p[0],p[1]-4,70,'#ffb85c',200)}if(mD>62)ignite()}}else{V.fx=p[0]*.7;V.fy=p[1]-130;if(Math.hypot(p[0]-V.x,p[1]-6-(V.y-60))<36)light()}},up(){if(!mLit)hint('ปัดไม้ขีดที่ข้างกล่อง')}};
+ await tween(1500,t=>{V.lit=t;G('fm').setAttribute('opacity',Math.min(1,t*2));G('rings').setAttribute('opacity',t*.95)},E.io);G('mt').style.display=G('mb').style.display='none';hint('ของรกๆ กองนึง… แต่ดูที่กำแพงสิ');step='look';await wait(RM?400:2600);hint('ลากเทียนไปรอบโต๊ะ ตามหาวันที่เราอยู่ด้วยกัน');$('#prog').classList.add('on');step='seek';busy=false;bump()}
+ON.match={down(p){mD=0;if(mLit)mtTo(p[0],p[1]-6)},move(p,dx,dy){mtTo(p[0],p[1]-6);if(!mLit){if(Math.abs(p[0]-84)<66&&Math.abs(p[1]-298)<46){const d=Math.hypot(dx,dy);mD+=d;if(d>2){SFX.scratch();vib(4);spark(2,p[0],p[1]-4,70,'#ffb85c',200)}if(mD>62)ignite()}}else{V.fx=p[0]*.7;V.fy=p[1]-130;if(Math.hypot(p[0]-V.x,p[1]-6-(V.y-60))<36)light()}},up(){if(!mLit)hint('ลากไม้ขีดไปขีดข้างกล่อง ให้ใจเราติดไฟ')}};
 HELP.match=async()=>{busy=true;if(!mLit){await tween(420,t=>mtTo(lerp(mx,54,t),lerp(my,296,t)));for(let i=0;i<3;i++){SFX.scratch();await tween(120,t=>mtTo(54+t*50,296))}ignite();await wait(350)}const a=[mx,my];await tween(700,t=>mtTo(lerp(a[0],V.x,t),lerp(a[1],V.y-62,t)));busy=false;light()};
 
 /* ② หาเงา: ลากเทียน */
 const mvC=()=>{const s=.86+(V.y-205)/105*.2;G('cd').setAttribute('transform',`translate(${V.x.toFixed(2)} ${V.y.toFixed(2)}) scale(${s.toFixed(3)})`)};let said=0;
-ON.seek={move(p,dx,dy){const k=vm>.2?.62:1;V.x=clamp(V.x+dx*k,-168,168);V.y=clamp(V.y+dy*k,206,312);if(vd<7)lock(vT);else if(vd<36&&said!==vT+1){said=vT+1;hint(vT===5?'เอ๊ะ… ตรงนี้มีอะไรซ่อนอยู่':'ใกล้แล้ว ขยับอีกนิด')}},up(){if(vd<20)lock(vT)}};
+ON.seek={move(p,dx,dy){const k=vm>.2?.62:1;V.x=clamp(V.x+dx*k,-168,168);V.y=clamp(V.y+dy*k,206,312);if(vd<7)lock(vT);else if(vd<36&&said!==vT+1){said=vT+1;hint(vT===5?'เอ๊ะ… ตรงนี้เราแอบซ่อนอะไรไว้':'อีกนิดเดียว เราจะอยู่ข้างกันแล้ว')}},up(){if(vd<20)lock(vT)}};
 HELP.seek=async()=>{busy=true;const i=next(),a=[V.x,V.y];await tween(1100,t=>{V.x=lerp(a[0],SPOT[i][0],t);V.y=lerp(a[1],SPOT[i][1],t)},E.io);busy=false;lock(i)};
 async function lock(i){if(step!=='seek'||busy)return;busy=true;dn=null;V.T=i;const a=[V.x,V.y];await tween(380,t=>{V.x=lerp(a[0],SPOT[i][0],t);V.y=lerp(a[1],SPOT[i][1],t)});SFX.lock();vib([14,40,22]);hint('');V.at=.9;await tween(420,t=>{V.al=t},E.lin);spark(16,0,-100,170,'#ffe0a4');
  if(i===5){await wait(RM?200:1500);$('#kT').textContent=DATA.secret;$('#vLock').classList.add('on');SFX.heart();secret=true;return}
@@ -263,20 +264,20 @@ async function lock(i){if(step!=='seek'||busy)return;busy=true;dn=null;V.T=i;con
 let secret=false,cur=0;
 function showSty(i,first){cur=i;const n=ST[i];$('#nI').src=n.src;$('#nK').textContent=first?`เงาที่ ${done.size+1-(done.has(5)?1:0)} จาก 5`:X.NAMES[n.scene];$('#nT').textContent=n.name;$('#nC').textContent=n.cap;$('#nC').hidden=!n.cap;$('#nX').textContent=first?'เก็บไว้':'ปิด';$('.sty').classList.toggle('dev',!!first);$('#vSty').classList.add('on');popPhoto($('#vSty'),'spark',popS);SFX.paper()}
 async function unlock(i){done.add(i);await tween(650,t=>{V.al=1-t;V.rel=1-t},E.io);V.T=null;V.rel=1;V.al=0;said=0;if(i<5)G('rg'+i).style.display='none';else G('rgH').style.display='none'}
-$('#nX').addEventListener('click',async()=>{if(!$('#vSty').classList.contains('on'))return;$('#vSty').classList.remove('on');SFX.paper();if(step!=='seek')return;const e=$$('#prog i')[cur];e.style.backgroundImage=`url("${ST[cur].src}")`;e.classList.add('ok');$('#prog').classList.add('on');await unlock(cur);const left=5-[0,1,2,3,4].filter(q=>done.has(q)).length;if(!left){burnout();return}busy=false;bump();hint(left===4?'กองเดิม แต่ส่องอีกมุม ได้เงาไม่เหมือนกันนะ':left===1?'เหลืออีกเงาเดียวแล้ว':`ยังเหลืออีก ${left} เงา`)});
-$('#kX').addEventListener('click',async()=>{if(!$('#vLock').classList.contains('on'))return;$('#vLock').classList.remove('on');SFX.heart();if(step==='seek'){await unlock(5);busy=false;bump();hint('เจอเงาลับแล้ว ลองหาเงาที่เหลือต่อ')}else if(step==='end'){await tween(500,t=>{V.sh=1-t});V.T=6;place(6);V.at=0;await tween(500,t=>{V.sh=t});busy=false}});
+$('#nX').addEventListener('click',async()=>{if(!$('#vSty').classList.contains('on'))return;$('#vSty').classList.remove('on');SFX.paper();if(step!=='seek')return;const e=$$('#prog i')[cur];e.style.backgroundImage=`url("${ST[cur].src}")`;e.classList.add('ok');$('#prog').classList.add('on');await unlock(cur);const left=5-[0,1,2,3,4].filter(q=>done.has(q)).length;if(!left){burnout();return}busy=false;bump();hint(left===4?'ของกองเดิม แค่เปลี่ยนมุม ก็เห็นเราอีกวัน':left===1?'เหลืออีกวันเดียว วันที่เราชอบที่สุด':`ลากเทียนต่อนะ ยังมีวันของเราอีก ${left} วัน`)});
+$('#kX').addEventListener('click',async()=>{if(!$('#vLock').classList.contains('on'))return;$('#vLock').classList.remove('on');SFX.heart();if(step==='seek'){await unlock(5);busy=false;bump();hint('เจอที่เราแอบซ่อนไว้แล้ว ตามหาวันอื่นต่อนะ')}else if(step==='end'){await tween(500,t=>{V.sh=1-t});V.T=6;place(6);V.at=0;await tween(500,t=>{V.sh=t});busy=false}});
 
 /* ③ เทียนหมด → เธอเป็นแสงเอง */
 const place=i=>{V.x=SPOT[i][0];V.y=SPOT[i][1]};let hp=0,holding=false,hv=[0,-90];
 async function burnout(){step='dark';busy=true;hint('');$('#prog').classList.remove('on');await wait(RM?200:900);for(const k of[.55,.95,.35,.7,.15]){await tween(170,t=>{V.lit=lerp(V.lit,k,t)},E.lin);SFX.crackle()}hint('เทียน… หมดแล้ว');SFX.out();vib(30);const f=G('fm');await tween(700,t=>{V.lit=.15*(1-t);V.amb=1-t*.45;f.setAttribute('opacity',1-t);G('smk').setAttribute('opacity',Math.sin(t*3.14)*.6);G('rings').setAttribute('opacity',.95*(1-t))});aud.volume=.32;
- await wait(RM?300:2300);hint('');await wait(RM?200:900);head('แต่เงาไม่ได้หายไปไหน','มันแค่รอแสง');$('#title').classList.add('on');await wait(RM?300:2300);G('cd').style.display='none';V.T=6;V.x=SPOT[6][0]-120;V.y=SPOT[6][1]+30;V.al=0;step='hold';busy=false;bump();hint('แตะที่กำแพง แล้วค้างไว้');halo()}
+ await wait(RM?300:2300);hint('');await wait(RM?200:900);head('แต่เงาไม่ได้หายไปไหน','มันแค่รอแสง');$('#title').classList.add('on');await wait(RM?300:2300);G('cd').style.display='none';V.T=6;V.x=SPOT[6][0]-120;V.y=SPOT[6][1]+30;V.al=0;step='hold';busy=false;bump();hint('แตะกำแพงค้างไว้ ให้เธอเป็นแสงของเรา');halo()}
 /* วงแสงจางๆ ชวนแตะ */
 async function halo(){while(step==='hold'){if(!holding&&hp<=0&&!busy){V.fx=0;V.fy=-100;await tween(1500,t=>{if(!holding&&step==='hold')V.fin=Math.sin(t*3.14)*.13},E.lin)}await wait(700)}}
-ON.hold={down(p){holding=true;hv=[p[0],p[1]];$('#title').classList.remove('on');hint('ค้างไว้นะ… เธอคือแสง');vib(10)},move(p){hv=[p[0],p[1]]},up(){holding=false;if(step==='hold'&&hp<1)hint('แตะค้างไว้อีกนิด')}};
+ON.hold={down(p){holding=true;hv=[p[0],p[1]];$('#title').classList.remove('on');hint('ค้างไว้นะ… เธอคือแสงของเรา');vib(10)},move(p){hv=[p[0],p[1]]},up(){holding=false;if(step==='hold'&&hp<1)hint('อย่าเพิ่งปล่อยนะ แสงของเธอกำลังมา')}};
 HELP.hold=()=>{hv=[0,-90];holding=true;$('#title').classList.remove('on');hint('')};
 function holdTick(dt){hp=clamp(hp+(holding?dt/2.900:-dt/1.6),0,1);const e=E.io(hp);if(hp>0){V.fin=e*1.02;V.fx=lerp(V.fx,lerp(hv[0],0,e),.12);V.fy=lerp(V.fy,lerp(hv[1],-60,e),.12)}V.x=SPOT[6][0]-120*(1-e);V.y=SPOT[6][1]+30*(1-e);if(holding&&R()<.35)spark(1,hv[0]+R()*30-15,hv[1]+R()*30-15,26,'#ffe6b0',-30);if(hp>=1)dawn()}
 async function dawn(){if(step!=='hold')return;step='dawn';busy=true;holding=false;dn=null;place(6);hint('');SFX.grand();vib([20,50,20,50,40]);V.at=0;await tween(500,t=>{V.al=t},E.lin);spark(40,0,-100,210,'#ffe0a4');await wait(RM?200:1700);try{aud.volume=.75}catch(e){}
- setTimeout(()=>{root.classList.add('day');$('meta[name=theme-color]').content='#e6cda9'},900);await tween(3600,t=>{V.day=t;V.fin=1.02*(1-t)},E.io);SFX.bird();G('rings').setAttribute('opacity',.75);await wait(RM?200:900);hint('มีจดหมายอยู่ตรงนี้มาตลอด แค่มืดเลยไม่เห็น');const v=G('env');SFX.paper();await tween(900,t=>{v.setAttribute('opacity',t);v.setAttribute('transform',`translate(0 ${268+24*(1-t)})`)});step='env';busy=false;bump()}
+ setTimeout(()=>{root.classList.add('day');$('meta[name=theme-color]').content='#e6cda9'},900);await tween(3600,t=>{V.day=t;V.fin=1.02*(1-t)},E.io);SFX.bird();G('rings').setAttribute('opacity',.75);await wait(RM?200:900);hint('คำนี้อยู่ข้างเธอมาตลอด แตะเปิดอ่านนะ');const v=G('env');SFX.paper();await tween(900,t=>{v.setAttribute('opacity',t);v.setAttribute('transform',`translate(0 ${268+24*(1-t)})`)});step='env';busy=false;bump()}
 
 /* ④ จดหมาย */
 const gr=s=>{try{return[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(s)].map(q=>q.segment)}catch(e){return[...s]}};
@@ -292,7 +293,7 @@ $('#line').addEventListener('click',e=>{const b=e.target.closest('button');if(b&
 $('#prog').innerHTML='<i></i>'.repeat(5);
 /* ราวรูปอยู่ใต้ข้อความเสมอ แม้จอเตี้ยหรือข้อความ 2 บรรทัด */
 function rail(){const l=$('#line');l.style.top='';const t=$('#title').offsetTop+$('#title').offsetHeight+4;if(t>l.offsetTop)l.style.top=t+'px'}
-async function ending(){step='end';busy=true;hint('');head('เงาของเรา',DATA.end);rail();const v=G('env');tween(900,t=>v.setAttribute('transform',`translate(0 ${268-t*20}) scale(${1-t*.16})`));G('rgH').setAttribute('transform','translate(0 -58)');$('#title').classList.add('on');$('#line').classList.add('on');if(!RM)$$('#line button').forEach((b,i)=>b.animate([{scale:0},{scale:1.22,offset:.55},{scale:.94,offset:.78},{scale:1}],{duration:620,delay:350+i*130,fill:'backwards',easing:'ease-out'}));await wait(RM?200:1800);hint('แตะค้างที่เงาดูสิ');busy=false;if(!secret)setTimeout(()=>toast('ยังมีเงาซ่อนอยู่อีก 1 เงา ลองดูรอยบนโต๊ะ'),4200);await wait(RM?200:3400);hint('');await wait(400);$('#endb').classList.add('on')}
+async function ending(){step='end';busy=true;hint('');head('เงาของเรา',DATA.end);rail();const v=G('env');tween(900,t=>v.setAttribute('transform',`translate(0 ${268-t*20}) scale(${1-t*.16})`));G('rgH').setAttribute('transform','translate(0 -58)');$('#title').classList.add('on');$('#line').classList.add('on');if(!RM)$$('#line button').forEach((b,i)=>b.animate([{scale:0},{scale:1.22,offset:.55},{scale:.94,offset:.78},{scale:1}],{duration:620,delay:350+i*130,fill:'backwards',easing:'ease-out'}));await wait(RM?200:1800);hint('แตะเงาค้างไว้ ให้เราขยับใกล้กันอีกนิด');busy=false;if(!secret)setTimeout(()=>toast('เรายังซ่อนไว้อีก 1 เงา ลองดูรอยหัวใจบนโต๊ะ'),4200);await wait(RM?200:3400);hint('');await wait(400);$('#endb').classList.add('on')}
 let kT=0;ON.end={down(p){if(p[1]<60&&p[1]>-235&&Math.abs(p[0])<170){clearTimeout(kT);kT=setTimeout(()=>{if(!dn)return;hint('');kiss(1)},260)}},up(){clearTimeout(kT);if(V.kiss>0)kiss(0)}};
 let kv=0;function kiss(to){const me=++kv,a=V.kiss;if(to){SFX.heart();vib(12)}tween(to?1100:900,t=>{if(me===kv)V.kiss=lerp(a,to,t)},E.io).then(()=>{if(to&&me===kv){spark(24,0,-225,90,'#d9695c',60);SFX.heart()}})}
 /* แตะของ: เงาของชิ้นนั้นกระเด้ง */
@@ -307,6 +308,7 @@ function loop(n){const raw=(n-last)/1000||0,dt=Math.min(.05,raw);last=n;tm+=dt;i
  if(mLit&&step==='match')V.fin=.34;tune(step==='seek'&&!busy&&!open()?vm:0,vd);
  render(cv.width,cv.height,1/(S*DPR));drawFx(dt);
  /* เครื่องช้า: ลดความละเอียดเอง */
+ if(LT){LT.put(1,{x:V.x,y:V.y-90,k:V.lit*.2}).put(2,{x:V.fx,y:V.fy,k:V.fin*.16});if((V.day>.4)!==!!dayL){dayL=V.day>.4;LT.set(dayL?{shade:.13,beam:.2,dust:1.1}:{shade:0,beam:0,dust:1.7},2.5)}}
  if(!document.hidden&&raw<.5){fT+=raw;fN++;if(fN===45){const a=fT/fN;if(a>.026&&DPR>.5){DPR=Math.max(.5,DPR*.75);size()}fT=fN=0}}requestAnimationFrame(loop)}
 
 /* ===== เซฟเป็นรูป ===== */
@@ -321,9 +323,12 @@ $('#pS').addEventListener('click',async()=>{const f=blob&&new File([blob],'our-s
 $('#reply').addEventListener('click',async()=>{const text=`${DATA.from} เห็นเงาของเราแล้วนะ ครบทุกเงาเลย`;try{if(navigator.share){await navigator.share({text});return}await navigator.clipboard.writeText(text);toast('คัดลอกแล้ว เอาไปวางในแชตได้เลย')}catch(e){if(!e||e.name!=='AbortError')toast('แชร์ไม่ได้ ลองพิมพ์ตอบในแชตนะ')}});
 $('#again').addEventListener('click',()=>location.reload());stage.addEventListener('contextmenu',e=>{if(e.target.id!=='pI')e.preventDefault()});
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>location.reload(),400)});
-DPR=Math.min(1.5,devicePixelRatio||1);size();addEventListener('resize',()=>{size();head();if(step==='end')rail()});mvC();await initGL();requestAnimationFrame(loop);
+DPR=Math.min(1.5,devicePixelRatio||1);size();addEventListener('resize',()=>{size();head();if(step==='end')rail()});mvC();await initGL();
+/* ===== แสงมีชีวิต: ฝุ่นประกายรอบเปลวเทียน แสงอุ่นเปลี่ยนตามเทียน/มือ แดดเช้าลอดหน้าต่าง ===== */
+LT=Light(stage,{before:$('.top'),z:3,map:(x,y)=>[...scr(x,y),S]});LT.set({shade:0,sc:'#6b3a2c',beam:0,bc:'#ffdf9e',sx:-.1,sy:-.02,ang:52,w:.5,leaf:.7,pane:1,dust:1.7,touch:.1,tc:'#ffd9a0'},0);LT.put(1,{r:250,c:'#ffb45e',fl:1.4});LT.put(2,{r:230,c:'#ffc985'});
+requestAnimationFrame(loop);
 try{await Promise.race([document.fonts.load('500 34px "Noto Serif Thai"','กA'),wait(2500)])}catch(e){}
-head('เงาของเรา',`ถึง ${DATA.to} จาก ${DATA.from}`);$('#title').classList.add('on');hint('มืดจัง… ปัดไม้ขีดที่ข้างกล่อง');bump();
+head('เงาของเรา',`ถึง ${DATA.to} จาก ${DATA.from}`);$('#title').classList.add('on');hint('ปัดไม้ขีดข้างกล่อง จุดแสงแรกให้เราเจอกัน');bump();
 if(/[?&]qa/.test(Q))window.__qa={st:()=>({step,busy,open:open(),done:[...done],secret,vd,vm,hp,x:V.x,y:V.y,day:V.day,kiss:V.kiss,dpr:DPR,gl:glOK}),V,SPOT,scr,help:()=>HELP[step]&&HELP[step](),data:DATA};
 })();
 </script>

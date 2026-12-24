@@ -191,9 +191,9 @@ export async function start(host,{play,buzz,mobile}){
   canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;opacity:0;transition:opacity .7s ease';host.prepend(canvas);size();
   const px={x:0,y:0,tx:0,ty:0};host.addEventListener('pointermove',e=>{px.tx=(e.clientX/innerWidth-.5)*2;px.ty=(e.clientY/innerHeight-.5)*2});addEventListener('resize',size);
 
-  let t0=-1,clock=0,last=0,dead=false,cb=null,acc=0,cnt=0,fired={};const once=(k,f)=>{if(!fired[k]){fired[k]=1;f()}};
+  let t0=null,clock=0,last=0,dead=false,cb=null,acc=0,cnt=0,fired={};const once=(k,f)=>{if(!fired[k]){fired[k]=1;f()}};
   const V=new T.Vector3(),target=new T.Vector3(),P1=new T.Vector3(),P2=new T.Vector3(),tmp=new T.Vector3();
-  function pose(dt){clock+=dt;const s=t0<0?-1:clock-t0;tw.forEach(m=>m.uniforms.t.value=clock);
+  function pose(dt){clock+=dt;const s=t0===null?-1:clock-t0;tw.forEach(m=>m.uniforms.t.value=clock);
     px.x+=(px.tx-px.x)*Math.min(1,dt*3);px.y+=(px.ty-px.y)*Math.min(1,dt*3);
     const a=(Math.sin(clock*.42)*.13+px.x*.2)*(s<0?1:1-.85*ss(.4,2,s)),dl=s<0?0:ss(.2,1.8,s),d=mix(D,D*.93,dl);
     target.set(0,TY+(s<0?0:.12*dl),0);cam.position.set(Math.sin(a)*d,TY+.75-px.y*.5+Math.sin(clock*.3)*.1,Math.cos(a)*d);cam.lookAt(target);cam.updateMatrixWorld();
@@ -216,10 +216,10 @@ export async function start(host,{play,buzz,mobile}){
     if(o>1.4)once('b',()=>play('chime'));
     const z=ss(3.45,4.15,o);if(z>0){once('z',()=>cb&&cb.flash());const w=paper.getWorldPosition(tmp);env.position.add(V.clone().sub(w).multiplyScalar(z*.72))}
     if(o>4.25)once('e',()=>cb&&cb.end());return s}
-  function frame(t){if(dead)return;requestAnimationFrame(frame);const r=(t-(last||t))/1000;last=t;pose(Math.min(.09,r));if(t0>=0)rn.shadowMap.needsUpdate=true;rn.render(sc,cam);
+  function frame(t){if(dead)return;requestAnimationFrame(frame);const r=(t-(last||t))/1000;last=t;pose(Math.min(t0!==null?.45:.09,r));if(t0!==null)rn.shadowMap.needsUpdate=true;rn.render(sc,cam);
     /* เครื่องช้า → ลดความละเอียดเอง */
     if(!testQ){acc+=r;cnt++;if(acc>1.2){const f=cnt/acc;if(f<40&&pr>1){pr=Math.max(1,pr*.8);rn.setPixelRatio(pr);size()}else if(f<24&&rn.shadowMap.enabled&&pr<=1){key.castShadow=false}acc=0;cnt=0}}}
   rn.shadowMap.autoUpdate=false;rn.shadowMap.needsUpdate=true;rn.compile(sc,cam);pose(0);rn.render(sc,cam);if(!qp.has('step'))requestAnimationFrame(frame);canvas.style.opacity='1';
-  const api={open(c){if(t0>=0)return;cb=c;t0=clock},skip(){if(t0>=0&&clock-t0<6.6&&clock-t0>1)t0=clock-6.65},dispose(){dead=true;removeEventListener('resize',size);sc.traverse(o=>{o.geometry&&o.geometry.dispose();[].concat(o.material||[]).forEach(m=>{for(const k in m)m[k]&&m[k].isTexture&&m[k].dispose();m.dispose()})});rn.dispose();rn.forceContextLoss&&rn.forceContextLoss();canvas.remove()},
+  const api={open(c){if(t0!==null)return;cb=c;t0=clock},skip(){if(t0!==null&&clock-t0<6.6&&clock-t0>1)t0=clock-6.65},dispose(){dead=true;removeEventListener('resize',size);sc.traverse(o=>{o.geometry&&o.geometry.dispose();[].concat(o.material||[]).forEach(m=>{for(const k in m)m[k]&&m[k].isTexture&&m[k].dispose();m.dispose()})});rn.dispose();rn.forceContextLoss&&rn.forceContextLoss();canvas.remove()},
     info:()=>({calls:rn.info.render.calls,tri:rn.info.render.triangles,pr}),step(dt){pose(dt);rn.shadowMap.needsUpdate=true;rn.render(sc,cam)}};
   return api}
