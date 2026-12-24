@@ -395,21 +395,21 @@ const parts=[],shells=[],flashes=[];
 function launch(x0,tx,ty,type,opt={}){const dur=opt.dur||1.15;shells.push({x:x0,y:H,y0:opt.y0||H,x0,tx,ty,t:0,dur,type,opt});if(!opt.quiet)SFX.launch(dur)}
 function spawn(o){parts.push(Object.assign({px:o.x,py:o.y,age:0,drag:.975,grav:55,size:1,tw:0,kind:0,slow:.9+Math.random()*.25,term:58},o))}
 function explode(s){if(s.type==='dud'){s.opt.cb();return}
-  const {tx:x,ty:y,type,opt}=s,N=Math.round((opt.n||(MOB()?420:760))*QL*.62),S=(opt.speed||(Math.min(W,H)*(MOB()?.42:.34)))*(type==='heart'?1.1:1.45);
+  const {tx:x,ty:y,type,opt}=s,N=Math.round((opt.n||(MOB()?420:760))*QL*.62),S=(opt.speed||(Math.min(W,H)*(MOB()?.42:.34)))*(type==='heart'?1.1:1.45);const V=2.35;
   flashes.push({x,y,r:S*1.1,a:opt.quiet?.4:1});addLight(x,y,type==='heart'?'pink':type==='text'?'pink':opt.col||(opt.core?opt.core[0]:'gold'),S*2.4,(opt.quiet?.3:1)*Math.min(1.2,opt.big||1),type==='willow'||opt.toWillow?4.4:3.2);if(!opt.quiet){SFX.boom(opt.big||1);SFX.crackle(.15,MOB()?26:40,type==='willow'?2.6:1.6)}
   puffs(x,y,S,type,opt);
   if(type==='chrys'||type==='peony'||type==='willow'){
     const col=opt.col||'gold',core=opt.core,wl=type==='willow'||opt.toWillow;
     for(let i=0;i<N;i++){const u=(Math.random()*2-1)*(i%3?.72:1),th=Math.random()*6.283,r=Math.sqrt(1-u*u),sp=S*(i%4===3?.35+Math.random()*.5:.8+Math.random()*.3);
-      spawn({x,y,vx:Math.cos(th)*r*sp,vy:Math.sin(th)*r*sp,life:wl?4.4+Math.random()*1:2.9+Math.random()*.8,col,drag:wl?.96:.972,grav:wl?40:55,
-        willowAt:wl?1+Math.random()*.25:0,term:wl?44:62,size:1.1,tw:Math.random()<.3?1:0})}
+      spawn({x,y,vx:Math.cos(th)*r*sp*V,vy:Math.sin(th)*r*sp*V,ray:1,life:wl?2.7+Math.random()*.7:1.7+Math.random()*.6,col,drag:.935,grav:wl?40:55,
+        willowAt:wl?.9+Math.random()*.25:0,term:wl?44:62,size:1.1,tw:Math.random()<.3?1:0})}
     if(core){const M=Math.round(N*.32);for(let i=0;i<M;i++){const u=Math.random()*2-1,th=Math.random()*6.283,r=Math.sqrt(1-u*u),sp=S*.42*(.85+Math.random()*.25);
-      spawn({x,y,vx:Math.cos(th)*r*sp,vy:Math.sin(th)*r*sp,life:2.2+Math.random()*.5,col:core[i%core.length],drag:.965,grav:40,size:1.3,slow:.7,term:50})}}}
+      spawn({x,y,vx:Math.cos(th)*r*sp*V,vy:Math.sin(th)*r*sp*V,ray:1,life:1.5+Math.random()*.5,col:core[i%core.length],drag:.935,grav:40,size:1.3,slow:.7,term:50})}}}
   else if(type==='heart'){const col=opt.col||'pink',M=Math.round(N*.6);for(let i=0;i<M;i++){const t=i/M*6.283,hx=16*Math.pow(Math.sin(t),3),hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)),sp=S/17;
-      spawn({x,y,vx:hx*sp,vy:hy*sp,life:3.2,col,drag:.968,grav:30,size:1.25,slow:1.1,term:46})}}
+      spawn({x,y,vx:hx*sp*2,vy:hy*sp*2,ray:1,life:2.1,col,drag:.935,grav:30,size:1.25,slow:1.1,term:46})}}
   else if(type==='shape'){/* พลุรูปที่วาดด้วยนิ้ว */
-    opt.pts.forEach((q,i)=>{const th=Math.random()*6.283,sp=40+Math.random()*130,dl=Math.random()*.6;spawn({x,y,vx:Math.cos(th)*sp,vy:Math.sin(th)*sp,tx:q[0]+(Math.random()-.5)*5,ty:q[1]+(Math.random()-.5)*5,kind:1,hold:2.6+dl,life:5+dl,col:opt.cols[Math.floor(i/opt.pts.length*opt.cols.length)%opt.cols.length],size:1.5,tw:Math.random()<.3?1:0})});
-    for(let i=0;i<N*.35;i++){const th=Math.random()*6.283,sp=S*(.8+Math.random()*.3);spawn({x,y,vx:Math.cos(th)*sp,vy:Math.sin(th)*sp,life:1.8+Math.random()*.6,col:opt.cols[i%opt.cols.length],size:.8})}}
+    opt.pts.forEach((q,i)=>{const th=Math.random()*6.283,sp=40+Math.random()*130,dl=Math.random()*.6;spawn({x,y,vx:Math.cos(th)*sp,vy:Math.sin(th)*sp,tx:q[0]+(Math.random()-.5)*5,ty:q[1]+(Math.random()-.5)*5,kind:1,hold:1.15+dl*.5,life:2.2+dl*.6,col:opt.cols[Math.floor(i/opt.pts.length*opt.cols.length)%opt.cols.length],size:1.5,tw:Math.random()<.3?1:0})});
+    for(let i=0;i<N*.35;i++){const th=Math.random()*6.283,sp=S*(.8+Math.random()*.3);spawn({x,y,vx:Math.cos(th)*sp,vy:Math.sin(th)*sp,ray:1,life:1.1+Math.random()*.4,col:opt.cols[i%opt.cols.length],size:.8})}}
   else if(type==='text'){explodeText(x,y,opt)}
   else if(type==='photo'){explodePhoto(x,y,opt)}}
 
@@ -419,14 +419,13 @@ function puffSpr(col,v){const k=col+v;if(PSP[k])return PSP[k];const n=48,c=mk(n,
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const d=Math.hypot(x-n/2+.5,y-n/2+.5)/(n/2),f=N(x*.11,y*.11)*.6+N(x*.27+9,y*.27)*.4,a=Math.max(0,1-d)*Math.max(0,Math.min(1,(f-d*.35)*1.9)),i=(y*n+x)*4;for(let j=0;j<3;j++)D[i+j]=q[j]*.95+8;D[i+3]=a*255}
   x2.putImageData(im,0,0);return PSP[k]=c}
 function puffs(x,y,S,type,opt){const base=opt.cols||(type==='text'?['pink','gold']:type==='photo'?['gold','purple']:[opt.col||'gold',...(opt.core||[])]),soft=type==='text'||type==='photo'?.42:type==='shape'?.5:1,n=Math.round((MOB()?20:30)*(.6+.4*QL));
-  for(let i=0;i<n;i++){const th=Math.random()*6.283,d=Math.sqrt(Math.random()),v=S*.72*d;PF.push({x,y,vx:Math.cos(th)*v,vy:Math.sin(th)*v,r0:S*.1,r1:S*(.34+Math.random()*.3),t:-Math.random()*.08,life:3+Math.random()*2.6,a:(.13+Math.random()*.12)*soft*(MOB()?.72:1),rot:Math.random()*6.283,w:(Math.random()-.5)*.3,s:puffSpr(base[i%base.length],i%3)})}
-  if(PF.length>150)PF.splice(0,PF.length-150);
-  for(let i=0;i<(MOB()?16:28);i++)twinkle(x+(Math.random()-.5)*S*.5,y+(Math.random()-.5)*S*.5,'gold2',1.4)}
-function twinkle(x,y,col,k=1){if(TW.length<(MOB()?90:180))TW.push({x,y,col,t:0,life:.18+Math.random()*.34,s:(3+Math.random()*5)*k})}
+  for(let i=0;i<n;i++){const th=Math.random()*6.283,d=Math.sqrt(Math.random()),v=S*1.25*d;PF.push({x,y,vx:Math.cos(th)*v,vy:Math.sin(th)*v,r0:S*.03,r1:S*(.34+Math.random()*.3),t:-Math.random()*.08,life:1.7+Math.random()*1.4,a:(.13+Math.random()*.12)*soft*(MOB()?.72:1),rot:Math.random()*6.283,w:(Math.random()-.5)*.3,s:puffSpr(base[i%base.length],i%3)})}
+  if(PF.length>150)PF.splice(0,PF.length-150);}
+function twinkle(x,y,col,k=1){if(TW.length<(MOB()?90:180))TW.push({x,y,col,t:0,life:.18+Math.random()*.34,s:(2+Math.random()*3)*k})}
 /* พลุแต่ละเม็ดทิ้งละอองกับประกายไว้ข้างหลัง */
 function shed(p,dt){if(p.slow>5)return;if(p.kind===1){if(p.age>.9&&Math.random()<dt*.06)twinkle(p.x,p.y,'white',.9);return}
-  const f=p.age/p.life;if(DU.length<DCAP()&&Math.random()<dt*(p.age<.35?0:f<.6?5:3))DU.push({x:p.x+(Math.random()-.5)*7,y:p.y+(Math.random()-.5)*7,vx:p.vx*.16+(Math.random()-.5)*22,vy:p.vy*.16+(Math.random()-.5)*22,t:0,life:.5+Math.random()*1.3,col:Math.random()<.35?'gold2':p.col,ph:Math.random()*6.283});
-  if(Math.random()<dt*(f>.35?.42:.14))twinkle(p.x,p.y,Math.random()<.25?'white':p.col)}
+  const f=p.age/p.life;if(DU.length<DCAP()&&Math.random()<dt*(p.age<.7?0:f<.6?4:3))DU.push({x:p.x,y:p.y,vx:p.vx*.16+(Math.random()-.5)*14,vy:p.vy*.16+(Math.random()-.5)*14,t:0,life:.3+Math.random()*.7,col:Math.random()<.35?'gold2':p.col,ph:Math.random()*6.283});
+  if(f>.5&&Math.random()<dt*.3)twinkle(p.x,p.y,Math.random()<.25?'white':p.col)}
 function sparkle(dt){
   const L=[new Map(),new Map()];
   for(let i=DU.length-1;i>=0;i--){const d=DU[i];d.t+=dt;if(d.t>=d.life){DU[i]=DU[DU.length-1];DU.pop();continue}const q=Math.pow(.93,dt*60);d.vx=d.vx*q+7*dt;d.vy=d.vy*q+34*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;
@@ -436,7 +435,7 @@ function sparkle(dt){
     g.fillStyle=`rgba(${COL[w.col]},${.85*k})`;g.fillRect(w.x-z,w.y-CH*.5,z*2,CH);g.fillRect(w.x-CW*.5,w.y-z,CW,z*2);g.fillStyle=`rgba(255,255,255,${k})`;g.fillRect(w.x-CW/2,w.y-CH/2,CW,CH)}}
 /* แสงฟุ้งรอบเม็ดพลุ + ควันเรืองแสง ลงผืนหยาบแล้วขยายนุ่มๆ */
 function hazeLayer(dt){const x=px4;x.setTransform(1,0,0,1,0,0);x.globalAlpha=MOB()?.17:.24;x.globalCompositeOperation='copy';x.drawImage(fxg,0,0,Pc.width,Pc.height);x.globalCompositeOperation='lighter';
-  for(let i=PF.length-1;i>=0;i--){const q=PF[i];q.t+=dt;if(q.t>=q.life){PF.splice(i,1);continue}if(q.t<0)continue;const k=q.t/q.life,e=1-Math.pow(1-k,3),dr=Math.pow(.955,dt*60);q.vx*=dr;q.vy*=dr;q.x+=(q.vx*1.9+9*k)*dt;q.y+=(q.vy*1.9+7*k)*dt;
+  for(let i=PF.length-1;i>=0;i--){const q=PF[i];q.t+=dt;if(q.t>=q.life){PF.splice(i,1);continue}if(q.t<0)continue;const k=q.t/q.life,e=1-Math.exp(-q.t*3.2),dr=Math.pow(.95,dt*60);q.vx*=dr;q.vy*=dr;q.x+=(q.vx*1.9+9*k)*dt;q.y+=(q.vy*1.9+7*k)*dt;
     const R=q.r0+(q.r1-q.r0)*e;x.globalAlpha=q.a*Math.min(1,q.t/.12)*Math.pow(1-k,1.6);const c=Math.cos(q.rot+q.w*q.t),n=Math.sin(q.rot+q.w*q.t),a=1/(4*CW),b=1/(4*CH);x.setTransform(c*a,n*b,-n*a,c*b,q.x*a,q.y*b);x.drawImage(q.s,-R,-R,R*2,R*2)}
   x.globalAlpha=1;x.setTransform(1,0,0,1,0,0)}
 
@@ -510,9 +509,10 @@ function textPoints(txt){const c=document.createElement('canvas'),maxW=W*(MOB()?
   for(let y=0;y<TH;y+=sy)for(let x=0;x<TW;x+=sx)if(d[((y|0)*TW+(x|0))*4+3]>130)pts.push([x-TW/2,y-TH/2]);
   const cap=Math.round((MOB()?2600:4200)*QL);if(pts.length>cap){pts.sort(()=>Math.random()-.5);pts=pts.slice(0,cap)}return pts}
 function explodeText(x,y,opt){const pts=textPoints(DATA.text),cols=['pink','gold2','pink','gold','rose'];
-  pts.forEach((p,i)=>{const th=Math.random()*6.283,sp=60+Math.random()*160,dly=Math.random()*1.1;spawn({x,y,vx:Math.cos(th)*sp,vy:Math.sin(th)*sp,tx:x+p[0],ty:y+p[1],kind:1,hold:5.4+dly,life:5.4+dly+3.6,col:cols[i%cols.length],size:1.05,tw:Math.random()<.35?1:0})});
-  const N=Math.round((MOB()?220:380)*QL);for(let i=0;i<N;i++){const u=Math.random()*2-1,th=Math.random()*6.283,r=Math.sqrt(1-u*u),sp=Math.min(W,H)*.5*(.9+Math.random()*.15);
-    spawn({x,y,vx:Math.cos(th)*r*sp,vy:Math.sin(th)*r*sp,life:2.6+Math.random()*.6,col:i%2?'gold':'pink',drag:.968,grav:50,size:.9})}}
+  pts.forEach((p,i)=>{const th=Math.random()*6.283,sp=60+Math.random()*160,dly=Math.random()*.4;spawn({x,y,vx:Math.cos(th)*sp,vy:Math.sin(th)*sp,tx:x+p[0],ty:y+p[1],kind:1,hold:1.9+dly,life:1.9+dly+1.2,col:cols[i%cols.length],size:1.05,tw:Math.random()<.35?1:0})});
+  /* ลูกยักษ์ลูกเดียว: ตูมจากกลางคำ กระจายทั่วทั้งข้อความ (ไม่มีลูกย่อยโผล่ข้างนอก) */
+  const N=Math.round((MOB()?820:1400)*(.5+.5*QL)),S=Math.max(W*(MOB()?.62:.36),Math.min(W,H)*.6);for(let i=0;i<N;i++){const u=Math.random()*2-1,th=Math.random()*6.283,r=Math.sqrt(1-u*u),sp=S*(i%5?.82+Math.random()*.25:.3+Math.random()*.5)*3.95;
+    spawn({x,y,vx:Math.cos(th)*r*sp,vy:Math.sin(th)*r*sp,ray:1,life:1.7+Math.random()*.8,col:['gold','pink','purple','rose','cyan','gold2'][i%6],drag:.935,grav:45,size:1.1,tw:i%3?0:1})}}
 
 /* นัด 3: รูปลูกค้า → ตัวโค้ดในตารางเดียวกับทั้งฉาก */
 let PIC=null,PC=null,PCI=null,phase=0,phT=0;const BUF=[];
@@ -540,7 +540,7 @@ function explodePhoto(x,y,opt){const R=PIC,cx=R.x+R.w/2,cy=R.y+R.h/2;phase=1;PC.
     for(let j=0;j<by;j++)for(let i=0;i<bx;i++)if(r+j<R.rs&&c+i<R.cs){const k=PCI[(r+j)*R.cs+c+i];if(k>=0)ids.push(k)}
     if(!ids.length)continue;const th=Math.random()*6.283,rad=20+Math.random()*60;const q=PC[ids[0]];flyers.push({w:CW*1.6,h:CH*1.2,cs:`rgba(${q.R|0},${q.G|0},${q.B|0},.75)`,sx:x+Math.cos(th)*rad,sy:y+Math.sin(th)*rad,X,Y,ids,t:-(dist*1.2+Math.random()*.5),dur:.8+Math.random()*.35})}
   const N=Math.round((MOB()?340:600)*QL),S=Math.min(W,H)*(MOB()?.55:.42);
-  for(let i=0;i<N;i++){const u=Math.random()*2-1,th=Math.random()*6.283,r=Math.sqrt(1-u*u),sp=S*(.9+Math.random()*.14);spawn({x,y,vx:Math.cos(th)*r*sp,vy:Math.sin(th)*r*sp,life:2.8+Math.random()*.6,col:i%3?'gold':'gold2',drag:.968,grav:45,size:1})}}
+  for(let i=0;i<N;i++){const u=Math.random()*2-1,th=Math.random()*6.283,r=Math.sqrt(1-u*u),sp=S*(.9+Math.random()*.14);spawn({x,y,vx:Math.cos(th)*r*sp,vy:Math.sin(th)*r*sp,ray:1,life:1.8+Math.random()*.5,col:i%3?'gold':'gold2',drag:.95,grav:45,size:1})}}
 function dropPhoto(){if(phase>=1&&phase<3){phase=3;phT=0}}
 function photoLayer(dt){if(!phase)return false;const B=phImg.data;
   if(phase===3){phT+=dt;for(let i=0;i<B.length;i+=4){B[i]*=.8;B[i+1]*=.8;B[i+2]*=.8}}else B.fill(0);
@@ -561,7 +561,7 @@ function lightScene(dt){for(let i=lights.length-1;i>=0;i--){lights[i].t+=dt;if(l
   if(!lights.length)return;
   lx.setTransform(1,0,0,1,0,0);lx.globalCompositeOperation='copy';lx.fillStyle='#000';lx.fillRect(0,0,Lc.width,Lc.height);lx.globalCompositeOperation='lighter';
   lx.setTransform(1/(4*CW),0,0,1/(4*CH),0,0);
-  for(const l of lights){const I=lEnv(l);if(I<=.01)continue;const [r,gg,b]=l.c;
+  for(const l of lights){const I=lEnv(l);if(I<=.01)continue;const [r,gg,b]=l.c;l.r0=l.r0||l.r;l.r=l.r0*(.12+.88*(1-Math.exp(-l.t*5)));
     let gr=lx.createRadialGradient(l.x,l.y,0,l.x,l.y,l.r);gr.addColorStop(0,`rgba(${r},${gg},${b},${Math.min(1,I)})`);gr.addColorStop(.35,`rgba(${r},${gg},${b},${.42*I})`);gr.addColorStop(1,`rgba(${r},${gg},${b},0)`);lx.fillStyle=gr;lx.fillRect(l.x-l.r,l.y-l.r,l.r*2,l.r*2);
     /* ภาพสะท้อนของแสงบนผิวน้ำ */
     const my=HZ+(HZ-l.y)/3.2;lx.save();lx.beginPath();lx.rect(0,HZ,GW,GH-HZ);lx.clip();lx.translate(l.x,my);lx.scale(1,.35);
@@ -588,7 +588,8 @@ function step(t){const rdt=Math.min(.25,(t-(lastT||t))/1000),dt=Math.min(.05,rdt
   fpsAcc+=dt;fpsN++;if(fpsAcc>2){const fps=fpsN/fpsAcc;if(fps<38&&QL>.45)QL-=.15;else if(fps>55&&QL<1)QL=Math.min(1,QL+.05);fpsAcc=0;fpsN=0}
   if(!g){requestAnimationFrame(step);return}
   g.globalCompositeOperation='destination-out';g.fillStyle=`rgba(0,0,0,${1-Math.pow(1-.15,dt*60)})`;g.fillRect(0,0,GW,GH);g.globalCompositeOperation='lighter';
-  for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];const gr=g.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);gr.addColorStop(0,`rgba(255,220,160,${.06*f.a})`);gr.addColorStop(1,'rgba(255,220,160,0)');g.fillStyle=gr;g.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2);f.a-=dt*3;if(f.a<=0)flashes.splice(i,1)}
+  for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.t=(f.t||0)+dt;const k=f.t/.3;if(k>=1){flashes.splice(i,1);continue}
+    const R=f.r*(.04+.4*(1-Math.pow(1-k,3))),A=f.a*.45*Math.pow(1-k,1.6),gr=g.createRadialGradient(f.x,f.y,0,f.x,f.y,R);gr.addColorStop(0,`rgba(255,252,240,${.95*A})`);gr.addColorStop(.25,`rgba(255,226,160,${.5*A})`);gr.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=gr;g.fillRect(f.x-R,f.y-R,R*2,R*2)}
   for(let i=shells.length-1;i>=0;i--){const s=shells[i];s.t+=dt;const p=Math.min(1,s.t/s.dur),e=1-Math.pow(1-p,2.2);
     const x=s.x0+(s.tx-s.x0)*e+Math.sin(p*9)*2,y=s.y0+(s.ty-s.y0)*e;
     for(let k=0;k<2;k++)spawn({x:x+(Math.random()-.5)*2,y,vx:(Math.random()-.5)*16,vy:20+Math.random()*30,life:.5+Math.random()*.3,col:'amber',drag:.94,grav:30,size:.8,slow:9});
@@ -596,10 +597,10 @@ function step(t){const rdt=Math.min(.25,(t-(lastT||t))/1000),dt=Math.min(.05,rdt
     if(p>=1){shells.splice(i,1);explode(s)}}
   buckets.clear();
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.age+=dt;if(p.age>=p.life){parts[i]=parts[parts.length-1];parts.pop();continue}
-    p.px=p.x;p.py=p.y;let a;
+    p.px=p.x;p.py=p.y;let a;if(p.ray){if(p.qx===undefined){p.qx=p.x;p.qy=p.y;p.ox=p.x;p.oy=p.y}const q=Math.min(1,dt*(p.age<.5?4.2:9));p.qx+=(p.x-p.qx)*q;p.qy+=(p.y-p.qy)*q}
     if(p.kind===1){
-      if(p.age<.18){p.x+=p.vx*dt;p.y+=p.vy*dt}
-      else if(p.age<p.hold){const k=Math.min(1,dt*(p.age<1.1?5.5:12));p.x+=(p.tx-p.x)*k;p.y+=(p.ty-p.y)*k;p.vx=0;p.vy=0}
+      if(p.ox===undefined){p.ox=p.x;p.oy=p.y}
+      if(p.age<p.hold){const e=1-Math.exp(-p.age*p.age*9-p.age*4.2);p.x=p.ox+(p.tx-p.ox)*e;p.y=p.oy+(p.ty-p.oy)*e;p.vx=0;p.vy=0}
       else{p.vy+=(70-p.vy)*Math.min(1,dt*1.1);p.x+=Math.sin(p.ty*.05+p.age)*dt*4;p.y+=p.vy*dt}
       a=p.age<p.hold?1:1-sstep(p.hold,p.life,p.age)}
     else{if(p.willowAt&&p.age>p.willowAt){p.col=p.col==='white'?'gold2':'amber';p.willowAt=0}
@@ -613,7 +614,7 @@ function step(t){const rdt=Math.min(.25,(t-(lastT||t))/1000),dt=Math.min(.05,rdt
   g.lineCap='round';
   for(const [key,arr] of buckets){const col=key.slice(0,-1),lvl=+key.slice(-1),[r,gg,bb]=COL[col],al=[.3,.6,.95][lvl];
     g.strokeStyle=`rgba(${r},${gg},${bb},${al*.8})`;g.lineWidth=CW*.6;g.beginPath();
-    for(const p of arr){if(p.kind===1&&p.age>.18&&p.age<p.hold)continue;g.moveTo(p.px,p.py);g.lineTo(p.x,p.y)}g.stroke();
+    for(const p of arr){if(p.kind===1&&p.age>.7&&p.age<p.hold)continue;if(p.ray&&p.age<1.3){g.moveTo(p.qx,p.qy);g.lineTo(p.x,p.y)}else{g.moveTo(p.px,p.py);g.lineTo(p.x,p.y)}}g.stroke();
     /* แกนประกาย: สีอมขาว วาดเป็นช่องคมๆ ในตารางเดียว */
     const wk=lvl===2?.15:0;g.fillStyle=`rgba(${r+(255-r)*wk|0},${gg+(255-gg)*wk|0},${bb+(255-bb)*wk|0},${al})`;g.beginPath();
     for(const p of arr){const s=(p.kind===1?1.25:1)*p.size;g.rect(p.x-s*CW/2,p.y-s*CH/2,s*CW,s*CH)}g.fill()}
@@ -788,10 +789,10 @@ async function show(){const big=mn();
   launch(a.x,a.tx,a.ty,'chrys',{y0:a.y,col:PICK[0],core:[PICK[1],PICK[2]],toWillow:true,big:1.1,n:MOB()?620:960,dur:.95,speed:big*(MOB()?.66:.5)*(.75+.25*a.k)});
   await wait(1200);launch(W*.18,W*.22,H*.22,'peony',{col:PICK[1],n:MOB()?200:360,speed:big*.22,big:.6});
   await wait(380);launch(W*.82,W*.78,H*.25,'peony',{col:PICK[2],n:MOB()?200:360,speed:big*.22,big:.6});
-  shotDone=1;markShots();await wait(3300);
-  await draw();await wait(3400);
+  shotDone=1;markShots();await wait(2600);
+  await draw();await wait(1300);
   await stars();launch(W/2,W/2,H*(MOB()?.33:.35),'text',{y0:HZ-BR()-H*.03,dur:1.1,big:1.05});
-  shotDone=2;markShots();await wait(1100+6200);
+  shotDone=2;markShots();await wait(1100+3300);
   launch(W*.25,W*.25,H*.2,'heart',{col:'pink',n:MOB()?280:480,speed:big*.32,big:.7});await wait(2600);
   /* ลูกสุดท้าย: ด้าน! */
   if(!PIC)layoutPic();

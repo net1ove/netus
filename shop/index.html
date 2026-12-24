@@ -346,6 +346,12 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
 .mxb .env.open .fl{transform:scaleY(-1)}
 .mxb .env .lt{position:absolute;left:10%;right:10%;top:8%;height:80%;border-radius:2px;background:#fffdf6;box-shadow:0 0 0 1px rgba(0,0,0,.08);transform:translateY(0);transition:transform .6s cubic-bezier(.3,1.3,.4,1) .25s;z-index:-1;display:grid;place-items:center;font:700 6px/1 "IBM Plex Sans Thai",sans-serif;color:#c22b3d}
 .mxb .env.open .lt{transform:translateY(-62%)}
+/* ฉาก 3 มิติ (shop/intro3d.js): ซ่อนภาพ 2 มิติเดิม เก็บไว้ใช้เฉพาะเครื่องที่เปิด 3 มิติไม่ได้ */
+#intro.i3{background:linear-gradient(180deg,#060b26 0%,#141d4d 55%,#3b3f6e 100%)}
+#intro.i3 .ly,#intro.i3 .ground,#intro.i3 .ihouse{display:none}
+#intro.i3 .ihead{z-index:3;top:max(28px,8vh);text-shadow:0 2px 18px rgba(4,8,30,.8)}
+#intro.i3::after{content:"";position:absolute;inset:0 0 auto;height:34%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,36,.72),rgba(6,10,36,0));transition:opacity .5s}#intro.i3.go::after{opacity:0}
+#intro.i3 .ihint{opacity:0;transition:opacity .6s}#intro.i3.ok .ihint{opacity:1}#intro.i3.go .ihint{opacity:0}
 </style>
 </head>
 <body>
@@ -913,8 +919,18 @@ $$('.device-toggle button').forEach(b=>b.addEventListener('click',()=>play('soft
 
 const intro=$('#intro');let entered=false;
 /* ตู้ไปรษณีย์ — แตะ → ประตูเปิด จดหมายบินออกมาเป็นพัด ซองใหญ่ลอยมากลางจอแล้วเปิด → ซูมเข้าจดหมาย */
+let I3=null;
+const i3P=(()=>{let gl=false;try{const c=document.createElement('canvas'),g=c.getContext('webgl2');gl=!!g;g&&g.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}
+  if(!gl||/[?&]no3d/.test(location.search))return null;intro.classList.add('i3');const off=()=>{if(!I3&&!entered)intro.classList.remove('i3')};
+  const p=import('./intro3d.js?v=1').then(m=>m.start(intro,{play,buzz,mobile:innerWidth<900})).then(a=>{if(!intro.isConnected||!intro.classList.contains('i3')){a.dispose();return null}I3=a;window.__i3=a;intro.classList.add('ok');return a}).catch(e=>{console.warn('intro3d',e);off();return null});
+  setTimeout(off,12000);return p})();
+function open3(a){const end=()=>{root.classList.remove('intro');intro.classList.add('bye');setTimeout(()=>{done();a.dispose()},800)};
+  if(RM){end();return}a.open({flash:()=>intro.classList.add('zoom'),end});setTimeout(()=>intro.addEventListener('click',()=>a.skip()),900)}
 function enter(){if(entered)return;entered=true;play('tick');buzz(15);
   intro.classList.add('go');
+  if(intro.classList.contains('i3')){i3P.then(a=>{if(a)open3(a);else{intro.classList.remove('i3');enter2()}});return}
+  enter2()}
+function enter2(){
   if(RM){intro.classList.add('bye');setTimeout(done,700);return}
   const box=$('#intro .envs'),C=[['#fff6e8','#f3e2c8'],['#ffd3dc','#f7b3c2'],['#d6efe0','#b8dfc8'],['#fff1c4','#f2dc98'],['#e4e8ff','#c9d0f5'],['#ffd3dc','#f7b3c2']];
   const W=box.clientWidth,H=box.clientHeight,ENV=c=>`<svg viewBox="0 0 60 42"><rect x="1" y="1" width="58" height="40" rx="3" fill="${c[0]}" stroke="rgba(0,0,0,.12)"/><path d="M1 41l22-19M59 41L37 22" stroke="rgba(0,0,0,.12)" fill="none"/><path class="fl" d="M1 2L30 24 59 2Z" fill="${c[1]}" stroke="rgba(0,0,0,.12)"/><path d="M30 26s-7-4-7-8.6a3.6 3.6 0 0 1 7-1.4 3.6 3.6 0 0 1 7 1.4c0 4.6-7 8.6-7 8.6z" fill="#d23a44"/></svg>`;
