@@ -59,6 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sty .k{font:500 14px/1 var(--th);color:#77694f;margin:13px 0 4px}
 .sty h3{font:600 21px/1.4 var(--hd);margin:0;color:var(--navy);overflow-wrap:anywhere}
 .sty p{margin:4px 6px 0;font-size:17px;line-height:1.6;overflow-wrap:anywhere;max-height:8em;overflow:auto;touch-action:pan-y}
+.sty.frm{padding:21px 21px 20px}.sty.frm:after{display:none}
 .sty .pri{margin-top:12px;position:relative;z-index:1}
 .let{width:min(450px,94vw);max-height:100%;display:flex;flex-direction:column;border-radius:14px;padding:26px 24px 20px}
 .let h2{font:600 25px/1.3 var(--hd);color:var(--navy);margin:0 0 12px}
@@ -102,6 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js?v=1320"></script>
 <script src="../lib/pop.js"></script>
+<script src="../lib/frame.js?v=2"></script>
 <script src="../lib/light.js?v=1"></script>
 <script>
 (async()=>{
@@ -128,7 +130,7 @@ const DATA={mom:'แม่',from:'ฝ้าย',thread:'red',
 const THR={red:['#b23a35','#d96a5c','#84231f'],blue:['#2f5c96','#6b95c8','#1d3d68'],green:['#3f7a55','#79ac88','#275238'],gold:['#b9812a','#e0b35f','#855913']};
 function applyDraft(d){if(!d)return;
   ['mom','from','letter','end','secret'].forEach(k=>{if(has(d[k]))DATA[k]=String(d[k]).trim()});
-  if(THR[d.thread])DATA.thread=d.thread;if(d.sign)DATA.sign=d.sign;
+  if(THR[d.thread])DATA.thread=d.thread;DATA.frame=Math.max(0,Math.min(2,+d.frame||0));if(d.sign)DATA.sign=d.sign;
   if(Array.isArray(d.stories))d.stories.slice(0,5).forEach((n,i)=>{if(!n||!(n.photo||has(n.name)||has(n.cap)))return;const S=DATA.stories[i];
     /* ใส่มาบางช่อง: ไม่เอาข้อความตัวอย่างไปปนกับของจริง */
     S.photo=n.photo||null;S.name=has(n.name)?String(n.name):'เรื่องที่ '+(i+1);S.cap=has(n.cap)?String(n.cap):''});
@@ -392,7 +394,7 @@ ON.sew={down(p){sDrag='t';[nx,ny]=p;reach(p);sDrag=true},move(p){if(!sDrag)retur
 HELP.sew=async()=>{busy=true;$('#help').classList.remove('on');const s=SP[k];while(ni<s.p.length){const a=[nx,ny],b=s.p[ni];await tween(210,t=>{nx=lerp(a[0],b[0],t);ny=lerp(a[1],b[1],t)},E.io);ni++;SFX.stitch(ni);stitches(k,ni);s.f((ni-1)/(s.p.length-1));dots()}sewn()};
 async function sewn(){busy=true;sDrag=false;hint('');G('dots').innerHTML='';SFX.knot();vib([10,40,20]);burst(16,SP[k].c[0],SP[k].c[1],170);await tween(500,t=>{nx+=t*1.2;ny-=t*1.6});ndl.style.display='none';G('live').setAttribute('d','M0 0');G('liveS').setAttribute('d','M0 0');await wait(RM?50:450);showSty(k,true)}
 $('#prog').innerHTML=ST.map(()=>'<i></i>').join('');const pg=$$('#prog i');
-function showSty(i,fresh){const q=ST[i];$('#nI').src=q.src;$('#nK').textContent=`เรื่องที่ยังไม่เคยเล่า · ${i+1} จาก 5`;$('#nT').textContent=q.name;$('#nC').textContent=q.cap;$('#nC').hidden=!q.cap;$('#nX').textContent=fresh?(i<4?'เย็บต่อ':'เก็บเรื่องนี้ไว้'):'ปิด';const v=$('#vSty');v._f=fresh;v._i=i;v.classList.add('on');popPhoto($('#vSty'),'button',popS);SFX.chime()}
+function showSty(i,fresh){const q=ST[i];$('#nI').src=q.src;$('#nK').textContent=`เรื่องที่ยังไม่เคยเล่า · ${i+1} จาก 5`;$('#nT').textContent=q.name;$('#nC').textContent=q.cap;$('#nC').hidden=!q.cap;$('#nX').textContent=fresh?(i<4?'เย็บต่อ':'เก็บเรื่องนี้ไว้'):'ปิด';const v=$('#vSty');v._f=fresh;v._i=i;v.classList.add('on');FRAME.dress(v.querySelector('.card'),'sew',DATA.frame,{thr:T[0]});popPhoto($('#vSty'),'button',popS);SFX.chime()}
 $('#nX').addEventListener('click',async()=>{const v=$('#vSty');if(!v.classList.contains('on'))return;v.classList.remove('on');SFX.pluck(523+v._i*70);if(!v._f)return;v._f=false;const i=v._i;pg[i].classList.add('ok');pg[i].innerHTML=`<img alt="" src="${esc(ST[i].src)}">`;await wait(400);if(i<4)goSpot(i+1);else tailOut()});
 
 /* ⑤ จบหลอก: ด้ายยังเหลือ ดึงแล้วปักเอง */
@@ -454,7 +456,7 @@ async function makeShare(){const c=document.createElement('canvas');c.width=1080
   n.setAttribute('xmlns','http://www.w3.org/2000/svg');n.setAttribute('viewBox','-240 -427 480 853.300');n.setAttribute('width',1080);n.setAttribute('height',1920);const i=await img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(n)));if(i){x.drawImage(i,0,0,1080,1920)}
   x.textAlign='center';const T1=(t,f,z,y,col,mw=940)=>{let s=z;x.font=f.replace('$',s);const m=x.measureText(t).width;if(m>mw)s*=mw/m;x.font=f.replace('$',s);x.fillStyle=col;x.fillText(t,540,y)};
   T1('รัก'+M+'นะ','600 $px Trirong',100,170,'#2f4a73');const L=[];let cl='';x.font='500 38px Mali';const wd=t=>{try{return[...new Intl.Segmenter('th',{granularity:'word'}).segment(t)].map(q=>q.segment)}catch(e){return gr(t)}};for(const s of wd(DATA.end.replace(/\n/g,' '))){if(x.measureText(cl+s).width>860&&L.length<1){L.push(cl);cl=''}cl+=s}L.push(cl);L.forEach((t,j)=>T1(t,'500 $px Mali',38,L.length>1?240+j*50:252,'#3d3a44'));
-  const own=ST.filter(q=>q.photo),pk=(own.length?own:ST).slice(0,3),w=258;for(let j=0;j<pk.length;j++){const m=await img(pk[j].src,/^https?:/.test(pk[j].src));if(!m)continue;x.save();x.translate(540+(j-(pk.length-1)/2)*318,1652);x.rotate([-.05,.02,.055][j]);x.shadowColor='rgba(50,28,10,.5)';x.shadowBlur=26;x.shadowOffsetY=12;x.fillStyle='#fffaf0';x.fillRect(-w/2-16,-145,w+32,w+44);x.shadowColor='transparent';x.strokeStyle=T[0];x.lineWidth=3;x.setLineDash([12,8]);x.strokeRect(-w/2-8,-137,w+16,w+28);const q=Math.max(w/m.width,w/m.height);x.beginPath();x.rect(-w/2,-129,w,w);x.clip();x.drawImage(m,-m.width*q/2,-m.height*q/2,m.width*q,m.height*q);x.restore()}
+  const own=ST.filter(q=>q.photo),pk=(own.length?own:ST).slice(0,3),w=258;for(let j=0;j<pk.length;j++){const m=await img(pk[j].src,/^https?:/.test(pk[j].src));if(!m)continue;FRAME.polaroid(x,'sew',DATA.frame,540+(j-(pk.length-1)/2)*324,1628,296,[-.05,.02,.055][j],(c,a,b,z)=>{const q=Math.max(z/m.width,z/m.height);c.drawImage(m,a+z/2-m.width*q/2,b+z/2-m.height*q/2,m.width*q,m.height*q)},{thr:T[0],h:1.12})}
   T1('จาก '+DATA.from,'600 $px Mali',36,1862,'#fff4dc');T1('Net1ove','500 $px Mali',24,1900,'#f0d7ae');return c}
 let blob=null;
 $('#save').addEventListener('click',async()=>{const b=$('#save');if(b.disabled)return;b.disabled=true;try{const c=await makeShare();$('#pI').src=c.toDataURL('image/jpeg',.92);c.toBlob(q=>blob=q,'image/jpeg',.92);$('#vPos').classList.add('on');popPhoto($('#vPos'),'button',popS);SFX.heart()}catch(e){toast('สร้างรูปไม่สำเร็จ แคปหน้าจอแทนได้นะ')}b.disabled=false});

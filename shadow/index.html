@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #line button{position:relative;border:0;padding:calc(var(--s,1)*4px) calc(var(--s,1)*4px) calc(var(--s,1)*13px);width:calc(var(--s,1)*60px);background:#fffaf0;box-shadow:0 8px 14px -8px rgba(80,40,20,.7);transform-origin:50% 0;animation:sw 4s ease-in-out infinite}
 #line button:nth-of-type(odd){margin-top:calc(var(--s,1)*5px)}#line button:nth-of-type(3){margin-top:calc(var(--s,1)*11px)}#line button:nth-of-type(even){margin-top:calc(var(--s,1)*9px);animation-delay:-2s}
 #line button::before{content:"";position:absolute;left:50%;top:-8px;width:6px;height:15px;margin-left:-3px;border-radius:2px;background:#c08a56;box-shadow:inset -2px 0 #94633a}
-#line img{display:block;width:100%;aspect-ratio:1;object-fit:cover}@keyframes sw{0%,100%{rotate:-1.800deg}50%{rotate:1.800deg}}
+#line .frm::before{z-index:3}#line img{display:block;width:100%;aspect-ratio:1;object-fit:cover}@keyframes sw{0%,100%{rotate:-1.800deg}50%{rotate:1.800deg}}
 #endb{position:absolute;z-index:7;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .8s}
 #endb.on{opacity:1;pointer-events:auto}#endb>*{min-height:44px;padding:0 15px;font-size:15px}
 .veil{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 58px) 16px calc(env(safe-area-inset-bottom) + 18px);background:rgba(20,9,6,.6);opacity:0;pointer-events:none;transition:opacity .45s}
@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .veil:not(.on) *{pointer-events:none!important}
 .card{width:min(100%,336px);max-height:100%;overflow:auto;background:var(--paper);color:var(--ink);border-radius:5px;padding:14px 14px 18px;text-align:center;box-shadow:0 30px 60px -24px #000;transform:translateY(26px) rotate(-1.200deg);transition:transform .7s var(--ease)}
 .veil.on .card{transform:none}
-.sty .ph{overflow:hidden;background:#2a1712}.sty img{display:block;width:100%;height:min(80vw,40vh,308px);object-fit:cover}
+.sty.frm{padding:21px 21px 20px}.sty .ph{overflow:hidden;background:#2a1712}.sty img{display:block;width:100%;height:min(80vw,40vh,308px);object-fit:cover}
 .veil.on .sty.dev img{animation:dev .9s var(--ease) both}@keyframes dev{from{filter:brightness(.12) sepia(1)}to{filter:none}}
 .k{font:400 14px/1.4 var(--hw);color:#8d6a55;margin:12px 0 2px}.card h3{font:600 21px/1.4 var(--hd);margin:0}.card p{font:400 17px/1.6 var(--hd);margin:6px 0 0;white-space:pre-line;overflow-wrap:anywhere}.card .pri{margin-top:14px;min-width:130px}
 .let{width:min(100%,372px);text-align:left;padding:24px 22px 20px;display:flex;flex-direction:column;overflow:hidden}
@@ -88,6 +88,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js?v=1320"></script>
 <script src="../lib/pop.js"></script>
+<script src="../lib/frame.js?v=2"></script>
 <script src="../lib/light.js?v=1"></script>
 <script src="scenes.js"></script>
 <script>
@@ -112,7 +113,7 @@ const DATA={to:'ที่รัก',from:'เรา',hairA:'short',hairB:'long',
  secret:'ถ้าวันไหนเธอรู้สึกว่ามืดไปหมด\nหันมานะ เราอยู่ข้างๆ เสมอ',
  letter:'ของในกองนั้นดูรกใช่ไหม\nแก้วใบที่เธอชอบใช้ ร่มที่เคยลืมไว้ หนังสือที่ยังอ่านไม่จบ ไม่มีชิ้นไหนพิเศษเลย ถ้ามองแยกกัน\nแต่พอมีแสง มันกลายเป็นเรื่องของเราทั้งหมด\nเธอคือแสงนั้นนะ',
  sign:null,end:'มีแสงเมื่อไหร่ ก็เห็นเราอยู่ด้วยกันเมื่อนั้น',music:null,musicStart:0};
-function applyDraft(d){if(!d)return;['to','from','secret','letter','end'].forEach(k=>{if(has(d[k]))DATA[k]=String(d[k]).trim()});['hairA','hairB'].forEach(k=>{if(['short','long','bun'].includes(d[k]))DATA[k]=d[k]});if(d.sign)DATA.sign=d.sign;
+function applyDraft(d){if(!d)return;['to','from','secret','letter','end'].forEach(k=>{if(has(d[k]))DATA[k]=String(d[k]).trim()});['hairA','hairB'].forEach(k=>{if(['short','long','bun'].includes(d[k]))DATA[k]=d[k]});if(d.sign)DATA.sign=d.sign;DATA.frame=Math.max(0,Math.min(2,+d.frame||0));
  if(Array.isArray(d.mem))d.mem.slice(0,5).forEach((n,i)=>{if(!n)return;const o=DATA.mem[i];if(X.NAMES[n.scene])o.scene=n.scene;const own=n.photo||has(n.name)||has(n.cap);
   /* ใส่มาบางช่อง: ไม่เอาข้อความตัวอย่างไปปนกับของจริง */
   if(own){o.photo=n.photo||null;o.name=has(n.name)?String(n.name):X.NAMES[o.scene];o.cap=has(n.cap)?String(n.cap):''}else if(X.NAMES[n.scene]&&n.scene!==SMP[i]){o.name=X.NAMES[n.scene];o.cap=''}});
@@ -262,7 +263,7 @@ async function lock(i){if(step!=='seek'||busy)return;busy=true;dn=null;V.T=i;con
  if(i===5){await wait(RM?200:1500);$('#kT').textContent=DATA.secret;$('#vLock').classList.add('on');SFX.heart();secret=true;return}
  $('#prog').classList.remove('on');head(ST[i].name,'');$('#title').classList.add('on');await wait(RM?300:2900);$('#title').classList.remove('on');showSty(i,true)}
 let secret=false,cur=0;
-function showSty(i,first){cur=i;const n=ST[i];$('#nI').src=n.src;$('#nK').textContent=first?`เงาที่ ${done.size+1-(done.has(5)?1:0)} จาก 5`:X.NAMES[n.scene];$('#nT').textContent=n.name;$('#nC').textContent=n.cap;$('#nC').hidden=!n.cap;$('#nX').textContent=first?'เก็บไว้':'ปิด';$('.sty').classList.toggle('dev',!!first);$('#vSty').classList.add('on');popPhoto($('#vSty'),'spark',popS);SFX.paper()}
+function showSty(i,first){cur=i;const n=ST[i];$('#nI').src=n.src;$('#nK').textContent=first?`เงาที่ ${done.size+1-(done.has(5)?1:0)} จาก 5`:X.NAMES[n.scene];$('#nT').textContent=n.name;$('#nC').textContent=n.cap;$('#nC').hidden=!n.cap;$('#nX').textContent=first?'เก็บไว้':'ปิด';$('.sty').classList.toggle('dev',!!first);$('#vSty').classList.add('on');FRAME.dress($('.sty'),'candle',DATA.frame);popPhoto($('#vSty'),'spark',popS);SFX.paper()}
 async function unlock(i){done.add(i);await tween(650,t=>{V.al=1-t;V.rel=1-t},E.io);V.T=null;V.rel=1;V.al=0;said=0;if(i<5)G('rg'+i).style.display='none';else G('rgH').style.display='none'}
 $('#nX').addEventListener('click',async()=>{if(!$('#vSty').classList.contains('on'))return;$('#vSty').classList.remove('on');SFX.paper();if(step!=='seek')return;const e=$$('#prog i')[cur];e.style.backgroundImage=`url("${ST[cur].src}")`;e.classList.add('ok');$('#prog').classList.add('on');await unlock(cur);const left=5-[0,1,2,3,4].filter(q=>done.has(q)).length;if(!left){burnout();return}busy=false;bump();hint(left===4?'ของกองเดิม แค่เปลี่ยนมุม ก็เห็นเราอีกวัน':left===1?'เหลืออีกวันเดียว วันที่เราชอบที่สุด':`ลากเทียนต่อนะ ยังมีวันของเราอีก ${left} วัน`)});
 $('#kX').addEventListener('click',async()=>{if(!$('#vLock').classList.contains('on'))return;$('#vLock').classList.remove('on');SFX.heart();if(step==='seek'){await unlock(5);busy=false;bump();hint('เจอที่เราแอบซ่อนไว้แล้ว ตามหาวันอื่นต่อนะ')}else if(step==='end'){await tween(500,t=>{V.sh=1-t});V.T=6;place(6);V.at=0;await tween(500,t=>{V.sh=t});busy=false}});
@@ -288,7 +289,7 @@ HELP.env=openLetter;$('#ltxt').addEventListener('click',()=>{if(!typed)doneType(
 $('#lX').addEventListener('click',()=>{if(!typed||!$('#vLet').classList.contains('on'))return;$('#vLet').classList.remove('on');SFX.paper();if(step==='env')ending()});
 
 /* ⑤ ตอนจบ */
-$('#line').innerHTML='<svg viewBox="0 0 400 26" preserveAspectRatio="none"><path d="M0 0Q200 26 400 0" fill="none" stroke="#8a5f41" stroke-width="1.500"/></svg>'+ST.map((n,i)=>`<button type="button" data-i="${i}" aria-label="เปิดรูปที่ ${i+1}"><img alt=""></button>`).join('');$$('#line img').forEach((m,i)=>m.src=ST[i].src);
+$('#line').innerHTML='<svg viewBox="0 0 400 26" preserveAspectRatio="none"><path d="M0 0Q200 26 400 0" fill="none" stroke="#8a5f41" stroke-width="1.500"/></svg>'+ST.map((n,i)=>`<button type="button" data-i="${i}" aria-label="เปิดรูปที่ ${i+1}"><img alt=""></button>`).join('');$$('#line img').forEach((m,i)=>{m.src=ST[i].src;FRAME.dress(m.parentNode,'candle',DATA.frame,{ph:m,k:.3,still:1})});
 $('#line').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)showSty(+b.dataset.i,false)});
 $('#prog').innerHTML='<i></i>'.repeat(5);
 /* ราวรูปอยู่ใต้ข้อความเสมอ แม้จอเตี้ยหรือข้อความ 2 บรรทัด */
@@ -315,7 +316,7 @@ function loop(n){const raw=(n-last)/1000||0,dt=Math.min(.05,raw);last=n;tm+=dt;i
 const pic=src=>new Promise(r=>{const i=new Image();if(/^https?:/.test(src))i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 async function makeShare(){const c=mk(1080,1920),x=c.getContext('2d'),im=await Promise.all(ST.map(s=>pic(s.src)));const k=V.kiss,T=V.T;V.T=6;V.al=1;V.sh=1;V.day=1;V.kiss=0;place(6);solve();cv.width=1080;cv.height=1920;render(1080,1920,430/1080);x.drawImage(cv,0,0);V.kiss=k;V.T=T;size();
  const s=1080/430,Y=y=>960+y*s;x.textAlign='center';const T1=(t,f,z,y,col,mw=940)=>{let q=z;x.font=f.replace('$',q);const m=x.measureText(t).width;if(m>mw)q*=mw/m;x.font=f.replace('$',q);x.fillStyle=col;x.fillText(t,540,y)};
- x.strokeStyle='#8a5f41';x.lineWidth=3;x.beginPath();x.moveTo(20,Y(-280));x.quadraticCurveTo(540,Y(-250),1060,Y(-280));x.stroke();im.forEach((m,i)=>{if(!m)return;const w=134,X0=540+(i-2)*200,y0=Y(-280)+[24,44,52,44,24][i];x.save();x.translate(X0,y0);x.rotate([-.04,.03,-.015,.035,-.03][i]);x.shadowColor='rgba(70,35,18,.45)';x.shadowBlur=20;x.shadowOffsetY=9;x.fillStyle='#fffaf0';x.fillRect(-w/2-11,-8,w+22,w+46);x.shadowColor='transparent';const q=Math.max(w/m.width,w/m.height);x.save();x.beginPath();x.rect(-w/2,4,w,w);x.clip();x.drawImage(m,-m.width*q/2,4+w/2-m.height*q/2,m.width*q,m.height*q);x.restore();x.fillStyle='#b98250';x.fillRect(-7,-24,14,36);x.restore()});
+ x.strokeStyle='#8a5f41';x.lineWidth=3;x.beginPath();x.moveTo(20,Y(-280));x.quadraticCurveTo(540,Y(-250),1060,Y(-280));x.stroke();im.forEach((m,i)=>{if(!m)return;const w=134,X0=540+(i-2)*200,y0=Y(-280)+[24,44,52,44,24][i];x.save();x.translate(X0,y0);x.rotate([-.04,.03,-.015,.035,-.03][i]);FRAME.polaroid(x,'candle',DATA.frame,0,80,176,0,(c,a,b,z)=>{const q=Math.max(z/m.width,z/m.height);c.drawImage(m,a+z/2-m.width*q/2,b+z/2-m.height*q/2,m.width*q,m.height*q)});x.fillStyle='#b98250';x.fillRect(-7,-24,14,36);x.restore()});
  T1('เงาของเรา','500 $px Noto Serif Thai',92,150,'#43291f');T1(DATA.end.replace(/\n/g,' '),'400 $px Sriracha',42,222,'#5c3b2c');T1(DATA.to+' & '+DATA.from,'500 $px Noto Serif Thai',58,1740,'#fff3dc');T1('Net1ove','400 $px Noto Serif Thai',26,1870,'#f1d9b4');return c}
 let blob=null;$('#save').addEventListener('click',async()=>{const b=$('#save');if(b.disabled)return;b.disabled=true;try{const c=await makeShare();$('#pI').src=c.toDataURL('image/jpeg',.92);c.toBlob(q=>blob=q,'image/jpeg',.92);$('#vPos').classList.add('on');popPhoto($('#vPos'),'spark',popS);SFX.heart()}catch(e){console.warn(e);toast('สร้างรูปไม่สำเร็จ แคปหน้าจอแทนได้นะ')}b.disabled=false});
 $('#pX').addEventListener('click',()=>$('#vPos').classList.remove('on'));

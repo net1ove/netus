@@ -42,6 +42,7 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor
 .card p{margin:0 2px;font:500 16px/1.6 var(--sa)}
 .card .note{padding:8px 10px 6px;font:600 15.5px/30px var(--sa);background:repeating-linear-gradient(transparent 0 28.5px,#eadcc2 28.5px 30px);background-attachment:local;min-height:180px;max-height:56vh;overflow:auto;white-space:pre-wrap}
 .card .x{display:block;margin:14px auto 0;height:40px;padding:0 22px;border-radius:999px;border:1px solid #dccaa8;background:#fff;color:#2e241a;font:500 14px var(--sa)}
+.card.frm{padding:23px 23px 20px;border-radius:12px}.card.frm p{font-size:17px}.card.frm .tag{left:30px}.card.frm .x{background:rgba(255,255,255,.14);border:1.5px solid var(--fi);color:var(--fi)}
 .card .x:active{transform:scale(.96)}
 .tag{position:absolute;left:0;top:0;margin:10px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:500 10.5px var(--sa)}
 .letter::after{content:"";display:inline-block;width:2px;height:1em;background:#2e241a;vertical-align:-2px;margin-left:2px;animation:bl 1s steps(1) infinite}
@@ -98,11 +99,12 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor
 <script src="../config.js"></script>
 <script src="../lib/light.js?v=1"></script>
 <script src="../lib/pop.js"></script>
+<script src="../lib/frame.js?v=2"></script>
 <script src="people.js?v=1"></script>
 <script src="outside.js?v=1"></script>
 <script>
 /* ---------- ข้อมูล (ตัวอย่าง) ---------- */
-const DATA={
+const DATA={frame:0,
   from:'เรา',
   photos:[{photo:'',cap:'รูปแรกที่เราถ่ายด้วยกัน'},{photo:'',cap:'วันที่เธอหัวเราะจนน้ำตาไหล'},{photo:'',cap:'ทริปที่อยากกลับไปอีกครั้ง'}],
   videos:[{src:'',cap:'วันธรรมดาที่มีเธออยู่ด้วย'}],
@@ -118,7 +120,7 @@ const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/
 const srcOf=b=>!b?'':(typeof b==='string'?pub(b):URL.createObjectURL(b));
 const tx=v=>v!=null&&String(v).trim()?String(v):'';
 function applyDraft(d){if(!d)return;
-  if(tx(d.from))DATA.from=String(d.from);if(tx(d.letter))DATA.letter=String(d.letter);if(tx(d.end))DATA.end=String(d.end);
+  if(tx(d.from))DATA.from=String(d.from);if(tx(d.letter))DATA.letter=String(d.letter);if(tx(d.end))DATA.end=String(d.end);DATA.frame=Math.max(0,Math.min(2,+d.frame||0));
   if(Array.isArray(d.photos))d.photos.slice(0,3).forEach((x,i)=>{if(!x)return;if(x.photo){DATA.photos[i]={photo:srcOf(x.photo),cap:tx(x.cap)}}else if(tx(x.cap))DATA.photos[i].cap=String(x.cap)});
   if(Array.isArray(d.videos)){const v=d.videos.filter(x=>x&&x.src).slice(0,5).map(x=>({src:srcOf(x.src),cap:tx(x.cap)}));DATA.videos=v.length?v:[{src:'',cap:''}]}
   if(d.music){DATA.music=srcOf(d.music);DATA.musicStart=+d.musicStart||0}}
@@ -205,8 +207,9 @@ function drawBase(c,X0,X1,Y0,Y1){
   for(let x=40;x<350;x+=38){c.fillStyle='#b8242c';c.beginPath();c.arc(x,452,5,0,7);c.fill()}
   // ถุงเท้า 2 อัน
   // กรอบรูป
-  FR.forEach((f,i)=>{c.fillStyle='#8a6a2a';c.fillRect(f.x-8,f.y-8,f.w+16,f.h+16);c.fillStyle='#c9a24f';c.fillRect(f.x-4,f.y-4,f.w+8,f.h+8);c.fillStyle='#f3ead8';c.fillRect(f.x,f.y,f.w,f.h);
-    c.fillStyle='#d9ccb3';c.fillRect(f.x+6,f.y+6,f.w-12,f.h-12);c.fillStyle='rgba(0,0,0,.06)';c.fillRect(f.x+6,f.y+6,f.w-12,8)});
+  FR.forEach((f,i)=>{c.fillStyle='#8a6a2a';c.fillRect(f.x-8,f.y-8,f.w+16,f.h+16);c.fillStyle='#c9a24f';c.fillRect(f.x-4,f.y-4,f.w+8,f.h+8);c.fillStyle='#a8232f';c.fillRect(f.x,f.y,f.w,f.h);
+    c.fillStyle='#d9ccb3';c.fillRect(f.x+6,f.y+6,f.w-12,f.h-12);c.fillStyle='rgba(0,0,0,.06)';c.fillRect(f.x+6,f.y+6,f.w-12,8);
+    /* กรอบแบบที่ลูกค้าเลือก */FRAME.wall(c,'xmas',DATA.frame,f.x-9,f.y-9,f.w+18,f.h+18,14)});
   // ต้นคริสต์มาส
   c.fillStyle='#3b2416';c.fillRect(812,780,26,60);
   const layers=[[330,440,60],[400,540,100],[480,640,130],[570,760,160]];
@@ -554,7 +557,7 @@ const STEPT=['ลากนิ้วไปตามสายไฟ ให้บ�
 const FMAP=[0,2,1];               // กรอบ f0 = รูปที่ 1 (เตาผิง) · f1 = รูปที่ 3 (แมว) · f2 = รูปที่ 2 (ต้นไม้)
 const PHA=[0,0,0];
 function ui(){$('sub').textContent=CHP[STG]||'';[...$('pd').children].forEach((e,i)=>{const h=found.has('p'+i);if(h&&!e.classList.contains('on')){e.classList.add('on');try{e.style.backgroundImage=`url(${DATA.photos[i].photo?DATA.photos[i].photo:PH[i].toDataURL('image/jpeg',.6)})`}catch(_){}}})}
-function openCard(html,x,y,btn,cb){card.style.setProperty('--ox',x+'px');card.style.setProperty('--oy',y+'px');helpOff();card.innerHTML=html+`<button class="x" id="xx">${btn||'เก็บไว้ในใจ'}</button>`;veil.classList.add('on');
+function openCard(html,x,y,btn,cb){card.style.setProperty('--ox',x+'px');card.style.setProperty('--oy',y+'px');helpOff();FRAME.undress(card);card.innerHTML=html+`<button class="x" id="xx">${btn||'เก็บไว้ในใจ'}</button>`;veil.classList.add('on');
   $('xx').onclick=()=>{veil.classList.remove('on');setTimeout(()=>{cb?cb():next()},400)}}
 veil.addEventListener('click',e=>{if(e.target===veil&&!$('lt'))$('xx').click()});
 const phr=(e,t)=>{e.textContent='';String(t).split(' ').forEach((w,i)=>{if(i)e.append(' ');const b=document.createElement('b');b.style.cssText='display:inline-block;font:inherit';b.textContent=w;e.append(b)})};
@@ -563,14 +566,14 @@ function next(){ui();const tip=$('tip');if(STG<5){phr(tip,STEPT[STG]);tip.classL
 let capT=0;function cap(txt,ms){const c=$('cap');c.textContent=txt;c.classList.add('on');clearTimeout(capT);if(ms)capT=setTimeout(()=>c.classList.remove('on'),ms)}
 function capOff(){$('cap').classList.remove('on')}
 function photoCard(i,kick,cb){const d=DATA.photos[i],src=d.photo?esc(d.photo):PH[i].toDataURL('image/jpeg',.85);
-  openCard(`<div class="ph"><img src="${src}" alt="">${d.photo?'':'<span class="tag">ตัวอย่าง</span>'}</div><div class="k">${kick}</div><p>${esc(d.cap)}</p>`,innerWidth/2,innerHeight/2,'เก็บไว้ในใจ',cb);popPhoto(veil,'spark',()=>SFX.pop())}
+  openCard(`<div class="ph"><img src="${src}" alt="">${d.photo?'':'<span class="tag">ตัวอย่าง</span>'}</div><div class="k">${kick}</div><p>${esc(d.cap)}</p>`,innerWidth/2,innerHeight/2,'เก็บไว้ในใจ',cb);FRAME.dress(card,'xmas',DATA.frame);popPhoto(veil,'spark',()=>SFX.pop())}
 function find(i,kick,x,y,cb){const k='p'+i;if(found.has(k))return;found.add(k);busy=true;PHA[i]=.01;ui();const f=FR[FMAP.indexOf(i)];burst(f.x+f.w/2,f.y+f.h/2,30,6);
   setTimeout(()=>{busy=false;SFX.chime();buzz([10,40,10]);photoCard(i,kick,cb)},1100)}
 function setStage(n){STG=n;ui();next();}
 function toV(x,y){return[(x-OX)/S,(y-OY)/S]}
 const inR=(p,x,y,w,h)=>p[0]>=x&&p[0]<=x+w&&p[1]>=y&&p[1]<=y+h;
 const D=(p,x,y)=>Math.hypot(p[0]-x,p[1]-y);
-function lightOn(k){if(ON[k])return;ON[k]=1;buzz(20);ui();
+function lightOn(k){if(ON[k])return;ON[k]=1;if(k==='fire')M2.fire();buzz(20);ui();
   if(k==='string')setTimeout(()=>setStage(1),1500);
   if(k==='fire')setTimeout(()=>find(0,'อุ่นที่สุด คือวันนั้น',190,300,()=>setStage(2)),1800);
   if(k==='tree')setTimeout(()=>find(1,'ดาวดวงนี้จำได้',885,218,()=>setStage(3)),2600);
@@ -753,25 +756,28 @@ function cutUpdate(t,dt){const ct=(performance.now()-cut.t0)/1000;
 const _dg=drawGlass;drawGlass=function(c,t){if(ROCK.fly)drawRock(c,ROCK.fx,ROCK.fy,.8);_dg(c,t)};
 
 /* ---------- เพลง: เพลงเดียววนตลอด · ตอนกล้องพ้นหน้าต่าง ค่อยๆ เบาลงจนเงียบ (เหมือนกลั้นหายใจ) แล้วเล่นต่อเมื่อเจอแสงจันทร์ ---------- */
-// ตัวอย่าง: ในห้อง media/dream.mp3 (กล่องดนตรี) · ตอนหนังฉาย media/cozy-song.mp3 (ไฟล์ที่บังส่งและสั่งให้ใช้) · cozy-night.mp3 = เพลงแต่งเอง ไว้สลับใช้ได้
+// ตัวอย่าง: media/cozy-song.mp3 (ไฟล์ที่บังส่งและสั่งให้ใช้) · cozy-night.mp3 = เพลงแต่งเอง ไว้สลับใช้ได้
 const aud=$('aud');let MG=null;
-const VOL=.7,VOLBG=.32,MST=()=>+DATA.musicStart||0;
+const VOL=.7,VOLBG=.55,MST=()=>+DATA.musicStart||0;
 const HOOK=31; // ท่อนฮุกของ cozy-song.mp3 (เล่นจากต้น จบแล้ววนกลับมาท่อนนี้)
+/* เสียงเงียบ 0.1 วิ */const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACA'+'gICA'.repeat(266)+'gA==';
 const M2={held:false,
-  // บังสั่ง 16 ธ.ค. ดึก: ในห้อง = เพลงคลอเบาๆ (dream.mp3 กล่องดนตรี) → ออกหน้าต่างแล้ววิดีโอขึ้น = เพลงของลูกค้า (ตัวอย่าง cozy-song.mp3 วนท่อนฮุก)
-  phase:'room',
-  start(){const a=ac();aud.crossOrigin='anonymous';aud.loop=true;aud.src='../media/dream.mp3';
-    try{const s=a.createMediaElementSource(aud);MG=a.createGain();MG.gain.value=VOLBG;s.connect(MG);MG.connect(a.destination)}catch(e){MG=null;aud.volume=VOLBG}
-    aud.addEventListener('ended',()=>{if(M2.phase!=='song')return;try{aud.currentTime=DATA.music?MST():HOOK}catch(e){}if(!M2.held)aud.play().catch(()=>{})});
-    aud.play().catch(()=>{})},
-  song(){this.phase='song';aud.pause();aud.loop=false;aud.src=DATA.music||'../media/cozy-song.mp3';const st=DATA.music?MST():0;
-    if(st)aud.addEventListener('loadedmetadata',()=>{try{aud.currentTime=st}catch(e){}},{once:true})},
+  // บังสั่ง 24 ธ.ค.: เพลงเดียวทั้งเรื่อง เริ่มตอนจุดเตาผิงติด (เบาลงตอนหนีออกหน้าต่าง แล้วดังเต็มตอนหนังฉาย)
+  // แตะ "เข้าบ้าน" = เล่นเสียงเงียบเพื่อปลดล็อก (iPhone ต้องมีการแตะก่อน) แล้วโหลดเพลงจริงรอไว้
+  real:false,want:false,
+  start(){const a=ac();aud.crossOrigin='anonymous';aud.loop=false;aud.src=SIL;
+    try{const s=a.createMediaElementSource(aud);MG=a.createGain();MG.gain.value=0;s.connect(MG);MG.connect(a.destination)}catch(e){MG=null}
+    aud.addEventListener('ended',()=>{if(!M2.real||!M2.want)return;try{aud.currentTime=DATA.music?MST():HOOK}catch(e){}if(!M2.held)aud.play().catch(()=>{})});
+    aud.play().catch(()=>{});setTimeout(()=>M2.load(),700);
+    for(const e of['pointerup','touchend','click'])document.addEventListener(e,()=>{if(M2.want&&!M2.held&&aud.paused)aud.play().catch(()=>{})},true)},
+  load(){if(this.real)return;this.real=true;aud.src=DATA.music||'../media/cozy-song.mp3';const st=DATA.music?MST():0;if(st)aud.addEventListener('loadedmetadata',()=>{try{aud.currentTime=st}catch(e){}},{once:true});aud.load()},
+  fire(){if(this.want)return;this.want=true;this.load();aud.play().catch(()=>{});if(MG){const n=ac().currentTime;MG.gain.cancelScheduledValues(n);MG.gain.setValueAtTime(.0001,n);MG.gain.linearRampToValueAtTime(VOLBG,n+1.4)}else aud.volume=VOLBG},
   // กลั้นหายใจ: ค่อยๆ เบาลงจนเงียบ (ไม่หยุดกะทันหัน) แล้วพักไว้
   hold(ms=1600){this.held=true;
     if(MG){const a=ac(),n=a.currentTime;MG.gain.cancelScheduledValues(n);MG.gain.setValueAtTime(MG.gain.value,n);MG.gain.linearRampToValueAtTime(.0001,n+ms/1000);setTimeout(()=>{if(this.held)aud.pause()},ms+60)}
     else{let k=0;const iv=setInterval(()=>{k++;aud.volume=Math.max(0,VOL*(1-k/16));if(k>=16){clearInterval(iv);if(this.held)aud.pause()}},ms/16)}},
   // หายใจออก: เล่นต่อจากจุดเดิม ค่อยๆ ดังขึ้น
-  resume(ms=2200){this.held=false;if(this.phase!=='song')this.song();
+  resume(ms=2200){this.held=false;this.want=true;this.load();
     {aud.play().catch(()=>{});if(MG){const a=ac(),n=a.currentTime;MG.gain.cancelScheduledValues(n);MG.gain.setValueAtTime(.0001,n);MG.gain.linearRampToValueAtTime(VOL,n+ms/1000)}
       else{let k=0;aud.volume=0;const iv=setInterval(()=>{k++;aud.volume=Math.min(VOL,VOL*k/16);if(k>=16)clearInterval(iv)},ms/16)}}}};
 
@@ -801,9 +807,8 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTi
 $('again').onclick=()=>location.reload();$('reread').onclick=()=>letter();
 /* เซฟเป็นรูป 1080×1920 */
 let blob=null;async function makeShare(){try{await Promise.all([document.fonts.load('600 60px Fredoka','Home'),document.fonts.load('600 40px Mali','บ้าน')])}catch(e){}
-  return OUT.poster(vidOK?vid:PH[0],(x,o)=>{const hw=o.HW;x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';x.shadowColor='rgba(20,26,90,.9)';x.shadowBlur=30;x.font='600 46px Fredoka,Mali,sans-serif';x.fillText('Warm Little Home',0,232);x.font='600 21px Mali,sans-serif';wrapT(x,DATA.end,hw*1.7).slice(0,2).forEach((l,i)=>x.fillText(l,0,268+i*30));x.shadowBlur=0;
-    /* โพลารอยด์ 3 ใบหน้าภาพ */PH.slice(0,3).forEach((im,i)=>{x.save();x.translate((i-1)*hw*.62,925+(i===1?8:0));x.rotate((i-1)*.09+.02);const w=132,h=152;x.shadowColor='rgba(20,20,70,.5)';x.shadowBlur=24;x.shadowOffsetY=10;x.fillStyle='#fffaf3';FOLK.rrp(x,-w/2,-h/2-26,w,h,7);x.shadowColor='transparent';x.beginPath();x.rect(-w/2+8,-h/2-18,w-16,w-16);x.clip();const z=Math.max((w-16)/im.width,(w-16)/im.height);x.drawImage(im,-im.width*z/2,-h/2-18+(w-16)/2-im.height*z*.46,im.width*z,im.height*z);x.restore()});
-    x.fillStyle='rgba(255,255,255,.75)';x.font='600 14px Fredoka,sans-serif';x.fillText('Net1ove',0,992)})}
+  const cap=(x,o)=>{x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';x.shadowColor='rgba(24,30,100,.95)';x.shadowBlur=22;const L=(x.font='600 18px Mali,sans-serif',wrapT(x,DATA.end,o.HW*1.35).slice(0,2)),y=o.bot-(L.length>1?66:54);x.font='600 31px Fredoka,Mali,sans-serif';x.fillText('Warm Little Home',0,y-13);x.font='600 18px Mali,sans-serif';L.forEach((l,i)=>x.fillText(l,0,y+13+i*24));x.shadowBlur=8;x.font='600 11px Fredoka,sans-serif';x.fillStyle='rgba(255,255,255,.8)';x.fillText('Net1ove',0,o.bot-10)};
+  let c=OUT.poster(vidOK?vid:PH[0],cap);try{c.toDataURL('image/jpeg',.1)}catch(e){c=OUT.poster(PH[0],cap)}/* คลิปที่เบราว์เซอร์ไม่ยอมให้ก๊อปภาพ → ใช้รูปแรกบนจอแทน */return c}
 function wrapT(x,t,w){const seg=typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(String(t))].map(k=>k.segment):[...String(t)];const o=[];let l='';for(const k of seg){if(l&&x.measureText(l+k).width>w){o.push(l.trim());l=k}else l+=k}if(l.trim())o.push(l.trim());return o}
 $('save').onclick=async()=>{const b=$('save');if(b.disabled)return;b.disabled=true;try{const c=await makeShare();$('pI').src=c.toDataURL('image/jpeg',.92);c.toBlob(k=>blob=k,'image/jpeg',.92);$('vPos').classList.add('on');popPhoto($('vPos'),'spark',()=>SFX.pop());SFX.chime()}catch(e){console.warn(e);toast('สร้างรูปไม่สำเร็จ แคปหน้าจอแทนได้นะ')}b.disabled=false};
 $('pX').onclick=()=>$('vPos').classList.remove('on');

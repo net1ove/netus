@@ -83,7 +83,7 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(25
 .vfile input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}.vfile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vfile.ok{border-style:solid}
 .vfile svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;display:block;margin:0 auto 4px}
 .vrow .tx{flex:1;min-width:0}.vrow .tx label{margin-top:0}.vx{margin-top:8px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font:500 13px var(--th)}
-</style>
+.frs{margin-top:20px}.frh{font:600 17px/1.4 var(--th);margin:0 0 4px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -106,6 +106,7 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(25
       <div class="tx"><label><span>ข้อความใต้รูป <small>(ไม่ใส่ก็ได้)</small></span><textarea name="c1" maxlength="120" placeholder="วันที่เธอหัวเราะจนน้ำตาไหล"></textarea></label></div></div>
     <div class="ph"><label class="file" id="pf2"><input type="file" accept="image/*" name="p2"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 3</div></div></label>
       <div class="tx"><label><span>ข้อความใต้รูป <small>(ไม่ใส่ก็ได้)</small></span><textarea name="c2" maxlength="120" placeholder="ทริปที่อยากกลับไปอีกครั้ง"></textarea></label></div></div>
+    <div class="frs"><h3 class="frh">เลือกกรอบรูป</h3><p class="hint">เลือก 1 แบบ ใช้กับรูปทุกใบ ลองลากนิ้วผ่านกรอบ แสงจะวิ่งตามนิ้ว</p><div id="frk" style="--frk:var(--rose)"></div></div>
   </section>
   <section class="sec"><h2><span class="n">3</span>หนังเรื่องของเรา (1 คลิป)</h2>
     <p class="hint">หลังจากหนีออกไปทางหน้าต่าง คลิปของคุณจะฉายบนจอกลางหิมะ แบบไม่มีเสียง ให้เพลงของคุณดังแทน · ไม่มีคลิปก็ได้ รูป 3 ใบด้านบนจะกลายเป็นหนังให้เอง</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/dream.jpg"><img src="guide/dream.jpg" alt="คลิป + ข้อความ" loading="lazy"><span>คลิป + ข้อความ</span></button></div></div>
@@ -119,7 +120,7 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(25
     <label><span>ข้อความหน้าจบ</span><input type="text" name="end" id="end" placeholder="บ้านคือที่ที่มีเธอ"></label>
   </section>
   <section class="sec"><h2><span class="n">6</span>เพลง</h2>
-    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ · ตอนอยู่ในบ้านเป็นกล่องดนตรีเบาๆ พอหนังเริ่มฉาย เพลงของคุณจะดังขึ้น แล้ววนไปเรื่อยๆ</p>
+    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ · เพลงเริ่มตอนเขาจุดเตาผิงติด พอหนังเริ่มฉายจะดังขึ้นอีก แล้ววนไปเรื่อยๆ</p>
     <label class="mfile" id="mfile"><input type="file" accept="video/*,audio/*" name="music"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>เลือกคลิป หรือไฟล์เพลง</b><small>MP4, MOV, MP3, M4A</small></span></label>
     <audio id="mprev" controls playsinline hidden></audio>
     <label><span>เริ่มเล่นที่ <small>(นาที:วินาที เช่น 0:21 ให้เริ่มตรงท่อนที่ชอบ)</small></span><input type="text" name="trackAt" placeholder="0:00" inputmode="numeric"></label>
@@ -136,6 +137,7 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(25
 <div class="toast" id="toast"></div>
 <script src="../config.js"></script>
 <script src="../lib/supabase.js"></script>
+<script src="../lib/frame.js?v=2"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const files={};const KEY='cozy-draft';
@@ -144,8 +146,11 @@ const V=n=>{const e=$(`[name="${n}"]:checked`)||$(`[name="${n}"]`);return e?e.va
 const WO=(()=>{const q=new URLSearchParams(location.search),o=q.get('order'),t=q.get('t'),R=/^[0-9a-f-]{36}$/i;return o&&t&&R.test(o)&&R.test(t)?{o,t}:null})();
 const TEL=()=>V('contact').replace(/\D/g,'');
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
-function collect(){return{tpl:'cozy',from:V('from'),photos:[0,1,2].map(i=>({photo:files['p'+i]||null,cap:V('c'+i)})),videos:[0].filter(i=>files['v'+i]).map(i=>({src:files['v'+i],cap:V('vc'+i)})),letter:V('letter'),end:V('end'),music:files.music||null,musicStart:secs(V('trackAt'))}}
-function save(){const d={};$$('#f input[type=text],#f input[type=tel],#f input[type=date],#f textarea').forEach(e=>{d[e.name]=e.value});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+/* กรอบรูปที่ลูกค้าเลือก (lib/frame.js) */
+let FRK=null;const frSrc=()=>{const i=document.querySelector('.file img');return i&&i.src};
+function collect(){return{tpl:'cozy',frame:FRK?FRK.value:0,from:V('from'),photos:[0,1,2].map(i=>({photo:files['p'+i]||null,cap:V('c'+i)})),videos:[0].filter(i=>files['v'+i]).map(i=>({src:files['v'+i],cap:V('vc'+i)})),letter:V('letter'),end:V('end'),music:files.music||null,musicStart:secs(V('trackAt'))}}
+function save(){const d={frame:FRK?FRK.value:0,};$$('#f input[type=text],#f input[type=tel],#f input[type=date],#f textarea').forEach(e=>{d[e.name]=e.value});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+let frV=0;try{frV=JSON.parse(localStorage.getItem(KEY)||'{}').frame|0}catch(e){}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');$$('#f input[type=text],#f input[type=tel],#f input[type=date],#f textarea').forEach(e=>{if(typeof d[e.name]==='string')e.value=d[e.name]});}catch(e){}
 $('#f').addEventListener('input',save);$('#f').addEventListener('change',save);
 document.addEventListener('change',e=>{const i=e.target;if(i.type!=='file')return;const f=i.files[0];if(!f)return;files[i.name]=f;
@@ -154,12 +159,13 @@ document.addEventListener('change',e=>{const i=e.target;if(i.type!=='file')retur
   const l=i.closest('.file');let img=l.querySelector('img');if(!img){img=new Image();l.appendChild(img)}img.src=URL.createObjectURL(f);l.classList.add('ok')});
 document.addEventListener('click',e=>{const b=e.target.closest('.vx');if(!b)return;const k=b.dataset.v;delete files['v'+k];const l=$('#vf'+k);l.classList.remove('ok');const v=l.querySelector('video');v&&v.remove();l.querySelector('input').value='';b.hidden=true});
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+FRK=FRAME.picker($('#frk'),'xmas',{value:frV,photo:frSrc,onpick:save});document.addEventListener('change',e=>{if(e.target.type==='file')setTimeout(()=>FRK.refresh(),60)});
 $('#go').addEventListener('click',()=>{window.__cozyDraft=collect();save();
   const L=document.createElement('div');L.className='live';
   L.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">กลับไปแก้</button>';
   document.body.appendChild(L);document.documentElement.style.overflow='hidden';
   L.querySelector('.live-x').addEventListener('click',()=>{L.remove();document.documentElement.style.overflow=''})});
-$('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();Object.keys(files).forEach(k=>delete files[k]);
+$('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();FRK&&FRK.set(0);Object.keys(files).forEach(k=>delete files[k]);
   $$('.file').forEach(pf=>{pf.classList.remove('ok');const im=pf.querySelector('img');im&&im.remove()});$$('.vfile').forEach(pf=>{pf.classList.remove('ok');const v=pf.querySelector('video');v&&v.remove()});$$('.vx').forEach(b=>b.hidden=true);
   const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;save();toast('ล้างแล้ว')});
 /* ===== ส่งให้ร้าน ===== */
