@@ -124,6 +124,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js?v=1357"></script>
 <script src="../lib/pop.js?v=2"></script>
+<script src="../lib/endmenu.js?v=1"></script>
 <script src="../lib/frame.js?v=2"></script>
 <script src="../lib/light.js?v=4"></script>
 <script src="bottle.js?v=5"></script>
@@ -497,7 +498,7 @@ $('#pS').addEventListener('click',async()=>{const f=blob&&new File([blob],'the-s
   const a=document.createElement('a');a.href=$('#pI').src;a.download='the-scent-of-you.jpg';document.body.appendChild(a);a.click();a.remove()});
 $('#reply').addEventListener('click',async()=>{const text=`ถึง ${DATA.from} ได้กลิ่นความรักของเธอแล้วนะ ขอบคุณสำหรับของขวัญวันเกิด หอมที่สุดเลย`;try{if(navigator.share){await navigator.share({text});return}await navigator.clipboard.writeText(text);toast('คัดลอกแล้ว เอาไปวางในแชตได้เลย')}catch(e){if(!e||e.name!=='AbortError')toast('แชร์ไม่ได้ ลองพิมพ์ตอบในแชตนะ')}});
 $('#deco').addEventListener('click',()=>BOTTLE.editor({title:'แต่งขวดของเราต่อ',tabs:['stk','draw'],design:DS,pic:PIC,info:()=>INFO,sound:k=>k==='stick'?SFX.heart():SFX.pluck(740),done(d){DS.stk=d.stk;DS.draw=d.draw;$('#bot .bqD').innerHTML=BOTTLE.deco(DS,'b');if(!PREVIEW)try{localStorage.setItem(DK,JSON.stringify({stk:DS.stk,draw:DS.draw}))}catch(e){}burst(26,0,-120,240);SFX.chime();toast('ขวดนี้มีเธออยู่ด้วยแล้ว เซฟเก็บไว้นะ')}}));
-$('#again').addEventListener('click',()=>location.reload());
+endMenu($('#endb'));$('#again').addEventListener('click',()=>location.reload());
 stage.addEventListener('contextmenu',e=>{if(e.target.id!=='pI')e.preventDefault()});
 hint('ดึงโบว์ลงมา เปิดกลิ่นของคำว่าเรา');
 if(/[?&]qa/.test(Q))window.__qa={st:()=>({step,busy,n,level,open:open(),found:found.size,P:P.length}),help:()=>HELP[step]&&HELP[step](),data:DATA,makeShare,scr:(x,y)=>[W/2+x*S,TY+y*S],ending};

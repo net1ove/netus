@@ -99,6 +99,7 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor
 <script src="../config.js"></script>
 <script src="../lib/light.js?v=4"></script>
 <script src="../lib/pop.js?v=2"></script>
+<script src="../lib/endmenu.js?v=1"></script>
 <script src="../lib/frame.js?v=2"></script>
 <script src="people.js?v=1"></script>
 <script src="outside.js?v=1"></script>
@@ -804,7 +805,7 @@ function letter(cb){const txt=DATA.letter;clearTimeout(LTX);
   let n=0;const lt=$('lt');const all=()=>{clearTimeout(LTX);lt.textContent=txt;lt.classList.add('done')};lt.onclick=all;const tk=()=>{n++;lt.textContent=txt.slice(0,n);lt.scrollTop=9999;if(n<txt.length)LTX=setTimeout(tk,txt[n-1]==='\n'?200:38);else lt.classList.add('done')};LTX=setTimeout(tk,500)}
 function finUI(){$('endTxt').textContent=DATA.end;$('fin').classList.add('on');clearTimeout(VCT);$('vcap').classList.remove('on');$('tip').classList.add('hide');helpOff()}
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
-$('again').onclick=()=>location.reload();$('reread').onclick=()=>letter();
+endMenu(document.querySelector('#fin .fb'));$('again').onclick=()=>location.reload();$('reread').onclick=()=>letter();
 /* เซฟเป็นรูป 1080×1920 */
 let blob=null;async function makeShare(){try{await Promise.all([document.fonts.load('600 60px Fredoka','Home'),document.fonts.load('600 40px Mali','บ้าน')])}catch(e){}
   const cap=(x,o)=>{x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';x.shadowColor='rgba(24,30,100,.95)';x.shadowBlur=22;const L=(x.font='600 18px Mali,sans-serif',wrapT(x,DATA.end,o.HW*1.35).slice(0,2)),y=o.bot-(L.length>1?66:54);x.font='600 31px Fredoka,Mali,sans-serif';x.fillText('Warm Little Home',0,y-13);x.font='600 18px Mali,sans-serif';L.forEach((l,i)=>x.fillText(l,0,y+13+i*24));x.shadowBlur=8;x.font='600 11px Fredoka,sans-serif';x.fillStyle='rgba(255,255,255,.8)';x.fillText('Net1ove',0,o.bot-10)};
