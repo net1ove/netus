@@ -79,7 +79,7 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(18
 .seeV{position:fixed;inset:0;z-index:200;background:rgba(10,8,8,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));opacity:0;transition:opacity .3s var(--ease)}
 .seeV.on{opacity:1}.seeV img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);border-radius:22px;transform:scale(.94);transition:transform .45s var(--ease)}.seeV.on img{transform:none}
 .seeV button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 15px/1 system-ui,sans-serif}
-</style>
+.frs{margin-top:20px}.frh{font:600 17px/1.4 var(--th);margin:0 0 4px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -104,6 +104,7 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(18
   </section>
   <section class="sec"><h2><span class="n">3</span>3 กลิ่นความทรงจำ</h2>
     <p class="hint">ฉีด 1 ครั้ง เจอ 1 กลิ่น ตั้งชื่อกลิ่นจากวันที่อยู่ด้วยกันได้เลย</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/note.jpg"><img src="guide/note.jpg" alt="รูป + ชื่อกลิ่น + ข้อความ" loading="lazy"><span>รูป + ชื่อกลิ่น + ข้อความ</span></button><button type="button" class="seeI" data-src="guide/tray.jpg"><img src="guide/tray.jpg" alt="เก็บครบ 3 กลิ่น" loading="lazy"><span>เก็บครบ 3 กลิ่น</span></button></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p0" aria-label="รูปกลิ่นที่ 1"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 1</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n0" maxlength="32" placeholder="กลิ่นกาแฟเดทแรก"></label><label><span>ข้อความใต้รูป</span><textarea name="c0" maxlength="140" placeholder="หอมจนจำได้ถึงวันนี้"></textarea></label></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p1" aria-label="รูปกลิ่นที่ 2"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 2</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n1" maxlength="32" placeholder="กลิ่นฝนในร่มคันเดียว"></label><label><span>ข้อความใต้รูป</span><textarea name="c1" maxlength="140" placeholder="เปียกไปคนละครึ่ง"></textarea></label></div></div><div class="sc"><label class="file"><input type="file" accept="image/*" name="p2" aria-label="รูปกลิ่นที่ 3"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 3</div></div></label><div><label><span>ชื่อกลิ่น</span><input type="text" name="n2" maxlength="32" placeholder="กลิ่นบ้าน"></label><label><span>ข้อความใต้รูป</span><textarea name="c2" maxlength="140" placeholder="คือกลิ่นตอนที่เธออยู่ข้างๆ"></textarea></label></div></div>
+    <div class="frs"><h3 class="frh">เลือกกรอบรูป</h3><p class="hint">เลือก 1 แบบ ใช้กับรูปทุกใบ ลองลากนิ้วผ่านกรอบ แสงจะวิ่งตามนิ้ว</p><div id="frk" style="--frk:var(--rose)"></div></div>
   </section>
   <section class="sec"><h2><span class="n">4</span>จดหมาย</h2>
     <p class="hint">หมดขวดแล้วให้แฟนเขย่า น้ำหอมจะเต็มขึ้นมาใหม่ แล้วเจอจดหมายนี้</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="จดหมาย + ลายมือคุณ" loading="lazy"><span>จดหมาย + ลายมือคุณ</span></button></div></div>
@@ -138,6 +139,7 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(18
 <div class="toast" id="toast"></div>
 <script src="../config.js?v=1357"></script>
 <script src="../lib/supabase.js"></script>
+<script src="../lib/frame.js?v=2"></script>
 <script src="../lib/light.js?v=1"></script>
 <script src="bottle.js?v=3"></script>
 <script>
@@ -160,8 +162,11 @@ const WO=(()=>{const q=new URLSearchParams(location.search),o=q.get('order'),t=q
 let DES=BOTTLE.clean({}),PICT=null;const INFO=()=>({name:V('to').trim()||'ฝน',sub:V('bday').trim()||(DES.lab==='heart'?'':V('to').trim()?'with love':'14.02')});
 const showB=()=>{const d={...DES,pic:PICT&&PICT.href};$('#dsgV').innerHTML=BOTTLE.svg(d,INFO(),{id:'fm',href:PICT&&PICT.href,ar:PICT&&PICT.ar});BOTTLE.fit($('#dsgV'))};
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
-function collect(){return{tpl:'scent',to:V('to'),bday:V('bday'),age:V('age'),from:V('from'),tint:DES.tint,design:{...DES,pic:null},pic:PICT?PICT.file:null,notes:[0,1,2].map(i=>({photo:files['p'+i]||null,name:V('n'+i),cap:V('c'+i)})),letter:V('letter'),sign:inked?sBlob:null,secret:V('secret'),end:V('end'),music:files.music||null,musicStart:secs(V('trackAt'))}}
-function save(){const d={des:{...DES,pic:null}};$$('#f input[type=text],#f input[type=tel],#f textarea').forEach(e=>{d[e.name]=e.value});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+/* กรอบรูปที่ลูกค้าเลือก (lib/frame.js) */
+let FRK=null;const frSrc=()=>{const i=document.querySelector('.file img');return i&&i.src};
+function collect(){return{tpl:'scent',frame:FRK?FRK.value:0,to:V('to'),bday:V('bday'),age:V('age'),from:V('from'),tint:DES.tint,design:{...DES,pic:null},pic:PICT?PICT.file:null,notes:[0,1,2].map(i=>({photo:files['p'+i]||null,name:V('n'+i),cap:V('c'+i)})),letter:V('letter'),sign:inked?sBlob:null,secret:V('secret'),end:V('end'),music:files.music||null,musicStart:secs(V('trackAt'))}}
+function save(){const d={frame:FRK?FRK.value:0,des:{...DES,pic:null}};$$('#f input[type=text],#f input[type=tel],#f textarea').forEach(e=>{d[e.name]=e.value});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+let frV=0;try{frV=JSON.parse(localStorage.getItem(KEY)||'{}').frame|0}catch(e){}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');$$('#f input[type=text],#f input[type=tel],#f textarea').forEach(e=>{if(typeof d[e.name]==='string')e.value=d[e.name]});
   if(d.des)DES=BOTTLE.clean(d.des);else if(d.tint)DES=BOTTLE.clean({tint:d.tint})}catch(e){}
 showB();document.fonts&&document.fonts.ready.then(showB);
@@ -171,12 +176,13 @@ document.addEventListener('change',e=>{const i=e.target;if(i.type!=='file')retur
   if(i.name==='music'){const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false;return}
   const l=i.closest('.file');let img=l.querySelector('img');if(!img){img=new Image();l.appendChild(img)}img.src=URL.createObjectURL(f);l.classList.add('ok')});
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+FRK=FRAME.picker($('#frk'),'scent',{value:frV,photo:frSrc,onpick:save});document.addEventListener('change',e=>{if(e.target.type==='file')setTimeout(()=>FRK.refresh(),60)});
 $('#go').addEventListener('click',()=>{window.__scentDraft=collect();save();
   const L=document.createElement('div');L.className='live';
   L.innerHTML='<iframe src="index.html?preview=1" allow="autoplay; accelerometer; gyroscope; web-share; clipboard-write"></iframe><button type="button" class="live-x">กลับไปแก้</button>';
   document.body.appendChild(L);document.documentElement.style.overflow='hidden';
   L.querySelector('.live-x').addEventListener('click',()=>{L.remove();document.documentElement.style.overflow=''})});
-$('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();DES=BOTTLE.clean({});PICT=null;showB();Object.keys(files).forEach(k=>delete files[k]);
+$('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();FRK&&FRK.set(0);DES=BOTTLE.clean({});PICT=null;showB();Object.keys(files).forEach(k=>delete files[k]);
   $$('.file').forEach(pf=>{pf.classList.remove('ok');const im=pf.querySelector('img');im&&im.remove()});sgSize();
   const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;save();toast('ล้างแล้ว')});
 /* ===== ส่งให้ร้าน ===== */

@@ -725,7 +725,7 @@ addEventListener('popstate',route);addEventListener('hashchange',route);
 /* ===== ธีมคริสต์มาส: เสียง เพลงคลอ หิมะ ประกาย สายไฟ (ซินสั่ง 15 ธ.ค.) ===== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* --- เสียง (สังเคราะห์เองด้วย WebAudio) --- */
-const AC=window.AudioContext||window.webkitAudioContext;let ac=null,master,sfx,bgmG,bgmBuf=null,bgmSrc=null,bgmData=null,noiseB=null;
+const AC=window.AudioContext||window.webkitAudioContext;let ac=null,master,sfx,bgmG,bgmSrc=null,noiseB=null;
 let musicOn=true;try{musicOn=localStorage.getItem('shop-sound')!=='off'}catch(e){}
 let frTouched=false,started=false;
 const sndBtn=$('#snd');
@@ -746,17 +746,14 @@ const SND={
 };
 function play(n,...a){if(!musicOn||!ensure())return;try{SND[n](...a)}catch(e){}}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
-/* --- เพลงคลอ: โหลดไว้ก่อน เริ่มเล่นตอนแตะครั้งแรก วนแบบไม่มีรอยต่อ --- */
-fetch('../media/shop-bgm.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{bgmData=b;if(started)startBgm();else tryAuto()}).catch(()=>{});
-/* ลองเล่นเพลงทันทีที่เปิดลิงก์ (เบราว์เซอร์ที่อนุญาตจะเล่นเลย ถ้าไม่อนุญาตรอแตะครั้งแรก) */
-function tryAuto(){if(!AC||!musicOn)return;try{ensure();const go=()=>{if(ac.state==='running'&&!started)firstTouch()};go();setTimeout(go,300)}catch(e){}}
-function startBgm(){if(bgmSrc||!bgmData||!ac)return;const go=buf=>{if(bgmSrc)return;bgmBuf=buf;bgmSrc=ac.createBufferSource();bgmSrc.buffer=buf;bgmSrc.loop=true;bgmSrc.connect(bgmG);bgmSrc.start();applyBgm()};
-  const data=bgmData;bgmData=null;try{const p=ac.decodeAudioData(data,go,()=>{});p&&p.catch&&p.catch(()=>{})}catch(e){}}
+/* --- เพลงหน้าร้าน: แตะตู้จดหมายปุ๊บ เพลงขึ้นทันที แล้ววน (เปลี่ยนเพลง = เปลี่ยนไฟล์ในบรรทัด SONG) --- */
+const SONG='../media/shop-bgm.mp3',bgmA=new Audio();bgmA.preload='auto';bgmA.loop=true;bgmA.src=SONG;let bgmW=false;
+function startBgm(){if(bgmSrc||!ac)return;try{bgmSrc=ac.createMediaElementSource(bgmA);bgmSrc.connect(bgmG)}catch(e){bgmSrc=bgmA}}
 const BGM_VOL=.32;
-function applyBgm(){if(!ac)return;const want=musicOn&&!frTouched&&!document.hidden;const t=ac.currentTime;bgmG.gain.cancelScheduledValues(t);bgmG.gain.setValueAtTime(bgmG.gain.value,t);bgmG.gain.linearRampToValueAtTime(want?BGM_VOL:0,t+(want?2.2:.6));
+function applyBgm(){if(!ac||!started)return;const want=musicOn&&!frTouched&&!document.hidden,first=bgmA.currentTime<.05;bgmW=want;if(want)bgmA.play().catch(()=>{});else setTimeout(()=>{if(!bgmW)bgmA.pause()},700);const t=ac.currentTime;bgmG.gain.cancelScheduledValues(t);bgmG.gain.setValueAtTime(bgmG.gain.value,t);bgmG.gain.linearRampToValueAtTime(want?BGM_VOL:0,t+(want?first?.25:1.4:.6));
   sndBtn.classList.toggle('play',musicOn&&!!bgmSrc&&!frTouched);sndBtn.classList.toggle('off',!musicOn)}
 function firstTouch(){if(started)return;if(!ensure())return;started=true;sndBtn.classList.remove('wait');startBgm();applyBgm()}
-addEventListener('pointerdown',firstTouch,true);['touchend','click'].forEach(ev=>addEventListener(ev,()=>{firstTouch();if(ac&&ac.state==='suspended')ac.resume()},true));addEventListener('keydown',firstTouch,true);
+addEventListener('pointerdown',firstTouch,true);['touchend','click'].forEach(ev=>addEventListener(ev,()=>{firstTouch();if(ac&&ac.state==='suspended')ac.resume();if(bgmW&&bgmA.paused)bgmA.play().catch(()=>{})},true));addEventListener('keydown',firstTouch,true);
 sndBtn.addEventListener('click',()=>{musicOn=!musicOn;try{localStorage.setItem('shop-sound',musicOn?'on':'off')}catch(e){}ensure();
   master.gain.setTargetAtTime(musicOn?1:0,ac.currentTime,.08);if(musicOn){frTouched=false;startBgm();play('soft')}applyBgm();sndBtn.setAttribute('aria-pressed',String(musicOn))});
 sndBtn.classList.toggle('off',!musicOn);sndBtn.setAttribute('aria-pressed',String(musicOn));
