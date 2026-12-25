@@ -87,7 +87,7 @@ input:focus,textarea:focus{border-color:var(--glow);box-shadow:0 0 0 4px rgba(25
   <p class="lead">เว้นว่างได้ ช่องที่ไม่กรอกจะใช้ตัวอย่าง กด "ดูก่อน" เพื่อลองเล่นทันที</p>
 </header>
 <form id="f" onsubmit="return false">
-  <section class="sec"><h2><span class="n">1</span>ชื่อ และช่องทางติดต่อ</h2><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg"><img src="guide/end.jpg" alt="ชื่อคุณท้ายฉากจบ" loading="lazy"><span>ชื่อคุณท้ายฉากจบ</span></button></div></div>
+  <section class="sec"><h2><span class="n">1</span>ชื่อ และช่องทางติดต่อ</h2><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg?v=1377"><img src="guide/end.jpg?v=1377" alt="ชื่อคุณท้ายฉากจบ" loading="lazy"><span>ชื่อคุณท้ายฉากจบ</span></button></div></div>
     <label><span>ชื่อคุณ <small>(ขึ้นท้ายฉากจบ "จาก …")</small></span><input type="text" name="from" placeholder="เรา"></label>
     <label><span>เบอร์โทรของคุณ <small>(ใช้ติดต่อกลับ และค้นออเดอร์ถ้าลิงก์หาย)</small></span><input type="text" name="contact" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="08x-xxx-xxxx"></label>
   </section>
@@ -101,13 +101,13 @@ input:focus,textarea:focus{border-color:var(--glow);box-shadow:0 0 0 4px rgba(25
     <p class="hint">พลุนัดที่ 2 จะระเบิดเป็นตัวหนังสือนี้กลางฟ้า เช่น ชื่อแฟน, เรารักเธอ, I LOVE YOU · สั้นๆ อ่านง่ายที่สุด</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/text.jpg"><img src="guide/text.jpg" alt="ข้อความพลุนัดที่ 2" loading="lazy"><span>ข้อความพลุนัดที่ 2</span></button></div></div>
     <label><span>ข้อความ <small>(ไม่เกิน 30 ตัว)</small></span><input type="text" name="text" maxlength="30" placeholder="I LOVE YOU"><small class="cnt" id="cnt">0/30</small></label>
   </section>
-  <section class="sec"><h2><span class="n">4</span>พลุนัดที่ 3 · รูปจากตัวโค้ด</h2>
-    <p class="hint">พลุนัดสุดท้ายจะระเบิดแล้วประกอบเป็นรูปนี้ ด้วยตัวอักษรโค้ดเล็กๆ สีตามรูปจริง · รูปที่หน้าชัด สีสด พื้นหลังไม่รก จะออกมาสวยที่สุด</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/photo.jpg"><img src="guide/photo.jpg" alt="รูป + ข้อความใต้รูป" loading="lazy"><span>รูป + ข้อความใต้รูป</span></button></div></div>
+  <section class="sec"><h2><span class="n">4</span>พลุนัดที่ 3 · รูปของเรา</h2>
+    <p class="hint">พลุนัดสุดท้ายจะระเบิดแล้วกลายเป็นรูปนี้ คมชัดเหมือนรูปจริง ในกรอบตัวโค้ดสีทอง</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/photo.jpg?v=1377"><img src="guide/photo.jpg?v=1377" alt="รูป + ข้อความใต้รูป" loading="lazy"><span>รูป + ข้อความใต้รูป</span></button></div></div>
     <label class="file" id="phbox"><input type="file" accept="image/*" name="photo"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>เลือกรูป 1 รูป</div></div></label>
     <label><span>ข้อความใต้รูป</span><input type="text" name="msg" placeholder="ขอบคุณที่อยู่ข้างกันทุกปีนะ"></label>
   </section>
   <section class="sec"><h2><span class="n">5</span>ฉากจบ</h2>
-    <p class="hint">หลังพลุนัดที่ 3 ข้อความนี้ขึ้นกลางจอ พร้อมพลุชุดใหญ่ปิดท้าย</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg"><img src="guide/end.jpg" alt="ข้อความหน้าจบ" loading="lazy"><span>ข้อความหน้าจบ</span></button></div></div>
+    <p class="hint">หลังพลุนัดที่ 3 ข้อความนี้ขึ้นกลางจอ พร้อมพลุชุดใหญ่ปิดท้าย</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg?v=1377"><img src="guide/end.jpg?v=1377" alt="ข้อความหน้าจบ" loading="lazy"><span>ข้อความหน้าจบ</span></button></div></div>
     <label><span>ข้อความหน้าจบ <small>(ขึ้นบรรทัดใหม่ได้)</small></span><textarea name="end" placeholder="ปีหน้า ปีต่อๆ ไป&#10;ขอให้ได้ดูพลุด้วยกันแบบนี้ตลอดไป"></textarea></label>
   </section>
   <section class="sec"><h2><span class="n">6</span>เพลง</h2>
