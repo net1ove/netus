@@ -168,7 +168,7 @@ function hit(o,q){const d=o.data||{},qd=q.replace(/\D/g,'');if(qd.length>=3&&Str
   return [o.contact,o.nick,d.to,d.mom,d.from,o.code,o.id.slice(0,8)].map(x=>String(x||'')).join(' ').toLowerCase().includes(q.toLowerCase())}
 $('#q').addEventListener('input',()=>render());
 /* ออเดอร์ที่ใช้เป็นตัวอย่างหน้าร้าน (SAMPLE_CODE ในแต่ละเทมเพลต) ซินสั่ง 23 ธ.ค. ให้มีป้ายแดงที่มุม · เปลี่ยนตัวอย่างเมื่อไหร่ต้องแก้ตรงนี้ด้วย */
-const SAMPLE={'c2fea95145524c81':'gacha','06a05abd625267cb':'ocean','dfbc314d78c5cdfd':'wish','21552951f3d4e53a':'passport','93dc39842be24a01':'keepsake','ed7ee016036c6f19':'lantern','8c13788d01be4c5e':'crumple','7ff1dfd7758cf042':'scent','6103629803d09b84':'momtin','d36e08e5aa96b76c':'cozy','b52bb9c8d73b5d84':'fireworks','4a06c06dcea9052a':'plush','25d73fce32763a34':'seed','0265e77452adf362':'papercut'};
+const SAMPLE={'c2fea95145524c81':'gacha','06a05abd625267cb':'ocean','dfbc314d78c5cdfd':'wish','21552951f3d4e53a':'passport','93dc39842be24a01':'keepsake','ed7ee016036c6f19':'lantern','8c13788d01be4c5e':'crumple','7ff1dfd7758cf042':'scent','6103629803d09b84':'momtin','d36e08e5aa96b76c':'cozy','b52bb9c8d73b5d84':'fireworks','4a06c06dcea9052a':'plush','25d73fce32763a34':'seed','0265e77452adf362':'papercut','114524ab604d92eb':'degree'};
 function render(){const Q=$('#q').value.trim();
   const L=Q?orders.filter(o=>hit(o,Q)):orders.filter(o=>filter==='hidden'?o.hidden:!o.hidden&&(filter==='all'||(filter==='web'?o.web&&o.status!=='approved'&&o.status!=='rejected':o.status===filter)));
   if(Q&&!L.length){$('#list').innerHTML='<p class="empty">ไม่เจอออเดอร์ที่ตรงกับ "'+esc(Q)+'"</p>';return}

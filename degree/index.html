@@ -345,7 +345,7 @@ if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:400 18px Trirong,serif;color:#f6ead6;background:#1c070b"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}
 /* ตัวอย่างหน้าร้าน = ออเดอร์จริง (ซินสั่ง 25 ธ.ค.) ห้ามลบในหลังบ้าน */
-const SAMPLE_CODE='efd6a945fa0357c2';
+const SAMPLE_CODE='114524ab604d92eb';
 if(SAMPLE){try{const d=await getOrder(SAMPLE_CODE);if(d)applyDraft(d)}catch(e){}}
 for(const k in SAMPLE_D)if(!DATA[k])DATA[k]=SAMPLE_D[k];
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${String(p).split('/').map(encodeURIComponent).join('/')}`;
