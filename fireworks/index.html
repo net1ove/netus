@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#030306">
-<title>Our Fireworks · Net1ove</title>
+<title>Love Fireworks · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -135,7 +135,7 @@ html.preview .device-toggle{display:none}
 <div id="viewport"><div id="stage" data-s="s-lock">
   <canvas id="glow2"></canvas><canvas id="glow"></canvas><canvas id="code"></canvas>
   <div class="sbadge">หน้าตัวอย่าง</div>
-  <div class="brand"><div class="eyebrow">Our Fireworks · พลุของเรา</div><div class="title">Our Fireworks</div><p class="sub">Someone made something special for you.</p></div>
+  <div class="brand"><div class="eyebrow">Love Fireworks · พลุบอกรัก</div><div class="title">Love Fireworks</div><p class="sub">Someone made something special for you.</p></div>
   <button class="sw" type="button" id="sw" aria-label="สวิตช์จุดพลุ"><span class="lab">แตะเปิดฟ้าของเรา</span><span class="trk"><span class="kn"></span></span></button>
   <div class="panel" id="panel" data-v="pin">
     <div class="pv pv-pin"><div class="eyebrow">UNLOCK · ปลดล็อก</div>
@@ -195,12 +195,14 @@ if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__fireworksDraft}catch
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px \'IBM Plex Sans Thai\',sans-serif;color:#f6efe2;background:#030306"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}
+/* หน้าตัวอย่าง = ออเดอร์จริง (บังส่งมา 25 ธ.ค. ห้ามลบในหลังบ้าน) โหลดไม่ได้ใช้ตัวอย่างที่วาดเอง */
+const SAMPLE_CODE='b52bb9c8d73b5d84';if(!PREVIEW&&!OCODE){try{applyDraft(await getOrder(SAMPLE_CODE))}catch(e){}}
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?encodeURI(decodeURI(p)):`${window.NETUS.url}/storage/v1/object/public/media/${encodeURI(p)}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const hashPin=p=>sha('netus-fireworks:'+p);
 if(!DATA.pinHash)DATA.pinHash=await hashPin(DATA.pin||'1402');
-if(!root.classList.contains('sample'))$('#note').remove();
+if(!root.classList.contains('sample'))$('#note').remove();else if(!DATA.pin)findPin().then(p=>{$('#note').textContent='หน้าตัวอย่าง · รหัสคือ '+(p||'')});
 
 /* ===== รูปตัวอย่าง (วาดเอง ไม่ใช่รูปคน) ===== */
 function sampleImg(){const W=600,H=720,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');

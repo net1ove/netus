@@ -141,6 +141,8 @@ if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__momtinDraft}catch(e)
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:600 18px Mali,sans-serif;color:#3d3a44;background:#efe2cb"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}
+/* หน้าตัวอย่าง = ออเดอร์จริง (บังส่งมา 25 ธ.ค. ห้ามลบในหลังบ้าน) โหลดไม่ได้ใช้ตัวอย่างที่วาดเอง */
+const SAMPLE_CODE='6103629803d09b84';if(!PREVIEW&&!OCODE){try{applyDraft(await getOrder(SAMPLE_CODE))}catch(e){}}
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?encodeURI(decodeURI(p)):`${window.NETUS.url}/storage/v1/object/public/media/${encodeURI(p)}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
 const M=DATA.mom,T=THR[DATA.thread];stage.style.setProperty('--thr',T[0]);

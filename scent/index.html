@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8a5262">
-<title>The Scent of You · Net1ove</title>
+<title>Birthday Perfume · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Mali:wght@400;500;600;700&family=Charm:wght@700&family=Mitr:wght@500&family=Trirong:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -162,6 +162,8 @@ if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__scentDraft}catch(e){
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:600 17px Mali,sans-serif;color:#6a3d44;background:#f3d9d3"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}
+/* หน้าตัวอย่าง = ออเดอร์จริง (บังส่งมา 25 ธ.ค. ห้ามลบในหลังบ้าน) โหลดไม่ได้ใช้ตัวอย่างที่วาดเอง */
+const SAMPLE_CODE='7ff1dfd7758cf042';if(!PREVIEW&&!OCODE){try{const d=await getOrder(SAMPLE_CODE);if(d){applyDraft(d);root.classList.add('real')}}catch(e){}}
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?encodeURI(decodeURI(p)):`${window.NETUS.url}/storage/v1/object/public/media/${encodeURI(p)}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
 const DS=BOTTLE.clean(DATA.design),T=BOTTLE.TINT[DS.tint];
@@ -177,7 +179,7 @@ const NOTES=DATA.notes.map((n,i)=>({...n,src:n.photo?srcOf(n.photo):ART[i]}));
 NOTES.forEach(n=>{const im=new Image();im.src=n.src});
 const LAYER=['top note','heart note','base note'],NN=NOTES.length;
 /* รูปบนป้าย: ย่อเป็น data url เล็กๆ ก่อนใช้ */
-let PIC=null;{const src=DATA.pic?srcOf(DATA.pic):(!PREVIEW&&!OCODE?ART[1]:null);if(src)PIC=await BOTTLE.loadPic(src)}if(PIC)DS.pic=PIC.href;
+let PIC=null;{const src=DATA.pic?srcOf(DATA.pic):(!PREVIEW&&!OCODE&&!root.classList.contains('real')?ART[1]:null);if(src)PIC=await BOTTLE.loadPic(src)}if(PIC)DS.pic=PIC.href;
 const INFO={name:DATA.to,sub:DATA.bday||(DS.lab==='heart'?'':'with love')};
 /* ของที่คนรับแต่งเพิ่มตอนจบ จำไว้ในเครื่องนี้ */const DK='scent-deco-'+(OCODE||'sample');if(!PREVIEW)try{const q=JSON.parse(localStorage.getItem(DK)||'null');if(q){const c=BOTTLE.clean(q);DS.stk=c.stk;DS.draw=c.draw}}catch(e){}
 
@@ -254,7 +256,7 @@ set.innerHTML=DEFS+`
 <g id="gli" pointer-events="none"></g>
 <g id="tis" opacity="0"><path d="M-98-150C-112-206-76-176-66-214-44-176-30-216-8-196 10-226 30-178 52-208 66-180 108-204 98-150z" fill="#fff8f3"/><path d="M-98-146C-90-190-60-166-40-192-20-166 6-196 26-172 48-196 84-176 98-146z" fill="#f9dfda"/></g>
 <g id="gFront"><ellipse cx="0" cy="4" rx="126" ry="12" fill="url(#shd)"/><rect x="-100" y="-150" width="200" height="152" rx="4" fill="url(#box)"/><g fill="#eab9b7" opacity=".55">${[-3,-2,-1,0,1,2,3].flatMap(i=>[0,1,2,3].map(j=>H(i*28+(j%2?14:0),-122+j*32,3.200))).join('')}</g><rect x="96" y="-150" width="4" height="152" fill="#dcb5aa" opacity=".6"/></g>
-<g id="lid"><path d="M-106-200L-92-212H92L106-200z" fill="#fffdf9"/><rect x="-108" y="-200" width="216" height="52" rx="4" fill="url(#box)"/><rect x="-108" y="-153" width="216" height="5" fill="#ddb6ab" opacity=".6"/><rect x="-108" y="-200" width="216" height="2" fill="#fff"/><text x="0" y="-168" text-anchor="middle" font-size="19" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" fill="#97703b" id="lidT">The Scent of You</text><rect id="hLid" data-hit="1" x="-111" y="-218" width="222" height="200" fill="#fff" fill-opacity="0"/></g>
+<g id="lid"><path d="M-106-200L-92-212H92L106-200z" fill="#fffdf9"/><rect x="-108" y="-200" width="216" height="52" rx="4" fill="url(#box)"/><rect x="-108" y="-153" width="216" height="5" fill="#ddb6ab" opacity=".6"/><rect x="-108" y="-200" width="216" height="2" fill="#fff"/><text x="0" y="-168" text-anchor="middle" font-size="19" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" fill="#97703b" id="lidT">Birthday Perfume</text><rect id="hLid" data-hit="1" x="-111" y="-218" width="222" height="200" fill="#fff" fill-opacity="0"/></g>
 <g id="slv"><rect x="-104" y="-124" width="208" height="70" fill="#f8dfd9"/><path d="M-104-124H104M-104-54H104" stroke="#c79e66" stroke-width="1.500"/><path d="M-104-118H104M-104-60H104" stroke="#c79e66" stroke-width=".7"/></g>
 <g id="seal"><clipPath id="cL"><path d="M-60-150H4L-7-112 9-92-5-70 3-20H-60z"/></clipPath><clipPath id="cR"><path d="M60-150H4L-7-112 9-92-5-70 3-20H60z"/></clipPath>
  ${['L','R'].map(k=>`<g id="seal${k}"><g clip-path="url(#c${k})"><path d="M0-52C-12-46-24-58-34-70-48-84-42-108-26-120-14-128-4-120 2-116 14-128 32-122 38-108 48-92 34-74 24-64 16-54 10-50 0-52z" fill="url(#wax)" stroke="#8f3145" stroke-width="1"/>${H(0,-90,21,'fill="#a63f53" stroke="#e58b97" stroke-width="1.500"')}${H(-1,-91,14,'fill="#c25a6c"')}<path d="M-30-104q6-12 16-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/></g></g>`).join('')}
