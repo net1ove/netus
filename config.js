@@ -19,9 +19,7 @@ window.NETUS={
     seed: {normal:99,premium:179},
     fireworks: {normal:49,premium:99},
     plush: {normal:89,premium:169},
-    degree: {normal:49,premium:99},
-    medal: {normal:49,premium:99},
-    openwhen: {normal:49,premium:99}
+    degree: {normal:49,premium:99}
   },
   priceOf(tpl,plan){return Number(((this.price||{})[tpl]||{})[plan])||0}
 };

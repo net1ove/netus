@@ -202,7 +202,7 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
 </div>
 <div class="busy" id="busy"><div id="busyT">กำลังส่ง…</div></div>
 <div class="toast" id="toast"></div>
-<script src="config.js?v=1381"></script>
+<script src="config.js?v=1386"></script>
 <script src="lib/supabase.js"></script>
 <script src="lib/qrcode.js"></script><script src="lib/ceramic.js?v=1380"></script>
 <script>
@@ -226,9 +226,7 @@ const T={gacha:{n:'Love Gacha',c:['#e23a4c','#ff9fb6','#ffd77a'],p:'000'},
   seed:{n:'Flower for You',c:['#6f9a6b', '#f3ead2', '#e98fa0'],p:'000'},
   fireworks:{n:'Love Fireworks',c:['#030306', '#ffcf7a', '#ff6f91'],p:'000'},
   plush:{n:'Teddy for You',c:['#c98a72', '#f3dcc9', '#e8637d'],p:'000'},
-  degree:{n:'Proud of You',c:['#2a120c','#e6c27a','#f6ead6'],p:'000'},
-  medal:{n:'Number One',c:['#14204e','#f0c766','#a3121f'],p:'000'},
-  openwhen:{n:'Open When…',c:['#2e2016','#e8b4a8','#f5ead9'],p:'000'}};
+  degree:{n:'Proud of You',c:['#2a120c','#e6c27a','#f6ead6'],p:'000'}};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 const busy=(on,t)=>{$('#busy').classList.toggle('on',on);if(t)$('#busyT').textContent=t};
 const KEY='net1ove-orders';const mine=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
@@ -346,7 +344,7 @@ const QRT={gacha:{n:'Love Gacha',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e
  seed:{n:'Flower for You',bg:'#f3ead2',bg2:'#dfe6c4',ink:'#3b4a34',ac:'#d9748a'},
  fireworks:{n:'Love Fireworks',bg:'#14121f',bg2:'#030306',ink:'#f6efe2',ac:'#ffcf7a'},
  plush:{n:'Teddy for You',bg:'#f3dcc9',bg2:'#ecc4b6',ink:'#5a3a30',ac:'#e8637d'},
- degree:{n:'Proud of You',bg:'#2a120c',bg2:'#120604',ink:'#f6ead6',ac:'#e6c27a'},medal:{n:'Number One',bg:'#14204e',bg2:'#060a1c',ink:'#fbeecf',ac:'#f0c766'},openwhen:{n:'Open When…',bg:'#2e2016',bg2:'#0b1330',ink:'#f5ead9',ac:'#e8b4a8'}};
+ degree:{n:'Proud of You',bg:'#2a120c',bg2:'#120604',ink:'#f6ead6',ac:'#e6c27a'}};
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function fitText(g,t,max,size,w){let s=size;do{g.font=`${w} ${s}px "IBM Plex Sans Thai",system-ui,sans-serif`;s-=2}while(g.measureText(t).width>max&&s>20)}
 async function drawQR(url,tpl){const k=QRT[tpl]?tpl:'gacha';return giftCard(url,k,QRT[k].n)}
