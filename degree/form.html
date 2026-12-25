@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4ece6">
+<title>Proud of You · กรอกข้อมูล</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Charmonman:wght@700&family=Charm:wght@700&family=Sriracha&family=Mali:wght@600&family=Kanit:wght@500&family=Trirong:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ece6;--card:#fffdf9;--ink:#3b1d22;--inkr:59,29,34;--mute:rgba(59,29,34,.62);--line:rgba(59,29,34,.14);--plum:#7c1d2c;--acc:124,29,44;--bgr:244,236,230;--fld:#faf5f1;--ease:cubic-bezier(.22,1,.36,1);--th:"IBM Plex Sans Thai",system-ui,sans-serif}
+
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:500 16px/1.6 var(--th);-webkit-tap-highlight-color:transparent;padding-bottom:120px;
+  background:repeating-radial-gradient(circle at 50% -20%,rgba(var(--acc),.05) 0 1px,transparent 1px 9px),var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 4px}
+.eyebrow{font:400 15px/1.4 "DM Serif Display",serif;letter-spacing:.16em;color:var(--plum)}
+h1{font:700 clamp(26px,7vw,34px)/1.35 var(--th);margin:4px 0 8px}
+.lead{color:var(--mute);margin:0}
+.sec{margin-top:20px;border-radius:22px;padding:22px 18px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px -22px rgba(var(--inkr),.5)}
+.sec h2{font:600 19px/1.4 var(--th);margin:0 0 4px}
+.sec .hint{font-size:14px;color:var(--mute);margin:0 0 6px}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font:600 14px/1 var(--th);margin-right:8px;vertical-align:2px}
+label{display:block;margin:14px 0 0}
+label>span{display:block;font:500 14px/1.4 var(--th);margin-bottom:6px}
+label>span small{color:var(--mute);font-weight:400}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:500 16px/1.55 var(--th);color:var(--ink);background:var(--fld);border:1px solid var(--line);border-radius:14px;padding:11px 14px;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(var(--inkr),.32)}
+input:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(var(--acc),.12)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.file{position:relative;display:block;margin-top:10px;border:1.5px dashed rgba(var(--acc),.45);border-radius:16px;aspect-ratio:1;max-width:200px;overflow:hidden;background:var(--fld);cursor:pointer}
+.file.tall{aspect-ratio:3/4;max-width:180px}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+.file .lb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--plum);font:500 14px/1.3 var(--th)}
+.file .lb svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.4;display:block;margin:0 auto 6px}
+.file img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.file.ok{border-style:solid}
+/* รูป/ของ */
+.stage{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.stage:first-of-type{border-top:0;padding-top:0}
+.stage h3{font:600 15px/1.4 var(--th);margin:0;color:var(--plum)}
+.st2{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
+.code4{letter-spacing:.5em;font-family:"IBM Plex Mono",monospace!important;font-size:20px!important;max-width:200px}
+.st2 .file{margin-top:14px;max-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips label{margin:0;position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--fld);font:500 14px var(--th);transition:background .2s,color .2s,transform .15s var(--ease)}
+.chips input:checked+span{background:var(--plum);border-color:var(--plum);color:#fff}
+.chips label:active span{transform:scale(.96)}
+.mfile{position:relative;display:flex;align-items:center;gap:14px;margin-top:10px;border:1.5px dashed rgba(var(--acc),.45);border-radius:16px;padding:14px;background:var(--fld);cursor:pointer}
+.mfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mfile .ic{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--acc),.12);color:var(--plum)}
+.mfile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+.mfile b{display:block;font-weight:600}.mfile small{display:block;color:var(--mute);font-size:13px}
+.mfile.ok{border-style:solid}
+#mprev{width:100%;margin-top:10px}
+.sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(var(--inkr),.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .card{width:min(100%,400px);background:#fff;border-radius:24px;padding:26px 22px;text-align:center}
+.sheet h2{font:600 22px/1.4 var(--th);margin:4px 0}.sheet .mute{color:var(--mute);margin:0 0 14px}
+.pbar{height:6px;border-radius:999px;background:rgba(var(--acc),.14);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--plum);transition:width .3s}
+.code{font:600 30px var(--th);letter-spacing:.12em;color:var(--plum);margin:14px 0 6px}
+.err{color:#c0392b}
+#shDone .btn,#shErr .btn{margin-top:14px;flex:none;width:100%}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(var(--bgr),.98) 60%,rgba(var(--bgr),0))}
+.bar .wrap{display:flex;gap:10px;padding:0}
+.btn{flex:1;height:54px;border-radius:999px;border:1px solid var(--line);font:600 17px/1 var(--th);cursor:pointer;transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.96)}
+.btn.pri{border-color:transparent;background:var(--plum);color:#fff;box-shadow:0 10px 24px -12px rgba(var(--acc),.8)}
+.btn.ghost{flex:0 0 auto;padding:0 20px;background:#fff;color:var(--ink)}
+.live{position:fixed;inset:0;z-index:100;background:#17131c}.live iframe{width:100%;height:100%;border:0;display:block}
+.live-x{position:fixed;left:14px;top:calc(14px + env(safe-area-inset-top));z-index:101;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);font:600 14px var(--th)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:200;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font:500 14px var(--th);transition:.3s var(--ease);pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.see{margin:10px 0 14px}.seeT{display:block;font-size:12.5px;color:var(--mute,rgba(127,127,127,.9));margin-bottom:8px}
+.seeR{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.seeR::-webkit-scrollbar{display:none}
+.seeI{flex:0 0 auto;width:104px;border:0;background:none;padding:0;cursor:zoom-in;font:inherit;color:inherit;text-align:center;transition:transform .15s cubic-bezier(.22,1,.36,1)}.seeI:active{transform:scale(.96)}
+.seeI img{display:block;width:104px;height:225px;object-fit:cover;border-radius:16px;border:2px solid var(--line,rgba(127,127,127,.25));box-shadow:0 8px 20px -12px rgba(0,0,0,.45)}
+.seeR{align-items:flex-start}.seeI.w{width:240px}.seeI.w img{width:240px;height:111px}
+.seeI span{display:block;font-size:12px;line-height:1.35;margin-top:6px;color:var(--mute,rgba(127,127,127,.9))}
+.seeV{position:fixed;inset:0;z-index:2000;background:rgba(10,8,8,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
+.seeV.on{opacity:1}.seeV img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);border-radius:22px;transform:scale(.94);transition:transform .45s cubic-bezier(.22,1,.36,1)}.seeV.on img{transform:none}
+.seeV button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 15px/1 system-ui,sans-serif}
+
+
+/* ฟอนต์ */
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fonts label{margin:0;position:relative;cursor:pointer}
+.fonts input{position:absolute;opacity:0;inset:0;margin:0}
+.fonts .fc{display:block;min-height:84px;padding:10px 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--fld);transition:border-color .2s,background .2s,transform .15s var(--ease)}
+.fonts .fc b{display:block;font-size:21px;line-height:1.35;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fonts .fc small{display:block;margin-top:2px;font:500 12.5px var(--th);color:var(--mute)}
+.fonts input:checked+.fc{border-color:var(--plum);background:#fff;box-shadow:0 0 0 3px rgba(var(--acc),.12)}
+.fonts label:active .fc{transform:scale(.97)}
+/* ช่อดอกไม้ */
+.lbl{display:block;font:500 14px/1.4 var(--th);margin:16px 0 8px}
+.bqb{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin-top:10px;padding:12px;border-radius:18px;background:radial-gradient(120% 90% at 50% 30%,#5a1520,#2a080e);}
+.bqv svg{width:100%;display:block;filter:drop-shadow(0 12px 14px rgba(0,0,0,.45))}
+.bqc{color:#f6ead6}.bqn{font:600 14px/1.4 var(--th)}.bqn small{display:block;font-weight:400;color:rgba(246,234,214,.7);font-size:12.5px}
+.wl{display:grid;gap:8px;margin:6px 0 4px}.wl .wr{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center}.wl .wr i{width:36px;height:36px;display:block}.wl .wr i svg{width:100%;height:100%}.wl .wr input{height:44px}.wl .em{font-size:13px;color:var(--mute)}
+.bqsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bqsel button{width:40px;height:40px;padding:3px;border-radius:50%;border:1px solid rgba(246,234,214,.25);background:rgba(255,255,255,.08);cursor:pointer;transition:transform .15s var(--ease)}
+.bqsel button:active{transform:scale(.9)}.bqsel svg{width:100%;height:100%;display:block}
+.bqsel .em{font:400 12.5px/1.4 var(--th);color:rgba(246,234,214,.7)}
+.bqpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.bqpick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;border-radius:14px;border:1px solid var(--line);background:var(--fld);font:500 12px/1.25 var(--th);color:var(--ink);cursor:pointer;transition:transform .15s var(--ease),border-color .2s}
+.bqpick button:active{transform:scale(.94)}.bqpick button:disabled{opacity:.4}
+.bqpick svg{width:40px;height:40px;display:block}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw label{margin:0;position:relative;cursor:pointer;text-align:center;font:500 12px/1.3 var(--th);color:var(--mute)}
+.sw input{position:absolute;opacity:0;inset:0;margin:0}
+.sw i{display:block;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),inset 0 -6px 10px rgba(0,0,0,.18);transition:box-shadow .2s,transform .15s var(--ease)}
+.sw input:checked+i{box-shadow:0 0 0 2.5px var(--plum),inset 0 -6px 10px rgba(0,0,0,.18)}
+.sw input:checked~span{color:var(--ink);font-weight:600}
+.sw label:active i{transform:scale(.92)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">PROUD OF YOU</div>
+  <h1>ปริญญาบัตรจากใจ</h1>
+  <p class="lead">เว้นว่างได้ ช่องที่ไม่กรอกจะใช้ตัวอย่าง กด "ดูก่อน" เพื่อลองเล่นทันที</p>
+</header>
+<form id="f" onsubmit="return false">
+  <section class="sec"><h2><span class="n">1</span>ข้อมูลของเรา</h2>
+    <p class="hint">ชื่อคนเก่งขึ้นบนป้ายห้อยม้วน และตัวใหญ่กลางปริญญาบัตร ชื่อคุณลงนามท้ายใบ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/tag.jpg?v=6"><img src="guide/tag.jpg?v=6" alt="ป้ายห้อยม้วน" loading="lazy"><span>ป้ายห้อยม้วน</span></button><button type="button" class="seeI" data-src="guide/cert.jpg?v=6"><img src="guide/cert.jpg?v=6" alt="ชื่อบนปริญญาบัตร" loading="lazy"><span>ชื่อบนปริญญาบัตร</span></button></div></div>
+    <div class="row"><label><span>ชื่อคนเก่ง</span><input type="text" name="to" maxlength="16" placeholder="น้ำหวาน"></label>
+      <label><span>ชื่อคุณ</span><input type="text" name="from" maxlength="16" placeholder="พี่ภูมิ"></label></div>
+    <label><span>เบอร์โทรของคุณ <small>(ใช้ติดต่อกลับ และค้นออเดอร์ถ้าลิงก์หาย)</small></span><input type="text" name="contact" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="08x-xxx-xxxx"></label>
+  </section>  <section class="sec"><h2><span class="n">2</span>แบบตัวหนังสือ</h2>
+    <p class="hint">ใช้กับข้อความที่คุณพิมพ์ทุกจุด (ชื่อ ปริญญาบัตร การ์ด ข้อความจบ)</p>
+    <div class="fonts"><label><input type="radio" name="font" value="" checked><span class="fc"><b class="fs" style='font-family:"Charmonman",cursive'>ยินดีด้วยนะ</b><small>แบบเดิม · ตามที่เทมเพลตออกแบบไว้</small></span></label><label><input type="radio" name="font" value="charm"><span class="fc"><b class="fs" style='font-family:"Charm",cursive'>ยินดีด้วยนะ</b><small>ลายมือ · Charm</small></span></label><label><input type="radio" name="font" value="sriracha"><span class="fc"><b class="fs" style='font-family:"Sriracha",cursive'>ยินดีด้วยนะ</b><small>ปากกา · Sriracha</small></span></label><label><input type="radio" name="font" value="mali"><span class="fc"><b class="fs" style='font-family:"Mali",sans-serif'>ยินดีด้วยนะ</b><small>น่ารัก · Mali</small></span></label><label><input type="radio" name="font" value="kanit"><span class="fc"><b class="fs" style='font-family:"Kanit",sans-serif'>ยินดีด้วยนะ</b><small>ทันสมัย · Kanit</small></span></label><label><input type="radio" name="font" value="trirong"><span class="fc"><b class="fs" style='font-family:"Trirong",serif'>ยินดีด้วยนะ</b><small>ทางการ · Trirong</small></span></label></div>
+  </section>  <section class="sec"><h2><span class="n">3</span>ปริญญาบัตร</h2>
+    <p class="hint">ใส่ชื่อมหาวิทยาลัย/โรงเรียนจริง หรือแต่งให้น่ารักก็ได้ เช่น "มหาวิทยาลัยแห่งความภูมิใจ"</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/cert2.jpg?v=6"><img src="guide/cert2.jpg?v=6" alt="ข้อความบนปริญญาบัตร" loading="lazy"><span>ข้อความบนปริญญาบัตร</span></button></div></div>
+    <label><span>ชื่อมหาวิทยาลัย / โรงเรียน</span><input type="text" name="uni" maxlength="34" placeholder="มหาวิทยาลัยแห่งความภูมิใจ"></label>
+    <label><span>ชื่อปริญญา / เรื่องที่สำเร็จ</span><input type="text" name="degree" maxlength="34" placeholder="ปริญญาคนเก่งที่สุดในใจเรา"></label>
+    <label><span>ข้อความบนปริญญาบัตร <small>(ไม่เกิน 3 บรรทัด)</small></span><textarea name="message" maxlength="140" placeholder="สี่ปีที่ผ่านมา เห็นเธออ่านหนังสือจนดึก ท้อแต่ไม่เคยถอย"></textarea></label>
+    <label><span>วันที่ <small>(พิมพ์แบบไหนก็ได้ ไม่ใส่ = วันที่แฟนเปิดดู)</small></span><input type="text" name="date" maxlength="22" placeholder="25 ธันวาคม 2569"></label>
+  </section>  <section class="sec"><h2><span class="n">4</span>ช่อดอกไม้</h2>
+    <p class="hint">หลังประทับตรา แฟนจะได้แตะรับช่อดอกไม้ ในช่อมีการ์ดข้อความ จัดช่อเองได้เลย ไม่เลือกดอก = ใช้ช่อตัวอย่าง</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/bouquet.jpg?v=6"><img src="guide/bouquet.jpg?v=6" alt="ช่อดอกไม้" loading="lazy"><span>ช่อดอกไม้</span></button><button type="button" class="seeI" data-src="guide/wish.jpg?v=6"><img src="guide/wish.jpg?v=6" alt="คำอวยพรในดอกไม้" loading="lazy"><span>คำอวยพรในดอกไม้</span></button><button type="button" class="seeI" data-src="guide/card.jpg?v=6"><img src="guide/card.jpg?v=6" alt="การ์ดในช่อ" loading="lazy"><span>การ์ดในช่อ</span></button></div></div>
+    <div class="bqb"><div class="bqv" id="bqv"></div><div class="bqc"><div class="bqn">ดอกไม้ในช่อ <b id="bqCnt">0/7</b><small>แตะดอกด้านล่างเพื่อเอาออก</small></div><div class="bqsel" id="bqSel"></div></div></div>
+    <span class="lbl">เพิ่มดอกไม้ <small style="color:var(--mute);font-weight:400">(สูงสุด 7 ดอก)</small></span><div class="bqpick" id="bqPick"></div>
+    <span class="lbl">ยิปโซ (ดอกเล็กสีขาว)</span><div class="chips"><label><input type="radio" name="gyp" value="yes" checked><span>ใส่</span></label><label><input type="radio" name="gyp" value="no"><span>ไม่ใส่</span></label></div>
+    <span class="lbl">กระดาษห่อ</span><div class="sw" id="swWrap"></div>
+    <span class="lbl">ริบบิ้น</span><div class="sw" id="swRib"></div>
+    <label><span>ข้อความในการ์ด <small>(ไม่เกิน 80 ตัว)</small></span><textarea name="bqcard" maxlength="80" style="min-height:76px" placeholder="ยินดีด้วยนะคนเก่ง ภูมิใจในตัวเธอที่สุดเลย"></textarea></label>
+    <span class="lbl">คำอวยพรในดอกไม้ <small style="color:var(--mute);font-weight:400">(แฟนแตะดอกไหน คำอวยพรของดอกนั้นจะลอยขึ้นมา ไม่ใส่ = ใช้คำอวยพรตัวอย่าง)</small></span><div class="wl" id="wl"></div>
+    <input type="hidden" name="bqf" value=""><input type="hidden" name="bqw" value="">
+  </section>  <section class="sec"><h2><span class="n">5</span>กล่องรูปลับ</h2>
+    <p class="hint">หลังอ่านการ์ด จะมีกล่องของขวัญซ่อนอยู่ใต้ช่อดอกไม้ แฟนต้องดึงโบว์ ยกฝาขึ้น แล้วจะเจอรูปลับนี้ ถ้าไม่ใส่รูป จะไม่มีกล่องนี้</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/secret.jpg?v=6"><img src="guide/secret.jpg?v=6" alt="รูปลับในกล่อง" loading="lazy"><span>รูปลับในกล่อง</span></button></div></div>
+    <div class="st2"><label class="file tall"><input type="file" accept="image/*" name="secret"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-7-4-6-1s6 1 6 1 5 2 6-1-4-3-6 1"/></svg>รูปลับ</div></div></label><div><p class="hint" style="margin:0">รูปที่อยากให้เห็นแค่สองคน เช่น รูปคู่ที่ไม่เคยลงที่ไหน</p></div></div>
+  </section>  <section class="sec"><h2><span class="n">6</span>รูปบนผนัง</h2>
+    <p class="hint">หลังประทับตรา แฟนจะได้กดถ่ายรูปด้วยกล้องโพลารอยด์ แล้วเขย่าให้รูปนี้ค่อยๆ ขึ้น ตอนจบรูปจะแปะข้างปริญญาบัตรบนผนัง</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/photo.jpg?v=6"><img src="guide/photo.jpg?v=6" alt="รูป + ข้อความใต้รูป" loading="lazy"><span>รูป + ข้อความใต้รูป</span></button></div></div>
+    <div class="st2"><label class="file tall"><input type="file" accept="image/*" name="photo"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูป</div></div></label><div>
+    <label><span>ข้อความใต้รูป</span><input type="text" name="caption" maxlength="22" placeholder="วันที่เธอเก่งที่สุด"></label></div></div>
+  </section>  <section class="sec"><h2><span class="n">7</span>ข้อความจบ</h2><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg?v=6"><img src="guide/end.jpg?v=6" alt="ข้อความจบ" loading="lazy"><span>ข้อความจบ</span></button></div></div>
+    <label><span>ข้อความจบ</span><textarea name="end" maxlength="90" style="min-height:76px" placeholder="ไม่ว่าจะไปถึงไหน ขอให้รู้ไว้ว่ามีคนหนึ่งคนภูมิใจในตัวเธอเสมอ"></textarea></label>
+  </section>  <section class="sec"><h2><span class="n">8</span>เพลง</h2>
+    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนแฟนแตะม้วนกระดาษครั้งแรก</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/music.jpg?v=6"><img src="guide/music.jpg?v=6" alt="เพลงเริ่มตรงนี้" loading="lazy"><span>เพลงเริ่มตรงนี้</span></button></div></div>
+    <label class="mfile" id="mfile"><input type="file" accept="video/*,audio/*" name="music"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>เลือกคลิป หรือไฟล์เพลง</b><small>MP4, MOV, MP3, M4A</small></span></label>
+    <audio id="mprev" controls playsinline hidden></audio>
+    <label><span>เริ่มเล่นที่ <small>(นาที:วินาที เช่น 1:05 ให้เริ่มตรงท่อนฮุก)</small></span><input type="text" name="trackAt" placeholder="0:00" inputmode="numeric"></label>
+  </section>
+</form>
+</div>
+<div class="bar"><div class="wrap"><button class="btn ghost" id="clear" type="button">ล้าง</button><button class="btn ghost" id="go" type="button">ดูก่อน</button><button class="btn pri" id="send" type="button">ส่งให้ร้าน</button></div></div>
+<div class="sheet" id="sheet"><div class="card">
+  <div class="eyebrow" id="shE">กำลังส่ง</div><h2 id="shT">เตรียมไฟล์</h2><p class="mute" id="shP">อย่าปิดหน้านี้ระหว่างส่ง</p>
+  <div class="pbar"><i id="shB"></i></div>
+  <div id="shDone" hidden><div class="code" id="shCode"></div><p class="mute">ร้านจะตรวจ แล้วส่งลิงก์ให้คุณทางแชต</p><button class="btn pri" id="shOk" type="button">เรียบร้อย</button></div>
+  <div id="shErr" hidden><p class="err" id="shErrT"></p><button class="btn pri" id="shRetry" type="button">ลองส่งอีกครั้ง</button><button class="btn ghost" id="shClose" type="button">ปิด</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="../config.js?v=1381"></script>
+<script src="../lib/supabase.js"></script>
+<script src="bouquet.js?v=2"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const files={};const KEY='degree-draft';
+/* ===== จัดช่อดอกไม้ ===== */
+const bqW=()=>{try{const a=JSON.parse(V('bqw')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+const setW=a=>{$('[name="bqw"]').value=JSON.stringify(a)};
+const bqList=()=>String(($('[name="bqf"]')||{}).value||'').split(',').filter(it=>BQ.parse(it)).slice(0,7);
+function swatches(el,name,map,def){el.innerHTML=Object.entries(map).map(([k,v])=>`<label><input type="radio" name="${name}" value="${k}"${k===def?' checked':''}><i style="background:linear-gradient(135deg,${v[3]},${v[2]} 55%,${v[1]})"></i><span>${v[0]}</span></label>`).join('')}
+swatches($('#swWrap'),'wrap',BQ.WRAPS,'kraft');swatches($('#swRib'),'rib',BQ.RIBS,'red');
+$('#bqPick').innerHTML=BQ.ITEMS.map((it,i)=>`<button type="button" data-it="${it}">${BQ.icon(it,'pk'+i)}<span>${BQ.label(it)}</span></button>`).join('');
+function renderBq(){const L=bqList();$('#bqCnt').textContent=L.length+'/7';
+  $('#bqSel').innerHTML=L.length?L.map((it,i)=>`<button type="button" data-i="${i}" aria-label="เอา${BQ.label(it)}ออก">${BQ.icon(it,'sl'+i)}</button>`).join(''):'<span class="em">ยังไม่ได้เลือก ตอนนี้ใช้ช่อตัวอย่าง</span>';
+  $('#bqv').innerHTML=BQ.svg({f:L,gyp:V('gyp')!=='no',wrap:V('wrap'),rib:V('rib')},'pv',{card:true});
+  $$('#bqPick button').forEach(b=>b.disabled=L.length>=7);
+  const Wd=bqW(),ph=['ขอให้ทุกวันต่อจากนี้ใจดีกับเธอ','ขอให้ได้ทำงานที่รัก','ขอให้สุขภาพแข็งแรงตลอดไป','ขอให้ความฝันเป็นจริงทีละข้อ','ขอให้มีแต่คนดีๆ อยู่รอบตัว','ขอให้เหนื่อยน้อยลง ยิ้มมากขึ้น','ขอให้ภูมิใจในตัวเองแบบที่เราภูมิใจในเธอ'];
+  $('#wl').innerHTML=L.length?L.map((it,i)=>`<div class="wr"><i>${BQ.icon(it,'wl'+i)}</i><input type="text" class="wi" data-i="${i}" maxlength="40" value="${esc(Wd[i]||'')}" placeholder="${esc(ph[i%7])}" aria-label="คำอวยพรใน${esc(BQ.label(it))}"></div>`).join(''):'<span class="em">เลือกดอกไม้ก่อน ถึงจะใส่คำอวยพรได้ (ตอนนี้ใช้คำอวยพรตัวอย่าง)</span>'}
+$('#wl').addEventListener('input',e=>{const t=e.target.closest('.wi');if(!t)return;const a=bqW();a[+t.dataset.i]=t.value;setW(a)});
+const setBq=L=>{$('[name="bqf"]').value=L.join(',');renderBq();save()};
+$('#bqPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=bqList();if(L.length>=7){toast('ใส่ได้สูงสุด 7 ดอก');return}L.push(b.dataset.it);setBq(L)});
+$('#bqSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=bqList(),a=bqW();L.splice(+b.dataset.i,1);a.splice(+b.dataset.i,1);setW(a);setBq(L)});
+document.addEventListener('change',e=>{if(/^(gyp|wrap|rib)$/.test(e.target.name))renderBq()});
+/* ตัวอย่างฟอนต์ใช้ชื่อคนเก่ง */
+const fontName=()=>{const n=V('to').trim();$$('.fonts .fs').forEach(b=>b.textContent=n||'ยินดีด้วยนะ')};
+const V=n=>{const e=$(`[name="${n}"]:checked`)||$(`[name="${n}"]`);return e?e.value:''};
+const WO=(()=>{const q=new URLSearchParams(location.search),o=q.get('order'),t=q.get('t'),R=/^[0-9a-f-]{36}$/i;return o&&t&&R.test(o)&&R.test(t)?{o,t}:null})();
+function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
+function collect(){return {tpl:'degree',to:V('to').trim(),from:V('from').trim(),uni:V('uni').trim(),degree:V('degree').trim(),message:V('message').trim(),date:V('date').trim(),caption:V('caption').trim(),end:V('end').trim(),font:V('font'),bouquet:{f:bqList(),gyp:V('gyp')!=='no',wrap:V('wrap')||'kraft',rib:V('rib')||'red',card:V('bqcard').trim()},wishes:bqList().map((_,i)=>String(bqW()[i]||'').trim()),photo:files.photo||null,secret:files.secret||null,music:files.music||null,musicStart:secs(V('trackAt'))}}
+const TXT='#f input[type=text],#f input[type=tel],#f input[type=date],#f textarea,#f input[type=hidden],#f input[type=radio]:checked';
+function save(){const d={};$$(TXT).forEach(e=>{d[e.name]=e.value});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');$$('#f input[type=text],#f input[type=tel],#f input[type=date],#f textarea,#f input[type=hidden]').forEach(e=>{if(typeof d[e.name]==='string')e.value=d[e.name]});$$('#f input[type=radio]').forEach(e=>{if(d[e.name]===e.value)e.checked=true})}catch(e){}
+$('#f').addEventListener('input',save);$('#f').addEventListener('change',save);renderBq();fontName();$('[name="to"]').addEventListener('input',fontName);
+document.addEventListener('change',e=>{const i=e.target;if(i.type!=='file')return;const f=i.files[0];if(!f)return;files[i.name]=f;
+  if(i.name==='music'){const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false;return}
+  const l=i.closest('.file');let img=l.querySelector('img');if(!img){img=new Image();l.appendChild(img)}img.src=URL.createObjectURL(f);l.classList.add('ok')});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+$('#go').addEventListener('click',()=>{window.__degreeDraft=collect();save();
+  const L=document.createElement('div');L.className='live';
+  L.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">กลับไปแก้</button>';
+  document.body.appendChild(L);document.documentElement.style.overflow='hidden';
+  L.querySelector('.live-x').addEventListener('click',()=>{L.remove();document.documentElement.style.overflow=''})});
+$('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();Object.keys(files).forEach(k=>delete files[k]);
+  $$('.file').forEach(l=>{l.classList.remove('ok');const im=l.querySelector('img');im&&im.remove()});
+  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;try{localStorage.removeItem(KEY)}catch(e){};$('[name="bqf"]').value='';$('[name="bqw"]').value='';renderBq();fontName();toast('ล้างแล้ว')});
+/* ===== ส่งให้ร้าน ===== */
+let MB=null;const mb=async()=>MB||(MB=await import('../lib/mediabunny.min.js'));
+async function toAudio(file,start){
+  if(!('AudioEncoder' in window))return {blob:file,cut:false};
+  try{const M=await mb();
+    const input=new M.Input({source:new M.BlobSource(file),formats:M.ALL_FORMATS});
+    const at=await input.getPrimaryAudioTrack();if(!at)throw new Error('ไฟล์นี้ไม่มีเสียง');
+    const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:'in-memory'}),target:new M.BufferTarget()});
+    const opt={input,output,video:{discard:true},audio:{codec:'aac',bitrate:160e3}};if(start>0)opt.trim={start};
+    const conv=await M.Conversion.init(opt);if(!conv.isValid)return {blob:file,cut:false};
+    await conv.execute();const b=new Blob([output.target.buffer],{type:'audio/mp4'});
+    return b.size?{blob:b,cut:true}:{blob:file,cut:false};
+  }catch(e){if(/ไม่มีเสียง/.test(e.message))throw e;console.warn('audio',e);return {blob:file,cut:false}}}
+async function shrinkImage(file){
+  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+    const k=Math.min(1,2048/Math.max(bmp.width,bmp.height));if(k===1&&file.size<1.5e6)return file;
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));return b&&b.size<file.size?b:file}catch(e){return file}}
+const sh=(t,p,pct)=>{if(t!=null)$('#shT').textContent=t;if(p!=null)$('#shP').textContent=p;if(pct!=null)$('#shB').style.width=Math.round(pct*100)+'%'};
+let sending=false;
+async function send(){
+  if(sending)return;
+  const miss=[];if(!V('to').trim())miss.push('ชื่อคนเก่ง');if(!V('from').trim())miss.push('ชื่อคุณ');{const ph=V('contact').replace(/\D/g,'');if(!ph)miss.push('เบอร์โทรของคุณ');else if(!/^0\d{8,9}$/.test(ph))miss.push('เบอร์โทรให้ถูก (ตัวเลข 9–10 หลัก ขึ้นต้นด้วย 0)')}
+  if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
+  sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
+  const d=collect();
+  const id=WO?WO.o:(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+  const jobs=[];
+  if(d.photo)jobs.push({f:d.photo,k:'i',name:'photo',set:x=>{d.photo=x}});
+  if(d.secret)jobs.push({f:d.secret,k:'i',name:'secret',set:x=>{d.secret=x}});
+  if(d.music)jobs.push({f:d.music,k:'a',name:'song',set:x=>{d.music=x}});
+  try{
+    const sb=window.supabase.createClient(NETUS.url,NETUS.key,{auth:{persistSession:false}});let n=0;
+    for(const j of jobs){n++;let blob=j.f,ext;
+      if(j.k==='a'){sh('เตรียมเพลง','กำลังดึงเสียงจากคลิป',(n-1)/jobs.length);const r=await toAudio(j.f,d.musicStart);blob=r.blob;if(r.cut)d.musicStart=0;
+        ext=blob.type==='audio/mp4'?'m4a':((j.f.name.split('.').pop()||'mp4').toLowerCase())}
+      else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+      sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+      const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
+      if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+      j.set(path)}
+    sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+    const data=JSON.parse(JSON.stringify(d,(k,v)=>v instanceof Blob?null:v));
+    const {data:no,error}=await (WO?sb.rpc('submit_paid',{p_id:id,p_token:WO.t,p_data:data,p_contact:V('contact').replace(/\D/g,'')}):sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact').replace(/\D/g,'')}));
+    if(error)throw new Error(error.message);
+    $('#shE').textContent='ส่งแล้ว';sh('ร้านได้รับแล้ว','เลขออเดอร์ของคุณ',1);$('#shCode').textContent=String(no).toUpperCase();if(WO){$('#shDone .mute').textContent='ร้านจะตรวจงาน แล้วลิงก์จะขึ้นในหน้าออเดอร์ของคุณ';$('#shOk').textContent='กลับไปหน้าออเดอร์';$('#shOk').onclick=()=>{location.href='../order.html?o='+WO.o+'&t='+WO.t}}$('#shDone').hidden=false;
+  }catch(e){$('#shE').textContent='ส่งไม่สำเร็จ';sh('ลองอีกครั้งได้','',null);$('#shErrT').textContent=String(e.message||e);$('#shErr').hidden=false}
+  finally{sending=false}}
+$('#send').addEventListener('click',send);$('#shRetry').addEventListener('click',send);
+$('#shClose').addEventListener('click',()=>$('#sheet').classList.remove('on'));$('#shOk').addEventListener('click',()=>$('#sheet').classList.remove('on'));
+</script>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('.seeI');if(!b)return;const V=document.createElement('div');V.className='seeV';V.innerHTML='<img alt="" src="'+b.dataset.src+'"><button type="button">ปิด</button>';document.body.appendChild(V);requestAnimationFrame(()=>V.classList.add('on'));V.addEventListener('click',()=>{V.classList.remove('on');setTimeout(()=>V.remove(),300)})});
+</script>
+</body>
+</html>
