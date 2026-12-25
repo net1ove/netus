@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#f3dcc9">
 <meta name="robots" content="noindex">
-<title>ตุ๊กตาตัวเดียวในโลก · Net1ove</title>
+<title>ตุ๊กตาแทนใจ · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.ok=1" id="gf">
 <link rel="stylesheet" href="../lib/hand.css?v=2">
@@ -15,7 +15,7 @@
 <div id="stage"></div>
 <script src="../config.js"></script><script src="../lib/pop.js?v=2"></script><script src="../lib/frame.js?v=2"></script><script>window.FRM='felt'</script><script src="../lib/keep.js?v=5"></script><script src="../lib/three-hand.min.js"></script><script src="../lib/hand3.js"></script><script src="../lib/light.js?v=4"></script>
 <script src="../lib/endmenu.js?v=1"></script>
-<script src="../lib/hand.js?v=3"></script>
+<script src="../lib/hand.js?v=4"></script>
 <script>
 const FAB=['ลายสก๊อตชมพู','ขนฟูสีครีม','ยีนส์','จุดเหลือง','ดอกไม้เขียว','หัวใจม่วง'],THR=['#5b2f2a','#c8323f','#24406b','#fff6ea'],BTN=['#3a2a2c','#c8424f','#2f6f8f','#d99a2b'];
 /* แบบร่างให้คนที่วาดไม่เก่ง */
@@ -25,7 +25,7 @@ const SH={
 แมว:[[.5,.2],[.4,.2],[.3,.07],[.24,.08],[.21,.24],[.18,.36],[.24,.48],[.33,.54],[.28,.64],[.24,.78],[.22,.92],[.3,.97],[.44,.96],[.5,.94],[.6,.97],[.72,.95],[.8,.96],[.92,.9],[.96,.74],[.92,.66],[.87,.7],[.87,.82],[.78,.85],[.74,.72],[.68,.54],[.76,.48],[.82,.36],[.79,.24],[.76,.08],[.7,.07],[.6,.2]]};
 const {pack}=(()=>{const b=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return{pack:S=>b(S.flatMap((s,i)=>[...(i?[255]:[]),...s.flatMap(p=>[Math.round(p[0]*250),Math.round(p[1]*250)])]))}})();
 const SAMPLE={o:pack([SH.กระต่าย]),f:0,e:[[.41,.4],[.59,.4]],b:0,c:0,m:pack([[[.47,.45],[.5,.465],[.53,.45]],[[.5,.465],[.5,.49],[.47,.51],[.44,.5]],[[.5,.49],[.53,.51],[.56,.5]],[[.44,.66],[.41,.63],[.39,.66],[.44,.72],[.49,.66],[.47,.63],[.44,.66]]]),n:'น้องคิดถึง'};
-HAND({key:'plush',novid:1,live:{dy:.05},song:'../media/plush-song.mp3',pop:'button',fonts:['600 30px "Mali"','400 18px "Mali"'],
+HAND({key:'plush',code:'4a06c06dcea9052a',novid:1,live:{dy:.05},song:'../media/plush-song.mp3',pop:'button',fonts:['600 30px "Mali"','400 18px "Mali"'],
 data:{to:'มายด์',from:'ต้น',make:SAMPLE,lines:['โอ๊ย จิ้มเบาๆ สิ เราเพิ่งเย็บเสร็จเมื่อคืนเอง','คนทำเราเย็บเบี้ยวไปตั้งหลายที่ แต่ตั้งใจทุกฝีเข็มเลยนะ','ฮ่าๆ พอแล้วๆ จั๊กจี้เหมือนเธอตอนโดนแกล้งเลย','กอดเราแน่นๆ นะ คนทำฝากกอดไว้ในตัวเราเต็มเลย'],voice:null,vtext:'ถ้าคิดถึงเราแล้วเราไม่อยู่ตรงนั้น กอดตัวนี้แทนไปก่อนนะ',letter:'เราวาดตัวนี้เอง ตัดผ้าเอง เย็บเองทุกเข็ม\nมันอาจจะหน้าเบี้ยวไปหน่อย แต่ทั้งโลกมีตัวเดียว\n\nเหมือนที่ทั้งโลกก็มีเธออยู่คนเดียว\n\nวันไหนเหนื่อย กอดมันไว้นะ\nเรายัดความรักใส่ไว้ในนุ่นจนเต็มแล้ว',sign:null,secret:'ป้ายนี้เขียนว่า: ซักด้วยน้ำตาไม่ได้ ซักด้วยรอยยิ้มเท่านั้น',end:'ตัวเดียวในโลก ของคนเดียวในโลก',music:null,musicStart:0}},
 async(K,mode)=>{const {D,A,clamp,lerp,wait,tween,E,mk,rnd,path,even,area}=K,R=Math.random,FL=205;
 /* ---------- ผ้า 6 ลาย ---------- */

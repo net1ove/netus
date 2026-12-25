@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#f3ead2">
 <meta name="robots" content="noindex">
-<title>ดอกไม้พันธุ์เรา · Net1ove</title>
+<title>ดอกไม้ให้เธอ · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.ok=1" id="gf">
 <link rel="stylesheet" href="../lib/hand.css?v=2">
@@ -15,14 +15,14 @@
 <div id="stage"></div>
 <script src="../config.js"></script><script src="../lib/pop.js?v=2"></script><script src="../lib/frame.js?v=2"></script><script>window.FRM='garden'</script><script src="../lib/keep.js?v=5"></script><script src="../lib/three-hand.min.js"></script><script src="../lib/hand3.js"></script><script src="../lib/light.js?v=4"></script>
 <script src="../lib/endmenu.js?v=1"></script>
-<script src="../lib/hand.js?v=3"></script>
+<script src="../lib/hand.js?v=4"></script>
 <script>
 /* โคนกลีบ → ปลายกลีบ, สีลาย */
 const COL=[['#b8324a','#f7a3a4','#7e1c34'],['#e98a2c','#ffe08a','#a8501a'],['#6d4aa8','#d7bdf2','#43277a'],['#2f6fae','#bfe3f5','#1d4678'],['#d9527f','#fff0f2','#a82a58'],['#c9432e','#f8c15c','#7c2016']],CN=['แดงกุหลาบ','ส้มแดด','ม่วงค่ำ','ฟ้าทะเล','ชมพูขาว','ไฟตะวัน'];
 const PS={กลม:[[.45,1],[.3,.78],[.13,.52],[.12,.27],[.28,.09],[.5,.04],[.72,.09],[.88,.27],[.87,.52],[.7,.78],[.55,1]],แหลม:[[.46,1],[.34,.76],[.22,.5],[.28,.25],[.42,.09],[.5,.01],[.58,.09],[.72,.25],[.78,.5],[.66,.76],[.54,1]],หัวใจ:[[.46,1],[.3,.74],[.1,.44],[.09,.2],[.25,.05],[.4,.08],[.5,.2],[.6,.08],[.75,.05],[.91,.2],[.9,.44],[.7,.74],[.54,1]]};
 const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),PK=S=>b64(S.flatMap((s,i)=>[...(i?[255]:[]),...s.flatMap(p=>p.map(v=>Math.round(v*250)))]));
 const SAMPLE={p:PK([PS.หัวใจ]),v:PK([[[.5,.92],[.49,.7],[.5,.42]],[[.49,.72],[.36,.5],[.28,.3]],[[.5,.72],[.64,.5],[.72,.3]],[[.43,.8],[.33,.66]],[[.57,.8],[.67,.66]]]),c:4,n:8,t:'พันธุ์คิดถึง'};
-HAND({key:'seed',live:{dy:.07,zm:1.06},song:'../media/seed-song.mp3',pop:'petal',fonts:['600 30px "Noto Serif Thai"','400 18px "IBM Plex Sans Thai"'],
+HAND({key:'seed',code:'25d73fce32763a34',live:{dy:.07,zm:1.06},song:'../media/seed-song.mp3',pop:'petal',fonts:['600 30px "Noto Serif Thai"','400 18px "IBM Plex Sans Thai"'],
 data:{to:'มายด์',from:'ต้น',make:SAMPLE,lines:['รัก เพราะเธอหัวเราะก่อนจะเล่ามุกจบทุกที','รัก ที่เธอจำได้ว่าเราไม่กินผักชี','รัก ตอนเธอง่วงแล้วยังฝืนคุยต่อ','รัก แม้ตอนที่เธองอนก็ยังน่ารัก','รัก เพราะอยู่กับเธอแล้วเราเป็นตัวเอง'],letter:'ดอกไม้ร้านไหนก็มีขาย\nแต่ดอกนี้ไม่มีในหนังสือเล่มไหนเลย\n\nเราวาดกลีบเองทีละเส้น\nคิดชื่อพันธุ์อยู่นานมาก\nเพราะอยากให้มีดอกไม้หนึ่งพันธุ์\nที่เกิดมาเพื่อเธอคนเดียวจริงๆ\n\nรดน้ำด้วยนะ เดี๋ยวมันคิดถึง',sign:null,secret:'เต่าทองตัวนี้บอกว่า คนปลูกแอบคุยกับเมล็ดทุกคืน เรื่องของเธอล้วนๆ',end:'พันธุ์นี้ขึ้นที่เดียวในโลก',music:null,musicStart:0}},
 async(K,mode)=>{const {D,A,clamp,lerp,ss,wait,tween,E,mk,rnd,rr,path,even}=K,R=Math.random;
 const LX=['ก็รักอยู่ดี','รักมาก','รักที่สุด','ยังรักอยู่'];

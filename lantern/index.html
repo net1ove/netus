@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#070c26">
-<title>Wish Lantern · Net1ove</title>
+<title>Sky Lantern · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Charm:wght@400;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -87,7 +87,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
 <div id="stage">
   <canvas id="cv"></canvas>
   <div id="ui">
-    <div class="ttl" id="ttl"><div class="en">Wish Lantern</div><div class="th">โคมลอยคำอธิษฐาน</div><div class="to" id="ttlTo"></div></div>
+    <div class="ttl" id="ttl"><div class="en">Sky Lantern</div><div class="th">โคมลอยขอพร</div><div class="to" id="ttlTo"></div></div>
     <div class="sbadge">หน้าตัวอย่าง</div>
     <div class="msg" id="msg"></div>
     <div class="cnt" id="cnt"></div>
@@ -532,7 +532,7 @@ async function saveStory(){const w=1080,h=1920,c=off(w,h),x=c.getContext('2d'),B
   x.fillStyle='#fff3dc';x.font='italic 600 84px "Cormorant Garamond",serif';x.fillText('Happy New Year',w/2,h*.6);
   x.fillStyle='#efc27a';x.font='700 76px Charm,serif';x.fillText(DATA.from+' & '+DATA.to,w/2,h*.6+110);
   x.fillStyle='#f6eedf';x.font='500 40px "IBM Plex Sans Thai",sans-serif';const words=END.split(/(\s+)/);let line='',ly=h*.6+200;for(const wd of words){const tt=line+wd;if(x.measureText(tt).width>w*.8&&line){x.fillText(line.trim(),w/2,ly);ly+=58;line=wd}else line=tt}x.fillText(line.trim(),w/2,ly);
-  x.shadowBlur=0;x.fillStyle='rgba(246,238,223,.6)';x.font='500 30px "IBM Plex Sans Thai",sans-serif';x.fillText('Wish Lantern · Net1ove',w/2,h-70);
+  x.shadowBlur=0;x.fillStyle='rgba(246,238,223,.6)';x.font='500 30px "IBM Plex Sans Thai",sans-serif';x.fillText('Sky Lantern · Net1ove',w/2,h-70);
   const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(!blob){toast('บันทึกไม่ได้ ลองแคปหน้าจอแทนนะ');return}
   const f=new File([blob],'wish-lantern.jpg',{type:'image/jpeg'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}

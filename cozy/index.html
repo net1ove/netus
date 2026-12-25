@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07060a">
-<title>Warm Little Home · Net1ove</title>
+<title>Christmas Night · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="gf" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Mali:wght@500;600;700&display=swap">
 <style>
@@ -78,20 +78,20 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor
 <div id="scr"><canvas id="film"></canvas><video id="vid" muted playsinline webkit-playsinline loop preload="auto"></video></div>
 <canvas id="cvF"></canvas>
 <div class="pd" id="pd"><i></i><i></i><i></i></div>
-<div class="ttl" id="ttl"><h2>Warm Little Home</h2><p id="sub"></p></div>
+<div class="ttl" id="ttl"><h2>Christmas Night</h2><p id="sub"></p></div>
 <div class="tip hide" id="tip"></div>
 <button class="helpb" id="help" type="button">ให้เราช่วยนะ</button>
 <div class="ring" id="ring"></div>
 <div class="cap" id="cap"></div>
 <div class="vcap" id="vcap"></div>
-<div id="fin"><div class="ft"><h2 id="finT">Warm Little Home</h2><p id="endTxt"></p></div><div class="fb"><button class="b2 pri" id="save" type="button">เซฟเป็นรูป</button><button class="b2" id="reply" type="button">ตอบกลับ</button><button class="b2" id="reread" type="button">อ่านจดหมาย</button><button class="b2" id="again" type="button">กลับเข้าบ้าน</button><a class="b2" href="../shop/" target="_blank" rel="noopener">ทำให้คนอื่นบ้าง</a></div></div>
+<div id="fin"><div class="ft"><h2 id="finT">Christmas Night</h2><p id="endTxt"></p></div><div class="fb"><button class="b2 pri" id="save" type="button">เซฟเป็นรูป</button><button class="b2" id="reply" type="button">ตอบกลับ</button><button class="b2" id="reread" type="button">อ่านจดหมาย</button><button class="b2" id="again" type="button">กลับเข้าบ้าน</button><a class="b2" href="../shop/" target="_blank" rel="noopener">ทำให้คนอื่นบ้าง</a></div></div>
 <button class="mute" id="mute" type="button" aria-label="เปิด/ปิดเสียง"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
 <div class="smp" id="smp">ตัวอย่าง</div>
 <div class="veil" id="veil"><div class="card" id="card"></div></div>
 <div class="veil pos" id="vPos"><div class="card"><div class="ph"><img id="pI" alt="รูปที่ระลึก"></div><button class="b2 pri" id="pS" type="button">บันทึก หรือส่งต่อ</button> <button class="b2" id="pX" type="button">ปิด</button></div></div>
 <div class="toast" id="toast"></div>
 <div class="over" id="intro">
-  <h1>Warm Little<br>Home</h1>
+  <h1>Christmas<br>Night</h1>
   <p>บ้านหลังเล็กที่ไฟยังไม่ได้เปิด<br>รอแค่เธอเข้ามา ให้มันกลายเป็นบ้านของเรา</p>
   <button class="big" id="go">เข้าบ้านของเรา</button>
 </div>
@@ -127,7 +127,9 @@ function applyDraft(d){if(!d)return;
   if(d.music){DATA.music=srcOf(d.music);DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__cozyDraft}catch(e){}applyDraft(d)}
-const READY=OCODE?getOrder(OCODE).catch(()=>null).then(d=>{if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px sans-serif;color:#fff3e4;background:#1a1210"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';throw 0}applyDraft(d)}):Promise.resolve();
+/* หน้าตัวอย่าง = ออเดอร์จริง (บังส่งมา 25 ธ.ค. ห้ามลบในหลังบ้าน) โหลดไม่ได้ใช้ตัวอย่างที่วาดเอง */
+const SAMPLE_CODE='d36e08e5aa96b76c';
+const READY=OCODE?getOrder(OCODE).catch(()=>null).then(d=>{if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px sans-serif;color:#fff3e4;background:#1a1210"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';throw 0}applyDraft(d)}):SAMPLE?getOrder(SAMPLE_CODE).then(applyDraft).catch(()=>{}):Promise.resolve();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 /* ---------- canvas ---------- */
@@ -757,10 +759,9 @@ function cutUpdate(t,dt){const ct=(performance.now()-cut.t0)/1000;
 const _dg=drawGlass;drawGlass=function(c,t){if(ROCK.fly)drawRock(c,ROCK.fx,ROCK.fy,.8);_dg(c,t)};
 
 /* ---------- เพลง: เพลงเดียววนตลอด · ตอนกล้องพ้นหน้าต่าง ค่อยๆ เบาลงจนเงียบ (เหมือนกลั้นหายใจ) แล้วเล่นต่อเมื่อเจอแสงจันทร์ ---------- */
-// ตัวอย่าง: media/cozy-song.mp3 (ไฟล์ที่บังส่งและสั่งให้ใช้) · cozy-night.mp3 = เพลงแต่งเอง ไว้สลับใช้ได้
+// ลูกค้าไม่ใส่เพลง: media/cozy-night.mp3 (แต่งเอง) · บังตกลง 25 ธ.ค. ไม่ใช้ไฟล์เพลงค่ายบนเว็บ
 const aud=$('aud');let MG=null;
 const VOL=.7,VOLBG=.55,MST=()=>+DATA.musicStart||0;
-const HOOK=31; // ท่อนฮุกของ cozy-song.mp3 (เล่นจากต้น จบแล้ววนกลับมาท่อนนี้)
 /* เสียงเงียบ 0.1 วิ */const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACA'+'gICA'.repeat(266)+'gA==';
 const M2={held:false,
   // บังสั่ง 24 ธ.ค.: เพลงเดียวทั้งเรื่อง เริ่มตอนจุดเตาผิงติด (เบาลงตอนหนีออกหน้าต่าง แล้วดังเต็มตอนหนังฉาย)
@@ -768,10 +769,10 @@ const M2={held:false,
   real:false,want:false,
   start(){const a=ac();aud.crossOrigin='anonymous';aud.loop=false;aud.src=SIL;
     try{const s=a.createMediaElementSource(aud);MG=a.createGain();MG.gain.value=0;s.connect(MG);MG.connect(a.destination)}catch(e){MG=null}
-    aud.addEventListener('ended',()=>{if(!M2.real||!M2.want)return;try{aud.currentTime=DATA.music?MST():HOOK}catch(e){}if(!M2.held)aud.play().catch(()=>{})});
+    aud.addEventListener('ended',()=>{if(!M2.real||!M2.want)return;try{aud.currentTime=MST()}catch(e){}if(!M2.held)aud.play().catch(()=>{})});
     aud.play().catch(()=>{});setTimeout(()=>M2.load(),700);
     for(const e of['pointerup','touchend','click'])document.addEventListener(e,()=>{if(M2.want&&!M2.held&&aud.paused)aud.play().catch(()=>{})},true)},
-  load(){if(this.real)return;this.real=true;aud.src=DATA.music||'../media/cozy-song.mp3';const st=DATA.music?MST():0;if(st)aud.addEventListener('loadedmetadata',()=>{try{aud.currentTime=st}catch(e){}},{once:true});aud.load()},
+  load(){if(this.real)return;this.real=true;aud.src=DATA.music||'../media/cozy-night.mp3';const st=DATA.music?MST():0;if(st)aud.addEventListener('loadedmetadata',()=>{try{aud.currentTime=st}catch(e){}},{once:true});aud.load()},
   fire(){if(this.want)return;this.want=true;this.load();aud.play().catch(()=>{});if(MG){const n=ac().currentTime;MG.gain.cancelScheduledValues(n);MG.gain.setValueAtTime(.0001,n);MG.gain.linearRampToValueAtTime(VOLBG,n+1.4)}else aud.volume=VOLBG},
   // กลั้นหายใจ: ค่อยๆ เบาลงจนเงียบ (ไม่หยุดกะทันหัน) แล้วพักไว้
   hold(ms=1600){this.held=true;
@@ -808,7 +809,7 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTi
 endMenu(document.querySelector('#fin .fb'));$('again').onclick=()=>location.reload();$('reread').onclick=()=>letter();
 /* เซฟเป็นรูป 1080×1920 */
 let blob=null;async function makeShare(){try{await Promise.all([document.fonts.load('600 60px Fredoka','Home'),document.fonts.load('600 40px Mali','บ้าน')])}catch(e){}
-  const cap=(x,o)=>{x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';x.shadowColor='rgba(24,30,100,.95)';x.shadowBlur=22;const L=(x.font='600 18px Mali,sans-serif',wrapT(x,DATA.end,o.HW*1.35).slice(0,2)),y=o.bot-(L.length>1?66:54);x.font='600 31px Fredoka,Mali,sans-serif';x.fillText('Warm Little Home',0,y-13);x.font='600 18px Mali,sans-serif';L.forEach((l,i)=>x.fillText(l,0,y+13+i*24));x.shadowBlur=8;x.font='600 11px Fredoka,sans-serif';x.fillStyle='rgba(255,255,255,.8)';x.fillText('Net1ove',0,o.bot-10)};
+  const cap=(x,o)=>{x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';x.shadowColor='rgba(24,30,100,.95)';x.shadowBlur=22;const L=(x.font='600 18px Mali,sans-serif',wrapT(x,DATA.end,o.HW*1.35).slice(0,2)),y=o.bot-(L.length>1?66:54);x.font='600 31px Fredoka,Mali,sans-serif';x.fillText('Christmas Night',0,y-13);x.font='600 18px Mali,sans-serif';L.forEach((l,i)=>x.fillText(l,0,y+13+i*24));x.shadowBlur=8;x.font='600 11px Fredoka,sans-serif';x.fillStyle='rgba(255,255,255,.8)';x.fillText('Net1ove',0,o.bot-10)};
   let c=OUT.poster(vidOK?vid:PH[0],cap);try{c.toDataURL('image/jpeg',.1)}catch(e){c=OUT.poster(PH[0],cap)}/* คลิปที่เบราว์เซอร์ไม่ยอมให้ก๊อปภาพ → ใช้รูปแรกบนจอแทน */return c}
 function wrapT(x,t,w){const seg=typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(String(t))].map(k=>k.segment):[...String(t)];const o=[];let l='';for(const k of seg){if(l&&x.measureText(l+k).width>w){o.push(l.trim());l=k}else l+=k}if(l.trim())o.push(l.trim());return o}
 $('save').onclick=async()=>{const b=$('save');if(b.disabled)return;b.disabled=true;try{const c=await makeShare();$('pI').src=c.toDataURL('image/jpeg',.92);c.toBlob(k=>blob=k,'image/jpeg',.92);$('vPos').classList.add('on');popPhoto($('vPos'),'spark',()=>SFX.pop());SFX.chime()}catch(e){console.warn(e);toast('สร้างรูปไม่สำเร็จ แคปหน้าจอแทนได้นะ')}b.disabled=false};
@@ -833,7 +834,7 @@ window.__qa={V,st:()=>({STG,ON:{...ON},found:[...found],litN,M:{...M},STAR:{...S
   cut:()=>{['p0','p1','p2'].forEach((k,i)=>{found.add(k);PHA[i]=1});ON.string=ON.fire=ON.tree=ON.lamp=1;STAR.placed=1;STAR.x=825;STAR.y=318;treeSweep=1.4;catWake=1;STG=5;ui();startCut()},cutAt:t=>{cut.t0=performance.now()-t*1000;for(let i=0;i<EVT.length;i++)if(EVT[i][0]<t-.3)cut.fired.add(i);if(t>19.5)GL.broke=1},out:()=>{M2.hold(100);goOut()},OUT,help:()=>$('help').click(),makeShare,data:DATA};
 
 /* ---------- เริ่ม ---------- */
-if(OCODE){$('go').disabled=true;READY.then(()=>{$('go').disabled=false}).catch(()=>{})}
+if(OCODE||SAMPLE){$('go').disabled=true;READY.then(()=>{$('go').disabled=false}).catch(()=>{})}
 $('go').onclick=()=>{ac().resume&&AC.resume();M2.start();
   $('intro').classList.add('hide');started=true;SFX.click();ui();next()};
 let muted=false;$('mute').onclick=()=>{muted=!muted;$('mute').classList.toggle('off',muted);aud.muted=muted;try{const a=ac();muted?a.suspend():a.resume()}catch(e){}};

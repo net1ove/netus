@@ -11,7 +11,14 @@ window.NETUS={
     passport: {normal:89,premium:179},
     keepsake: {normal:99,premium:199},
     lantern: {normal:49,premium:99},
-    crumple: {normal:49,premium:99}
+    crumple: {normal:49,premium:99},
+    scent: {normal:79,premium:159},
+    momtin: {normal:69,premium:149},
+    cozy: {normal:99,premium:199},
+    papercut: {normal:89,premium:179},
+    seed: {normal:89,premium:179},
+    fireworks: {normal:49,premium:99},
+    plush: {normal:89,premium:179}
   },
   priceOf(tpl,plan){return Number(((this.price||{})[tpl]||{})[plan])||0}
 };
