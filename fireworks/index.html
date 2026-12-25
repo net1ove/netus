@@ -517,27 +517,43 @@ function explodeText(x,y,opt){const pts=textPoints(DATA.text),cols=['pink','gold
   const N=Math.round((MOB()?820:1400)*(.5+.5*QL)),S=Math.max(W*(MOB()?.62:.36),Math.min(W,H)*.6);for(let i=0;i<N;i++){const u=Math.random()*2-1,th=Math.random()*6.283,r=Math.sqrt(1-u*u),sp=S*(i%5?.82+Math.random()*.25:.3+Math.random()*.5)*3.95;
     spawn({x,y,vx:Math.cos(th)*r*sp,vy:Math.sin(th)*r*sp,ray:1,life:1.7+Math.random()*.8,col:['gold','pink','purple','rose','cyan','gold2'][i%6],drag:.935,grav:45,size:1.1,tw:i%3?0:1})}}
 
-/* นัด 3: รูปลูกค้า → ตัวโค้ดในตารางเดียวกับทั้งฉาก */
-let PIC=null,PC=null,PCI=null,phase=0,phT=0;const BUF=[];
-function picRect(){const ar=(PHOTO.naturalWidth||PHOTO.width)/(PHOTO.naturalHeight||PHOTO.height),a=Math.min(1.5,Math.max(.66,ar));
-  const maxW=W*(MOB()?.86:.42),maxH=H*(MOB()?.46:.56);let w=maxW,h=w/a;if(h>maxH){h=maxH;w=h*a}
-  const c0=Math.round((W-w)/2/CW),r0=Math.round((H*(MOB()?.36:.4)-h/2)/CH),cs=Math.round(w/CW),rs=Math.round(h/CH);
-  return{x:c0*CW,y:r0*CH,w:cs*CW,h:rs*CH,a,c0,r0,cs,rs}}
-function layoutPic(){if(!W)return;PIC=picRect();const R=PIC,sm=mk(R.cs,R.rs),sx=sm.getContext('2d'),iw=PHOTO.naturalWidth||PHOTO.width,ih=PHOTO.naturalHeight||PHOTO.height;
-  let w=iw,h=iw/(R.cs*CW/(R.rs*CH));if(h>ih){h=ih;w=ih*(R.cs*CW/(R.rs*CH))}sx.drawImage(PHOTO,(iw-w)/2,(ih-h)/2,w,h,0,0,R.cs,R.rs);
-  let d;try{d=sx.getImageData(0,0,R.cs,R.rs).data}catch(e){d=new Uint8ClampedArray(R.cs*R.rs*4).fill(200)}
-  const old=PC;PC=[];PCI=new Int32Array(R.cs*R.rs).fill(-1);for(let r=0;r<R.rs;r++)for(let c=0;c<R.cs;c++){const i=(r*R.cs+c)*4,f=v=>Math.min(255,Math.pow(v/255,.8)*255*1.4+18);
-    const dx=Math.abs(c/(R.cs-1)-.5)*2,dy=Math.abs(r/(R.rs-1)-.5)*2,dd=Math.pow(Math.pow(dx,4)+Math.pow(dy,4),.25),e0=1-Math.min(1,Math.max(0,(dd-.52)/.48)),e=e0*e0*(3-2*e0),rim=Math.exp(-Math.pow((e0-.22)/.1,2))*.16;
-    if(e<.01&&rim<.01)continue;
-    PC.push({c:R.c0+c,r:R.r0+r,R:f(d[i])*e+255*rim,G:f(d[i+1])*e+214*rim,B:f(d[i+2])*e+150*rim,on:old?1:0,y:0,vy:0,dl:Math.random()*.35+(1-r/R.rs)*.55+((c*7919)%13)/13*.45});PCI[r*R.cs+c]=PC.length-1}
+/* นัด 3: ตัวรูป = รูปจริงคมๆ (PIM) · กรอบรอบรูปกับตอนก่อตัว/ร่วง = ตัวโค้ดในตารางเดียวกับทั้งฉาก */
+let PIC=null,PC=null,PCI=null,PIM=null,PIT=null,PRV=null,PRI=null,phase=0,phT=0;
+function picRect(){const ar=(PHOTO.naturalWidth||PHOTO.width)/(PHOTO.naturalHeight||PHOTO.height),a=Math.min(1.9,Math.max(.56,ar)),m=MOB()?22:30;
+  const maxW=W*(MOB()?.94:.46)-m*2,maxH=H*(MOB()?.5:.54)-m*2;let w=maxW,h=w/a;if(h>maxH){h=maxH;w=h*a}w+=m*2;h+=m*2;
+  const c0=Math.round((W-w)/2/CW),r0=Math.round((H*(MOB()?.36:.38)-h/2)/CH),cs=Math.round(w/CW),rs=Math.round(h/CH);
+  return{x:c0*CW,y:r0*CH,w:cs*CW,h:rs*CH,m,c0,r0,cs,rs}}
+function layoutPic(){if(!W)return;PIC=picRect();const R=PIC,iw=PHOTO.naturalWidth||PHOTO.width,ih=PHOTO.naturalHeight||PHOTO.height,pw=R.w-R.m*2,ph=R.h-R.m*2,rad=MOB()?10:14;
+  let w=iw,h=iw*ph/pw;if(h>ih){h=ih;w=ih*pw/ph}
+  /* ย่อทีละครึ่งให้คม แล้วตัดมุมมน */
+  let src=mk(w,h);src.getContext('2d').drawImage(PHOTO,(iw-w)/2,(ih-h)/2,w,h,0,0,src.width,src.height);const tw=Math.round(pw*DPR),th=Math.round(ph*DPR);
+  while(src.width>tw*2){const n=mk(src.width/2,src.height/2);n.getContext('2d').drawImage(src,0,0,n.width,n.height);src=n}
+  PIM=mk(tw,th);const pg=PIM.getContext('2d');pg.imageSmoothingQuality='high';pg.beginPath();const q=rad*DPR;pg.moveTo(q,0);pg.arcTo(tw,0,tw,th,q);pg.arcTo(tw,th,0,th,q);pg.arcTo(0,th,0,0,q);pg.arcTo(0,0,tw,0,q);pg.closePath();pg.clip();pg.drawImage(src,0,0,tw,th);
+  PIT=mk(tw,th);PRV=mk(R.cs,R.rs);PRI=PRV.getContext('2d').createImageData(R.cs,R.rs);
+  const mc=R.m/CW,mr=R.m/CH,ic=Math.max(1,Math.round(R.cs-mc*2)),ir=Math.max(1,Math.round(R.rs-mr*2)),sm=mk(ic,ir),sx=sm.getContext('2d');sx.imageSmoothingQuality='high';sx.drawImage(src,0,0,ic,ir);
+  let d;try{d=sx.getImageData(0,0,ic,ir).data}catch(e){d=new Uint8ClampedArray(ic*ir*4).fill(200)}
+  const old=PC,f=v=>Math.min(255,Math.pow(v/255,.8)*255*1.3+14);PC=[];PCI=new Int32Array(R.cs*R.rs).fill(-1);
+  for(let r=0;r<R.rs;r++)for(let c=0;c<R.cs;c++){
+    const ix=Math.min(ic-1,Math.max(0,Math.round(c-mc))),iy=Math.min(ir-1,Math.max(0,Math.round(r-mr))),i=(iy*ic+ix)*4;
+    const X=Math.abs((c+.5)*CW-R.w/2)-pw/2+rad,Y=Math.abs((r+.5)*CH-R.h/2)-ph/2+rad,o=(Math.hypot(Math.max(X,0),Math.max(Y,0))+Math.min(Math.max(X,Y),0)-rad)/R.m;
+    let cr=f(d[i]),cg0=f(d[i+1]),cb=f(d[i+2]);
+    if(o>0){/* กรอบตัวโค้ด: ทองสว่างชิดรูป แล้วแตกเป็นจุดจางออกไป */
+      if(o>=1||(o>.42&&Math.random()<(o-.42)*1.35))continue;const e=o<.42?1:Math.pow(1-(o-.42)/.58,.8),g0=.72;cr=(cr*(1-g0)+255*g0)*e;cg0=(cg0*(1-g0)+196*g0)*e;cb=(cb*(1-g0)+104*g0)*e}
+    PC.push({c:R.c0+c,r:R.r0+r,R:cr,G:cg0,B:cb,fr:o>0,u:old&&phase===2&&!smoke?1:0,on:old?1:0,y:0,vy:0,dl:Math.random()*.35+(1-r/R.rs)*.55+((c*7919)%13)/13*.45});PCI[r*R.cs+c]=PC.length-1}
   if(!old||phase<1)PC.forEach(p=>p.on=0)}
+/* วางรูปจริงทับตัวโค้ด โผล่ทีละจุดตามที่พลุประกอบเสร็จ / ตามที่ปัดควันออก */
+function realPhoto(){if(!phase||!PIM)return;const R=PIC,A=PRI.data;let lo=1,hi=0;A.fill(0);
+  for(const p of PC){if(p.u>hi)hi=p.u;if(!p.fr&&p.u<lo)lo=p.u;A[((p.r-R.r0)*R.cs+p.c-R.c0)*4+3]=p.u*255}
+  if(hi<.01)return;const x=(R.x+R.m)*DPR,y=(R.y+R.m)*DPR;cg.globalCompositeOperation='source-over';
+  if(lo>.985){cg.drawImage(PIM,x,y);return}
+  PRV.getContext('2d').putImageData(PRI,0,0);const t=PIT.getContext('2d');t.imageSmoothingEnabled=true;t.globalCompositeOperation='copy';t.drawImage(PIM,0,0);t.globalCompositeOperation='destination-in';t.drawImage(PRV,-R.m*DPR,-R.m*DPR,R.w*DPR,R.h*DPR);cg.drawImage(PIT,x,y)}
 const flyers=[];
 /* ควันบังรูป: ใช้นิ้วปัดออก */
 let smoke=false,SN=null;
 function setSmoke(on){smoke=on;if(on){SN=SN||vnoise(71);PC.forEach(p=>{p.v=0;p.to=0;const n=SN(p.c*.055/K,p.r*.085/K)*.62+SN(p.c*.15/K+5,p.r*.21/K+9)*.38,dx=Math.abs(p.c-PIC.c0-PIC.cs/2)/PIC.cs*2,dy=Math.abs(p.r-PIC.r0-PIC.rs/2)/PIC.rs*2,ed=Math.pow(dx,4)+Math.pow(dy,4);p.s=Math.max(0,.12+1.25*Math.pow(n,1.5))*sstep(1.15,.3,ed+(n-.5)*.7)})}}
 function wipe(x,y,rad){for(const p of PC){if(p.to>=1)continue;const d=Math.hypot(p.c*CW-x,p.r*CH-y)/rad;if(d<1)p.to=Math.min(1,p.to+(1-d*d)*.75)}}
 const wiped=()=>{let n=0;for(const p of PC)if(p.to>.5)n++;return n/PC.length};
-function explodePhoto(x,y,opt){const R=PIC,cx=R.x+R.w/2,cy=R.y+R.h/2;phase=1;PC.forEach(p=>{p.on=0;p.y=0;p.vy=0});
+function explodePhoto(x,y,opt){const R=PIC,cx=R.x+R.w/2,cy=R.y+R.h/2;phase=1;PC.forEach(p=>{p.on=0;p.u=0;p.y=0;p.vy=0});
   const bx=Math.max(2,Math.round(Math.sqrt(R.cs*R.rs/2600))),by=bx;
   for(let r=0;r<R.rs;r+=by)for(let c=0;c<R.cs;c+=bx){const X=R.x+(c+1)*CW,Y=R.y+(r+1)*CH,dist=Math.hypot(X-cx,Y-cy)/Math.hypot(R.w,R.h),ids=[];
     for(let j=0;j<by;j++)for(let i=0;i<bx;i++)if(r+j<R.rs&&c+i<R.cs){const k=PCI[(r+j)*R.cs+c+i];if(k>=0)ids.push(k)}
@@ -548,7 +564,7 @@ function dropPhoto(){if(phase>=1&&phase<3){phase=3;phT=0}}
 function photoLayer(dt){if(!phase)return false;const B=phImg.data;
   if(phase===3){phT+=dt;for(let i=0;i<B.length;i+=4){B[i]*=.8;B[i+1]*=.8;B[i+2]*=.8}}else B.fill(0);
   let alive=0;
-  for(const p of PC){if(!p.on)continue;let a=1,yy=p.r;
+  for(const p of PC){if(!p.on)continue;let a=1,yy=p.r;if(phase===3){if(phT>p.dl-.3)p.u=Math.max(0,p.u-dt*3)}else p.u+=((smoke?p.v:1)-p.u)*Math.min(1,dt*5);
     if(phase===3){const t=phT-p.dl;if(t>0){p.vy=Math.min(p.vy+15*K*dt,9*K);p.y+=p.vy*dt;a=Math.max(0,1-t/3.2);a=a*a*(3-2*a);yy=p.r+p.y}}
     if(a<=.01||yy>=HR-1)continue;alive++;const y0=Math.floor(yy),fr=yy-y0;
     let pR=p.R,pG=p.G,pB=p.B;if(smoke){p.v+=(p.to-p.v)*Math.min(1,dt*7);const v=p.v,s=p.s*(1-v)*(.88+.12*Math.sin(clock*1.6+p.c*.03/K+p.r*.05/K)),k=.07+.93*v;pR=pR*k+118*s;pG=pG*k+122*s;pB=pB*k+146*s}
@@ -670,7 +686,7 @@ function step(t){const rdt=Math.min(.25,(t-(lastT||t))/1000),dt=Math.min(.05,rdt
   /* ตัวโค้ดเล็กมาก → เร่งความสว่างทั้งฉากให้สีชัด */
   ltx.globalCompositeOperation='copy';ltx.drawImage(gc,0,0);gx.globalCompositeOperation='lighter';gx.globalAlpha=.6;gx.drawImage(lt,0,0);gx.globalAlpha=1;gx.globalCompositeOperation='source-over';
   /* ตัวโค้ด */
-  cg.imageSmoothingEnabled=false;cg.globalCompositeOperation='copy';cg.drawImage(gc,0,0,code.width,code.height);cg.globalCompositeOperation='destination-in';cg.drawImage(MASK,0,0);
+  cg.imageSmoothingEnabled=false;cg.globalCompositeOperation='copy';cg.drawImage(gc,0,0,code.width,code.height);cg.globalCompositeOperation='destination-in';cg.drawImage(MASK,0,0);realPhoto();
   if(frameNo%2===0){gbx.globalCompositeOperation='copy';gbx.drawImage(stb,0,0);gbx.globalCompositeOperation='lighter';gbx.drawImage(fxg,0,0,COLS,DR,0,0,COLS,DR);gbx.globalAlpha=.8;gbx.drawImage(Pc,0,0,Pc.width,HR/4,0,0,COLS,HR);if(WT.ok){gbx.globalAlpha=.3;gbx.drawImage(WT.c,0,HR)}gbx.globalAlpha=1;if(plOn){gbx.globalAlpha=.8;gbx.drawImage(plc,0,0);gbx.globalAlpha=1}if(phase){gbx.globalAlpha=.35;gbx.drawImage(phc,0,0);gbx.globalAlpha=1}
     gw.globalCompositeOperation='copy';gw.drawImage(gb,0,0,glow.width,glow.height);gw2.globalCompositeOperation='copy';gw2.drawImage(glow,0,0,glow2.width,glow2.height)}
   /* ตัวโค้ดไหลช้าๆ ให้ดูมีชีวิต */
