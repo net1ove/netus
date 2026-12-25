@@ -800,7 +800,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,stage=$('#stage'),vp=$('#viewport');
-const SRC={gacha:'../gacha/index.html?s=1376',ocean:'../ocean/index.html?embed=1&s=1376',wish:'../wish/index.html?embed=1&s=1376',passport:'../passport/index.html?embed=1&s=1376',keepsake:'../keepsake/index.html?embed=1&s=1376',lantern:'../lantern/index.html?embed=1&s=1376',crumple:'../crumple/index.html?embed=1&s=1376',scent:'../scent/index.html?embed=1&s=1376',momtin:'../momtin/index.html?embed=1&s=1376',cozy:'../cozy/index.html?embed=1&s=1376',papercut:'../papercut/index.html?embed=1&s=1380',seed:'../seed/index.html?embed=1&s=1380',fireworks:'../fireworks/index.html?embed=1&s=1379',plush:'../plush/index.html?embed=1&s=1376'};
+const SRC={gacha:'../gacha/index.html?s=1376',ocean:'../ocean/index.html?embed=1&s=1381',wish:'../wish/index.html?embed=1&s=1381',passport:'../passport/index.html?embed=1&s=1381',keepsake:'../keepsake/index.html?embed=1&s=1381',lantern:'../lantern/index.html?embed=1&s=1381',crumple:'../crumple/index.html?embed=1&s=1381',scent:'../scent/index.html?embed=1&s=1381',momtin:'../momtin/index.html?embed=1&s=1381',cozy:'../cozy/index.html?embed=1&s=1381',papercut:'../papercut/index.html?embed=1&s=1381',seed:'../seed/index.html?embed=1&s=1381',fireworks:'../fireworks/index.html?embed=1&s=1381',plush:'../plush/index.html?embed=1&s=1381'};
 
 /* สลับคอม/มือถือ */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
@@ -906,7 +906,7 @@ function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 /* --- เพลงหน้าร้าน: แตะตู้จดหมายปุ๊บ เพลงขึ้นทันที แล้ววน (เปลี่ยนเพลง = เปลี่ยนไฟล์ในบรรทัด SONG) --- */
 const SONG='../media/shop-xmas2.mp3',bgmA=new Audio();bgmA.preload='auto';bgmA.loop=true;bgmA.src=SONG;let bgmW=false;
 function startBgm(){if(bgmSrc||!ac)return;try{bgmSrc=ac.createMediaElementSource(bgmA);bgmSrc.connect(bgmG)}catch(e){bgmSrc=bgmA;bgmA.volume=BGM_VOL}}
-const BGM_VOL=.13;
+const BGM_VOL=.065;
 function applyBgm(){if(!ac||!started)return;const want=musicOn&&!frTouched&&!document.hidden,first=bgmA.currentTime<.05;bgmW=want;if(want)bgmA.play().catch(()=>{});else setTimeout(()=>{if(!bgmW)bgmA.pause()},700);const t=ac.currentTime;bgmG.gain.cancelScheduledValues(t);bgmG.gain.setValueAtTime(bgmG.gain.value,t);bgmG.gain.linearRampToValueAtTime(want?BGM_VOL:0,t+(want?first?.25:1.4:.6));
   sndBtn.classList.toggle('play',musicOn&&!!bgmSrc&&!frTouched);sndBtn.classList.toggle('off',!musicOn)}
 function firstTouch(){if(started)return;if(!ensure())return;started=true;sndBtn.classList.remove('wait');startBgm();applyBgm()}
