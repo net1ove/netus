@@ -202,9 +202,9 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
 </div>
 <div class="busy" id="busy"><div id="busyT">กำลังส่ง…</div></div>
 <div class="toast" id="toast"></div>
-<script src="config.js?v=1357"></script>
+<script src="config.js?v=1376"></script>
 <script src="lib/supabase.js"></script>
-<script src="lib/qrcode.js"></script><script src="lib/ceramic.js?v=1365"></script>
+<script src="lib/qrcode.js"></script><script src="lib/ceramic.js?v=1376"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
@@ -212,13 +212,20 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const sb=window.supabase.createClient(NETUS.url,NETUS.key,{auth:{persistSession:false}});
 const base=location.href.replace(/order\.html.*$/,'');
 /* ราคายังไม่กำหนด (ซินสั่งใส่ 000 ไปก่อน) */
-const T={gacha:{n:'Love Gachapon',c:['#e23a4c','#ff9fb6','#ffd77a'],p:'000'},
-  ocean:{n:'Deep Blue Love',c:['#01060f','#7fe9ff','#ffd6e7'],p:'000'},
-  wish:{n:'Make a Wish',c:['#5b3a2e','#f6b3c3','#e8637d'],p:'000'},
-  passport:{n:'Come Over',c:['#e9758c','#fbf4e4','#9dc9b0'],p:'000'},
-  keepsake:{n:'Our Memory Box',c:['#0b1d4a','#7fe9ff','#ffd6e7'],p:'000'},
-  lantern:{n:'Wish Lantern',c:['#0b1d3a','#ffc773','#ffe9b0'],p:'000'},
-  crumple:{n:'Smooth It Out',c:['#b8844f','#ffe27a','#ffc4d0'],p:'000'}};
+const T={gacha:{n:'Love Gacha',c:['#e23a4c','#ff9fb6','#ffd77a'],p:'000'},
+  ocean:{n:'Our Ocean',c:['#01060f','#7fe9ff','#ffd6e7'],p:'000'},
+  wish:{n:'Birthday Cake',c:['#5b3a2e','#f6b3c3','#e8637d'],p:'000'},
+  passport:{n:'Best Friends',c:['#e9758c','#fbf4e4','#9dc9b0'],p:'000'},
+  keepsake:{n:'Memory Box',c:['#0b1d4a','#7fe9ff','#ffd6e7'],p:'000'},
+  lantern:{n:'Sky Lantern',c:['#0b1d3a','#ffc773','#ffe9b0'],p:'000'},
+  crumple:{n:'Sorry Letter',c:['#b8844f','#ffe27a','#ffc4d0'],p:'000'},
+  scent:{n:'Birthday Perfume',c:['#8a5262', '#f6b3c3', '#c9a24e'],p:'000'},
+  momtin:{n:"Love You, Mom",c:['#2f5c96', '#efe2cb', '#b23a35'],p:'000'},
+  cozy:{n:'Christmas Night',c:['#1a1210', '#ffc773', '#c22b3d'],p:'000'},
+  papercut:{n:'Paper Lantern',c:['#1a1f3b', '#ffd58a', '#e58a8a'],p:'000'},
+  seed:{n:'Flower for You',c:['#6f9a6b', '#f3ead2', '#e98fa0'],p:'000'},
+  fireworks:{n:'Love Fireworks',c:['#030306', '#ffcf7a', '#ff6f91'],p:'000'},
+  plush:{n:'Teddy for You',c:['#c98a72', '#f3dcc9', '#e8637d'],p:'000'}};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 const busy=(on,t)=>{$('#busy').classList.toggle('on',on);if(t)$('#busyT').textContent=t};
 const KEY='net1ove-orders';const mine=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
@@ -323,12 +330,19 @@ else{const L=mine();$('#list').hidden=false;
     const row=b.closest('.li');row.classList.add('out');setTimeout(()=>{row.remove();if(!$('#lItems .li'))$('#lItems').innerHTML=EMPTY},300);toast(`ลบ #${no} ออกจากเครื่องนี้แล้ว`)})}
 
 /* การ์ด QR (แบบเดียวกับหลังบ้าน) */
-const QRT={gacha:{n:'Love Gachapon',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e23a4c'},
- ocean:{n:'Deep Blue Love',bg:'#04142a',bg2:'#01060f',ink:'#eaf8ff',ac:'#7fe9ff'},wish:{n:'Make a Wish',bg:'#fff4e8',bg2:'#ffe1e7',ink:'#5b3a2e',ac:'#e8637d'},
- passport:{n:'Come Over',bg:'#fbf4e4',bg2:'#f6dbe0',ink:'#4a3a3f',ac:'#e9758c'},
- keepsake:{n:'Our Memory Box',bg:'#0b1d4a',bg2:'#050b1f',ink:'#eaf6ff',ac:'#ffd6e7'},
- lantern:{n:'Wish Lantern',bg:'#0f1f3f',bg2:'#050b1a',ink:'#fbf3e4',ac:'#ffc773'},
- crumple:{n:'Smooth It Out',bg:'#3a2418',bg2:'#1a1006',ink:'#fbf3e4',ac:'#ffe27a'}};
+const QRT={gacha:{n:'Love Gacha',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e23a4c'},
+ ocean:{n:'Our Ocean',bg:'#04142a',bg2:'#01060f',ink:'#eaf8ff',ac:'#7fe9ff'},wish:{n:'Birthday Cake',bg:'#fff4e8',bg2:'#ffe1e7',ink:'#5b3a2e',ac:'#e8637d'},
+ passport:{n:'Best Friends',bg:'#fbf4e4',bg2:'#f6dbe0',ink:'#4a3a3f',ac:'#e9758c'},
+ keepsake:{n:'Memory Box',bg:'#0b1d4a',bg2:'#050b1f',ink:'#eaf6ff',ac:'#ffd6e7'},
+ lantern:{n:'Sky Lantern',bg:'#0f1f3f',bg2:'#050b1a',ink:'#fbf3e4',ac:'#ffc773'},
+ crumple:{n:'Sorry Letter',bg:'#3a2418',bg2:'#1a1006',ink:'#fbf3e4',ac:'#ffe27a'},
+ scent:{n:'Birthday Perfume',bg:'#f3d9d3',bg2:'#e9b9bd',ink:'#5a2f3a',ac:'#c9a24e'},
+ momtin:{n:"Love You, Mom",bg:'#efe2cb',bg2:'#d9c39b',ink:'#3d3a44',ac:'#b23a35'},
+ cozy:{n:'Christmas Night',bg:'#3a2418',bg2:'#1a1210',ink:'#fbf3e4',ac:'#ffc773'},
+ papercut:{n:'Paper Lantern',bg:'#1f2648',bg2:'#10142b',ink:'#fbf0dc',ac:'#ffd58a'},
+ seed:{n:'Flower for You',bg:'#f3ead2',bg2:'#dfe6c4',ink:'#3b4a34',ac:'#d9748a'},
+ fireworks:{n:'Love Fireworks',bg:'#14121f',bg2:'#030306',ink:'#f6efe2',ac:'#ffcf7a'},
+ plush:{n:'Teddy for You',bg:'#f3dcc9',bg2:'#ecc4b6',ink:'#5a3a30',ac:'#e8637d'}};
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function fitText(g,t,max,size,w){let s=size;do{g.font=`${w} ${s}px "IBM Plex Sans Thai",system-ui,sans-serif`;s-=2}while(g.measureText(t).width>max&&s>20)}
 async function drawQR(url,tpl){const k=QRT[tpl]?tpl:'gacha';return giftCard(url,k,QRT[k].n)}

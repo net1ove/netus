@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e6f2">
+<meta name="robots" content="noindex">
+<title>ทำโคมไฟกระดาษ · Net1ove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Chonburi&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.ok=1" id="gf">
+<link rel="stylesheet" href="../lib/handform.css?v=2">
+<style>:root{--bg:#e9e6f2;--ink:#2a2c4d;--rose:#c8402f;--pink:#c98a7e;--tint:rgba(200,64,47,.12);--hd:"Chonburi","IBM Plex Sans Thai",serif}</style>
+</head>
+<body>
+<script src="../config.js"></script><script src="../lib/supabase.js"></script>
+<script>window.FORM={
+ "frame": "paper",
+ "title": "โคมไฟกระดาษ",
+ "eyebrow": "ตัดกระดาษเอง แล้วส่องให้เต็มห้อง",
+ "mkH": "ตัดกระดาษ",
+ "mkP2": "กระดาษพับไว้ 3 ทบ ตัด 1 รอยได้ 8 รอย แล้วเขียนคำสั้นๆ ด้วยลายมือ",
+ "btn": "เริ่มตัด",
+ "made": "โคมของคุณเสร็จแล้ว",
+ "unmade": "แฟนจะคลี่กระดาษเอง เอาไปทำโคม แล้วเปิดไฟให้ลายเต็มห้อง",
+ "need": "ตัดกระดาษ (ข้อ 2)",
+ "linesH": "ข้อความตอนคลี่ 3 ครั้ง",
+ "linesP": "แฟนคลี่กระดาษ 1 ครั้ง เห็น 1 ประโยค",
+ "lines": [
+  [
+   "คลี่ครั้งที่ 1",
+   "ตอนพับ มันก็แค่กระดาษแผ่นหนึ่ง"
+  ],
+  [
+   "คลี่ครั้งที่ 2",
+   "ตอนตัด เราไม่รู้หรอกว่าจะออกมาเป็นลายอะไร"
+  ],
+  [
+   "คลี่ครั้งที่ 3",
+   "เหมือนวันที่เจอเธอ ไม่รู้เลยว่าจะสวยขนาดนี้"
+  ]
+ ],
+ "letP": "ขึ้นตอนผีเสื้อเรียงเป็นลายมือคุณเสร็จ",
+ "secP": "เขียนไว้ในหลอดไฟกลางโคม แฟนต้องแตะดูเอง",
+ "endP": "ขึ้นกับโคมที่เปิดอยู่ และในรูปที่เซฟได้",
+ "guide": {
+  "name": [
+   [
+    "name",
+    "ชื่อคนรับ"
+   ]
+  ],
+  "make": [
+   [
+    "make",
+    "ลายที่คุณตัด"
+   ],
+   [
+    "word",
+    "ผีเสื้อเรียงเป็นคำของคุณ"
+   ]
+  ],
+  "lines": [
+   [
+    "lines",
+    "ข้อความตอนคลี่"
+   ]
+  ],
+  "photos": [
+   [
+    "find1",
+    "ด่านที่ซ่อนรูป"
+   ],
+   [
+    "photo",
+    "รูปในเครื่องบินกระดาษ"
+   ],
+   [
+    "poster",
+    "รูปที่เซฟได้"
+   ]
+  ],
+  "letter": [
+   [
+    "letter",
+    "จดหมาย"
+   ]
+  ],
+  "secret": [
+   [
+    "secret",
+    "ในหลอดไฟ"
+   ]
+  ],
+  "end": [
+   [
+    "end",
+    "ข้อความหน้าจบ"
+   ],
+   [
+    "poster",
+    "รูปที่เซฟได้"
+   ]
+  ],
+  "music": [
+   [
+    "name",
+    "เพลงเริ่มตอนแตะครั้งแรก"
+   ]
+  ],
+  "video": [
+   [
+    "video",
+    "วิดีโอบนจอกระดาษ"
+   ]
+  ],
+  "did": [
+   [
+    "find2",
+    "ด่านที่ซ่อนเรื่อง"
+   ],
+   [
+    "did",
+    "เรื่องที่หล่นลงเรือ"
+   ]
+  ]
+ },
+ "key": "papercut",
+ "letter": "เราตัดกระดาษแผ่นนี้เองทุกรอย\nตัดพลาดไปหลายที่ด้วย\n\nแต่พอคลี่ออกมา รอยที่พลาด\nกลับกลายเป็นส่วนที่สวยที่สุด\n\nขอบคุณที่อยู่ด้วยกันทั้งวันที่สวย\nและวันที่เราตัดพลาด\n\nคืนนี้เปิดโคมไว้นะ จะได้รู้ว่าเราอยู่ตรงนี้",
+ "secret": "ในหลอดไฟเขียนไว้ตัวเล็กๆ ว่า: ถ้าวันไหนไฟดับ เราจะเป็นคนจุดให้เธอเอง",
+ "end": "ลายนี้ในโลกมีแค่แผ่นเดียว",
+ "mem": [
+  "พับเป็นเครื่องบินกระดาษ แฟนปาลอดวงแล้วคลี่ออกเป็นรูป",
+  "ฉายบนจอหนังกลางแปลงกระดาษ แฟนเลื่อนโคมหาโฟกัส",
+  "แขวนด้ายไว้ แฟนตัดด้ายให้หล่นลงเรือพอดี"
+ ]
+}</script>
+<script src="../lib/frame.js?v=2"></script><script src="../lib/keep.js?v=5"></script><script src="../lib/handform.js?v=2"></script>
+</body>
+</html>

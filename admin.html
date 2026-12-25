@@ -116,9 +116,9 @@ input:focus{border-color:rgba(212,42,53,.8)}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=1357"></script>
+<script src="config.js?v=1376"></script>
 <script src="lib/supabase.js"></script>
-<script src="lib/qrcode.js"></script><script src="lib/ceramic.js?v=1365"></script>
+<script src="lib/qrcode.js"></script><script src="lib/ceramic.js?v=1376"></script>
 <script>
 (function(){
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
@@ -126,7 +126,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const OWNER='owner@netus.app';
 const sb=window.supabase.createClient(NETUS.url,NETUS.key);
 const base=location.href.replace(/admin\.html.*$/,'');
-const TPLDIR={gacha:'gacha/',cinema:'cinema/',ocean:'ocean/',wish:'wish/',vip:'vip/',orbit:'orbit/',cozy:'cozy/',passport:'passport/',keepsake:'keepsake/',lantern:'lantern/',crumple:'crumple/'};const dirOf=d=>(d&&TPLDIR[d.tpl])||'';
+const TPLDIR={gacha:'gacha/',cinema:'cinema/',ocean:'ocean/',wish:'wish/',vip:'vip/',orbit:'orbit/',cozy:'cozy/',passport:'passport/',keepsake:'keepsake/',lantern:'lantern/',crumple:'crumple/',scent:'scent/',momtin:'momtin/',papercut:'papercut/',seed:'seed/',fireworks:'fireworks/',plush:'plush/'};const dirOf=d=>(d&&TPLDIR[d.tpl])||'';
 const linkOf=o=>`${base}${dirOf(o.data)}?o=${o.code}`;
 const fmt=t=>t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -157,13 +157,15 @@ async function load(){
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));filter=b.dataset.f;render()});
 
-function count(d){if(d.tpl==='lantern')return `โคมลอย · ${d.to?'ถึง '+d.to+' · ':''}โคม ${(d.lanterns||[]).filter(l=>l&&(l.text||l.ink)).length} · รูป ${(d.lanterns||[]).filter(l=>l&&l.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='crumple')return `ง้อแฟน · ${d.to?'ถึง '+d.to+' · ':''}จดหมาย${d.mode==='hand'?'ลายมือ':'พิมพ์'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='keepsake')return `กล่องความทรงจำ · ${d.since?'คบตั้งแต่ '+d.since:'ไม่ใส่วันที่'} · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='passport')return `เพื่อน · ${d.to?'ถึง '+d.to:'ไม่ใส่ชื่อ'} · รูป ${(d.stages||[]).filter(s=>s&&s.photo).length+(d.photo?1:0)} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='cozy')return `ห้องอุ่น · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · คลิป ${(d.videos||[]).filter(v=>v&&v.src).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='orbit')return `ครบรอบ · ${d.since?'คบตั้งแต่ '+d.since:'ไม่ใส่วันที่'} · รูป ${(d.planets||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='bloom')return `ช่อดอกไม้ · ${(d.flowers||[]).map(x=>({rose:'กุหลาบ',tulip:'ทิวลิป',sunflower:'ทานตะวัน',lavender:'ลาเวนเดอร์',hydrangea:'ไฮเดรนเยีย',lily:'ลิลลี่',daisy:'เดซี่',peony:'พีโอนี'})[x]||x).join('/')||'ช่อตัวอย่าง'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='vip')return `วันเกิด VIP · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='wish')return `วันเกิด · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · ${d.photo?'มีรูป':'ไม่มีรูป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='ocean')return `มหาสมุทร · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='cinema')return `โรงหนัง · ${d.clip?'มีคลิป':'ไม่มีคลิป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='gacha'){const p=(d.caps||[]).filter(c=>c.photo).length+(d.booth||[]).filter(Boolean).length;return `กาชาปอง · รูป ${p} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}const c=(d.stories||[]).reduce((a,s)=>a+(s.clips||[]).filter(Boolean).length,0),p=(d.moments||[]).filter(m=>m.photo).length;return `คลิป ${c} · รูป ${p}`}
+function count(d){const N7={scent:'น้ำหอม',momtin:'กล่องคุกกี้ของแม่',fireworks:'พลุ',plush:'ตุ๊กตา',seed:'ดอกไม้',papercut:'โคมกระดาษ'}[d.tpl];
+  if(N7){const r=[].concat(d.photos||[],d.notes||[],d.stories||[]).filter(p=>p&&p.photo).length+(typeof d.photo==='string'?1:0),w=d.to||d.mom;return `${N7} · ${w?'ถึง '+w+' · ':''}รูป ${r}${d.video?' · มีคลิป':''} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}
+  if(d.tpl==='lantern')return `โคมลอย · ${d.to?'ถึง '+d.to+' · ':''}โคม ${(d.lanterns||[]).filter(l=>l&&(l.text||l.ink)).length} · รูป ${(d.lanterns||[]).filter(l=>l&&l.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='crumple')return `ง้อแฟน · ${d.to?'ถึง '+d.to+' · ':''}จดหมาย${d.mode==='hand'?'ลายมือ':'พิมพ์'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='keepsake')return `กล่องความทรงจำ · ${d.since?'คบตั้งแต่ '+d.since:'ไม่ใส่วันที่'} · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='passport')return `เพื่อน · ${d.to?'ถึง '+d.to:'ไม่ใส่ชื่อ'} · รูป ${(d.stages||[]).filter(s=>s&&s.photo).length+(d.photo?1:0)} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='cozy')return `ห้องอุ่น · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · คลิป ${(d.videos||[]).filter(v=>v&&v.src).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='orbit')return `ครบรอบ · ${d.since?'คบตั้งแต่ '+d.since:'ไม่ใส่วันที่'} · รูป ${(d.planets||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='bloom')return `ช่อดอกไม้ · ${(d.flowers||[]).map(x=>({rose:'กุหลาบ',tulip:'ทิวลิป',sunflower:'ทานตะวัน',lavender:'ลาเวนเดอร์',hydrangea:'ไฮเดรนเยีย',lily:'ลิลลี่',daisy:'เดซี่',peony:'พีโอนี'})[x]||x).join('/')||'ช่อตัวอย่าง'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='vip')return `วันเกิด VIP · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='wish')return `วันเกิด · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · ${d.photo?'มีรูป':'ไม่มีรูป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='ocean')return `มหาสมุทร · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='cinema')return `โรงหนัง · ${d.clip?'มีคลิป':'ไม่มีคลิป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='gacha'){const p=(d.caps||[]).filter(c=>c.photo).length+(d.booth||[]).filter(Boolean).length;return `กาชาปอง · รูป ${p} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}const c=(d.stories||[]).reduce((a,s)=>a+(s.clips||[]).filter(Boolean).length,0),p=(d.moments||[]).filter(m=>m.photo).length;return `คลิป ${c} · รูป ${p}`}
 /* ค้นออเดอร์ (ซินสั่ง 23 ธ.ค.: ลูกค้าทำลิงก์หาย ทัก IG มาบอกเบอร์ → ร้านค้นแล้วส่งลิงก์/QR ให้) ค้นทุกแท็บรวมที่ซ่อน */
 function hit(o,q){const d=o.data||{},qd=q.replace(/\D/g,'');if(qd.length>=3&&String(o.contact||'').replace(/\D/g,'').includes(qd))return true;
-  return [o.contact,o.nick,d.to,d.from,o.code,o.id.slice(0,8)].map(x=>String(x||'')).join(' ').toLowerCase().includes(q.toLowerCase())}
+  return [o.contact,o.nick,d.to,d.mom,d.from,o.code,o.id.slice(0,8)].map(x=>String(x||'')).join(' ').toLowerCase().includes(q.toLowerCase())}
 $('#q').addEventListener('input',()=>render());
 /* ออเดอร์ที่ใช้เป็นตัวอย่างหน้าร้าน (SAMPLE_CODE ในแต่ละเทมเพลต) ซินสั่ง 23 ธ.ค. ให้มีป้ายแดงที่มุม · เปลี่ยนตัวอย่างเมื่อไหร่ต้องแก้ตรงนี้ด้วย */
-const SAMPLE={'c2fea95145524c81':'gacha','06a05abd625267cb':'ocean','dfbc314d78c5cdfd':'wish','21552951f3d4e53a':'passport','93dc39842be24a01':'keepsake','ed7ee016036c6f19':'lantern','8c13788d01be4c5e':'crumple'};
+const SAMPLE={'c2fea95145524c81':'gacha','06a05abd625267cb':'ocean','dfbc314d78c5cdfd':'wish','21552951f3d4e53a':'passport','93dc39842be24a01':'keepsake','ed7ee016036c6f19':'lantern','8c13788d01be4c5e':'crumple','7ff1dfd7758cf042':'scent','6103629803d09b84':'momtin','d36e08e5aa96b76c':'cozy','b52bb9c8d73b5d84':'fireworks','4a06c06dcea9052a':'plush','25d73fce32763a34':'seed','0265e77452adf362':'papercut'};
 function render(){const Q=$('#q').value.trim();
   const L=Q?orders.filter(o=>hit(o,Q)):orders.filter(o=>filter==='hidden'?o.hidden:!o.hidden&&(filter==='all'||(filter==='web'?o.web&&o.status!=='approved'&&o.status!=='rejected':o.status===filter)));
   if(Q&&!L.length){$('#list').innerHTML='<p class="empty">ไม่เจอออเดอร์ที่ตรงกับ "'+esc(Q)+'"</p>';return}
@@ -184,17 +186,23 @@ function webPlan(o){if(!o.web)return'';const P=NETUS.priceOf(o.tpl,o.plan),a=o.a
   const bad=a!=null&&a!==P;return ` · <b style="color:${bad?'#d42a35':'inherit'}">ลูกค้าเลือก ${o.plan==='premium'?'ถาวร':'30 วัน'}${a!=null?' · โอน '+(a>0?'฿'+a.toLocaleString('th-TH'):'฿000'):''}${bad?' (ไม่ตรงราคา '+(P>0?'฿'+P:'฿000')+')':''}</b>`}
 // ---- การ์ด QR (บังสั่ง 15 ธ.ค.): ร้านบันทึกรูปส่งลูกค้า ลูกค้าส่งให้แฟนสแกน ----
 const QRT={'':{n:'Net1ove',bg:'#0b0b0c',bg2:'#1a0c0e',ink:'#f3efe8',ac:'#d42a35'},
- gacha:{n:'Love Gachapon',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e23a4c'},
+ gacha:{n:'Love Gacha',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e23a4c'},
  cinema:{n:'Our Little Theater',bg:'#0e1a33',bg2:'#070b16',ink:'#f3efe8',ac:'#e0b54f'},
- ocean:{n:'Deep Blue Love',bg:'#04142a',bg2:'#01060f',ink:'#eaf8ff',ac:'#7fe9ff'},
- wish:{n:'Make a Wish',bg:'#fff4e8',bg2:'#ffe1e7',ink:'#5b3a2e',ac:'#e8637d'},
+ ocean:{n:'Our Ocean',bg:'#04142a',bg2:'#01060f',ink:'#eaf8ff',ac:'#7fe9ff'},
+ wish:{n:'Birthday Cake',bg:'#fff4e8',bg2:'#ffe1e7',ink:'#5b3a2e',ac:'#e8637d'},
  vip:{n:'The VIP Night',bg:'#141210',bg2:'#050505',ink:'#f5ecd7',ac:'#d4af37'},
  orbit:{n:'Our Orbit',bg:'#10143a',bg2:'#060818',ink:'#f4f1ff',ac:'#ff9cc8'},
- cozy:{n:'Warm Little Home',bg:'#3a2418',bg2:'#1a1210',ink:'#fbf3e4',ac:'#ffc773'},
- passport:{n:'Come Over',bg:'#fbf4e4',bg2:'#f6dbe0',ink:'#4a3a3f',ac:'#e9758c'},
- keepsake:{n:'Our Memory Box',bg:'#0b1d4a',bg2:'#050b1f',ink:'#eaf6ff',ac:'#ffd6e7'},
- lantern:{n:'Wish Lantern',bg:'#0f1f3f',bg2:'#050b1a',ink:'#fbf3e4',ac:'#ffc773'},
- crumple:{n:'Smooth It Out',bg:'#3a2418',bg2:'#1a1006',ink:'#fbf3e4',ac:'#ffe27a'}};
+ cozy:{n:'Christmas Night',bg:'#3a2418',bg2:'#1a1210',ink:'#fbf3e4',ac:'#ffc773'},
+ passport:{n:'Best Friends',bg:'#fbf4e4',bg2:'#f6dbe0',ink:'#4a3a3f',ac:'#e9758c'},
+ keepsake:{n:'Memory Box',bg:'#0b1d4a',bg2:'#050b1f',ink:'#eaf6ff',ac:'#ffd6e7'},
+ lantern:{n:'Sky Lantern',bg:'#0f1f3f',bg2:'#050b1a',ink:'#fbf3e4',ac:'#ffc773'},
+ crumple:{n:'Sorry Letter',bg:'#3a2418',bg2:'#1a1006',ink:'#fbf3e4',ac:'#ffe27a'},
+ scent:{n:'Birthday Perfume',bg:'#f3d9d3',bg2:'#e9b9bd',ink:'#5a2f3a',ac:'#c9a24e'},
+ momtin:{n:"Love You, Mom",bg:'#efe2cb',bg2:'#d9c39b',ink:'#3d3a44',ac:'#b23a35'},
+ papercut:{n:'Paper Lantern',bg:'#1f2648',bg2:'#10142b',ink:'#fbf0dc',ac:'#ffd58a'},
+ seed:{n:'Flower for You',bg:'#f3ead2',bg2:'#dfe6c4',ink:'#3b4a34',ac:'#d9748a'},
+ fireworks:{n:'Love Fireworks',bg:'#14121f',bg2:'#030306',ink:'#f6efe2',ac:'#ffcf7a'},
+ plush:{n:'Teddy for You',bg:'#f3dcc9',bg2:'#ecc4b6',ink:'#5a3a30',ac:'#e8637d'}};
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function fitText(g,t,max,size,w){let s=size;do{g.font=`${w} ${s}px "IBM Plex Sans Thai",system-ui,sans-serif`;s-=2}while(g.measureText(t).width>max&&s>20);return g.font}
 async function drawQR(o){
@@ -236,7 +244,7 @@ $('#list').addEventListener('click',async e=>{
     return}
   if(a==='ok'&&o.web&&o.pay!=='ok'&&!confirm('ยังไม่ได้กด "เงินเข้าแล้ว" ให้ออเดอร์นี้ อนุมัติเลยไหม?'))return;
   if(a==='copy'){const inp=card.querySelector('.link input');try{await navigator.clipboard.writeText(inp.value)}catch(err){inp.select();document.execCommand('copy')}toast('คัดลอกลิงก์แล้ว');return}
-  if(a==='view'){window.__netusDraft=o.data;window.__gachaDraft=o.data;window.__cinemaDraft=o.data;window.__oceanDraft=o.data;window.__wishDraft=o.data;window.__vipDraft=o.data;window.__orbitDraft=o.data;window.__cozyDraft=o.data;window.__passportDraft=o.data;window.__keepsakeDraft=o.data;window.__lanternDraft=o.data;window.__crumpleDraft=o.data;const L=document.createElement('div');L.className='live';L.innerHTML='<iframe src="'+dirOf(o.data)+'index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn gh x" style="background:rgba(11,11,12,.7)">ปิด</button>';document.body.appendChild(L);L.querySelector('.x').onclick=()=>L.remove();return}
+  if(a==='view'){window.__netusDraft=o.data;window.__gachaDraft=o.data;window.__cinemaDraft=o.data;window.__oceanDraft=o.data;window.__wishDraft=o.data;window.__vipDraft=o.data;window.__orbitDraft=o.data;window.__cozyDraft=o.data;window.__passportDraft=o.data;window.__keepsakeDraft=o.data;window.__lanternDraft=o.data;window.__crumpleDraft=o.data;window.__scentDraft=o.data;window.__momtinDraft=o.data;window.__papercutDraft=o.data;window.__seedDraft=o.data;window.__fireworksDraft=o.data;window.__plushDraft=o.data;const L=document.createElement('div');L.className='live';L.innerHTML='<iframe src="'+dirOf(o.data)+'index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn gh x" style="background:rgba(11,11,12,.7)">ปิด</button>';document.body.appendChild(L);L.querySelector('.x').onclick=()=>L.remove();return}
   let patch;
   if(a==='ok'){const plan=card.querySelector('input[type=radio]:checked').value;const now=new Date();patch={status:'approved',plan,approved_at:now.toISOString(),expires_at:plan==='premium'?null:new Date(now.getTime()+30*864e5).toISOString()}}
   if(a==='no')patch={status:'rejected'};

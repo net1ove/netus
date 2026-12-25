@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8e3d4">
+<meta name="robots" content="noindex">
+<title>ทำตุ๊กตาแทนใจ · Net1ove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mali:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.ok=1" id="gf">
+<link rel="stylesheet" href="../lib/handform.css?v=2">
+<style>:root{--bg:#f8e3d4;--ink:#4b2f2a;--rose:#cf4f5e;--pink:#e09a92;--tint:rgba(207,79,94,.12);--hd:"Mali","IBM Plex Sans Thai",sans-serif}</style>
+</head>
+<body>
+<script src="../config.js"></script><script src="../lib/supabase.js"></script>
+<script>window.FORM={
+ "novideo": true,
+ "frame": "felt",
+ "title": "ตุ๊กตาแทนใจ",
+ "eyebrow": "เย็บเองกับมือ แล้วส่งไปให้กอด",
+ "mkH": "เย็บตุ๊กตา",
+ "mkP2": "วาดรูปร่าง ตัดผ้า ติดตา ปักหน้า ยัดนุ่น อัดเสียงใส่หัวใจ เย็บปิด แล้วตั้งชื่อ ใช้เวลาราว 2 นาที",
+ "btn": "เริ่มเย็บ",
+ "made": "ตุ๊กตาเสร็จแล้ว",
+ "unmade": "ตัวนี้จะไปดิ้นอยู่ในกล่องของแฟน จิ้ม ยืด โยน และกอดได้",
+ "need": "เย็บตุ๊กตา (ข้อ 2)",
+ "linesH": "ตุ๊กตาพูดว่า",
+ "linesP": "แต่ละประโยคขึ้นตอนแฟนเล่นกับมันไม่เหมือนกัน",
+ "lines": [
+  [
+   "ตอนโดนจิ้ม",
+   "โอ๊ย จิ้มเบาๆ สิ เราเพิ่งเย็บเสร็จเมื่อคืนเอง"
+  ],
+  [
+   "ตอนโดนจับยืด",
+   "คนทำเราเย็บเบี้ยวไปตั้งหลายที่ แต่ตั้งใจทุกฝีเข็มเลยนะ"
+  ],
+  [
+   "ตอนโดนจั๊กจี้",
+   "ฮ่าๆ พอแล้วๆ จั๊กจี้เหมือนเธอตอนโดนแกล้งเลย"
+  ],
+  [
+   "ตอนถูกกอด",
+   "กอดเราแน่นๆ นะ คนทำฝากกอดไว้ในตัวเราเต็มเลย"
+  ]
+ ],
+ "letP": "ซ่อนอยู่ในนุ่น แฟนจะเจอตอนดึงเส้นด้ายที่หลุดออกมาจากพุง",
+ "secP": "อยู่ที่ป้ายเล็กๆ ข้างตัวตุ๊กตา",
+ "endP": "ขึ้นใต้ชื่อตุ๊กตา และในใบเกิดที่เซฟเป็นรูปได้",
+ "guide": {
+  "name": [
+   [
+    "name",
+    "ชื่อคนรับบนกล่อง"
+   ]
+  ],
+  "make": [
+   [
+    "make",
+    "ตุ๊กตาที่คุณเย็บ"
+   ]
+  ],
+  "lines": [
+   [
+    "lines",
+    "ประโยคที่มันพูด"
+   ],
+   [
+    "heart",
+    "เสียงหรือข้อความในหัวใจ"
+   ]
+  ],
+  "letter": [
+   [
+    "letter",
+    "จดหมายในนุ่น"
+   ]
+  ],
+  "secret": [
+   [
+    "secret",
+    "ป้ายข้างตัว"
+   ]
+  ],
+  "end": [
+   [
+    "end",
+    "ข้อความหน้าจบ"
+   ],
+   [
+    "poster",
+    "รูปที่เซฟได้"
+   ]
+  ],
+  "music": [
+   [
+    "name",
+    "เพลงเริ่มตอนแตะครั้งแรก"
+   ]
+  ],
+  "photos": [
+   [
+    "find1",
+    "ด่านที่ซ่อนรูป"
+   ],
+   [
+    "photo",
+    "รูปในลูกโป่ง"
+   ],
+   [
+    "poster",
+    "รูปที่เซฟได้"
+   ]
+  ],
+  "did": [
+   [
+    "find2",
+    "ด่านที่ซ่อนเรื่อง"
+   ],
+   [
+    "did",
+    "เรื่องที่ตุ๊กตารับได้"
+   ]
+  ]
+ },
+ "key": "plush",
+ "letter": "เราวาดตัวนี้เอง ตัดผ้าเอง เย็บเองทุกเข็ม\nมันอาจจะหน้าเบี้ยวไปหน่อย แต่ทั้งโลกมีตัวเดียว\n\nเหมือนที่ทั้งโลกก็มีเธออยู่คนเดียว\n\nวันไหนเหนื่อย กอดมันไว้นะ\nเรายัดความรักใส่ไว้ในนุ่นจนเต็มแล้ว",
+ "secret": "ป้ายนี้เขียนว่า: ซักด้วยน้ำตาไม่ได้ ซักด้วยรอยยิ้มเท่านั้น",
+ "end": "ตัวเดียวในโลก ของคนเดียวในโลก",
+ "mem": [
+  "ซ่อนอยู่ในลูกโป่ง แฟนต้องยิงตุ๊กตาขึ้นไปชน",
+  "",
+  "หล่นลงมาจากฟ้าให้ตุ๊กตารับ"
+ ]
+}</script>
+<script src="../lib/frame.js?v=2"></script><script src="../lib/keep.js?v=5"></script><script src="../lib/handform.js?v=2"></script>
+</body>
+</html>
