@@ -1,2 +1,2 @@
 -- Net1ove: สำรองข้อมูลทุกวัน 02:47 UTC (≈ 09:47 เวลาไทย) ก่อนงานลบไฟล์อัตโนมัติ
-select cron.schedule('netus-backup','47 2 * * *',$c$select net.http_post(url:='https://quvpxjhajgfxvrzhyber.supabase.co/functions/v1/backup',headers:=jsonb_build_object('x-cron-secret',(select decrypted_secret from vault.decrypted_secrets where name='netus_cron'),'Content-Type','application/json'),body:='{}'::jsonb)$c$);
+select cron.schedule('netus-backup','47 2 * * *',$c$select net.http_post(url:='https://quvpxjhajgfxvrzhyber.supabase.co/functions/v1/backup',headers:=jsonb_build_object('x-cron-secret',(select decrypted_secret from vault.decrypted_secrets where name='netus_cron'),'Content-Type','application/json'),body:='{"slips":true}'::jsonb)$c$);

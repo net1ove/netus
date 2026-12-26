@@ -14,7 +14,10 @@ Deno.serve(async (req) => {
   let ok = req.headers.get("x-cron-secret") === Deno.env.get("NETUS_CRON_SECRET");
   if (!ok) {
     const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-    if (jwt) { const { data } = await sb.auth.getUser(jwt); ok = !!data?.user; }
+    if (jwt) { // ต้องเป็นบัญชีหลังบ้านที่ผ่านรหัสชั้นที่ 2 แล้ว
+      const u = createClient(Deno.env.get("SUPABASE_URL")!, req.headers.get("apikey") || "sb_publishable_Mq-2ctKSus6g7aiF0KDjlA_dzOJChWr", { global: { headers: { Authorization: "Bearer " + jwt } } });
+      const { data } = await u.rpc("is_shop"); ok = data === true;
+    }
   }
   if (!ok) return new Response("forbidden", { status: 403, headers: cors });
 
