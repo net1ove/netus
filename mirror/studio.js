@@ -57,7 +57,7 @@ export class Engine{
     cv.addEventListener('pointermove',e=>{if(!this.tpen)return;const p=P(e);this.stroke(this.tpen,p,8);this.tpen=p});
     const up=()=>{this.tpen=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
   size(){const w=innerWidth,h=innerHeight,L=1280;if(h>=w){this.H=L;this.W=Math.round(L*w/h/2)*2}else{this.W=L;this.H=Math.round(L*h/w/2)*2}
-    const W=this.W,H=this.H,mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+    const W=this.W,H=this.H;this.S=Math.min(W,H);const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
     this.cv.width=W;this.cv.height=H;this.ink=mk(W,H);this.ig=this.ink.getContext('2d');
     this.W2=W>>1;this.H2=H>>1;this.fm=mk(this.W2,this.H2);this.fmg=this.fm.getContext('2d');this.fl=mk(this.W2,this.H2);this.flg=this.fl.getContext('2d');
     this.tiny=mk(40,Math.round(40*H/W));this.tg=this.tiny.getContext('2d');this.mid=mk(120,Math.round(120*H/W));this.mg=this.mid.getContext('2d');
@@ -80,17 +80,17 @@ export class Engine{
     this.on({type:'heart'})}
   /* ---- ลากเส้น 1 ช่วง ---- */
   stroke(a,b,sp){if(this.mode==='fog'){this.wipe(a,b);return}
-    const g=this.ig,W=this.W,col=this.color,len=D(a,b);
-    if(this.brush==='neon'){g.save();g.lineCap=g.lineJoin='round';g.strokeStyle=col;g.lineWidth=W*.02;g.shadowColor=col;g.shadowBlur=W*.035;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x+.01,b.y);g.stroke();
-      g.strokeStyle=mixW(col,.7);g.lineWidth=W*.0075;g.shadowBlur=W*.01;g.stroke();g.restore()}
-    else if(this.brush==='glow'){const s=this.spr[col]||(this.spr[col]=sprite(col)),r=W*Math.max(.026,.06-len/W*.5),n=Math.max(1,Math.ceil(len/(r*.25)));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.32;
+    const g=this.ig,W=this.S,col=this.color,len=D(a,b);
+    if(this.brush==='neon'){g.save();g.lineCap=g.lineJoin='round';g.strokeStyle=col;g.lineWidth=W*.016;g.shadowColor=col;g.shadowBlur=W*.03;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x+.01,b.y);g.stroke();
+      g.strokeStyle=mixW(col,.7);g.lineWidth=W*.006;g.shadowBlur=W*.01;g.stroke();g.restore()}
+    else if(this.brush==='glow'){const s=this.spr[col]||(this.spr[col]=sprite(col)),r=W*Math.max(.02,.045-len/W*.5),n=Math.max(1,Math.ceil(len/(r*.25)));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.32;
       for(let i=0;i<=n;i++){const k=i/n,x=a.x+(b.x-a.x)*k,y=a.y+(b.y-a.y)*k;g.drawImage(s,x-r,y-r,r*2,r*2)}g.restore()}
-    else{g.save();g.fillStyle=col;const R=W*.04,n=Math.max(12,Math.ceil(len*1.2));for(let i=0;i<n;i++){const k=Math.random(),x=a.x+(b.x-a.x)*k,y=a.y+(b.y-a.y)*k,an=Math.random()*7,rr=R*Math.pow(Math.random(),1.6);g.globalAlpha=.35+Math.random()*.6;g.beginPath();g.arc(x+Math.cos(an)*rr,y+Math.sin(an)*rr,.6+Math.random()*1.8*(1-rr/R),0,7);g.fill()}g.restore()}
+    else{g.save();g.fillStyle=col;const R=W*.032,n=Math.max(12,Math.ceil(len*1.2));for(let i=0;i<n;i++){const k=Math.random(),x=a.x+(b.x-a.x)*k,y=a.y+(b.y-a.y)*k,an=Math.random()*7,rr=R*Math.pow(Math.random(),1.6);g.globalAlpha=.35+Math.random()*.6;g.beginPath();g.arc(x+Math.cos(an)*rr,y+Math.sin(an)*rr,.6+Math.random()*1.8*(1-rr/R),0,7);g.fill()}g.restore()}
     if(Math.random()<.6)this.parts.push({x:b.x,y:b.y,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60-20,t:0,life:.5+Math.random()*.5,c:col})}
   wipe(a,b){const g=this.fmg,k=.5;g.save();g.globalCompositeOperation='destination-out';g.lineCap=g.lineJoin='round';
-    g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=this.W*.075*k;g.beginPath();g.moveTo(a.x*k,a.y*k);g.lineTo(b.x*k+.01,b.y*k);g.stroke();
-    g.strokeStyle='#000';g.lineWidth=this.W*.05*k;g.stroke();g.restore();
-    if(this.drips.length<40&&Math.random()<.08)this.drips.push({x:b.x*k+(Math.random()-.5)*this.W*.02*k,y:b.y*k+this.W*.02*k,v:6+Math.random()*14,left:20+Math.random()*90,r:.8+Math.random()*1.2})}
+    g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=this.S*.042*k;g.beginPath();g.moveTo(a.x*k,a.y*k);g.lineTo(b.x*k+.01,b.y*k);g.stroke();
+    g.strokeStyle='#000';g.lineWidth=this.S*.028*k;g.stroke();g.restore();
+    if(this.drips.length<40&&Math.random()<.08)this.drips.push({x:b.x*k+(Math.random()-.5)*this.S*.012*k,y:b.y*k+this.S*.012*k,v:6+Math.random()*14,left:20+Math.random()*90,r:.8+Math.random()*1.2})}
   /* ---- จับมือ ---- */
   map(p){const v=this.v,vw=v.videoWidth,vh=v.videoHeight,s=Math.max(this.W/vw,this.H/vh);return {x:this.W-(p.x*vw*s+(this.W-vw*s)/2),y:p.y*vh*s+(this.H-vh*s)/2}}
   hands(r){const now=performance.now(),L=(r&&r.landmarks)||[],P=L.map(l=>l.map(p=>this.map(p)));

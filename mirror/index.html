@@ -316,7 +316,7 @@ const hbDown=e=>{e.preventDefault();unlock();hbOn=true;blowHold=.75;hb.querySele
 const hbUp=()=>{hbOn=false;blowHold=0;hb.querySelector('i').style.transition='width .3s';hb.querySelector('i').style.width='0'};
 hb.addEventListener('pointerdown',hbDown);['pointerup','pointercancel','pointerleave'].forEach(ev=>hb.addEventListener(ev,hbUp));hb.addEventListener('contextmenu',e=>e.preventDefault());
 let BlowC=null;
-$('#micB').addEventListener('click',async()=>{unlock();if(MIC)return;try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});if(!BlowC)BlowC=(await import('./studio.js?v=1')).Blow;MIC=new BlowC(s,ac());MIC.stream=s;$('#micB').textContent='เป่าได้เลย';fadeTo(.2,500);toast('เป่าเบาๆ ใกล้ไมค์')}
+$('#micB').addEventListener('click',async()=>{unlock();if(MIC)return;try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});if(!BlowC)BlowC=(await import('./studio.js?v=2')).Blow;MIC=new BlowC(s,ac());MIC.stream=s;$('#micB').textContent='เป่าได้เลย';fadeTo(.2,500);toast('เป่าเบาๆ ใกล้ไมค์')}
   catch(e){toast('ใช้ไมค์ไม่ได้ กดค้างปุ่มข้างๆ แทนได้');$('#micB').hidden=true}});
 function stopMic(){if(MIC){MIC.close();MIC.stream.getTracks().forEach(t=>t.stop());MIC=null}fadeTo(.7,800)}
 
@@ -327,9 +327,9 @@ function showEnd(){state='end';buildBase();hint('',false);$('#hint').style.opaci
   $('#actEnd').classList.add('on');lightAll()}
 $('#again').addEventListener('click',()=>{REPLAY=true;$('#endtx').classList.remove('on');$('#actEnd').classList.remove('on');startClip()});
 $('#reply').hidden=EMBED||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia;
-$('#reply').addEventListener('click',async()=>{const M=await import('./studio.js?v=1');aud.pause();const r=await M.openStudio({maxSec:60,useLabel:'เซฟลงเครื่อง',title:'เขียนตอบบนกระจก'});if(!muted)startMusic();if(!r)return;
+$('#reply').addEventListener('click',async()=>{const M=await import('./studio.js?v=2');aud.pause();const r=await M.openStudio({maxSec:60,useLabel:'เซฟลงเครื่อง',title:'เขียนตอบบนกระจก'});if(!muted)startMusic();if(!r)return;
   const ext=/mp4/.test(r.type)?'mp4':'webm';await M.saveBlob(r.blob,'mirror-reply.'+ext);toast('เซฟแล้ว ส่งคลิปนี้ให้ '+DATA.from+' ได้เลย',3200)});
-$('#story').addEventListener('click',async()=>{const b=await storyImg();const {saveBlob}=await import('./studio.js?v=1');await saveBlob(b,'mirror-message.jpg')});
+$('#story').addEventListener('click',async()=>{const b=await storyImg();const {saveBlob}=await import('./studio.js?v=2');await saveBlob(b,'mirror-message.jpg')});
 async function storyImg(){const c=mk(1080,1920),x=c.getContext('2d');const gr=x.createLinearGradient(0,0,0,1920);gr.addColorStop(0,'#2a1e24');gr.addColorStop(.6,'#1a1317');gr.addColorStop(1,'#0e0b0d');x.fillStyle=gr;x.fillRect(0,0,1080,1920);
   const gl=x.createRadialGradient(540,760,40,540,760,760);gl.addColorStop(0,'rgba(255,196,140,.18)');gl.addColorStop(1,'rgba(255,196,140,0)');x.fillStyle=gl;x.fillRect(0,0,1080,1920);
   const fw=720,fh=fw*4.15/3,fx=(1080-fw)/2,fy=190;const arch=(X,Y,w,h,ry,rb)=>{x.beginPath();x.moveTo(X,Y+ry);x.ellipse(X+w/2,Y+ry,w/2,ry,0,Math.PI,0);x.lineTo(X+w,Y+h-rb);x.quadraticCurveTo(X+w,Y+h,X+w-rb,Y+h);x.lineTo(X+rb,Y+h);x.quadraticCurveTo(X,Y+h,X,Y+h-rb);x.closePath()};
