@@ -1,0 +1,551 @@
+From a0cdb5d2af049fbe62a2968ebc99ccaef4c55765 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 26 Dec 2026 18:30:00 +0000
+Subject: [PATCH] =?UTF-8?q?=E0=B8=9B=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B8=81?=
+ =?UTF-8?q?=E0=B8=B1=E0=B8=99=E0=B8=AB=E0=B8=A5=E0=B8=B1=E0=B8=87=E0=B8=9A?=
+ =?UTF-8?q?=E0=B9=89=E0=B8=B2=E0=B8=99:=20=E0=B8=AA=E0=B8=A5=E0=B8=B4?=
+ =?UTF-8?q?=E0=B8=9B=E0=B9=80=E0=B8=81=E0=B9=87=E0=B8=9A=E0=B9=83=E0=B8=99?=
+ =?UTF-8?q?=E0=B8=97=E0=B8=B5=E0=B9=88=E0=B8=AA=E0=B9=88=E0=B8=A7=E0=B8=99?=
+ =?UTF-8?q?=E0=B8=95=E0=B8=B1=E0=B8=A7,=20=E0=B8=81=E0=B8=A3=E0=B8=AD?=
+ =?UTF-8?q?=E0=B8=87=E0=B8=82=E0=B9=89=E0=B8=AD=E0=B8=A1=E0=B8=B9=E0=B8=A5?=
+ =?UTF-8?q?=E0=B8=81=E0=B9=88=E0=B8=AD=E0=B8=99=E0=B9=81=E0=B8=AA=E0=B8=94?=
+ =?UTF-8?q?=E0=B8=87,=20=E0=B8=AA=E0=B8=B3=E0=B8=A3=E0=B8=AD=E0=B8=87?=
+ =?UTF-8?q?=E0=B8=82=E0=B9=89=E0=B8=AD=E0=B8=A1=E0=B8=B9=E0=B8=A5=E0=B8=A3?=
+ =?UTF-8?q?=E0=B8=B2=E0=B8=A2=E0=B8=A7=E0=B8=B1=E0=B8=99,=20=E0=B8=88?=
+ =?UTF-8?q?=E0=B8=B3=E0=B8=81=E0=B8=B1=E0=B8=94=E0=B8=81=E0=B8=B2=E0=B8=A3?=
+ =?UTF-8?q?=E0=B8=AD=E0=B8=B1=E0=B8=9B=E0=B9=82=E0=B8=AB=E0=B8=A5=E0=B8=94?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HxQfqmMt7yQGgqZCpMzyUR
+---
+ admin.html                 | 32 +++++++++++++++-----
+ backend/backup-cron.sql    |  2 ++
+ backend/backup-function.ts | 43 +++++++++++++++++++++++++++
+ backend/guard-2026-12.sql  | 61 ++++++++++++++++++++++++++++++++++++++
+ backend/purge-function.ts  | 15 ++++++----
+ cozy/form.html             |  2 +-
+ crumple/form.html          |  2 +-
+ degree/form.html           |  2 +-
+ fireworks/form.html        |  2 +-
+ form.html                  |  2 +-
+ gacha/form.html            |  2 +-
+ index.html                 |  2 +-
+ keepsake/form.html         |  2 +-
+ lantern/form.html          |  2 +-
+ lib/handform.js            |  2 +-
+ momtin/form.html           |  2 +-
+ ocean/form.html            |  2 +-
+ order.html                 |  4 +--
+ papercut/form.html         |  2 +-
+ passport/form.html         |  2 +-
+ plush/form.html            |  2 +-
+ scent/form.html            |  2 +-
+ seed/form.html             |  2 +-
+ wish/form.html             |  2 +-
+ 24 files changed, 159 insertions(+), 34 deletions(-)
+ create mode 100644 backend/backup-cron.sql
+ create mode 100644 backend/backup-function.ts
+ create mode 100644 backend/guard-2026-12.sql
+
+diff --git a/admin.html b/admin.html
+index 5d940c7..43a29ba 100644
+--- a/admin.html
++++ b/admin.html
+@@ -98,6 +98,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
+     <div class="payqr" id="pushBox"><div style="flex:1"><b style="font-size:15px">แจ้งเตือนเด้งเข้ามือถือ</b><div class="mute" id="pushT">กำลังตรวจ…</div></div><button class="btn gh" id="pushBtn" type="button" hidden>เปิดแจ้งเตือน</button><button class="btn gh" id="pushTest" type="button" hidden>ทดสอบ</button></div>
+     <div class="payqr" id="junkBox"><div class="jh"><div style="flex:1"><b style="font-size:15px">ไฟล์ขยะ</b><div class="mute" id="junkT">กำลังตรวจ…</div></div><button class="btn gh" id="junkRe" type="button">ตรวจอีกครั้ง</button></div><div id="junkL"></div></div>
+     <div class="payqr" id="payqr"><img id="pqImg" alt="" hidden><div style="flex:1"><b style="font-size:15px">QR รับเงิน (กสิกร)</b><div class="mute" id="pqT">ลูกค้าเห็นรูปนี้ตอนสั่งซื้อ</div></div><label class="btn gh">เปลี่ยนรูป<input type="file" accept="image/*" id="pqF"></label></div>
++    <div class="payqr"><div style="flex:1"><b style="font-size:15px">สำรองข้อมูล</b><div class="mute" id="bkT">กำลังตรวจ…</div></div><button class="btn gh" id="bkBtn" type="button">บันทึกลงเครื่อง</button></div>
+   </div></div></div>
+ 
+   <div class="login" id="login">
+@@ -153,8 +154,15 @@ sb.auth.getSession().then(({data})=>{if(data.session)show()});
+ async function load(){
+   const {data,error}=await sb.from('orders').select('id,code,created_at,status,plan,approved_at,expires_at,purged_at,contact,data,hidden,web,tpl,pay,slip,token,nick,unread,last_msg_at,amount').order('created_at',{ascending:false});
+   if(error){toast(error.message);return}
+-  orders=data;render();badge();
++  orders=data;await slipUrls();render();badge();
+ }
++/* สลิปอยู่ในที่เก็บส่วนตัว (bucket slips) เปิดได้เฉพาะร้านที่ล็อกอิน ลิงก์มีอายุ 1 ชม. · อันเก่าที่ยังไม่ย้ายใช้ที่เดิม */
++const SLIP={};let slipAt=0;
++async function slipUrls(){if(Date.now()-slipAt>30*6e4){for(const k in SLIP)delete SLIP[k];slipAt=Date.now()}
++  const L=orders.map(o=>o.slip).filter(p=>p&&!SLIP[p]);if(!L.length)return;
++  for(let i=0;i<L.length;i+=100){const {data}=await sb.storage.from('slips').createSignedUrls(L.slice(i,i+100),3600);
++    for(const x of data||[])if(x.signedUrl&&!x.error)SLIP[x.path]=x.signedUrl}
++  for(const p of L)if(!SLIP[p])SLIP[p]=NETUS.url+'/storage/v1/object/public/media/'+p.split('/').map(encodeURIComponent).join('/')}
+ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));filter=b.dataset.f;render()});
+ 
+ function count(d){const N7={scent:'น้ำหอม',momtin:'กล่องคุกกี้ของแม่',fireworks:'พลุ',plush:'ตุ๊กตา',seed:'ดอกไม้',papercut:'โคมกระดาษ'}[d.tpl];
+@@ -177,8 +185,8 @@ function render(){const Q=$('#q').value.trim();
+   $('#list').innerHTML=L.map(o=>{const d=o.data||{},no=o.id.slice(0,8).toUpperCase();
+     const st={paid:'รอลูกค้ากรอก',pending:'รอตรวจ',approved:'อนุมัติแล้ว',rejected:'ไม่ผ่าน'}[o.status];const tn=(QRT[o.tpl||d.tpl]||{}).n||'';
+     const exp=o.status==='approved'?(o.plan==='premium'?'พรีเมียม · เก็บถาวร':(o.purged_at?'ลบไฟล์แล้ว':`ปกติ · หมดอายุ ${fmt(o.expires_at)}`)):'';
+-    return `<div class="card${SAMPLE[o.code]?' smp':''}" data-id="${o.id}">${SAMPLE[o.code]?'<span class="smpTag">ตัวอย่างหน้าร้าน</span>':''}<div class="h"><div><b>${o.web?(esc(d.from||o.nick||'ลูกค้าเว็บ')):esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}${o.web?' · สั่งจากเว็บ':''}</div><div class="mute">${o.web?(tn+(o.nick?' · ชื่อเล่น '+esc(o.nick):'')+(o.contact?' · ติดต่อ: '+esc(o.contact):'')+(o.status==='paid'?' · ยังไม่กรอกข้อมูล':' · '+count(d))+(o.status!=='approved'?webPlan(o):'')):'ติดต่อ: '+esc(o.contact)+' · '+count(d)}</div>${o.web?`<span class="pay ${o.pay}">${{sent:'สลิปรอตรวจ',ok:'เงินเข้าแล้ว',bad:'สลิปไม่ถูก'}[o.pay]||''}</span>`:''}${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
+-    ${o.web?`<div class="slip">${o.slip?`<img data-a="slip" src="${NETUS.url}/storage/v1/object/public/media/${esc(o.slip)}" alt="สลิป">`:''}<div class="acts" style="margin-top:0">${o.pay!=='ok'?'<button class="btn pri" data-a="payok">เงินเข้าแล้ว</button>':''}${o.pay!=='bad'?'<button class="btn gh" data-a="paybad">สลิปไม่ถูก</button>':''}<button class="btn gh" data-a="chat">แชต ${o.unread>0?`<span class="unread">${o.unread}</span>`:''}</button></div></div>`:''}
++    return `<div class="card${SAMPLE[o.code]?' smp':''}" data-id="${o.id}">${SAMPLE[o.code]?'<span class="smpTag">ตัวอย่างหน้าร้าน</span>':''}<div class="h"><div><b>${o.web?(esc(d.from||o.nick||'ลูกค้าเว็บ')):esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}${o.web?' · สั่งจากเว็บ':''}</div><div class="mute">${o.web?(tn+(o.nick?' · ชื่อเล่น '+esc(o.nick):'')+(o.contact?' · ติดต่อ: '+esc(o.contact):'')+(o.status==='paid'?' · ยังไม่กรอกข้อมูล':' · '+esc(count(d)))+(o.status!=='approved'?webPlan(o):'')):'ติดต่อ: '+esc(o.contact)+' · '+esc(count(d))}</div>${o.web?`<span class="pay ${o.pay}">${{sent:'สลิปรอตรวจ',ok:'เงินเข้าแล้ว',bad:'สลิปไม่ถูก'}[o.pay]||''}</span>`:''}${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
++    ${o.web?`<div class="slip">${o.slip?`<img data-a="slip" src="${esc(SLIP[o.slip]||'')}" alt="สลิป">`:''}<div class="acts" style="margin-top:0">${o.pay!=='ok'?'<button class="btn pri" data-a="payok">เงินเข้าแล้ว</button>':''}${o.pay!=='bad'?'<button class="btn gh" data-a="paybad">สลิปไม่ถูก</button>':''}<button class="btn gh" data-a="chat">แชต ${o.unread>0?`<span class="unread">${o.unread}</span>`:''}</button></div></div>`:''}
+     ${o.status==='approved'?`<div class="link"><input readonly value="${esc(linkOf(o))}"><button class="btn gh" data-a="copy">คัดลอก</button><button class="btn pri" data-a="qr">การ์ด QR</button></div>`:''}
+     ${o.status==='pending'?`<div class="plan"><label><input type="radio" name="p${o.id}" value="normal" ${o.web&&o.plan==='premium'?'':'checked'}>ปกติ · 30 วัน</label><label><input type="radio" name="p${o.id}" value="premium" ${o.web&&o.plan==='premium'?'checked':''}>พรีเมียม · ถาวร</label></div>`:''}
+     <div class="acts">${o.status!=='paid'?'<button class="btn gh" data-a="view">ดูงาน</button>':''}${o.status==='pending'?'<button class="btn pri" data-a="ok">อนุมัติ + ออกลิงก์</button><button class="btn gh" data-a="no">ไม่ผ่าน</button>':''}${o.status!=='pending'&&o.status!=='paid'&&!o.hidden?'<button class="btn gh" data-a="back">กลับไปรอตรวจ</button>':''}${o.hidden?'<button class="btn gh" data-a="show">เอากลับมา</button>':(o.status==='approved'?'<button class="btn gh" data-a="hide">ซ่อน</button>':'')}${o.status!=='approved'?'<button class="btn gh del" data-a="del">ลบออเดอร์</button>':''}</div></div>`}).join('');
+@@ -233,15 +241,15 @@ async function showQR(c,fname){
+ $('#list').addEventListener('click',async e=>{
+   const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.card'),o=orders.find(x=>x.id===card.dataset.id),a=b.dataset.a;
+   if(a==='qr'){qrCard(o);return}
+-  if(a==='slip'){const V=document.createElement('div');V.className='qrv on';V.innerHTML=`<img src="${b.src}" alt="สลิป" style="transform:none"><div class="acts"><button class="btn gh" data-q="x">ปิด</button></div>`;document.body.appendChild(V);V.onclick=e=>{if(e.target===V||e.target.closest('[data-q]'))V.remove()};return}
++  if(a==='slip'){const V=document.createElement('div');V.className='qrv on';V.innerHTML=`<img src="${esc(b.src)}" alt="สลิป" style="transform:none"><div class="acts"><button class="btn gh" data-q="x">ปิด</button></div>`;document.body.appendChild(V);V.onclick=e=>{if(e.target===V||e.target.closest('[data-q]'))V.remove()};return}
+   if(a==='chat'){openChat(o);return}
+   if(a==='del'){/* ลบออเดอร์ (ซินสั่ง 16 ธ.ค.): เฉพาะที่ยังไม่อนุมัติ ลบทั้งข้อมูล แชต และไฟล์ ย้อนกลับไม่ได้ */
+     if(o.status==='approved'){toast('ออเดอร์ที่อนุมัติแล้วลบไม่ได้');return}
+     const no=o.id.slice(0,8).toUpperCase(),ans=prompt(`ลบออเดอร์ #${no} ถาวร (ข้อมูล แชต สลิป รูป คลิป เพลง) ย้อนกลับไม่ได้\nพิมพ์เลขออเดอร์ ${no} เพื่อยืนยัน`);
+     if(ans==null)return;if(ans.trim().toUpperCase().replace(/^#/,'')!==no){toast('เลขไม่ตรง ยังไม่ได้ลบ');return}
+     b.disabled=true;
+-    try{const dir='orders/'+o.id;const {data:L,error:le}=await sb.storage.from('media').list(dir,{limit:1000});if(le)throw le;
+-      if(L&&L.length){const {error:re}=await sb.storage.from('media').remove(L.map(f=>dir+'/'+f.name));if(re)throw re}
++    try{const dir='orders/'+o.id;for(const bk of ['media','slips']){const {data:L,error:le}=await sb.storage.from(bk).list(dir,{limit:1000});if(le)throw le;
++      if(L&&L.length){const {error:re}=await sb.storage.from(bk).remove(L.map(f=>dir+'/'+f.name));if(re)throw re}}
+       const {error:de}=await sb.from('orders').delete().eq('id',o.id).neq('status','approved');if(de)throw de;
+       orders=orders.filter(x=>x.id!==o.id);render();badge();toast(`ลบออเดอร์ #${no} แล้ว`)}
+     catch(err){b.disabled=false;toast('ลบไม่สำเร็จ: '+err.message)}
+@@ -286,7 +294,7 @@ function live(){if(rt)return;
+   rt=sb.channel('web-orders').on('postgres_changes',{event:'*',schema:'public',table:'orders'},p=>{const n=p.new||{};if(!n.id)return;const i=orders.findIndex(x=>x.id===n.id);const prev=i>=0?orders[i]:null;
+       if(prev)Object.assign(prev,n);else orders.unshift(n);
+       if(n.web&&(n.unread||0)>((prev&&prev.unread)||0)){if(chatO&&chatO.id===n.id){loadMsgs();sb.from('orders').update({unread:0}).eq('id',n.id);prev&&(prev.unread=0)}else ding()}
+-      render();badge()})
++      slipUrls().then(()=>{render();badge()})})
+     .on('postgres_changes',{event:'INSERT',schema:'public',table:'order_msgs'},p=>{if(chatO&&p.new&&p.new.order_id===chatO.id)loadMsgs()}).subscribe();
+   poll=setInterval(()=>{if(!document.hidden)load().then(()=>{if(chatO)loadMsgs()})},30000)}
+ const PQ='shop/pay-qr.jpg';
+@@ -321,6 +329,14 @@ $('#pushTest').addEventListener('click',async()=>{const {data}=await sb.auth.get
+   const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({title:'ทดสอบแจ้งเตือน Net1ove',body:'ถ้าเห็นข้อความนี้ แปลว่าใช้ได้แล้ว',tag:'test'})});
+   const j=await r.json().catch(()=>({}));toast(r.ok?`ส่งแล้ว (${j.sent||0} เครื่อง)`:'ส่งไม่สำเร็จ')});
+ navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='reload')load()});
++// ---- สำรองข้อมูล (26 ธ.ค.): ระบบสำรองเองทุกวัน เก็บ 14 วัน + ปุ่มบันทึกลงเครื่อง (ออเดอร์+แชต ไม่รวมรูป/คลิป) ----
++async function bkShow(){const {data,error}=await sb.storage.from('backup').list('',{limit:100,sortBy:{column:'name',order:'desc'}});
++  const f=(data||[]).find(x=>/^\d{4}-/.test(x.name));$('#bkT').textContent=error?'ตรวจไม่ได้':f?`ระบบสำรองเองทุกวัน · ล่าสุด ${fmt(f.updated_at||f.created_at)}`:'ยังไม่มีไฟล์สำรอง'}
++$('#bkBtn').addEventListener('click',async()=>{const B=$('#bkBtn');B.disabled=true;try{const all=async t=>{const o=[];for(let i=0;;i+=1000){const {data,error}=await sb.from(t).select('*').order('id').range(i,i+999);if(error)throw error;o.push(...data);if(data.length<1000)return o}};
++    const d={at:new Date().toISOString(),orders:await all('orders'),order_msgs:await all('order_msgs')},name=`net1ove-backup-${d.at.slice(0,10)}.json`,file=new File([JSON.stringify(d)],name,{type:'application/json'});
++    if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
++    const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast(`บันทึกแล้ว ${d.orders.length} ออเดอร์ · มีข้อมูลลูกค้า ห้ามส่งต่อ`)}
++  catch(e){toast('สำรองไม่สำเร็จ: '+e.message)}finally{B.disabled=false}});
+ // ---- ไฟล์ขยะ (บังสั่ง 16 ธ.ค.): ไฟล์ที่ไม่มีออเดอร์จับคู่เกิน 1 วัน · แค่โชว์ ลบเมื่อร้านกดยืนยันเท่านั้น ----
+ const fmtB=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+ async function junkShow(){const T=$('#junkT'),L=$('#junkL');T.textContent='กำลังตรวจ…';L.textContent='';
+@@ -351,7 +367,7 @@ async function junkShow(){const T=$('#junkT'),L=$('#junkL');T.textContent='ก
+       catch(e){btn.disabled=false;toast('ลบไม่สำเร็จ: '+e.message)}};
+     box.append(tag,c,th,btn);L.append(box)}}
+ $('#junkRe').addEventListener('click',junkShow);
+-const _show=show;show=async function(){await _show();live();pqShow();pushState();junkShow()};
++const _show=show;show=async function(){await _show();live();pqShow();pushState();junkShow();bkShow()};
+ })();
+ </script>
+ </body>
+diff --git a/backend/backup-cron.sql b/backend/backup-cron.sql
+new file mode 100644
+index 0000000..8826c5b
+--- /dev/null
++++ b/backend/backup-cron.sql
+@@ -0,0 +1,2 @@
++-- Net1ove: สำรองข้อมูลทุกวัน 02:47 UTC (≈ 09:47 เวลาไทย) ก่อนงานลบไฟล์อัตโนมัติ
++select cron.schedule('netus-backup','47 2 * * *',$c$select net.http_post(url:='https://quvpxjhajgfxvrzhyber.supabase.co/functions/v1/backup',headers:=jsonb_build_object('x-cron-secret',(select decrypted_secret from vault.decrypted_secrets where name='netus_cron'),'Content-Type','application/json'),body:='{}'::jsonb)$c$);
+diff --git a/backend/backup-function.ts b/backend/backup-function.ts
+new file mode 100644
+index 0000000..69b2ea4
+--- /dev/null
++++ b/backend/backup-function.ts
+@@ -0,0 +1,43 @@
++// Net1ove: สำรองข้อมูลออเดอร์ + แชต ทุกวัน ลง bucket ส่วนตัว "backup" เก็บย้อนหลัง 14 วัน (ผู้สั่งอนุมัติ 26 ธ.ค. 2026)
++// body {"slips":true} = ย้ายสลิปที่ยังค้างในที่สาธารณะ (หน้าเว็บเก่าที่ลูกค้าเปิดค้าง) ไป bucket ส่วนตัว "slips"
++import { createClient } from "jsr:@supabase/supabase-js@2";
++
++Deno.serve(async (req) => {
++  if (req.headers.get("x-cron-secret") !== Deno.env.get("NETUS_CRON_SECRET")) return new Response("forbidden", { status: 403 });
++  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("NETUS_SB_KEY")!);
++  const opt = await req.json().catch(() => ({}));
++  const all = async (t: string, key: string) => {
++    const out: unknown[] = [];
++    for (let i = 0; ; i += 1000) {
++      const { data, error } = await sb.from(t).select("*").order(key).range(i, i + 999);
++      if (error) throw new Error(t + ": " + error.message);
++      out.push(...data);
++      if (data.length < 1000) return out;
++    }
++  };
++  try {
++    const orders = await all("orders", "id") as { id: string; slip?: string }[], msgs = await all("order_msgs", "id");
++    const day = new Date().toISOString().slice(0, 10), B = sb.storage.from("backup");
++    const body = new Blob([JSON.stringify({ at: new Date().toISOString(), orders, order_msgs: msgs })], { type: "application/json" });
++    const { error } = await B.upload(`${day}.json`, body, { upsert: true, contentType: "application/json" });
++    if (error) throw error;
++    // ลบเฉพาะไฟล์สำรองที่เก่ากว่า 14 วัน และต้องเหลืออย่างน้อย 7 ไฟล์
++    const { data: L } = await B.list("", { limit: 1000, sortBy: { column: "name", order: "asc" } });
++    const names = (L ?? []).map((f) => f.name).filter((n) => /^\d{4}-\d\d-\d\d\.json$/.test(n));
++    const cut = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10) + ".json";
++    const old = names.slice(0, Math.max(0, names.length - 7)).filter((n) => n < cut);
++    if (old.length) await B.remove(old);
++    let moved = 0; const failed: string[] = [];
++    if (opt.slips) {
++      for (const o of orders) {
++        const { data: F } = await sb.storage.from("media").list(`orders/${o.id}`, { limit: 1000, search: "slip" });
++        for (const f of (F ?? []).filter((x) => /^slip[.-]/.test(x.name))) {
++          const p = `orders/${o.id}/${f.name}`;
++          const { error: e } = await sb.storage.from("media").move(p, p, { destinationBucket: "slips" });
++          if (e) failed.push(o.id.slice(0, 8) + " " + e.message); else moved++;
++        }
++      }
++    }
++    return Response.json({ orders: orders.length, msgs: msgs.length, kept: names.length - old.length, moved, failed });
++  } catch (e) { return new Response(String((e as Error).message ?? e), { status: 500 }); }
++});
+diff --git a/backend/guard-2026-12.sql b/backend/guard-2026-12.sql
+new file mode 100644
+index 0000000..bdbeac8
+--- /dev/null
++++ b/backend/guard-2026-12.sql
+@@ -0,0 +1,61 @@
++-- Net1ove: เพิ่มการป้องกันหลังบ้าน (ผู้สั่งอนุมัติ 26 ธ.ค. 2026)
++-- 1) ตัวกรองข้อมูลฟอร์ม: ไม่รับแท็ก HTML ทุกแบบที่รันโค้ดได้ ("รักนะ <3" ยังใช้ได้)
++create or replace function public.data_ok(p jsonb) returns void
++language plpgsql immutable set search_path = public as $$
++begin
++  if p is null then raise exception 'missing'; end if;
++  if pg_column_size(p) > 65536 then raise exception 'ข้อความยาวเกินไป กรุณาลดข้อความลงแล้วส่งใหม่'; end if;
++  if p::text ~* '(onerror|onload|javascript:|<[^>]*[\s/"'']on[a-z]+\s*=|<\s*script|</?(script|iframe|frame|object|embed|img|image|svg|math|video|audio|source|details|marquee|style|link|meta|base|body|html|form|input|button|select|textarea|template|dialog)[\s/>])'
++    then raise exception 'มีข้อความบางคำที่ระบบรับไม่ได้ กรุณาแก้แล้วส่งใหม่'; end if;
++end $$;
++revoke all on function public.data_ok(jsonb) from public, anon, authenticated;
++
++-- 2) ที่เก็บสลิปส่วนตัว (เปิดดูได้เฉพาะร้านที่ล็อกอิน) + ที่เก็บไฟล์สำรอง
++insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
++  values ('slips','slips',false,15728640,array['image/*']) on conflict (id) do nothing;
++insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
++  values ('backup','backup',false,52428800,array['application/json']) on conflict (id) do nothing;
++
++-- 3) กติกาอัปโหลดของลูกค้า: ชื่อ/ชนิดไฟล์ จำนวนต่อออเดอร์ และเพดานรวมต่อชั่วโมง
++create or replace function public.up_ok(p_bucket text, p_name text) returns boolean
++language plpgsql stable security definer set search_path = public as $$
++declare f text := split_part(p_name,'/',2); n int; b bigint;
++begin
++  if p_bucket = 'slips' then
++    if p_name !~* '^orders/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/slip[a-z0-9_-]{0,40}\.(jpg|jpeg|png|webp|heic|heif|gif|avif|bmp)$' then return false; end if;
++    if (select count(*) from storage.objects o where o.bucket_id='slips' and o.name like 'orders/'||f||'/%') >= 15 then return false; end if;
++    return (select count(*) from storage.objects o where o.bucket_id='slips' and o.created_at > now()-interval '1 hour') < 600;
++  elsif p_bucket = 'media' then
++    if p_name !~* '^orders/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/[a-z0-9_-]{1,80}\.(jpg|jpeg|png|webp|heic|heif|gif|avif|bmp|mp4|mov|m4v|webm|3gp|mkv|avi|mpg|mpeg|mp3|m4a|aac|wav|ogg|oga|opus|flac|aif|aiff|caf|amr|wma)$' then return false; end if;
++    if exists(select 1 from public.orders r where r.id::text = lower(f) and r.status='approved') then return false; end if;
++    if (select count(*) from storage.objects o where o.bucket_id='media' and o.name like 'orders/'||f||'/%') >= 80 then return false; end if;
++    select count(*), coalesce(sum((o.metadata->>'size')::bigint),0) into n,b from storage.objects o where o.bucket_id='media' and o.created_at > now()-interval '1 hour';
++    return n < 1000 and b < 629145600;
++  end if;
++  return false;
++end $$;
++revoke all on function public.up_ok(text,text) from public;
++grant execute on function public.up_ok(text,text) to anon, authenticated;
++update storage.buckets set allowed_mime_types = array['image/*','video/*','audio/*','application/octet-stream','application/ogg'] where id='media';
++drop policy if exists media_anon_upload on storage.objects;
++create policy media_anon_upload on storage.objects for insert to anon with check (bucket_id='media' and public.up_ok(bucket_id,name));
++drop policy if exists slips_anon_upload on storage.objects;
++create policy slips_anon_upload on storage.objects for insert to anon, authenticated with check (bucket_id='slips' and public.up_ok(bucket_id,name));
++drop policy if exists slips_owner_all on storage.objects;
++create policy slips_owner_all on storage.objects for all to authenticated using (bucket_id='slips') with check (bucket_id='slips');
++drop policy if exists backup_owner_read on storage.objects;
++create policy backup_owner_read on storage.objects for select to authenticated using (bucket_id='backup');
++
++-- 4) กันยิงออเดอร์ปลอมจนร้านเต็ม: ต่อเครือข่าย 10 ครั้ง/10 นาที (เดิม) + 25 ครั้ง/ชม. · เพดานรวม 200 → 500/ชม.
++do $do$ declare d text; begin
++  select pg_get_functiondef('public.buy_order'::regproc) into d;
++  if d not like '%buy_order_h%' then
++    d := replace(d, $q$perform public.rl_hit('buy_order', 10, interval '10 minutes', 200);$q$,
++      $q$perform public.rl_hit('buy_order_h', 25, interval '1 hour');
++  perform public.rl_hit('buy_order', 10, interval '10 minutes', 500);$q$); execute d; end if;
++  select pg_get_functiondef('public.submit_order'::regproc) into d;
++  if d not like '%submit_order_h%' then
++    d := replace(d, $q$perform public.rl_hit('submit_order', 10, interval '10 minutes', 200);$q$,
++      $q$perform public.rl_hit('submit_order_h', 25, interval '1 hour');
++  perform public.rl_hit('submit_order', 10, interval '10 minutes', 500);$q$); execute d; end if;
++end $do$;
+diff --git a/backend/purge-function.ts b/backend/purge-function.ts
+index aa028ec..7bd0dbe 100644
+--- a/backend/purge-function.ts
++++ b/backend/purge-function.ts
+@@ -16,13 +16,16 @@ Deno.serve(async (req) => {
+   let files = 0;
+   for (const o of due ?? []) {
+     const dir = `orders/${o.id}`;
+-    const { data: list } = await sb.storage.from("media").list(dir, { limit: 1000 });
+-    const paths = (list ?? []).map((f) => `${dir}/${f.name}`);
+-    if (paths.length) {
+-      const { error: e } = await sb.storage.from("media").remove(paths);
+-      if (e) continue;
+-      files += paths.length;
++    let bad = false;
++    for (const bucket of ["media", "slips"]) { // slips = สลิปในที่เก็บส่วนตัว (26 ธ.ค. 2026)
++      const { data: list, error: le } = await sb.storage.from(bucket).list(dir, { limit: 1000 });
++      if (le) { bad = true; continue; }
++      const paths = (list ?? []).map((f) => `${dir}/${f.name}`);
++      if (!paths.length) continue;
++      const { error: e } = await sb.storage.from(bucket).remove(paths);
++      if (e) bad = true; else files += paths.length;
+     }
++    if (bad) continue;
+     await sb.from("orders").update({ purged_at: now }).eq("id", o.id);
+   }
+   return Response.json({ orders: due?.length ?? 0, files });
+diff --git a/cozy/form.html b/cozy/form.html
+index abdb90c..3d0494e 100644
+--- a/cozy/form.html
++++ b/cozy/form.html
+@@ -224,7 +224,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/crumple/form.html b/crumple/form.html
+index ccf55f6..69a4fa1 100644
+--- a/crumple/form.html
++++ b/crumple/form.html
+@@ -240,7 +240,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':(((j.f.name||'').split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type||'application/octet-stream',upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type||'application/octet-stream',cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name||''} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/degree/form.html b/degree/form.html
+index 3ff6a18..2de346d 100644
+--- a/degree/form.html
++++ b/degree/form.html
+@@ -265,7 +265,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/fireworks/form.html b/fireworks/form.html
+index 35836ba..9136b35 100644
+--- a/fireworks/form.html
++++ b/fireworks/form.html
+@@ -196,7 +196,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/form.html b/form.html
+index d3a7479..b763978 100644
+--- a/form.html
++++ b/form.html
+@@ -331,7 +331,7 @@ async function send(){
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.3)/jobs.length);
+       const ext=j.kind==='v'?(blob.type==='video/mp4'?'mp4':(j.f.name.split('.').pop()||'mp4')):(blob.type==='image/jpeg'?'jpg':(j.f.name.split('.').pop()||'jpg'));
+       const path=`orders/${id}/${j.name.replace(/\.\w+$/,'.'+ext.toLowerCase())}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path);
+     }
+diff --git a/gacha/form.html b/gacha/form.html
+index 9eb2d3b..12f7ad2 100644
+--- a/gacha/form.html
++++ b/gacha/form.html
+@@ -198,7 +198,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/index.html b/index.html
+index 51a55f5..0ca48c3 100644
+--- a/index.html
++++ b/index.html
+@@ -456,7 +456,7 @@ let draft=null;try{if(PREVIEW&&window.parent!==window&&window.parent.__netusDraf
+ if(PREVIEW&&!draft)draft=await loadDraft();
+ if(OCODE){draft=await loadOrder(OCODE);
+   /* ออเดอร์ของเทมเพลตอื่น (ลิงก์หลังบ้านเก่าที่ชี้มาหน้านี้) → ส่งไปโฟลเดอร์ของเทมเพลตนั้น */
+-  {const DIRS={keepsake:1,gacha:1,ocean:1,wish:1,passport:1,fireworks:1,lantern:1,crumple:1,scent:1,momtin:1,cozy:1,plush:1,seed:1,papercut:1};if(draft&&draft.tpl&&DIRS[draft.tpl]){location.replace(draft.tpl+'/?o='+encodeURIComponent(OCODE));return}}
++  {const DIRS={keepsake:1,gacha:1,ocean:1,wish:1,passport:1,fireworks:1,lantern:1,crumple:1,scent:1,momtin:1,cozy:1,plush:1,seed:1,papercut:1,degree:1};if(draft&&draft.tpl&&DIRS[draft.tpl]){location.replace(draft.tpl+'/?o='+encodeURIComponent(OCODE));return}}
+   if(!draft){document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;font-family:IBM Plex Sans Thai,system-ui,sans-serif;color:#f3efe8;background:#0b0b0c"><div><div style="font:700 28px/1 IBM Plex Sans Thai,sans-serif">Net<span style="color:#d42a35">Us</span></div><p style="color:rgba(243,239,232,.6);margin-top:16px">ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div></div>';return}}
+ /* ===== ข้อมูลของลูกค้า (ฟอร์มจะเขียนส่วนนี้) ===== */
+ const DATA={
+diff --git a/keepsake/form.html b/keepsake/form.html
+index 7d7c3b4..9386d6e 100644
+--- a/keepsake/form.html
++++ b/keepsake/form.html
+@@ -215,7 +215,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/lantern/form.html b/lantern/form.html
+index 1fdc9aa..baaf58f 100644
+--- a/lantern/form.html
++++ b/lantern/form.html
+@@ -242,7 +242,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':(((j.f.name||'').split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type||'application/octet-stream',upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type||'application/octet-stream',cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name||''} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/lib/handform.js b/lib/handform.js
+index c5b9c6d..9568ce8 100644
+--- a/lib/handform.js
++++ b/lib/handform.js
+@@ -118,7 +118,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/momtin/form.html b/momtin/form.html
+index 1fce341..f0ebcff 100644
+--- a/momtin/form.html
++++ b/momtin/form.html
+@@ -217,7 +217,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/ocean/form.html b/ocean/form.html
+index d8cd9f6..7849dc1 100644
+--- a/ocean/form.html
++++ b/ocean/form.html
+@@ -198,7 +198,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/order.html b/order.html
+index f6aceed..5550e74 100644
+--- a/order.html
++++ b/order.html
+@@ -266,7 +266,7 @@ if(q.get('tpl')&&T[q.get('tpl')]){
+     if(!/^\d{4}$/.test(pinEl.value)){toast('ตั้งรหัส 4 หลักก่อน');pinEl.focus();return}
+     busy(true,'กำลังส่งสลิป…');const id=uuid();
+     try{const b=await shrink(slip),ext=b.type==='image/jpeg'?'jpg':((slip.name.split('.').pop()||'jpg').toLowerCase()),path=`orders/${id}/slip.${ext}`;
+-      const up=await sb.storage.from('media').upload(path,b,{contentType:b.type||slip.type,upsert:false});if(up.error)throw up.error;
++      const up=await sb.storage.from('slips').upload(path,b,{contentType:b.type||slip.type,upsert:false});if(up.error)throw up.error;
+       const {data,error}=await sb.rpc('buy_order',{p_id:id,p_tpl:tpl,p_slip:path,p_nick:$('#nick').value,p_pin:pinEl.value,p_plan:pl,p_amount:am});if(error)throw error;
+       remember({o:id,t:data.token,tpl,no:data.no,at:Date.now()});location.replace(`order.html?o=${id}&t=${data.token}&new=1`)}
+     catch(e){busy(false);toast(/กรุณารอสักครู่/.test(e&&e.message)?e.message:'ส่งไม่สำเร็จ ลองอีกครั้ง');console.warn(e)}});
+@@ -303,7 +303,7 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
+       if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(err){}return}
+       const a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove()})};
+   $('#reslip').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;busy(true,'กำลังส่งสลิปใหม่…');
+-    try{const b=await shrink(f),path=`orders/${id}/slip-${Date.now().toString(36)}.jpg`;const up=await sb.storage.from('media').upload(path,b,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
++    try{const b=await shrink(f),path=`orders/${id}/slip-${Date.now().toString(36)}.jpg`;const up=await sb.storage.from('slips').upload(path,b,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
+       const {error}=await sb.rpc('resend_slip',{p_id:id,p_token:tok,p_slip:path});if(error)throw error;toast('ส่งสลิปใหม่แล้ว');await load()}catch(err){toast(/กรุณารอสักครู่/.test(err&&err.message)?err.message:'ส่งไม่สำเร็จ ลองอีกครั้ง')}finally{busy(false);e.target.value=''}});
+   const ta=$('#msg');ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px'});
+   async function send(){const v=ta.value.trim();if(!v)return;$('#sendBtn').disabled=true;
+diff --git a/papercut/form.html b/papercut/form.html
+index bff909d..a7605da 100644
+--- a/papercut/form.html
++++ b/papercut/form.html
+@@ -134,6 +134,6 @@
+   "แขวนด้ายไว้ แฟนตัดด้ายให้หล่นลงเรือพอดี"
+  ]
+ }</script>
+-<script src="../lib/frame.js?v=2"></script><script src="../lib/keep.js?v=6"></script><script src="../lib/handform.js?v=2"></script>
++<script src="../lib/frame.js?v=2"></script><script src="../lib/keep.js?v=6"></script><script src="../lib/handform.js?v=3"></script>
+ </body>
+ </html>
+diff --git a/passport/form.html b/passport/form.html
+index 7fdc102..9f764fa 100644
+--- a/passport/form.html
++++ b/passport/form.html
+@@ -243,7 +243,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/plush/form.html b/plush/form.html
+index 6f7dadf..ad7fb4a 100644
+--- a/plush/form.html
++++ b/plush/form.html
+@@ -133,6 +133,6 @@
+   "หล่นลงมาจากฟ้าให้ตุ๊กตารับ"
+  ]
+ }</script>
+-<script src="../lib/frame.js?v=2"></script><script src="../lib/keep.js?v=6"></script><script src="../lib/handform.js?v=2"></script>
++<script src="../lib/frame.js?v=2"></script><script src="../lib/keep.js?v=6"></script><script src="../lib/handform.js?v=3"></script>
+ </body>
+ </html>
+diff --git a/scent/form.html b/scent/form.html
+index 2d94d82..b6352ad 100644
+--- a/scent/form.html
++++ b/scent/form.html
+@@ -227,7 +227,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+diff --git a/seed/form.html b/seed/form.html
+index dea9fbb..e80097c 100644
+--- a/seed/form.html
++++ b/seed/form.html
+@@ -138,6 +138,6 @@
+   "หิ่งห้อยแต่ละตัวถือไว้ แฟนวาดวงจับใส่โหล"
+  ]
+ }</script>
+-<script src="../lib/frame.js?v=2"></script><script src="../lib/keep.js?v=6"></script><script src="../lib/handform.js?v=2"></script>
++<script src="../lib/frame.js?v=2"></script><script src="../lib/keep.js?v=6"></script><script src="../lib/handform.js?v=3"></script>
+ </body>
+ </html>
+diff --git a/wish/form.html b/wish/form.html
+index f6de33d..d83102d 100644
+--- a/wish/form.html
++++ b/wish/form.html
+@@ -193,7 +193,7 @@ async function send(){
+       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
++      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
+       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+       j.set(path)}
+     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+-- 
+2.43.0
+
