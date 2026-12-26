@@ -1,0 +1,179 @@
+From 1b10672473ffd53a3d63ac20bd73b677941b758e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 26 Dec 2026 23:59:05 +0000
+Subject: [PATCH] =?UTF-8?q?=E0=B8=AB=E0=B8=A5=E0=B8=B1=E0=B8=87=E0=B8=9A?=
+ =?UTF-8?q?=E0=B9=89=E0=B8=B2=E0=B8=99:=20=E0=B9=81=E0=B8=A2=E0=B8=81?=
+ =?UTF-8?q?=E0=B8=9A=E0=B8=B1=E0=B8=8D=E0=B8=8A=E0=B8=B5=E0=B8=9A=E0=B8=B1?=
+ =?UTF-8?q?=E0=B8=87/=E0=B8=8B=E0=B8=B4=E0=B8=99=20+=20=E0=B9=80=E0=B8=A5?=
+ =?UTF-8?q?=E0=B8=82=206=20=E0=B8=AB=E0=B8=A5=E0=B8=B1=E0=B8=81=E0=B8=88?=
+ =?UTF-8?q?=E0=B8=B2=E0=B8=81=E0=B9=81=E0=B8=AD=E0=B8=9B=E0=B8=A3=E0=B8=AB?=
+ =?UTF-8?q?=E0=B8=B1=E0=B8=AA=20+=20=E0=B8=9A=E0=B8=B1=E0=B8=99=E0=B8=97?=
+ =?UTF-8?q?=E0=B8=B6=E0=B8=81=E0=B8=A7=E0=B9=88=E0=B8=B2=E0=B9=83=E0=B8=84?=
+ =?UTF-8?q?=E0=B8=A3=E0=B8=81=E0=B8=94=E0=B8=AD=E0=B8=B0=E0=B9=84=E0=B8=A3?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HxQfqmMt7yQGgqZCpMzyUR
+---
+ admin.html | 70 +++++++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 59 insertions(+), 11 deletions(-)
+
+diff --git a/admin.html b/admin.html
+index 43a29ba..168e7bd 100644
+--- a/admin.html
++++ b/admin.html
+@@ -63,6 +63,8 @@ input:focus{border-color:rgba(212,42,53,.8)}
+ .qrv.on{opacity:1}.qrv img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.94);transition:transform .5s var(--ease)}.qrv.on img{transform:none}
+ .qrv .acts{margin:0;justify-content:center}.qrv .mute{text-align:center;font-size:13px;margin:0}
+ [hidden]{display:none!important}
++.who{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.who button{font:600 15px var(--f);color:var(--mute);background:#141415;border:1px solid var(--line);border-radius:14px;padding:12px 6px;min-height:46px;cursor:pointer}.who button.on{color:#fff;border-color:var(--red);background:rgba(212,42,53,.18)}
++#mfa img{display:block;width:210px;height:210px;margin:14px auto;background:#fff;border-radius:16px;padding:10px;box-sizing:border-box}#mfa .btn{margin-top:10px}
+ .btn.del{color:#ff9aa2;border-color:rgba(212,42,53,.45)}
+ .tag.paid{border-color:rgba(120,190,255,.6);color:#a9d4ff}
+ .tabs button .bd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--red);color:#fff;font:600 12px var(--f)}
+@@ -80,7 +82,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
+ .chatp .m.s{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:6px}
+ .chatp .sd{display:flex;gap:8px;align-items:flex-end}.chatp textarea{flex:1;font:500 16px var(--f);color:var(--ink);background:#141415;border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:none;min-height:48px;max-height:140px;outline:none}
+ .payqr{display:flex;align-items:center;gap:12px;border:1px dashed var(--line);border-radius:16px;padding:12px;margin-top:12px}.payqr img{width:64px;height:64px;object-fit:contain;border-radius:8px;background:#fff}
+-.payqr input{display:none}
++.payqr input[type=file]{display:none}
+ /* ไฟล์ขยะ (บังสั่ง 16 ธ.ค.): กรอบแดงชี้ให้เห็นชัดว่าโฟลเดอร์ไหนไม่มีออเดอร์ */
+ #junkBox{display:block}#junkBox .jh{display:flex;align-items:center;gap:12px}
+ .junk{margin-top:12px;border:2px solid var(--red);border-radius:14px;padding:12px;background:rgba(212,42,53,.1)}
+@@ -98,16 +100,27 @@ input:focus{border-color:rgba(212,42,53,.8)}
+     <div class="payqr" id="pushBox"><div style="flex:1"><b style="font-size:15px">แจ้งเตือนเด้งเข้ามือถือ</b><div class="mute" id="pushT">กำลังตรวจ…</div></div><button class="btn gh" id="pushBtn" type="button" hidden>เปิดแจ้งเตือน</button><button class="btn gh" id="pushTest" type="button" hidden>ทดสอบ</button></div>
+     <div class="payqr" id="junkBox"><div class="jh"><div style="flex:1"><b style="font-size:15px">ไฟล์ขยะ</b><div class="mute" id="junkT">กำลังตรวจ…</div></div><button class="btn gh" id="junkRe" type="button">ตรวจอีกครั้ง</button></div><div id="junkL"></div></div>
+     <div class="payqr" id="payqr"><img id="pqImg" alt="" hidden><div style="flex:1"><b style="font-size:15px">QR รับเงิน (กสิกร)</b><div class="mute" id="pqT">ลูกค้าเห็นรูปนี้ตอนสั่งซื้อ</div></div><label class="btn gh">เปลี่ยนรูป<input type="file" accept="image/*" id="pqF"></label></div>
++    <div class="payqr" id="staffBox" style="display:block"><b style="font-size:15px">บัญชีหลังบ้าน</b><div class="mute" id="staffT">กำลังตรวจ…</div><div id="staffN" hidden style="margin-top:10px"><div class="mute" id="staffL"></div><input type="password" id="stP1" autocomplete="new-password" placeholder="ตั้งรหัสใหม่ 10 ตัวขึ้นไป" style="margin-top:8px"><input type="password" id="stP2" autocomplete="new-password" placeholder="พิมพ์รหัสอีกครั้ง" style="margin-top:8px"><div class="acts"><button class="btn pri" type="button" id="stGo">สร้างบัญชี</button></div></div><div class="acts" id="staffB"></div></div>
+     <div class="payqr"><div style="flex:1"><b style="font-size:15px">สำรองข้อมูล</b><div class="mute" id="bkT">กำลังตรวจ…</div></div><button class="btn gh" id="bkBtn" type="button">บันทึกลงเครื่อง</button></div>
+   </div></div></div>
+ 
+   <div class="login" id="login">
+     <h1>เข้าสู่หลังบ้าน</h1><p class="mute">สำหรับเจ้าของร้านเท่านั้น</p>
++    <div class="who" id="whoSel" role="group" aria-label="เลือกบัญชี"><button type="button" data-w="bang">บัง</button><button type="button" data-w="zin">ซิน</button><button type="button" data-w="owner">บัญชีเดิม</button></div>
+     <input type="password" id="pw" placeholder="รหัสผ่าน" autocomplete="current-password">
+     <button class="btn pri" id="in" style="width:100%">เข้าสู่ระบบ</button>
+     <p class="mute" id="lerr"></p>
+   </div>
+ 
++  <div class="login" id="mfa" hidden>
++    <h1>รหัสชั้นที่ 2</h1><p class="mute" id="mfaT"></p>
++    <div id="mfaNew" hidden><img id="mfaQR" alt="QR สำหรับแอปรหัส"><a class="btn gh" id="mfaApp" style="width:100%;box-sizing:border-box;text-decoration:none;display:flex;align-items:center;justify-content:center">เปิดแอปรหัสในเครื่องนี้</a><button class="btn gh" id="mfaKey" type="button" style="width:100%">คัดลอกรหัสตั้งค่า</button></div>
++    <input id="mfaC" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="เลข 6 หลัก" style="text-align:center">
++    <button class="btn pri" id="mfaB" type="button" style="width:100%">ยืนยัน</button>
++    <p class="mute" id="mfaE"></p>
++    <button class="btn gh" id="mfaX" type="button" style="width:100%">กลับไปหน้าล็อกอิน</button>
++  </div>
++
+   <div id="app" hidden>
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1>ออเดอร์</h1><button class="btn gh" id="shopQR" type="button">QR หน้าร้าน</button></div><p class="mute">ตรวจงาน เลือกแพ็กเกจ แล้วกดอนุมัติ เพื่อได้การ์ด QR (และลิงก์) ส่งให้ลูกค้า</p>
+     <input type="search" id="q" placeholder="ค้นหา: เบอร์โทร เลขออเดอร์ ชื่อ" autocomplete="off" enterkeyhint="search" style="margin-top:16px">
+@@ -124,7 +137,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
+ (function(){
+ const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+-const OWNER='owner@netus.app';
++const MAIL={bang:'bang@netus.app',zin:'zin@netus.app',owner:'owner@netus.app'},WN={bang:'บัง',zin:'ซิน',owner:'บัญชีเดิม'};let WHO=localStorage.getItem('shop-who')||'owner',ST=null;
+ const sb=window.supabase.createClient(NETUS.url,NETUS.key);
+ const base=location.href.replace(/admin\.html.*$/,'');
+ const TPLDIR={gacha:'gacha/',cinema:'cinema/',ocean:'ocean/',wish:'wish/',vip:'vip/',orbit:'orbit/',cozy:'cozy/',passport:'passport/',keepsake:'keepsake/',lantern:'lantern/',crumple:'crumple/',scent:'scent/',momtin:'momtin/',papercut:'papercut/',seed:'seed/',fireworks:'fireworks/',plush:'plush/',degree:'degree/',medal:'medal/',openwhen:'openwhen/'};const dirOf=d=>(d&&TPLDIR[d.tpl])||'';
+@@ -133,12 +146,45 @@ const fmt=t=>t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',y
+ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+ let filter='web',orders=[];
+ 
++function whoUI(){$$('#whoSel button').forEach(b=>b.classList.toggle('on',b.dataset.w===WHO))}
++$('#whoSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;WHO=b.dataset.w;whoUI();$('#lerr').textContent='';$('#pw').focus()});if(!MAIL[WHO])WHO='owner';whoUI();
+ async function login(){
+-  $('#lerr').textContent='';
+-  const {error}=await sb.auth.signInWithPassword({email:OWNER,password:$('#pw').value});
+-  if(error){$('#lerr').textContent='รหัสผ่านไม่ถูก';return}
+-  show();
++  $('#lerr').textContent='';const B=$('#in');B.disabled=true;
++  try{const {error}=await sb.auth.signInWithPassword({email:MAIL[WHO],password:$('#pw').value});
++    if(error){$('#lerr').textContent=/fetch|network/i.test(error.message)?'เชื่อมต่อไม่ได้ ลองอีกครั้ง':/rate|many/i.test(error.message)?'ลองหลายครั้งเกินไป รอสักครู่':WHO==='owner'?'รหัสผ่านไม่ถูก':'รหัสผ่านไม่ถูก หรือยังไม่ได้สร้างบัญชีนี้';return}
++    localStorage.setItem('shop-who',WHO);$('#pw').value='';await gate()}finally{B.disabled=false}
++}
++/* ด่านก่อนเข้าหลังบ้าน: บัญชีบัง/ซิน ต้องผ่านรหัสชั้นที่ 2 · ฐานข้อมูลเช็กซ้ำอีกชั้น (backend/staff.sql) */
++let MF=null;
++async function gate(){
++  const {data,error}=await sb.rpc('staff_state');
++  if(error){$('#lerr').textContent='เข้าไม่ได้: '+error.message;return}
++  ST=data;if(ST.shop){$('#mfa').hidden=true;show();return}
++  if(ST.me!=='bang'&&ST.me!=='zin'){await sb.auth.signOut({scope:'local'});$('#lerr').textContent=ST.me==='owner'?'บัญชีเดิมปิดแล้ว เลือกบัญชีบังหรือซินด้านบน':'บัญชีนี้เข้าไม่ได้';return}
++  $('#login').hidden=true;$('#mfa').hidden=false;$('#mfaE').textContent='';$('#mfaC').value='';MF=null;
++  const {data:F,error:fe}=await sb.auth.mfa.listFactors();if(fe){$('#mfaE').textContent=fe.message;return}
++  const ok=(F.all||[]).find(f=>f.factor_type==='totp'&&f.status==='verified');$('#mfaNew').hidden=!!ok;
++  if(ok){MF=ok.id;$('#mfaT').textContent=`บัญชี${WN[ST.me]} · เปิดแอปรหัสในมือถือ แล้วใส่เลข 6 หลัก`;$('#mfaC').focus();return}
++  $('#mfaT').textContent=`ตั้งค่าครั้งแรกของบัญชี${WN[ST.me]} · สแกน QR นี้ด้วยแอปรหัส หรือกดปุ่มถ้าใช้เครื่องเดียวกัน แล้วใส่เลข 6 หลักที่ขึ้นในแอป`;
++  for(const f of F.all||[])await sb.auth.mfa.unenroll({factorId:f.id});
++  const {data:E,error:ee}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Net1ove '+ST.me,issuer:'Net1ove'});
++  if(ee){$('#mfaE').textContent=ee.message;return}
++  MF=E.id;$('#mfaQR').src=E.totp.qr_code;$('#mfaApp').href=E.totp.uri;$('#mfaKey').onclick=async()=>{try{await navigator.clipboard.writeText(E.totp.secret);toast('คัดลอกแล้ว')}catch(x){prompt('คัดลอกรหัสตั้งค่านี้ไปใส่ในแอป',E.totp.secret)}};
+ }
++async function mfaGo(){const code=$('#mfaC').value.replace(/\D/g,'');if(!MF||code.length!==6){$('#mfaE').textContent='ใส่เลข 6 หลัก';return}
++  const B=$('#mfaB');if(B.disabled)return;B.disabled=true;$('#mfaE').textContent='';
++  try{const {error}=await sb.auth.mfa.challengeAndVerify({factorId:MF,code});if(error){$('#mfaE').textContent='เลขไม่ถูก หรือหมดเวลาแล้ว ใส่เลขล่าสุดในแอปอีกครั้ง';$('#mfaC').value='';return}await gate()}finally{B.disabled=false}}
++$('#mfaB').addEventListener('click',mfaGo);$('#mfaC').addEventListener('input',()=>{if($('#mfaC').value.replace(/\D/g,'').length===6)mfaGo()});
++$('#mfaX').addEventListener('click',async()=>{await sb.auth.signOut({scope:'local'});location.reload()});
++/* กล่อง "บัญชีหลังบ้าน" ในเฟือง */
++function staffShow(){if(!ST)return;const L={none:'ยังไม่ได้สร้าง',made:'สร้างแล้ว รอตั้งรหัสชั้นที่ 2',ready:'พร้อมใช้'};
++  $('#staffT').innerHTML=`ตอนนี้ใช้: <b>${WN[ST.me]||''}</b><br>บัง: ${L[ST.bang]} · ซิน: ${L[ST.zin]}`+(ST.me==='owner'?'<br>บัญชีเดิมจะปิดเองเมื่อทั้งสองบัญชีพร้อม':'');
++  $('#staffN').hidden=true;$('#staffB').innerHTML=['bang','zin'].filter(w=>ST[w]==='none').map(w=>`<button class="btn gh" type="button" data-mk="${w}">สร้างบัญชี${WN[w]}</button>`).join('')}
++let mk=null;$('#staffB').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;mk=b.dataset.mk;$('#staffL').textContent=`ให้${WN[mk]}ตั้งรหัสของตัวเอง ห้ามใช้รหัสเดิมของร้าน`;$('#stP1').value=$('#stP2').value='';$('#staffN').hidden=false;$('#staffB').innerHTML='';$('#stP1').focus()});
++$('#stGo').addEventListener('click',async()=>{const p=$('#stP1').value,B=$('#stGo');if(p.length<10){toast('รหัสต้องยาว 10 ตัวขึ้นไป');return}if(p!==$('#stP2').value){toast('รหัสสองช่องไม่ตรงกัน');return}
++  B.disabled=true;try{const {data:S}=await sb.auth.getSession();const r=await fetch(NETUS.url+'/functions/v1/staff',{method:'POST',headers:{'Content-Type':'application/json',apikey:NETUS.key,Authorization:'Bearer '+S.session.access_token},body:JSON.stringify({who:mk,password:p})});
++    const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||r.status);toast(`สร้างบัญชี${WN[mk]}แล้ว ให้${WN[mk]}ล็อกอินเพื่อตั้งรหัสชั้นที่ 2`);$('#stP1').value=$('#stP2').value='';const {data}=await sb.rpc('staff_state');if(data)ST=data;staffShow()}
++  catch(e){toast('ไม่สำเร็จ: '+e.message)}finally{B.disabled=false}});
+ $('#in').addEventListener('click',login);$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+ $('#out').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+ async function show(){$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;$('#toolBtn').hidden=false;await load()}
+@@ -149,13 +195,15 @@ async function show(){$('#login').hidden=true;$('#app').hidden=false;$('#out').h
+   /* จุดแดงบนเฟือง = มีเรื่องต้องดู: เจอไฟล์ขยะ / ยังไม่มีรูป QR รับเงิน (แจ้งเตือนไม่นับ เพราะแต่ละเครื่องไม่เหมือนกัน) */
+   const upd=()=>{const j=/^พบ/.test($('#junkT').textContent),q=$('#pqImg').hidden&&!/กำลัง/.test($('#pqT').textContent);$('#toolDot').hidden=!(j||q)};
+   const mo=new MutationObserver(upd);['#junkT','#pqT'].forEach(x=>mo.observe($(x),{childList:true,characterData:true,subtree:true}));mo.observe($('#pqImg'),{attributes:true,attributeFilter:['hidden']});upd()}
+-sb.auth.getSession().then(({data})=>{if(data.session)show()});
++sb.auth.getSession().then(({data})=>{if(data.session)gate()});
+ 
+ async function load(){
+   const {data,error}=await sb.from('orders').select('id,code,created_at,status,plan,approved_at,expires_at,purged_at,contact,data,hidden,web,tpl,pay,slip,token,nick,unread,last_msg_at,amount').order('created_at',{ascending:false});
+   if(error){toast(error.message);return}
+-  orders=data;await slipUrls();render();badge();
++  orders=data;await Promise.all([slipUrls(),logLoad()]);render();badge();
+ }
++/* ใครกดอะไรล่าสุด (ตาราง order_log) */
++const LOG={};async function logLoad(){const {data}=await sb.from('order_log').select('order_id,who,act,at').order('id',{ascending:false}).limit(400);for(const k in LOG)delete LOG[k];for(const x of data||[])if(!LOG[x.order_id])LOG[x.order_id]=x}
+ /* สลิปอยู่ในที่เก็บส่วนตัว (bucket slips) เปิดได้เฉพาะร้านที่ล็อกอิน ลิงก์มีอายุ 1 ชม. · อันเก่าที่ยังไม่ย้ายใช้ที่เดิม */
+ const SLIP={};let slipAt=0;
+ async function slipUrls(){if(Date.now()-slipAt>30*6e4){for(const k in SLIP)delete SLIP[k];slipAt=Date.now()}
+@@ -185,7 +233,7 @@ function render(){const Q=$('#q').value.trim();
+   $('#list').innerHTML=L.map(o=>{const d=o.data||{},no=o.id.slice(0,8).toUpperCase();
+     const st={paid:'รอลูกค้ากรอก',pending:'รอตรวจ',approved:'อนุมัติแล้ว',rejected:'ไม่ผ่าน'}[o.status];const tn=(QRT[o.tpl||d.tpl]||{}).n||'';
+     const exp=o.status==='approved'?(o.plan==='premium'?'พรีเมียม · เก็บถาวร':(o.purged_at?'ลบไฟล์แล้ว':`ปกติ · หมดอายุ ${fmt(o.expires_at)}`)):'';
+-    return `<div class="card${SAMPLE[o.code]?' smp':''}" data-id="${o.id}">${SAMPLE[o.code]?'<span class="smpTag">ตัวอย่างหน้าร้าน</span>':''}<div class="h"><div><b>${o.web?(esc(d.from||o.nick||'ลูกค้าเว็บ')):esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}${o.web?' · สั่งจากเว็บ':''}</div><div class="mute">${o.web?(tn+(o.nick?' · ชื่อเล่น '+esc(o.nick):'')+(o.contact?' · ติดต่อ: '+esc(o.contact):'')+(o.status==='paid'?' · ยังไม่กรอกข้อมูล':' · '+esc(count(d)))+(o.status!=='approved'?webPlan(o):'')):'ติดต่อ: '+esc(o.contact)+' · '+esc(count(d))}</div>${o.web?`<span class="pay ${o.pay}">${{sent:'สลิปรอตรวจ',ok:'เงินเข้าแล้ว',bad:'สลิปไม่ถูก'}[o.pay]||''}</span>`:''}${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
++    return `<div class="card${SAMPLE[o.code]?' smp':''}" data-id="${o.id}">${SAMPLE[o.code]?'<span class="smpTag">ตัวอย่างหน้าร้าน</span>':''}<div class="h"><div><b>${o.web?(esc(d.from||o.nick||'ลูกค้าเว็บ')):esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}${o.web?' · สั่งจากเว็บ':''}</div><div class="mute">${o.web?(tn+(o.nick?' · ชื่อเล่น '+esc(o.nick):'')+(o.contact?' · ติดต่อ: '+esc(o.contact):'')+(o.status==='paid'?' · ยังไม่กรอกข้อมูล':' · '+esc(count(d)))+(o.status!=='approved'?webPlan(o):'')):'ติดต่อ: '+esc(o.contact)+' · '+esc(count(d))}</div>${o.web?`<span class="pay ${o.pay}">${{sent:'สลิปรอตรวจ',ok:'เงินเข้าแล้ว',bad:'สลิปไม่ถูก'}[o.pay]||''}</span>`:''}${exp?`<div class="mute">${exp}</div>`:''}${LOG[o.id]?`<div class="mute">${esc(WN[LOG[o.id].who]||LOG[o.id].who)}: ${esc(LOG[o.id].act)} · ${fmt(LOG[o.id].at)}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
+     ${o.web?`<div class="slip">${o.slip?`<img data-a="slip" src="${esc(SLIP[o.slip]||'')}" alt="สลิป">`:''}<div class="acts" style="margin-top:0">${o.pay!=='ok'?'<button class="btn pri" data-a="payok">เงินเข้าแล้ว</button>':''}${o.pay!=='bad'?'<button class="btn gh" data-a="paybad">สลิปไม่ถูก</button>':''}<button class="btn gh" data-a="chat">แชต ${o.unread>0?`<span class="unread">${o.unread}</span>`:''}</button></div></div>`:''}
+     ${o.status==='approved'?`<div class="link"><input readonly value="${esc(linkOf(o))}"><button class="btn gh" data-a="copy">คัดลอก</button><button class="btn pri" data-a="qr">การ์ด QR</button></div>`:''}
+     ${o.status==='pending'?`<div class="plan"><label><input type="radio" name="p${o.id}" value="normal" ${o.web&&o.plan==='premium'?'':'checked'}>ปกติ · 30 วัน</label><label><input type="radio" name="p${o.id}" value="premium" ${o.web&&o.plan==='premium'?'checked':''}>พรีเมียม · ถาวร</label></div>`:''}
+@@ -326,7 +374,7 @@ $('#pushBtn').addEventListener('click',async()=>{const B=$('#pushBtn');B.disable
+     const sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+     await saveSub(sub);toast('เปิดแจ้งเตือนแล้ว');}catch(e){toast('เปิดไม่สำเร็จ: '+e.message)}finally{B.disabled=false;pushState()}});
+ $('#pushTest').addEventListener('click',async()=>{const {data}=await sb.auth.getSession();
+-  const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({title:'ทดสอบแจ้งเตือน Net1ove',body:'ถ้าเห็นข้อความนี้ แปลว่าใช้ได้แล้ว',tag:'test'})});
++  const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:NETUS.key,Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({title:'ทดสอบแจ้งเตือน Net1ove',body:'ถ้าเห็นข้อความนี้ แปลว่าใช้ได้แล้ว',tag:'test'})});
+   const j=await r.json().catch(()=>({}));toast(r.ok?`ส่งแล้ว (${j.sent||0} เครื่อง)`:'ส่งไม่สำเร็จ')});
+ navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='reload')load()});
+ // ---- สำรองข้อมูล (26 ธ.ค.): ระบบสำรองเองทุกวัน เก็บ 14 วัน + ปุ่มบันทึกลงเครื่อง (ออเดอร์+แชต ไม่รวมรูป/คลิป) ----
+@@ -367,7 +415,7 @@ async function junkShow(){const T=$('#junkT'),L=$('#junkL');T.textContent='ก
+       catch(e){btn.disabled=false;toast('ลบไม่สำเร็จ: '+e.message)}};
+     box.append(tag,c,th,btn);L.append(box)}}
+ $('#junkRe').addEventListener('click',junkShow);
+-const _show=show;show=async function(){await _show();live();pqShow();pushState();junkShow();bkShow()};
++const _show=show;show=async function(){await _show();live();pqShow();pushState();junkShow();bkShow();staffShow()};
+ })();
+ </script>
+ </body>
+-- 
+2.43.0
+
