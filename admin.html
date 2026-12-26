@@ -98,6 +98,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
     <div class="payqr" id="pushBox"><div style="flex:1"><b style="font-size:15px">แจ้งเตือนเด้งเข้ามือถือ</b><div class="mute" id="pushT">กำลังตรวจ…</div></div><button class="btn gh" id="pushBtn" type="button" hidden>เปิดแจ้งเตือน</button><button class="btn gh" id="pushTest" type="button" hidden>ทดสอบ</button></div>
     <div class="payqr" id="junkBox"><div class="jh"><div style="flex:1"><b style="font-size:15px">ไฟล์ขยะ</b><div class="mute" id="junkT">กำลังตรวจ…</div></div><button class="btn gh" id="junkRe" type="button">ตรวจอีกครั้ง</button></div><div id="junkL"></div></div>
     <div class="payqr" id="payqr"><img id="pqImg" alt="" hidden><div style="flex:1"><b style="font-size:15px">QR รับเงิน (กสิกร)</b><div class="mute" id="pqT">ลูกค้าเห็นรูปนี้ตอนสั่งซื้อ</div></div><label class="btn gh">เปลี่ยนรูป<input type="file" accept="image/*" id="pqF"></label></div>
+    <div class="payqr"><div style="flex:1"><b style="font-size:15px">สำรองข้อมูล</b><div class="mute" id="bkT">กำลังตรวจ…</div></div><button class="btn gh" id="bkBtn" type="button">บันทึกลงเครื่อง</button></div>
   </div></div></div>
 
   <div class="login" id="login">
@@ -153,8 +154,15 @@ sb.auth.getSession().then(({data})=>{if(data.session)show()});
 async function load(){
   const {data,error}=await sb.from('orders').select('id,code,created_at,status,plan,approved_at,expires_at,purged_at,contact,data,hidden,web,tpl,pay,slip,token,nick,unread,last_msg_at,amount').order('created_at',{ascending:false});
   if(error){toast(error.message);return}
-  orders=data;render();badge();
+  orders=data;await slipUrls();render();badge();
 }
+/* สลิปอยู่ในที่เก็บส่วนตัว (bucket slips) เปิดได้เฉพาะร้านที่ล็อกอิน ลิงก์มีอายุ 1 ชม. · อันเก่าที่ยังไม่ย้ายใช้ที่เดิม */
+const SLIP={};let slipAt=0;
+async function slipUrls(){if(Date.now()-slipAt>30*6e4){for(const k in SLIP)delete SLIP[k];slipAt=Date.now()}
+  const L=orders.map(o=>o.slip).filter(p=>p&&!SLIP[p]);if(!L.length)return;
+  for(let i=0;i<L.length;i+=100){const {data}=await sb.storage.from('slips').createSignedUrls(L.slice(i,i+100),3600);
+    for(const x of data||[])if(x.signedUrl&&!x.error)SLIP[x.path]=x.signedUrl}
+  for(const p of L)if(!SLIP[p])SLIP[p]=NETUS.url+'/storage/v1/object/public/media/'+p.split('/').map(encodeURIComponent).join('/')}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));filter=b.dataset.f;render()});
 
 function count(d){const N7={scent:'น้ำหอม',momtin:'กล่องคุกกี้ของแม่',fireworks:'พลุ',plush:'ตุ๊กตา',seed:'ดอกไม้',papercut:'โคมกระดาษ'}[d.tpl];
@@ -177,8 +185,8 @@ function render(){const Q=$('#q').value.trim();
   $('#list').innerHTML=L.map(o=>{const d=o.data||{},no=o.id.slice(0,8).toUpperCase();
     const st={paid:'รอลูกค้ากรอก',pending:'รอตรวจ',approved:'อนุมัติแล้ว',rejected:'ไม่ผ่าน'}[o.status];const tn=(QRT[o.tpl||d.tpl]||{}).n||'';
     const exp=o.status==='approved'?(o.plan==='premium'?'พรีเมียม · เก็บถาวร':(o.purged_at?'ลบไฟล์แล้ว':`ปกติ · หมดอายุ ${fmt(o.expires_at)}`)):'';
-    return `<div class="card${SAMPLE[o.code]?' smp':''}" data-id="${o.id}">${SAMPLE[o.code]?'<span class="smpTag">ตัวอย่างหน้าร้าน</span>':''}<div class="h"><div><b>${o.web?(esc(d.from||o.nick||'ลูกค้าเว็บ')):esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}${o.web?' · สั่งจากเว็บ':''}</div><div class="mute">${o.web?(tn+(o.nick?' · ชื่อเล่น '+esc(o.nick):'')+(o.contact?' · ติดต่อ: '+esc(o.contact):'')+(o.status==='paid'?' · ยังไม่กรอกข้อมูล':' · '+count(d))+(o.status!=='approved'?webPlan(o):'')):'ติดต่อ: '+esc(o.contact)+' · '+count(d)}</div>${o.web?`<span class="pay ${o.pay}">${{sent:'สลิปรอตรวจ',ok:'เงินเข้าแล้ว',bad:'สลิปไม่ถูก'}[o.pay]||''}</span>`:''}${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
-    ${o.web?`<div class="slip">${o.slip?`<img data-a="slip" src="${NETUS.url}/storage/v1/object/public/media/${esc(o.slip)}" alt="สลิป">`:''}<div class="acts" style="margin-top:0">${o.pay!=='ok'?'<button class="btn pri" data-a="payok">เงินเข้าแล้ว</button>':''}${o.pay!=='bad'?'<button class="btn gh" data-a="paybad">สลิปไม่ถูก</button>':''}<button class="btn gh" data-a="chat">แชต ${o.unread>0?`<span class="unread">${o.unread}</span>`:''}</button></div></div>`:''}
+    return `<div class="card${SAMPLE[o.code]?' smp':''}" data-id="${o.id}">${SAMPLE[o.code]?'<span class="smpTag">ตัวอย่างหน้าร้าน</span>':''}<div class="h"><div><b>${o.web?(esc(d.from||o.nick||'ลูกค้าเว็บ')):esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}${o.web?' · สั่งจากเว็บ':''}</div><div class="mute">${o.web?(tn+(o.nick?' · ชื่อเล่น '+esc(o.nick):'')+(o.contact?' · ติดต่อ: '+esc(o.contact):'')+(o.status==='paid'?' · ยังไม่กรอกข้อมูล':' · '+esc(count(d)))+(o.status!=='approved'?webPlan(o):'')):'ติดต่อ: '+esc(o.contact)+' · '+esc(count(d))}</div>${o.web?`<span class="pay ${o.pay}">${{sent:'สลิปรอตรวจ',ok:'เงินเข้าแล้ว',bad:'สลิปไม่ถูก'}[o.pay]||''}</span>`:''}${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
+    ${o.web?`<div class="slip">${o.slip?`<img data-a="slip" src="${esc(SLIP[o.slip]||'')}" alt="สลิป">`:''}<div class="acts" style="margin-top:0">${o.pay!=='ok'?'<button class="btn pri" data-a="payok">เงินเข้าแล้ว</button>':''}${o.pay!=='bad'?'<button class="btn gh" data-a="paybad">สลิปไม่ถูก</button>':''}<button class="btn gh" data-a="chat">แชต ${o.unread>0?`<span class="unread">${o.unread}</span>`:''}</button></div></div>`:''}
     ${o.status==='approved'?`<div class="link"><input readonly value="${esc(linkOf(o))}"><button class="btn gh" data-a="copy">คัดลอก</button><button class="btn pri" data-a="qr">การ์ด QR</button></div>`:''}
     ${o.status==='pending'?`<div class="plan"><label><input type="radio" name="p${o.id}" value="normal" ${o.web&&o.plan==='premium'?'':'checked'}>ปกติ · 30 วัน</label><label><input type="radio" name="p${o.id}" value="premium" ${o.web&&o.plan==='premium'?'checked':''}>พรีเมียม · ถาวร</label></div>`:''}
     <div class="acts">${o.status!=='paid'?'<button class="btn gh" data-a="view">ดูงาน</button>':''}${o.status==='pending'?'<button class="btn pri" data-a="ok">อนุมัติ + ออกลิงก์</button><button class="btn gh" data-a="no">ไม่ผ่าน</button>':''}${o.status!=='pending'&&o.status!=='paid'&&!o.hidden?'<button class="btn gh" data-a="back">กลับไปรอตรวจ</button>':''}${o.hidden?'<button class="btn gh" data-a="show">เอากลับมา</button>':(o.status==='approved'?'<button class="btn gh" data-a="hide">ซ่อน</button>':'')}${o.status!=='approved'?'<button class="btn gh del" data-a="del">ลบออเดอร์</button>':''}</div></div>`}).join('');
@@ -233,15 +241,15 @@ async function showQR(c,fname){
 $('#list').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.card'),o=orders.find(x=>x.id===card.dataset.id),a=b.dataset.a;
   if(a==='qr'){qrCard(o);return}
-  if(a==='slip'){const V=document.createElement('div');V.className='qrv on';V.innerHTML=`<img src="${b.src}" alt="สลิป" style="transform:none"><div class="acts"><button class="btn gh" data-q="x">ปิด</button></div>`;document.body.appendChild(V);V.onclick=e=>{if(e.target===V||e.target.closest('[data-q]'))V.remove()};return}
+  if(a==='slip'){const V=document.createElement('div');V.className='qrv on';V.innerHTML=`<img src="${esc(b.src)}" alt="สลิป" style="transform:none"><div class="acts"><button class="btn gh" data-q="x">ปิด</button></div>`;document.body.appendChild(V);V.onclick=e=>{if(e.target===V||e.target.closest('[data-q]'))V.remove()};return}
   if(a==='chat'){openChat(o);return}
   if(a==='del'){/* ลบออเดอร์ (ซินสั่ง 16 ธ.ค.): เฉพาะที่ยังไม่อนุมัติ ลบทั้งข้อมูล แชต และไฟล์ ย้อนกลับไม่ได้ */
     if(o.status==='approved'){toast('ออเดอร์ที่อนุมัติแล้วลบไม่ได้');return}
     const no=o.id.slice(0,8).toUpperCase(),ans=prompt(`ลบออเดอร์ #${no} ถาวร (ข้อมูล แชต สลิป รูป คลิป เพลง) ย้อนกลับไม่ได้\nพิมพ์เลขออเดอร์ ${no} เพื่อยืนยัน`);
     if(ans==null)return;if(ans.trim().toUpperCase().replace(/^#/,'')!==no){toast('เลขไม่ตรง ยังไม่ได้ลบ');return}
     b.disabled=true;
-    try{const dir='orders/'+o.id;const {data:L,error:le}=await sb.storage.from('media').list(dir,{limit:1000});if(le)throw le;
-      if(L&&L.length){const {error:re}=await sb.storage.from('media').remove(L.map(f=>dir+'/'+f.name));if(re)throw re}
+    try{const dir='orders/'+o.id;for(const bk of ['media','slips']){const {data:L,error:le}=await sb.storage.from(bk).list(dir,{limit:1000});if(le)throw le;
+      if(L&&L.length){const {error:re}=await sb.storage.from(bk).remove(L.map(f=>dir+'/'+f.name));if(re)throw re}}
       const {error:de}=await sb.from('orders').delete().eq('id',o.id).neq('status','approved');if(de)throw de;
       orders=orders.filter(x=>x.id!==o.id);render();badge();toast(`ลบออเดอร์ #${no} แล้ว`)}
     catch(err){b.disabled=false;toast('ลบไม่สำเร็จ: '+err.message)}
@@ -286,7 +294,7 @@ function live(){if(rt)return;
   rt=sb.channel('web-orders').on('postgres_changes',{event:'*',schema:'public',table:'orders'},p=>{const n=p.new||{};if(!n.id)return;const i=orders.findIndex(x=>x.id===n.id);const prev=i>=0?orders[i]:null;
       if(prev)Object.assign(prev,n);else orders.unshift(n);
       if(n.web&&(n.unread||0)>((prev&&prev.unread)||0)){if(chatO&&chatO.id===n.id){loadMsgs();sb.from('orders').update({unread:0}).eq('id',n.id);prev&&(prev.unread=0)}else ding()}
-      render();badge()})
+      slipUrls().then(()=>{render();badge()})})
     .on('postgres_changes',{event:'INSERT',schema:'public',table:'order_msgs'},p=>{if(chatO&&p.new&&p.new.order_id===chatO.id)loadMsgs()}).subscribe();
   poll=setInterval(()=>{if(!document.hidden)load().then(()=>{if(chatO)loadMsgs()})},30000)}
 const PQ='shop/pay-qr.jpg';
@@ -321,6 +329,14 @@ $('#pushTest').addEventListener('click',async()=>{const {data}=await sb.auth.get
   const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({title:'ทดสอบแจ้งเตือน Net1ove',body:'ถ้าเห็นข้อความนี้ แปลว่าใช้ได้แล้ว',tag:'test'})});
   const j=await r.json().catch(()=>({}));toast(r.ok?`ส่งแล้ว (${j.sent||0} เครื่อง)`:'ส่งไม่สำเร็จ')});
 navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='reload')load()});
+// ---- สำรองข้อมูล (26 ธ.ค.): ระบบสำรองเองทุกวัน เก็บ 14 วัน + ปุ่มบันทึกลงเครื่อง (ออเดอร์+แชต ไม่รวมรูป/คลิป) ----
+async function bkShow(){const {data,error}=await sb.storage.from('backup').list('',{limit:100,sortBy:{column:'name',order:'desc'}});
+  const f=(data||[]).find(x=>/^\d{4}-/.test(x.name));$('#bkT').textContent=error?'ตรวจไม่ได้':f?`ระบบสำรองเองทุกวัน · ล่าสุด ${fmt(f.updated_at||f.created_at)}`:'ยังไม่มีไฟล์สำรอง'}
+$('#bkBtn').addEventListener('click',async()=>{const B=$('#bkBtn');B.disabled=true;try{const all=async t=>{const o=[];for(let i=0;;i+=1000){const {data,error}=await sb.from(t).select('*').order('id').range(i,i+999);if(error)throw error;o.push(...data);if(data.length<1000)return o}};
+    const d={at:new Date().toISOString(),orders:await all('orders'),order_msgs:await all('order_msgs')},name=`net1ove-backup-${d.at.slice(0,10)}.json`,file=new File([JSON.stringify(d)],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+    const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast(`บันทึกแล้ว ${d.orders.length} ออเดอร์ · มีข้อมูลลูกค้า ห้ามส่งต่อ`)}
+  catch(e){toast('สำรองไม่สำเร็จ: '+e.message)}finally{B.disabled=false}});
 // ---- ไฟล์ขยะ (บังสั่ง 16 ธ.ค.): ไฟล์ที่ไม่มีออเดอร์จับคู่เกิน 1 วัน · แค่โชว์ ลบเมื่อร้านกดยืนยันเท่านั้น ----
 const fmtB=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 async function junkShow(){const T=$('#junkT'),L=$('#junkL');T.textContent='กำลังตรวจ…';L.textContent='';
@@ -351,7 +367,7 @@ async function junkShow(){const T=$('#junkT'),L=$('#junkL');T.textContent='ก�
       catch(e){btn.disabled=false;toast('ลบไม่สำเร็จ: '+e.message)}};
     box.append(tag,c,th,btn);L.append(box)}}
 $('#junkRe').addEventListener('click',junkShow);
-const _show=show;show=async function(){await _show();live();pqShow();pushState();junkShow()};
+const _show=show;show=async function(){await _show();live();pqShow();pushState();junkShow();bkShow()};
 })();
 </script>
 </body>

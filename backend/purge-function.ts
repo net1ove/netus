@@ -16,13 +16,16 @@ Deno.serve(async (req) => {
   let files = 0;
   for (const o of due ?? []) {
     const dir = `orders/${o.id}`;
-    const { data: list } = await sb.storage.from("media").list(dir, { limit: 1000 });
-    const paths = (list ?? []).map((f) => `${dir}/${f.name}`);
-    if (paths.length) {
-      const { error: e } = await sb.storage.from("media").remove(paths);
-      if (e) continue;
-      files += paths.length;
+    let bad = false;
+    for (const bucket of ["media", "slips"]) { // slips = สลิปในที่เก็บส่วนตัว (26 ธ.ค. 2026)
+      const { data: list, error: le } = await sb.storage.from(bucket).list(dir, { limit: 1000 });
+      if (le) { bad = true; continue; }
+      const paths = (list ?? []).map((f) => `${dir}/${f.name}`);
+      if (!paths.length) continue;
+      const { error: e } = await sb.storage.from(bucket).remove(paths);
+      if (e) bad = true; else files += paths.length;
     }
+    if (bad) continue;
     await sb.from("orders").update({ purged_at: now }).eq("id", o.id);
   }
   return Response.json({ orders: due?.length ?? 0, files });

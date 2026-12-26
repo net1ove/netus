@@ -217,7 +217,7 @@ async function send(){
       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
       const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
+      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
       j.set(path)}
     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);

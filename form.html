@@ -331,7 +331,7 @@ async function send(){
       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.3)/jobs.length);
       const ext=j.kind==='v'?(blob.type==='video/mp4'?'mp4':(j.f.name.split('.').pop()||'mp4')):(blob.type==='image/jpeg'?'jpg':(j.f.name.split('.').pop()||'jpg'));
       const path=`orders/${id}/${j.name.replace(/\.\w+$/,'.'+ext.toLowerCase())}`;
-      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
+      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,cacheControl:'31536000',upsert:false});
       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
       j.set(path);
     }
