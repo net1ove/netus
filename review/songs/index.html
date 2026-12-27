@@ -1,0 +1,50 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>เลือกเพลงให้แต่ละเทมเพลต · Net1ove</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#f1efeb;--card:#fff;--ink:#241c1a;--mut:#756a65;--line:#e3ddd6;--red:#a92436;--soft:#f8ecee}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:400 16px/1.55 'IBM Plex Sans Thai',system-ui,sans-serif;padding:0 16px calc(104px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #a9243666;outline-offset:2px}
+header{max-width:1080px;margin:0 auto;padding:36px 0 22px}h1{font-size:clamp(25px,6vw,36px);line-height:1.25;font-weight:700}header p{color:var(--mut);margin-top:8px;max-width:40em}
+main{max-width:1080px;margin:0 auto;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.c{background:var(--card);border-radius:20px;padding:16px 16px 8px;box-shadow:0 1px 2px #0000000a,0 8px 24px #3a201808}
+.h{display:flex;gap:12px;align-items:center;margin-bottom:8px}.h img{width:50px;height:66px;object-fit:cover;border-radius:10px;background:var(--line);flex:none}
+.h b{display:block;font-size:18px;font-weight:600;line-height:1.35}.h small{color:var(--mut);font-size:14px}
+.r{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);position:relative}
+.p{width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--red) var(--g,0%),var(--line) 0);display:grid;place-items:center;position:relative}
+.p::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--soft)}.p svg{position:relative;width:20px;fill:var(--red)}.p .b{display:none}.on .p .a{display:none}.on .p .b{display:block}
+.on .p::before{background:var(--red)}.on .p svg{fill:#fff}.wait .p svg{opacity:.35}
+.t b{display:block;font-weight:600;line-height:1.4}.t small{color:var(--mut);font-size:14px;display:block;line-height:1.4}
+.k{min-width:78px;min-height:44px;padding:0 14px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #cfc5bd;font-weight:600;font-size:15px}
+.sel .k{background:var(--red);color:#fff;box-shadow:none}
+.none{width:100%;min-height:44px;border-top:1px solid var(--line);color:var(--mut);font-size:14.5px;text-align:left}.none.sel{color:var(--red);font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.bar div{max-width:1080px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}.bar span{font-weight:600}
+.go{background:var(--red);color:#fff;font-weight:600;min-height:48px;padding:0 20px;border-radius:24px}.go:disabled{background:#cbc2bc;cursor:default}
+dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,460px);margin:auto}dialog::backdrop{background:#0007}dialog h2{font-size:19px;margin-bottom:8px}textarea{width:100%;height:44vh;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;resize:none}
+</style></head><body>
+<header><h1>เลือกเพลงให้แต่ละเทมเพลต</h1><p>แบบละ 3 เพลง รวม 45 เพลง ร้านแต่งเองทั้งหมด ฟังแล้วกดเลือกเพลงที่ชอบ เสร็จแล้วกดคัดลอกด้านล่าง วางส่งในแชตได้เลย</p></header>
+<main id="m"></main>
+<div class="bar"><div><span id="n"></span><button class="go" id="go" type="button">คัดลอกที่เลือก</button></div></div>
+<dialog id="dl"><h2 id="dt">คัดลอกแล้ว</h2><textarea id="tx" readonly></textarea><button class="go" type="button" onclick="dl.close()" style="width:100%">ปิด</button></dialog>
+<audio id="au" preload="none" playsinline></audio>
+<script src="list.js"></script><script>
+const $=(s,e=document)=>e.querySelector(s),L='กขค',K='net1ove-songpick';let pick={};try{pick=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const cover='https://net1ove.github.io/netus/shop/cover/';
+$('#m').innerHTML=SONGS.map(t=>`<section class="c" data-t="${t.id}"><div class="h"><img src="${cover+t.id}.jpg" alt="" loading="lazy"><div><b>${t.th}</b><small>${t.cat}</small></div></div>${t.s.map((s,i)=>`<div class="r" data-i="${i}"><button class="p" type="button" aria-label="ฟัง ${s[0]}"><svg class="a" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/></svg></button><div class="t"><b>${L[i]}. ${s[0]}</b><small>${s[1]}</small></div><button class="k" type="button" aria-pressed="false">เลือก</button></div>`).join('')}<button class="none" type="button">ไม่ชอบสักเพลง แต่งใหม่ให้หน่อย</button></section>`).join('');
+const au=$('#au');let cur=null;
+function stop(){if(cur){cur.classList.remove('on','wait');$('.p',cur).style.removeProperty('--g')}cur=null}
+function play(r){const t=r.closest('.c').dataset.t;if(cur===r){if(au.paused){au.play();r.classList.add('on')}else{au.pause();r.classList.remove('on')}return}
+  stop();cur=r;r.classList.add('on','wait');au.src=`audio/${t}-${'abc'[r.dataset.i]}.mp3`;au.play().catch(e=>{if(e.name!=='AbortError'&&cur===r)stop()})}
+au.addEventListener('playing',()=>cur&&cur.classList.remove('wait'));au.addEventListener('ended',stop);
+au.addEventListener('timeupdate',()=>{if(cur&&au.duration)$('.p',cur).style.setProperty('--g',au.currentTime/au.duration*100+'%')});
+function draw(){document.querySelectorAll('.c').forEach(c=>{const v=pick[c.dataset.t];c.querySelectorAll('.r').forEach((r,i)=>{const o=v===i;r.classList.toggle('sel',o);const k=$('.k',r);k.textContent=o?'เลือกแล้ว':'เลือก';k.setAttribute('aria-pressed',o)});$('.none',c).classList.toggle('sel',v==='x')});
+  const n=Object.keys(pick).length;$('#n').textContent=`เลือกแล้ว ${n} จาก ${SONGS.length} แบบ`;$('#go').disabled=!n;try{localStorage.setItem(K,JSON.stringify(pick))}catch(e){}}
+$('#m').addEventListener('click',e=>{const c=e.target.closest('.c');if(!c)return;const r=e.target.closest('.r'),t=c.dataset.t;if(e.target.closest('.p'))return play(r);
+  const v=e.target.closest('.k')?+r.dataset.i:e.target.closest('.none')?'x':null;if(v===null)return;if(pick[t]===v)delete pick[t];else pick[t]=v;draw()});
+$('#go').onclick=()=>{const x='เพลงที่เลือก\n'+SONGS.filter(t=>t.id in pick).map(t=>`${t.th}: ${pick[t.id]==='x'?'แต่งใหม่':L[pick[t.id]]+'. '+t.s[pick[t.id]][0]}`).join('\n');$('#tx').value=x;
+  const show=ok=>{$('#dt').textContent=ok?'คัดลอกแล้ว วางส่งในแชตได้เลย':'กดค้างที่ข้อความเพื่อคัดลอก';$('#dl').showModal()};
+  navigator.clipboard?navigator.clipboard.writeText(x).then(()=>show(1),()=>show(0)):show(0)};
+draw();
+</script></body></html>
