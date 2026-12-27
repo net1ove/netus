@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="xf">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1c120c">
+<meta name="theme-color" content="#f3f4f5">
 <title>Sorry Letter · กรอกข้อมูล</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Charm:wght@400;700&family=Courier+Prime&family=Taviraj:wght@400&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
@@ -84,6 +84,8 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(23
 .opt{font:400 14px var(--th);color:var(--mute)}
 .nt{display:flex;align-items:center;gap:10px;margin-top:10px}.nt i{flex:0 0 24px;height:24px;border-radius:3px;box-shadow:0 4px 8px -3px rgba(0,0,0,.5);transform:rotate(-6deg)}
 .nt input{font-family:"Charm",var(--th);font-size:18px}</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../lib/formx.css?v=1">
 </head>
 <body>
 <div class="wrap">
@@ -193,14 +195,14 @@ if(D.mode==='hand')setMode('hand');if(D.ink)fetch(D.ink).then(r=>r.blob()).then(
 $('#f').addEventListener('input',e=>{if(e.target.type==='text'||e.target.tagName==='TEXTAREA')save()});
 document.addEventListener('change',e=>{const i=e.target;if(i.name!=='music')return;const f=i.files[0];if(!f)return;files.music=f;const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false});
 function collect(){const hand=X.mode==='hand';return{tpl:'crumple',to:V('to').trim(),from:V('from').trim(),mode:hand?'hand':'type',letter:hand?'':lta.value.trim(),ink:hand?X.inkFull:null,
-  notes:['n0','n1','n2'].map(V).map(s=>s.trim()).filter(Boolean),coupon:V('coupon').trim(),end:V('end').trim(),music:files.music||null,musicStart:secs(V('trackAt'))}}
+  notes:['n0','n1','n2'].map(V).map(s=>s.trim()).filter(Boolean),coupon:V('coupon').trim(),end:V('end').trim(),music:window.XSONG?XSONG.file(files.music):files.music||null,musicStart:secs(V('trackAt'))}}
 $('#go').addEventListener('click',()=>{window.__crumpleDraft=collect();save();
   const Lv=document.createElement('div');Lv.className='live';
   Lv.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">กลับไปแก้</button>';
   document.body.appendChild(Lv);document.documentElement.style.overflow='hidden';
   Lv.querySelector('.live-x').addEventListener('click',()=>{Lv.remove();document.documentElement.style.overflow=''})});
 $('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();delete files.music;lc();X.pad.reset();setMode('type');
-  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;try{localStorage.removeItem(KEY)}catch(e){}toast('ล้างแล้ว')});
+  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;try{localStorage.removeItem(KEY)}catch(e){}window.XSONG&&XSONG.reset();toast('ล้างแล้ว')});
 /* ===== ส่งให้ร้าน ===== */
 let MB=null;const mb=async()=>MB||(MB=await import('../lib/mediabunny.min.js'));
 async function toAudio(file,start){
@@ -226,7 +228,7 @@ async function send(){
   if(sending)return;
   const d=collect(),miss=[];if(!d.to)miss.push('ชื่อแฟน');if(!d.from)miss.push('ชื่อคุณ');{const ph=V('contact').replace(/\D/g,'');if(!ph)miss.push('เบอร์โทรของคุณ');else if(!/^0\d{8,9}$/.test(ph))miss.push('เบอร์โทรให้ถูก (ตัวเลข 9–10 หลัก ขึ้นต้นด้วย 0)')}
   if(!(d.mode==='hand'?d.ink:d.letter))miss.push('จดหมาย');
-  if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
+  if(window.XSONG&&XSONG.miss(files.music))miss.push(XSONG.miss(files.music));if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}if(window.DEMO){toast('ชุดตรวจ กรอกครบแล้ว ของจริงจะส่งให้ร้านตรงนี้');return}
   sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
   const id=WO?WO.o:(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
   const jobs=[];if(d.ink)jobs.push({f:d.ink,k:'p',name:'letter',set:x=>{d.ink=x}});
@@ -254,5 +256,6 @@ $('#send').addEventListener('click',send);$('#shRetry').addEventListener('click'
 $('#shClose').addEventListener('click',()=>$('#sheet').classList.remove('on'));$('#shOk').addEventListener('click',()=>$('#sheet').classList.remove('on'));
 document.addEventListener('click',e=>{const b=e.target.closest('.seeI');if(!b)return;const Vw=document.createElement('div');Vw.className='seeV';Vw.innerHTML='<img alt="" src="'+b.dataset.src+'"><button type="button">ปิด</button>';document.body.appendChild(Vw);requestAnimationFrame(()=>Vw.classList.add('on'));Vw.addEventListener('click',()=>{Vw.classList.remove('on');setTimeout(()=>Vw.remove(),300)})});
 </script>
+<script>window.DEMO=1</script><script src="../lib/formx.js?v=1" data-song="s-crumple" data-name="ฝนตกหน้าบ้านเธอ" data-when="ตอนแตะก้อนกระดาษ"></script>
 </body>
 </html>

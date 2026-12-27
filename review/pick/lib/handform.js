@@ -42,7 +42,7 @@ const V=n=>{const e=$(`[name="${n}"]:checked`)||$(`[name="${n}"]`);return e?e.va
 const WO=(()=>{const q=new URLSearchParams(location.search),o=q.get('order'),t=q.get('t'),R=/^[0-9a-f-]{36}$/i;return o&&t&&R.test(o)&&R.test(t)?{o,t}:null})();
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
 let make=null,thumb='',voice=null,FRK=null;const NL=F.lines.length;
-function collect(){const d={tpl:T,frame:FRK?FRK.value:0,to:V('to'),from:V('from'),make,lines:F.lines.map((_,i)=>V('l'+i)),letter:V('letter'),sign:inked?sBlob:null,secret:V('secret'),end:V('end'),music:files.music||null,musicStart:F.nomusic?0:secs(V('trackAt'))};d.photos=PH.map((_,i)=>({photo:files['p'+i]||null,cap:V('c'+i).trim()})).filter(q=>q.photo);d.video=F.novideo?null:files.video||null;d.did=DD.map((_,i)=>({ic:V('di'+i),h:V('dh'+i).trim(),p:V('dp'+i).trim()})).filter(q=>q.h||q.p);if(T==='plush'){d.voice=voice;d.vtext=make&&make.t||''}return d}
+function collect(){const d={tpl:T,frame:FRK?FRK.value:0,to:V('to'),from:V('from'),make,lines:F.lines.map((_,i)=>V('l'+i)),letter:V('letter'),sign:inked?sBlob:null,secret:V('secret'),end:V('end'),music:window.XSONG?XSONG.file(files.music):files.music||null,musicStart:F.nomusic?0:secs(V('trackAt'))};d.photos=PH.map((_,i)=>({photo:files['p'+i]||null,cap:V('c'+i).trim()})).filter(q=>q.photo);d.video=F.novideo?null:files.video||null;d.did=DD.map((_,i)=>({ic:V('di'+i),h:V('dh'+i).trim(),p:V('dp'+i).trim()})).filter(q=>q.h||q.p);if(T==='plush'){d.voice=voice;d.vtext=make&&make.t||''}return d}
 /* ชิ้นที่ลูกค้าทำเอง */
 const mkUI=()=>{const m=$('#mk');m.classList.toggle('ok',!!make);$('#mkT').style.backgroundImage=make&&thumb?`url(${thumb})`:'';$('#mkP').textContent=make?F.made+(T==='plush'?(voice?' มีเสียงของคุณอยู่ข้างใน':''):''):F.unmade;$('#mkB').textContent=make?'ทำใหม่':F.btn};
 const u8=async b=>{const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)};
@@ -63,7 +63,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 $('#go').addEventListener('click',()=>{window['__'+T+'Draft']=collect();save();live('preview','กลับไปแก้')});
 $('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();FRK&&FRK.set(0);Object.keys(files).forEach(k=>delete files[k]);
   $$('.file').forEach(pf=>{pf.classList.remove('ok');const im=pf.querySelector('img');im&&im.remove()});sgSize();make=voice=null;thumb='';try{localStorage.removeItem(KEY+'-make')}catch(e){}mkUI();
-  const m=$('#mfile');if(m){m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true}const q=$('#vfile');if(q){q.classList.remove('ok');q.querySelector('b').textContent='เลือกคลิปวิดีโอ';$('#vprev').hidden=true}seeIc();save();toast('ล้างแล้ว')});
+  const m=$('#mfile');if(m){m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true}const q=$('#vfile');if(q){q.classList.remove('ok');q.querySelector('b').textContent='เลือกคลิปวิดีโอ';$('#vprev').hidden=true}seeIc();save();window.XSONG&&XSONG.reset();toast('ล้างแล้ว')});
 /* ===== ส่งให้ร้าน ===== */
 let MB=null;const mb=async()=>MB||(MB=await import('../lib/mediabunny.min.js'));
 async function toAudio(file,start){
@@ -98,7 +98,7 @@ let sending=false;
 async function send(){
   if(sending)return;
   const miss=[];if(!V('to').trim())miss.push('ชื่อคนรับ');if(!V('from').trim())miss.push('ชื่อคุณ');{const ph=V('contact').replace(/\D/g,'');if(!ph)miss.push('เบอร์โทรของคุณ');else if(!/^0\d{8,9}$/.test(ph))miss.push('เบอร์โทรให้ถูก (ตัวเลข 9–10 หลัก ขึ้นต้นด้วย 0)')}if(!make)miss.push(F.need);if(!PH.some((_,i)=>files['p'+i]))miss.push('รูปอย่างน้อย 1 รูป');if(!DD.some((_,i)=>V('dh'+i).trim()))miss.push('สิ่งที่เคยทำด้วยกันอย่างน้อย 1 เรื่อง');
-  if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
+  if(window.XSONG&&XSONG.miss(files.music))miss.push(XSONG.miss(files.music));if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}if(window.DEMO){toast('ชุดตรวจ กรอกครบแล้ว ของจริงจะส่งให้ร้านตรงนี้');return}
   sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
   const d=collect();
   const id=WO?WO.o:(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));

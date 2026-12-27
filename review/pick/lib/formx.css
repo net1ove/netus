@@ -1,0 +1,105 @@
+/* ฟอร์มทุกเทมเพลต ธีมคริสต์มาสเดียวกับหน้าร้าน ขาว-แดง-เขียว (บังสั่ง 27 ธ.ค. 2026)
+   โหลดต่อท้ายสไตล์เดิมของแต่ละฟอร์ม ใช้คู่กับ lib/formx.js · <html class="xf"> · เปลี่ยนธีมทุกฟอร์ม = แก้ไฟล์นี้ไฟล์เดียว */
+html.xf{--bg:#eceff0;--card:#fff;--ink:#22302a;--mute:rgba(34,48,42,.68);--line:rgba(24,72,48,.17);--red:#c22b3d;--red2:#8d1828;--green:#1f6a45;--fld:#f6f9f7;
+  --rose:#c22b3d;--pink:rgba(31,106,69,.5);--plum:#c22b3d;--gold:#c22b3d;--amber:#c22b3d;--glow:#c22b3d;--pearl:#c22b3d;--tint:rgba(31,106,69,.09);--acc:194,43,61;--inkr:34,48,42;--bgr:236,239,240;--frk:#c22b3d;
+  --th:"IBM Plex Sans Thai",system-ui,sans-serif;--hd:var(--th);--f:var(--th);--sa:var(--th);--se:var(--th);--it:var(--th)}
+html.xf,.xf body{background:var(--bg);color:var(--ink)}
+.xf body{font:500 16px/1.6 var(--th);-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,#f3f4f5,#dfe5ea) fixed;overflow-x:hidden;overflow-x:clip}
+.xf #xbg,.xf #snow,.xf #snowF{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.xf #xbg,.xf #snow{z-index:0}.xf #snowF{z-index:25}
+.xf body>.wrap{position:relative;z-index:1}
+.xf .xgar{position:absolute;left:0;top:0;width:100%;height:64px;overflow:visible;z-index:1;pointer-events:none}
+.xf .sncap{position:absolute;z-index:3;pointer-events:none;max-width:none;animation:xfin .9s var(--ease) both}@keyframes xfin{from{opacity:0}}
+
+/* หัวเว็บ */
+.xf header{padding:58px 2px 6px}
+.xf .xbr{position:relative;display:block;width:max-content;font:500 23px/1 var(--th);letter-spacing:-.01em;color:var(--ink);margin:0 0 22px 9px}
+.xf .xbr i{font:600 24px/1 var(--th);font-variant-numeric:lining-nums;color:var(--red)}
+.xf .xbr svg{position:absolute;left:-13px;top:-14px;width:25px;height:21px;transform:rotate(-20deg)}
+.xf .eyebrow{font:600 14.5px/1.4 var(--th);letter-spacing:.02em;color:var(--red)}
+.xf h1{font:700 clamp(27px,7.4vw,38px)/1.32 var(--th);color:#174e35;margin:4px 0 8px;letter-spacing:-.005em}
+.xf .lead{color:#4c5953}
+
+/* หัวข้อ = กล่องของขวัญ: ฝาเขียวสลับแดง ตัวกล่องขาว */
+.xf .sec{--l1:#3a9a68;--l2:#1f7048;--l3:#135236;--l4:rgba(13,58,37,.34);position:relative;margin:34px 0 0;padding:0 18px 24px;border:0;border-radius:6px 6px 18px 18px;background:#fff;box-shadow:0 18px 34px -24px rgba(24,48,60,.6),inset 0 0 0 1px rgba(24,60,50,.07)}
+.xf .sec.r{--l1:#dd5162;--l2:#c22b3d;--l3:#94192b;--l4:rgba(110,18,32,.34)}
+.xf .sec>h2{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;margin:0 -22px 18px;padding:11px 84px 11px 16px;border-radius:9px;color:#fff;font:600 18.5px/1.35 var(--th);
+  background:radial-gradient(130% 130% at 12% 0,var(--l1),transparent 62%),linear-gradient(170deg,var(--l2),var(--l3));box-shadow:0 7px 10px -6px var(--l4),inset 0 -1px 0 rgba(0,0,0,.14)}
+.xf .sec>h2 small,.xf .sec>h2 .opt{font:500 13.5px/1.4 var(--th);color:rgba(255,255,255,.86)}
+.xf .sec>h2::after{content:"";position:absolute;top:0;bottom:0;right:32px;width:16px;background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 14% 86%,rgba(0,0,0,.2)),linear-gradient(90deg,#dfe3e1,#fff 46%,#dfe3e1)}
+.xf .sec:not(.r)>h2::after{background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 14% 86%,rgba(0,0,0,.2)),linear-gradient(90deg,#9c2033,#e0586a 46%,#9c2033)}
+.xf .xbow{position:absolute;right:8px;top:-15px;width:64px;height:48px;overflow:visible;z-index:4;pointer-events:none}
+.xf .n{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;margin:0;border:0;border-radius:50%;background:#fff;color:var(--l3);font:700 14.5px/1 var(--th);box-shadow:none}
+.xf .sec .hint{font-size:14.5px;line-height:1.6;color:var(--mute);margin:0 0 6px}
+.xf .frh,.xf .stage h3,.xf .cap h3,.xf .lan h3{font:600 16px/1.4 var(--th);color:var(--ink)}
+.xf .stage h3{color:var(--red)}
+.xf .seeI span,.xf .seeT{color:var(--mute)}
+.xf .seeI img{border:2px solid #fff;box-shadow:0 0 0 1px var(--line),0 10px 20px -12px rgba(20,50,40,.55)}
+
+/* ช่องกรอก */
+.xf label>span{font:500 14.5px/1.45 var(--th)}
+.xf label>span small{color:var(--mute)}
+.xf input[type=text],.xf input[type=tel],.xf input[type=url],.xf input[type=date],.xf .sec textarea,.xf select{font-family:var(--th);font-weight:500;color:var(--ink);background-color:var(--fld);border:1.5px solid var(--line);border-radius:14px}
+.xf input::placeholder,.xf .sec textarea::placeholder{color:rgba(34,48,42,.42)}
+.xf input:focus,.xf .sec textarea:focus,.xf select:focus{border-color:var(--green);background-color:#fff;box-shadow:0 0 0 4px rgba(31,106,69,.13)}
+.xf input[type=date]{color-scheme:light}
+.xf .pin,.xf .code4{font:600 22px/1.5 var(--th)!important}
+.xf .cnt,.xf .em{color:var(--mute)}.xf .bqb .em{color:rgba(246,234,214,.8)}
+.xf .file,.xf .mfile,.xf .vfile,.xf .sign,.xf .mk{border-width:1.5px;border-color:var(--pink);background-color:#f2f8f4;box-shadow:none}
+.xf .file .ph,.xf .file .lb,.xf .vfile{color:var(--green)}
+.xf .file.ok,.xf .mfile.ok,.xf .vfile.ok{border-color:var(--green)}
+.xf .mfile .ic{background:rgba(31,106,69,.12);color:var(--green)}
+.xf .mk .th{background-color:#fff}
+.xf .sign button{background:#fff;color:var(--ink);border-color:var(--line)}
+.xf #mprev{accent-color:var(--red)}
+
+/* ตัวเลือก */
+.xf .rels span,.xf .chips span,.xf .tints span,.xf .fonts .fc,.xf .bqpick button{background-color:var(--fld);border-color:var(--line);color:var(--ink)}
+.xf .rels input:checked+span,.xf .chips input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.xf .fonts input:checked+.fc{border-color:var(--red);background:#fff}
+.xf .ick{background:#f2f8f4}.xf .ick:has(input:checked){border-color:var(--red);background:#fff}
+.xf .frk button{background:var(--fld)}
+.xf .seg{background:#eaf1ed;border-color:var(--line)}.xf .seg button{color:var(--mute)}.xf .seg button.on{color:#fff}.xf .seg .pill{background:var(--red)}
+.xf .lan{background:#f7faf8;border-color:var(--line)}
+.xf .add{border-color:var(--pink);color:var(--green)}
+.xf .stage,.xf .cap,.xf .vrow,.xf .ph,.xf .sc{border-color:var(--line)}
+.xf .sec .paper textarea{background:transparent;border:0;border-radius:6px;font-family:"Courier Prime","Taviraj",serif;font-weight:400;color:#2b211b}
+.xf .lan .wt textarea{font-family:var(--hand);font-weight:400}
+.xf .paper,.xf .inkbox{box-shadow:0 12px 22px -14px rgba(60,45,25,.5),inset 0 0 0 1px rgba(90,60,30,.18)}
+
+/* ปุ่มล่าง */
+.xf .bar{background:linear-gradient(0deg,rgba(244,247,248,.98) 62%,rgba(244,247,248,0))}
+.xf .btn{position:relative;font:600 16.5px/1 var(--th);border:0}
+.xf .btn.pri,.xf .btn.pri:active{background:linear-gradient(175deg,#d23a4c,#b32335);color:#fff;box-shadow:0 12px 24px -12px rgba(160,30,48,.85)}
+.xf .btn.ghost{background:#fff;color:#174e35;box-shadow:inset 0 0 0 1.5px var(--line),0 8px 18px -14px rgba(20,50,40,.7)}
+.xf .btn:active{transform:scale(.97)}
+.xf .btn:focus-visible,.xf .sec button:focus-visible{outline:3px solid rgba(31,106,69,.55);outline-offset:2px}
+.xf .toast{background:#174e35;color:#fff;font:600 14.5px/1.45 var(--th)}
+
+/* แผ่นตอนส่ง */
+.xf .sheet{background:rgba(20,44,34,.62)}
+.xf .sheet .card{background:#fff;border:0;border-top:7px solid var(--red);border-radius:20px;color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.xf .sheet h2{font:700 22px/1.35 var(--th);color:#174e35}
+.xf .pbar{background:#e2ece6}.xf .pbar i{background:var(--green)}
+.xf .code{color:var(--red);font:700 30px/1.3 var(--th)}.xf .err{color:var(--red)}
+.xf .live-x{background:rgba(23,78,53,.94);color:#fff;font:600 14.5px/1 var(--th)}
+
+/* เลือกเพลง 2 แบบ */
+.xs{display:grid;gap:12px;margin-top:14px}.xs [hidden]{display:none!important}
+.xs-o{border:2px solid var(--line);border-radius:18px;background:var(--fld);transition:border-color .2s,background-color .2s}
+.xs-o.on{border-color:var(--red);background:#fff}
+.xs-h{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xs-d{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid rgba(34,48,42,.32);display:grid;place-items:center}
+.xs-o.on .xs-d{border-color:var(--red)}.xs-o.on .xs-d::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--red)}
+.xs-h b{display:block;font:600 16.5px/1.4 var(--th)}.xs-h small{display:block;font:500 13.5px/1.45 var(--th);color:var(--mute)}
+.xs-b{padding:0 14px 14px}
+.xs-p{display:flex;align-items:center;gap:13px;width:100%;min-height:66px;padding:9px 16px 9px 10px;border:0;border-radius:14px;background:#174e35;color:#fff;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease)}
+.xs-p:active{transform:scale(.98)}
+.xs-p i{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--red)}.xs-p svg{width:19px;height:19px;fill:#fff}
+.xs-p .pa{display:none}.xs-p.on .pl{display:none}.xs-p.on .pa{display:block}
+.xs-p span{flex:1;min-width:0}.xs-p b{display:block;font:600 16px/1.4 var(--th)}.xs-p small{display:block;font:500 13.5px/1.4 var(--th);color:rgba(255,255,255,.85)}
+.xs-g{display:block;height:4px;margin-top:7px;border-radius:9px;background:rgba(255,255,255,.24);overflow:hidden}.xs-g u{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:#fff}
+.xs-c{margin:14px 0 0;padding:13px 15px;border-radius:14px;background:#fdf1f1;color:#54262c;font:500 14px/1.65 var(--th)}.xs-c b{display:block;font:600 15px/1.5 var(--th);color:#8d1828}
+.xs .mfile{margin-top:0}
+@media(min-width:860px){.xf .sec>h2{min-height:60px;font-size:20px;padding-right:96px}.xf .xbow{width:76px;height:57px;top:-18px}.xf .sec>h2::after{right:38px}.xf .xbr{font-size:26px}.xf .xbr i{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.xf .sncap{animation:none}}
