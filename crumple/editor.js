@@ -1,13 +1,14 @@
 /* ตัวแต่งหน้าการ์ดในฟอร์ม (จดหมายยับ รอบ 6 · ซินสั่ง 29 ธ.ค.)
-   การ์ด 1:1.25 แบบเดียวกับหน้าเล่น: รูป (เลื่อน/ซูม) · สติกเกอร์ · เทปกาว · ปากกาวาด · สีกระดาษ · แสตมป์ด้านหลัง
+   รอบ 7: การ์ดแนวนอน 3:2 แบบเดียวกับหน้าเล่น (เดิม 1:1.25): รูป (เลื่อน/ซูม) · สติกเกอร์ · เทปกาว · ปากกาวาด · สีกระดาษ · แสตมป์ด้านหลัง
    พิกัดของตกแต่ง = หน่วยความกว้างการ์ด (x,y จากมุมซ้ายบน · y คูณความกว้าง) ตรงกับ CardKit.item
    window.CEdit = {get(), set(d), drawBlob(), reset(), onChange(fn), photo(src|null), layout()} */
 (function(){
 const K=window.CardKit,$=s=>document.querySelector(s);
 const card=$('#ecard'),pp=$('#phb'),img=$('#phImg'),dk=$('#ecDk'),pen=$('#ecPen'),pg=pen.getContext('2d'),tray=$('#etray'),tabs=$('#etabs'),pin=$('[name="photo"]');
-const DEF=[{t:'s',k:'star',x:.875,y:.136,s:.21,r:12},{t:'s',k:'heart',x:.11,y:.85,s:.17,r:-14},{t:'s',k:'sparkle',x:.855,y:.855,s:.11,r:8}];
+/* รอบ 7: การ์ดแนวนอน 3:2 · y ยังเป็นหน่วยเดิม (ความสูงการ์ด = 1.25) เพื่อให้ข้อมูลเก่าใช้ต่อได้ */
+const DEF=[{t:'s',k:'star',x:.915,y:.16,s:.13,r:12},{t:'s',k:'heart',x:.075,y:.89,s:.11,r:-14},{t:'s',k:'sparkle',x:.905,y:.94,s:.07,r:8}];
 const S={paper:'',deco:DEF.map(d=>({...d})),photoT:{x:0,y:0,s:1},stamp:0,pc:'#2b211b',pw:8};
-let strokes=[],base=null,sel=-1,tool='photo',hasPhoto=false,cb=null,cw=300;
+let strokes=[],base=null,sel=-1,tool='photo',hasPhoto=false,cb=null,cw=300,ch=200;
 const changed=()=>{cb&&cb()};
 /* ===== เสียงเล็กๆ ===== */
 let AC=null;const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
@@ -15,7 +16,7 @@ function blip(f,d,v,type){const a=ac();if(!a)return;const o=a.createOscillator()
 function rip(v){const a=ac();if(!a)return;const n=a.sampleRate*.18|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(Math.random()<.3?1:.3)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2600;g.gain.value=v||.12;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
 const SFX={pop:()=>{blip(880,.12,.08);blip(1320,.08,.04,'triangle')},tape:()=>rip(.14),del:()=>blip(300,.14,.06,'triangle'),tick:()=>blip(1500,.04,.03)};
 /* ===== ขนาดการ์ด ===== */
-function layout(){const r=card.getBoundingClientRect();cw=r.width||cw;card.style.setProperty('--cw',cw+'px')}
+function layout(){cw=card.offsetWidth||cw;ch=card.offsetHeight||ch;card.style.setProperty('--cw',cw+'px')}
 new ResizeObserver(layout).observe(card);
 /* ===== สีกระดาษ ===== */
 function paint(){const p=K.PAPER[S.paper]||K.PAPER[''];card.style.background=S.paper?`linear-gradient(165deg,${p.a},${p.b})`:'linear-gradient(165deg,#fffdf9 0%,#f7f1e7 65%,#efe6d8)';card.style.setProperty('--capc',p.ink||'#4a2a22');card.classList.toggle('dark',!!p.ink)}
@@ -37,11 +38,11 @@ card.addEventListener('pointerdown',e=>{ac();if(tool==='pen')return;const it=e.t
     drag=e.target.classList.contains('ek-r')?{k:'r',i,cx,cy,a0:Math.atan2(e.clientY-cy,e.clientX-cx),d0:Math.hypot(e.clientX-cx,e.clientY-cy)||1,r0:d.r,s0:d.s}:{k:'m',i,px:e.clientX,py:e.clientY,x0:d.x,y0:d.y};
     try{card.setPointerCapture(e.pointerId)}catch(_){}return}
   if(sel>=0){sel=-1;render()}
-  if(e.target.closest('#phb')){if(!hasPhoto)return;if(tool==='photo'){e.preventDefault();drag={k:'p',px:e.clientX,py:e.clientY,x0:S.photoT.x,y0:S.photoT.y,w:pp.getBoundingClientRect().width};try{card.setPointerCapture(e.pointerId)}catch(_){}}}});
+  if(e.target.closest('#phb')){if(!hasPhoto)return;if(tool==='photo'){e.preventDefault();drag={k:'p',px:e.clientX,py:e.clientY,x0:S.photoT.x,y0:S.photoT.y,w:pp.offsetWidth||cw,h:pp.offsetHeight||ch};try{card.setPointerCapture(e.pointerId)}catch(_){}}}});
 card.addEventListener('pointermove',e=>{if(!drag)return;
-  if(drag.k==='m'){const d=S.deco[drag.i];d.x=Math.max(-.2,Math.min(1.2,drag.x0+(e.clientX-drag.px)/cw));d.y=Math.max(-.2,Math.min(1.45,drag.y0+(e.clientY-drag.py)/cw));place(drag.i)}
+  if(drag.k==='m'){const d=S.deco[drag.i];d.x=Math.max(-.2,Math.min(1.2,drag.x0+(e.clientX-drag.px)/cw));d.y=Math.max(-.2,Math.min(1.45,drag.y0+(e.clientY-drag.py)/ch*1.25));place(drag.i)}
   else if(drag.k==='r'){const d=S.deco[drag.i],a=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx),q=Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy);d.r=Math.round((drag.r0+(a-drag.a0)*180/Math.PI)*10)/10;d.s=Math.max(.06,Math.min(1.1,drag.s0*q/drag.d0));place(drag.i)}
-  else if(drag.k==='p'){S.photoT.x=drag.x0+(e.clientX-drag.px)/drag.w/S.photoT.s;S.photoT.y=drag.y0+(e.clientY-drag.py)/drag.w/S.photoT.s;photoT()}});
+  else if(drag.k==='p'){S.photoT.x=drag.x0+(e.clientX-drag.px)/drag.w/S.photoT.s;S.photoT.y=drag.y0+(e.clientY-drag.py)/drag.h/S.photoT.s;photoT()}});
 pp.addEventListener('click',()=>{if(!hasPhoto&&tool!=='pen')pin.click()});
 document.addEventListener('pointerdown',e=>{if(sel>=0&&!e.target.closest('#ecard')&&!e.target.closest('#etray')){sel=-1;render()}});
 const up=()=>{if(drag){drag=null;changed()}};card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
@@ -69,8 +70,8 @@ function setTool(t){tool=t;card.classList.toggle('penon',t==='pen');card.classLi
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.t)});
 tray.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();
   if(b.id==='ePick'){pin.click();return}
-  if(b.classList.contains('es')){const k=b.dataset.k;add({t:'s',k,x:rnd(.3,.7),y:rnd(.35,.85),s:K.WIDE[k]?.36:.22,r:Math.round(rnd(-16,16))});return}
-  if(b.classList.contains('et')){add({t:'t',k:b.dataset.k,x:rnd(.4,.6),y:rnd(.03,.12),s:.36,r:Math.round(rnd(-12,12))});return}
+  if(b.classList.contains('es')){const k=b.dataset.k;add({t:'s',k,x:rnd(.3,.7),y:rnd(.35,.9),s:K.WIDE[k]?.24:.14,r:Math.round(rnd(-16,16))});return}
+  if(b.classList.contains('et')){add({t:'t',k:b.dataset.k,x:rnd(.4,.6),y:rnd(.04,.14),s:.26,r:Math.round(rnd(-12,12))});return}
   if(b.classList.contains('ec')){S.pc=b.dataset.c;fill();SFX.tick();return}
   if(b.classList.contains('ew')){S.pw=+b.dataset.w;fill();SFX.tick();return}
   if(b.id==='eUndo'){if(strokes.length){strokes.pop();redraw();changed()}else if(base){base=null;redraw();changed()}return}
