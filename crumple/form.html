@@ -114,8 +114,8 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(23
     <label class="nt"><i style="background:#ffc4d0"></i><input type="text" name="n1" maxlength="60" placeholder="ซื้อชานมไข่มุกไปง้อด้วย หวานน้อยแบบที่เธอชอบ"></label>
     <label class="nt"><i style="background:#c3e6ff"></i><input type="text" name="n2" maxlength="60" placeholder="ถ้ายังงอน เราจะรอตรงนี้ จนกว่าเธอจะยิ้มนะ"></label>
   </section>
-  <section class="sec"><h2><span class="n">4</span>คูปองโพสต์อิท</h2>
-    <p class="hint">กด "หายงอนแล้ว" แล้วมีโพสต์อิทแปะบนจดหมาย แฟนลอกออกมาเจอคูปองที่คุณเขียน</p>
+  <section class="sec"><h2><span class="n">4</span>คูปอง + ตราประทับ</h2>
+    <p class="hint">กด "หายงอนแล้ว" แล้วคูปองที่คุณเขียนจะเลื่อนขึ้นมา แฟนกดตรายางประทับ "ใช้ได้เลย" ลงบนคูปอง</p>
     <div class="see" data-g="ticket"></div>
     <label><span>คูปองนี้คือ</span><input type="text" name="coupon" maxlength="40" placeholder="เลี้ยงตั๋วหนัง 1 เรื่อง เธอเลือกเองเลย"></label>
   </section>
@@ -124,7 +124,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(23
     <label><span>ข้อความ</span><input type="text" name="end" maxlength="90" placeholder="ขอบคุณที่ยังอยู่ตรงนี้ด้วยกันนะ"></label>
   </section>
   <section class="sec"><h2><span class="n">6</span>เพลง</h2>
-    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนแฟนแตะลูกกระดาษ</p>
+    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนแฟนแตะเปิดซองจดหมาย</p>
     <div class="see" data-g="music"></div>
     <label class="mfile" id="mfile"><input type="file" accept="video/*,audio/*" name="music"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>เลือกคลิป หรือไฟล์เพลง</b><small>MP4, MOV, MP3, M4A</small></span></label>
     <audio id="mprev" controls playsinline hidden></audio>
@@ -150,8 +150,8 @@ const WO=(()=>{const q=new URLSearchParams(location.search),o=q.get('order'),t=q
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 /* ภาพบอกจุด */
-const GUIDE={to:[['to','ชื่อแฟนบนป้าย']],letter:[['letter','จดหมายพิมพ์ทีละตัว'],['hand','จดหมายลายมือ']],notes:[['notes','โน้ต 3 ใบ']],ticket:[['ticket','คูปองบนโพสต์อิท']],end:[['end','ข้อความตอนจบ']],music:[['music','แตะแล้วเพลงเริ่ม']]};
-$$('.see').forEach(s=>{const G=GUIDE[s.dataset.g]||[];s.innerHTML='<span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR">'+G.map(([f,t])=>`<button type="button" class="seeI" data-src="guide/${f}.jpg"><img src="guide/${f}.jpg" alt="${t}" loading="lazy"><span>${t}</span></button>`).join('')+'</div>'});
+const GUIDE={to:[['to','ชื่อแฟนบนซอง']],letter:[['letter','จดหมายพิมพ์ทีละตัว'],['hand','จดหมายลายมือ']],notes:[['notes','โน้ต 3 ใบ']],ticket:[['ticket','คูปอง + ตราประทับ']],end:[['end','ข้อความตอนจบ']],music:[['music','แตะแล้วเพลงเริ่ม']]};
+$$('.see').forEach(s=>{const G=GUIDE[s.dataset.g]||[];s.innerHTML='<span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR">'+G.map(([f,t])=>`<button type="button" class="seeI" data-src="guide/${f}.jpg?v=3"><img src="guide/${f}.jpg?v=3" alt="${t}" loading="lazy"><span>${t}</span></button>`).join('')+'</div>'});
 /* จดหมาย: พิมพ์ดีด / ลายมือ */
 const X={el:$('#lsec'),mode:'type',ink:null,inkFull:null};
 function setMode(m){X.mode=m;X.el.classList.toggle('hand-on',m==='hand');const sg=X.el.querySelector('.seg');sg.classList.toggle('hand',m==='hand');sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
