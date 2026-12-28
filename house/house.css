@@ -80,3 +80,11 @@ input[type=range]{width:100%;accent-color:var(--rs);height:32px}
 body:not(.sh):has(.gd-bar,.gd-card) #toasts{top:calc(150px + var(--sat))}
 @media(max-width:759px){body:not(.sh):has(.gd-bar,.gd-card) #toasts{right:64px;left:10px}body:not(.sh):has(.done:not([hidden])):has(.gd-bar,.gd-card) #toasts{top:calc(208px + var(--sat))}}
 @media(prefers-reduced-motion:reduce){.gd-1 .joy,.gd-3 .tag,.gd-bar,.gd-card{animation:none}.gd-2 #hud:after{animation:none}}
+/* ปุ่ม "เข้าบ้าน" ต้องเห็นเสมอ: จอเตี้ยให้แผงเลื่อนแทน ปุ่มติดขอบล่าง */
+.pcard{overflow:hidden auto;overscroll-behavior:contain}.pcard>.btn.p{position:sticky;bottom:0;z-index:3;box-shadow:0 0 0 6px var(--pa),0 -10px 16px 6px var(--pa)}
+@media(max-height:760px){.pcard>.rowx.sc{flex-wrap:nowrap}}
+@media(max-height:760px) and (min-width:760px){.pcard{top:18px;bottom:18px}}
+@media(max-height:480px){.pcard{left:auto;right:10px;top:10px;bottom:10px;width:min(400px,56%);max-height:none;border-radius:22px;padding:12px 16px}.pcard .rowx.sc{margin:0 -16px;padding:3px 16px}}
+.pcard>.btn.p{box-shadow:0 0 0 6px var(--pa),0 -10px 16px 6px var(--pa),0 22px 0 6px var(--pa)}
+@media(max-height:620px){.pcard>.muted{display:none}}
+@media(max-height:620px) and (min-height:481px) and (max-width:759px){.pcard{max-height:72%}}
