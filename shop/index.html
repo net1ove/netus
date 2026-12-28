@@ -22,10 +22,9 @@ body{font:500 16px/1.6 var(--sa);-webkit-font-smoothing:antialiased;-webkit-tap-
 #xbg{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #snowF{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}html.intro #snowF{display:none}
 .sncap{position:absolute;z-index:3;pointer-events:none;max-width:none;animation:snIn .9s var(--ease) both}@keyframes snIn{from{opacity:0}}
-#viewport{width:100%;overflow:hidden;overflow:clip;position:relative;z-index:1}
+#viewport{width:100%;overflow:hidden;position:relative;z-index:1}
 #stage{container-type:inline-size;width:100%;transform-origin:top left;position:relative}
 html[data-view="desktop"] #stage{width:1440px}
-html[data-view="tablet"] #stage{width:1180px}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* หิมะเกาะขอบบน + น้ำแข็งย้อย แตะแล้วมีเสียงโน้ต */
@@ -245,19 +244,13 @@ footer{flex-wrap:wrap;gap:6px 12px}footer .help{flex-basis:100%;margin:6px 0 0;f
   .shadow{width:270px}
   footer{margin:0 80px}
 }
-/* จอตัวอย่างเปลี่ยนตามปุ่มล่าง: มือถือ = โทรศัพท์ · ไอแพด = แท็บเล็ตแนวนอน · คอม = โน้ตบุ๊ก (ซินสั่ง 28 ธ.ค.) */
+/* จอตัวอย่างเปลี่ยนตามปุ่มล่าง: มือถือ = โทรศัพท์ · คอม = โน้ตบุ๊ก (ไอแพดเอาออกแล้ว) (ซินสั่ง 28 ธ.ค.) */
 .phone .base{display:none}
 @container (min-width:900px){
-  html[data-view="tablet"] .wrap{grid-template-columns:1fr 470px;column-gap:60px}
-  html[data-view="tablet"] .phone{--w:470px;border-radius:30px;padding:17px}
-  html[data-view="tablet"] .shadow{width:420px}
   html[data-view="desktop"] .wrap{grid-template-columns:1fr 600px;column-gap:70px}
   html[data-view="desktop"] .phone{--w:600px;border-radius:18px 18px 4px 4px;padding:14px 14px 20px}
   html[data-view="desktop"] .shadow{width:700px;margin-top:30px}
 }
-html[data-view="tablet"] .phone .scr{aspect-ratio:1180/820;border-radius:12px}
-html[data-view="tablet"] .phone iframe{width:1180px;height:820px}
-html[data-view="tablet"] .phone .isl{left:7px;top:50%;width:6px;height:6px;transform:translateY(-50%)}
 html[data-view="desktop"] .phone .scr{aspect-ratio:1440/900;border-radius:4px}
 html[data-view="desktop"] .phone iframe{width:1440px;height:900px}
 html[data-view="desktop"] .phone .isl{top:5px;width:6px;height:6px}
@@ -285,8 +278,7 @@ html[data-view="desktop"] .phone .base::before{content:"";position:absolute;left
 .device-toggle{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;display:flex;gap:2px;padding:4px;border-radius:999px;
   background:rgba(20,20,22,.55);border:1px solid rgba(243,239,232,.12);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4)}
 .device-toggle .pill{position:absolute;top:4px;bottom:4px;left:4px;width:52px;border-radius:999px;background:rgba(243,239,232,.1);border:1px solid rgba(243,239,232,.14);transition:transform .45s var(--ease)}
-html[data-view="tablet"] .device-toggle .pill{transform:translateX(54px)}
-html[data-view="mobile"] .device-toggle .pill{transform:translateX(108px)}
+html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
 .device-toggle button{position:relative;width:52px;height:40px;border:0;border-radius:999px;background:none;color:rgba(243,239,232,.55);display:grid;place-items:center;cursor:pointer;transition:color .3s var(--ease),transform .15s var(--ease)}
 .device-toggle button:active{transform:scale(.94)}
 .device-toggle button[aria-pressed="true"]{color:#f3efe8}
@@ -837,7 +829,6 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
 <button type="button" class="snd wait" id="snd" aria-label="เปิด/ปิดเสียงเพลง" aria-pressed="true"><span class="bars"><i></i><i></i><i></i></span><span class="slash"></span></button>
 <nav class="device-toggle" aria-label="มุมมอง"><span class="pill" aria-hidden="true"></span>
   <button type="button" data-set="desktop" aria-label="มุมมองคอม" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="10" rx="1.2"/><path d="M2.5 18.5h19"/><path d="M10.5 18.5l.5-1h2l.5 1"/></svg></button>
-  <button type="button" data-set="tablet" aria-label="มุมมองไอแพด" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M5.6 11.3v1.4"/></svg></button>
   <button type="button" data-set="mobile" aria-label="มุมมองมือถือ" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.75 5.25h2.5"/><path d="M11.4 18.5h1.2"/></svg></button>
 </nav>
 <script src="../config.js?v=1386"></script>
@@ -851,16 +842,16 @@ const SRC={gacha:'../gacha/index.html?s=1376',ocean:'../ocean/index.html?embed=1
 
 /* สลับคอม/มือถือ */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
-function fit(){const SW=root.dataset.view==='desktop'?1440:root.dataset.view==='tablet'?1180:0;if(SW&&innerWidth<SW){const s=innerWidth/SW;stage.style.transform=`scale(${s})`;vp.style.height=stage.offsetHeight*s+'px'}else{stage.style.transform='';vp.style.height=''}fitPhone();centerShow();moveInd()}
-/* คอม/ไอแพด: เครื่องตัวอย่างอยู่กลางจอแนวตั้ง ค้างกลางจอตอนเลื่อน (ซินสั่ง 28 ธ.ค. เลือก ก) */
-function centerShow(){const sh=document.querySelector('.show'),wr=document.querySelector('.wrap');if(!sh||!wr)return;sh.style.top='';sh.style.marginTop='';if(root.dataset.view==='mobile'||stage.offsetWidth<900||!sh.offsetHeight)return;const s=stage.getBoundingClientRect().width/stage.offsetWidth||1,t=Math.max(20,(innerHeight/s-sh.offsetHeight)/2),n=(wr.getBoundingClientRect().top-stage.getBoundingClientRect().top)/s+parseFloat(getComputedStyle(wr).paddingTop);sh.style.top=t+'px';sh.style.marginTop=Math.max(0,t-n)+'px'}
+function fit(){const SW=root.dataset.view==='desktop'?1440:0;if(SW&&innerWidth<SW){const s=innerWidth/SW;stage.style.transform=`scale(${s})`;vp.style.height=stage.offsetHeight*s+'px'}else{stage.style.transform='';vp.style.height=''}fitPhone();centerShow();moveInd()}
+/* คอม: เครื่องตัวอย่างอยู่กลางจอแนวตั้งตอนเปิดหน้า ไม่เลื่อนตาม (ซินสั่ง 28 ธ.ค.) */
+function centerShow(){const sh=document.querySelector('.show'),wr=document.querySelector('.wrap');if(!sh||!wr)return;sh.style.top='';sh.style.marginTop='';if(root.dataset.view==='mobile'||stage.offsetWidth<900||!sh.offsetHeight)return;const s=stage.getBoundingClientRect().width/stage.offsetWidth||1,t=Math.max(20,(innerHeight/s-sh.offsetHeight)/2),n=(wr.getBoundingClientRect().top-stage.getBoundingClientRect().top)/s+parseFloat(getComputedStyle(wr).paddingTop);sh.style.marginTop=Math.max(0,t-n)+'px'}
 function setView(v){root.dataset.view=v;root.dataset.fx=v==='desktop'?'pointer':'touch';$$('.device-toggle button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===v)));try{localStorage.setItem('shop-view',v)}catch(e){}fit()}
 $$('.device-toggle button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.set)));
 addEventListener('resize',fit);new ResizeObserver(fit).observe(stage);
 
 /* จอโทรศัพท์: ย่อหน้าเว็บขนาดมือถือ 390x844 ให้พอดีจอ */
 const fr=$('#fr'),scr=$('#scr'),phone=$('#phone');
-function fitPhone(){const v=root.dataset.view,k=scr.clientWidth/(v==='desktop'?1440:v==='tablet'?1180:390);fr.style.transform=`scale(${k})`}
+function fitPhone(){const v=root.dataset.view,k=scr.clientWidth/(v==='desktop'?1440:390);fr.style.transform=`scale(${k})`}
 
 /* แท็บ */
 const ind=$('#ind');let curT='gacha';
@@ -1154,7 +1145,7 @@ function enter2(){
 function done(){root.classList.remove('intro');intro.remove();fit();if(window.SNOW)SNOW.start()}
 intro.addEventListener('click',enter);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});intro.tabIndex=0;
 
-setView(saved||(fine?'desktop':'mobile'));route();
+setView((saved==='desktop'||saved==='mobile'?saved:0)||(fine?'desktop':'mobile'));route();
 document.fonts&&document.fonts.ready.then(fit);
 })();
 </script>
