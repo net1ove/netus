@@ -68,3 +68,15 @@ input[type=range]{width:100%;accent-color:var(--rs);height:32px}
 @media(max-width:759px){body:has(.done:not([hidden])) #toasts{top:calc(132px + var(--sat));bottom:auto;right:64px;left:10px;width:auto;transform:none}}
 
 @media(min-width:760px){.pcard>.rowx.sc{flex-wrap:wrap}}
+/* สอนเล่น + รายการเตรียมบ้าน */
+.gd-bar,.gd-card{position:absolute;left:10px;right:64px;top:calc(134px + var(--sat));display:flex;gap:10px;align-items:center;background:var(--pa);color:var(--ink);border-radius:18px;padding:8px 9px 8px 12px;box-shadow:0 8px 24px #2a1a2b66;max-width:400px;animation:ti .4s var(--ez)}
+.gd-bar b,.gd-card b{display:block;font-weight:600;font-size:15.5px;line-height:1.35}.gd-bar small,.gd-card small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35}.gd-t{flex:1;min-width:0;border:0;background:none;padding:2px 0;display:flex;gap:10px;align-items:center;text-align:left}.gd-t svg{color:var(--rs);width:24px;height:24px}.gd-card>div{flex:1;min-width:0}
+.top:has(.done[hidden])~.gd-bar,.top:has(.done[hidden])~.gd-card{top:calc(76px + var(--sat))}
+@media(min-width:760px){.gd-bar,.gd-card,.top:has(.done[hidden])~.gd-bar{top:calc(84px + var(--sat));right:auto;width:400px}}
+#hud:has(.place) .gd-bar,#hud:has(.mini) .gd-bar{display:none}
+.done:not(.rdy){animation:none}
+.gd-1 .joy,.gd-3 .tag{animation:pu 1.6s infinite}
+.gd-2 #hud:after{content:"";position:absolute;left:50%;top:46%;width:46px;height:46px;margin-left:-23px;border-radius:50%;border:3px solid #fff;background:#ffffff4d;pointer-events:none;animation:gdsw 2.2s ease-in-out infinite}@keyframes gdsw{0%{transform:translateX(-90px);opacity:0}20%{opacity:1}75%{opacity:1}to{transform:translateX(90px);opacity:0}}
+body:not(.sh):has(.gd-bar,.gd-card) #toasts{top:calc(150px + var(--sat))}
+@media(max-width:759px){body:not(.sh):has(.gd-bar,.gd-card) #toasts{right:64px;left:10px}body:not(.sh):has(.done:not([hidden])):has(.gd-bar,.gd-card) #toasts{top:calc(208px + var(--sat))}}
+@media(prefers-reduced-motion:reduce){.gd-1 .joy,.gd-3 .tag,.gd-bar,.gd-card{animation:none}.gd-2 #hud:after{animation:none}}
