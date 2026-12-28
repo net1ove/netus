@@ -39,6 +39,7 @@ html:not(.sample) .sbadge{display:none}
 .pill:active{transform:scale(.96)}.pill.pri{background:linear-gradient(180deg,#f0d6a4,#d0a868);color:#21170c;border-color:transparent;box-shadow:0 10px 28px -14px rgba(220,185,132,.9)}
 .acts{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px;z-index:6;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
 .acts.on{opacity:1;transform:none;pointer-events:auto}
+.acts:not(.on) .emb,.acts:not(.on) .emp{pointer-events:none!important;visibility:hidden}/* ปุ่มเมนูที่ซ่อนอยู่ ห้ามบังปุ่มเป่า */
 .hold{position:relative;overflow:hidden}.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(220,185,132,.28);pointer-events:none}
 .meter{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);width:min(240px,64vw);height:5px;margin-left:calc(min(240px,64vw)/-2);border-radius:99px;background:rgba(243,236,228,.14);overflow:hidden;opacity:0;transition:opacity .4s;z-index:6}
 .meter.on{opacity:1}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#cfe3ee,#fff);border-radius:inherit}
@@ -52,6 +53,9 @@ html:not(.sample) .sbadge{display:none}
 #play .skip.on{opacity:1}
 #play .tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none}
 #play.blocked .tap{display:block}
+#play .unm{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 34px);transform:translateX(-50%);display:none;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-size:14px;white-space:nowrap}
+#play .unm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#play.mute .unm{display:flex}#play.blocked .unm{display:none}
 /* ตอนจบ */
 .endtx{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 150px);text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.7);padding:0 26px;z-index:3;opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease),transform .9s var(--ease);pointer-events:none}
 .endtx.on{opacity:1;transform:none}
@@ -75,7 +79,7 @@ html:not(.sample) .sbadge{display:none}
   <div class="acts" id="actBlow"><button type="button" class="pill hold" id="holdB"><i></i>กดค้างเพื่อเป่า</button><button type="button" class="pill pri" id="micB">เป่าที่ไมค์</button></div>
   <div class="acts" id="actEnd"><button type="button" class="pill pri" id="again">ดูคลิปอีกครั้ง</button><button type="button" class="pill" id="reply">เขียนตอบกลับ</button><button type="button" class="pill" id="story">เซฟรูปลงสตอรี่</button></div>
 </div>
-<div id="play"><div class="bar"><i></i></div><button type="button" class="pill skip" id="skip">ข้าม</button><button type="button" class="pill pri tap" id="tapPlay">แตะเพื่อเล่นคลิป</button></div>
+<div id="play"><div class="bar"><i></i></div><button type="button" class="pill skip" id="skip">ข้าม</button><button type="button" class="pill pri tap" id="tapPlay">แตะเพื่อเล่นคลิป</button><button type="button" class="pill unm" id="unm"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>แตะเพื่อเปิดเสียง</button></div>
 <div class="toast" id="toast"></div>
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js"></script>
@@ -132,7 +136,7 @@ function startMusic(){if(musicOn&&!aud.paused)return;musicOn=true;$('#mus').clas
   const sk=()=>{try{if(ST&&aud.currentTime<ST)aud.currentTime=ST}catch(e){}};if(aud.readyState>=1)sk();else aud.addEventListener('loadedmetadata',sk,{once:true});
   const p=aud.play();if(p&&p.catch)p.catch(()=>{musicOn=false})}
 function fadeTo(v,ms,then){clearInterval(vT);const a=aud.volume,t0=performance.now();vol=v;vT=setInterval(()=>{const k=clamp((performance.now()-t0)/ms,0,1);try{aud.volume=lerp(a,v,k)}catch(e){}if(k>=1){clearInterval(vT);then&&then()}},40)}
-$('#mus').addEventListener('click',()=>{muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted;if(VID)VID.muted=muted;if(!muted&&aud.paused&&state!=='play')startMusic()});
+$('#mus').addEventListener('click',()=>{if(performance.now()-gestAt<300)return;/* แตะแรก = เปิดเสียง ไม่ใช่ปิด */muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted;if(VID)VID.muted=muted;if(!muted&&aud.paused&&state!=='play')startMusic()});
 
 /* ===== กระจก (canvas) ===== */
 const glass=$('#glass'),cv=$('#mc'),g=cv.getContext('2d');
@@ -151,7 +155,7 @@ function coverDraw(x,img,w,h){const iw=img.naturalWidth||img.videoWidth||img.wid
 function buildBase(){BASE=mk(W,H);const x=BASE.getContext('2d');if(SNAP)coverDraw(x,SNAP,W,H);else x.drawImage(reflection(W,H),0,0);
   /* ภาพฝ้า = ภาพเบลอ + ไอขาว + หยดน้ำ */
   FOGT=mk(W,H);const f=FOGT.getContext('2d'),t=mk(40,Math.round(40*H/W)),tg=t.getContext('2d');tg.drawImage(BASE,0,0,t.width,t.height);/* ขยายทีละ 2 เท่า = เบลอเนียน ไม่เป็นบล็อก */let m=t;for(const k of [80,160,320]){const n=mk(k,Math.round(k*H/W)),ng=n.getContext('2d');ng.imageSmoothingQuality='high';ng.drawImage(m,0,0,n.width,n.height);m=n}
-  f.imageSmoothingQuality='high';f.drawImage(m,0,0,W,H);f.fillStyle=state==='arrive'?'rgba(232,236,246,.42)':'rgba(232,236,246,.56)';f.fillRect(0,0,W,H);
+  f.imageSmoothingQuality='high';f.drawImage(m,0,0,W,H);f.globalCompositeOperation='saturation';f.fillStyle='rgba(128,128,128,.7)';f.fillRect(0,0,W,H);f.globalCompositeOperation='source-over';f.fillStyle=state==='arrive'?'rgba(232,236,246,.42)':'rgba(232,236,246,.56)';f.fillRect(0,0,W,H);
   let s=3;const R=()=>(s=(s*16807)%2147483647)/2147483647;
   for(let i=0;i<W*H/(260*DPR);i++){const px=R()*W,py=R()*H,r=(R()<.93?R()*1.4+.4:R()*3.4+1.6)*DPR,a=.25+R()*.45;const q=f.createRadialGradient(px-r*.3,py-r*.35,0,px,py,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.7,`rgba(255,255,255,${a*.3})`);q.addColorStop(1,'rgba(255,255,255,0)');f.fillStyle=q;f.beginPath();f.arc(px,py,r,0,7);f.fill()}}
 /* ข้อความลับ (หน้ากากสีขาว) */
@@ -169,8 +173,7 @@ function drawFog(){/* ภาพฝ้าตัดด้วยหน้ากา�
 let FOGL=null,lt=0;
 function frame(t){requestAnimationFrame(frame);if(!size())return;const dt=Math.min(.05,(t-(lt||t))/1000);lt=t;
   g.clearRect(0,0,W,H);g.drawImage(BASE,0,0);
-  if(state==='arrive'||state==='opening'){if(nameT<1){nameT=Math.min(1,nameT+dt/1.8);writeName(nameT)}drawFog()}
-  else if(state==='hide'||state==='revealed'){hideTick(dt);drawFog();if(MSGD&&fogAmt>0){g.save();g.globalAlpha=fogAmt*.72;g.drawImage(MSGD,0,0);g.restore()}if(msgGlow>0){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=msgGlow*.1;g.shadowColor='#ffe7bd';g.shadowBlur=W*.03;g.drawImage(MSG,0,0);g.restore()}}
+  if(state==='hide'||state==='revealed'){hideTick(dt);drawFog();if(MSGD&&fogAmt>0){g.save();g.globalAlpha=fogAmt*.72;g.drawImage(MSGD,0,0);g.restore()}if(msgGlow>0){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=msgGlow*.1;g.shadowColor='#ffe7bd';g.shadowBlur=W*.03;g.drawImage(MSG,0,0);g.restore()}}
   else if(state==='end'){if(fogA>0){fogA=Math.max(0,fogA-dt*.5);drawFog()}}
   /* ละอองน้ำหอม + ประกาย */
   if(mist.length){g.save();mist=mist.filter(p=>{p.t+=dt;if(p.t>p.l)return false;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=8*dt;const k=1-p.t/p.l;g.globalAlpha=k*.5;g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,p.r*(1+p.t),0,7);g.fill();return true});g.restore()}
@@ -189,8 +192,8 @@ function wipe(a,b){const k=.5;fmg.save();fmg.globalCompositeOperation='destinati
   const d=Math.hypot(b.x-a.x,b.y-a.y);wiped+=d/H*.25;if(Math.random()<.3)SFX.squeak(clamp(d/(W*.05),0,1))}
 const gp=e=>{const r=glass.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}};
 glass.addEventListener('pointerdown',e=>{downAt=performance.now();moved=0;wp=gp(e);try{glass.setPointerCapture(e.pointerId)}catch(_){}unlock()});
-glass.addEventListener('pointermove',e=>{if(!wp)return;const p=gp(e);const d=Math.hypot(p.x-wp.x,p.y-wp.y);moved+=d;if(state==='arrive'&&d>1){wipe(wp,p);idle()}wp=p});
-glass.addEventListener('pointerup',e=>{const tap=moved<W*.04&&performance.now()-downAt<600;wp=null;if(state==='arrive'&&(tap||wiped>.9)){blessVid();openMirror()}else if(state==='end'&&tap)sparkAt(gp(e))});
+glass.addEventListener('pointermove',e=>{if(!wp)return;const p=gp(e);const d=Math.hypot(p.x-wp.x,p.y-wp.y);moved+=d;wp=p});
+glass.addEventListener('pointerup',e=>{const tap=moved<W*.04&&performance.now()-downAt<600;wp=null;if(state==='end'&&tap)sparkAt(gp(e))});
 glass.addEventListener('pointercancel',()=>{wp=null});
 function sparkAt(p){for(let i=0;i<10;i++){const a=Math.random()*7,s=(40+Math.random()*120)*DPR;sparks.push({x:p.x,y:p.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,l:.6+Math.random()*.4,r:W*.008,c:['#fff3d6','#ffd9a0','#ffffff'][i%3]})}SFX.chime()}
 
@@ -201,14 +204,21 @@ let idleT=0;function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{if(state==
 /* ===== ปลดล็อกเสียง/วิดีโอตอนแตะครั้งแรก ===== */
 let VID=null,unlocked=false;
 function unlock(){ac();if(!musicOn&&state!=='play')startMusic()}
+/* เปิดลิงก์แล้วคลิปเล่นทันทีแบบปิดเสียง (มือถือห้ามเปิดเสียงเองก่อนแตะ) → แตะครั้งแรก = เปิดเสียง */
+let gest=false,gestAt=0;
+function onGesture(){if(gest)return;gest=true;gestAt=performance.now();ac();play.classList.remove('mute');
+  if(state==='play'){if(VID){VID.muted=muted;if(VID.paused)VID.play().catch(()=>{})}
+    else{startMusic();fadeTo(.35,600)}}
+  if(VID&&(state==='play'||!musicOn)){/* ปลดล็อกเพลงไว้เล่นหลังคลิปจบ */aud.muted=true;const p=aud.play();if(p&&p.then)p.then(()=>{if(!musicOn)aud.pause();aud.muted=muted}).catch(()=>{aud.muted=muted})}}
+['touchend','click','keydown'].forEach(e=>document.addEventListener(e,onGesture,true));
 /* iPhone: วิดีโอที่มีเสียงต้องสั่งเล่นตอนแตะ → สั่งเล่นแล้วหยุดทันที ให้เล่นต่อทีหลังได้ */
 function blessVid(){if(unlocked||!VID)return;unlocked=true;VID.muted=muted;const p=VID.play();if(p&&p.then)p.then(()=>{if(state!=='play'){VID.pause();try{VID.currentTime=0}catch(e){}}}).catch(()=>{unlocked=false})}
 
 /* ===== คลิป ===== */
 const play=$('#play');let PL=null;
-function makeVideo(){const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.crossOrigin='anonymous';v.src=srcOf(DATA.clip);play.prepend(v);VID=v;
+function makeVideo(){const v=document.createElement('video');v.muted=true;v.autoplay=false;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.crossOrigin='anonymous';v.src=srcOf(DATA.clip);play.prepend(v);VID=v;
   const fit=()=>{if(v.videoWidth)v.style.objectFit=(v.videoWidth>v.videoHeight)===(innerWidth>innerHeight)?'cover':'contain'};v.addEventListener('loadedmetadata',fit);addEventListener('resize',fit);
-  return {el:v,get dur(){return isFinite(v.duration)?v.duration:0},get cur(){return v.currentTime},play:()=>{v.muted=muted;return v.play()},pause:()=>v.pause(),get paused(){return v.paused},restart:()=>{try{v.currentTime=0}catch(e){}},onend:null,init(){v.addEventListener('ended',()=>this.onend&&this.onend())}}}
+  return {el:v,get dur(){return isFinite(v.duration)?v.duration:0},get cur(){return v.currentTime},play:()=>{v.muted=muted||!gest;v.defaultMuted=v.muted;return v.play()},pause:()=>v.pause(),get paused(){return v.paused},restart:()=>{try{v.currentTime=0}catch(e){}},onend:null,init(){v.addEventListener('ended',()=>this.onend&&this.onend())}}}
 /* คลิปจำลอง (หน้าตัวอย่าง): นิ้วล่องหนเขียนบนกระจกฝ้า ไม่มีคนจริง */
 function makeSample(){const c=mk(720,1280),x=c.getContext('2d');c.style.objectFit='cover';play.prepend(c);const w=c.width,h=c.height,base=reflection(w,h),fm=mk(w/2,h/2),f=fm.getContext('2d');
   const ft=mk(w,h),fx=ft.getContext('2d');const tiny=mk(30,54);tiny.getContext('2d').drawImage(base,0,0,30,54);fx.drawImage(tiny,0,0,w,h);fx.fillStyle='rgba(224,232,238,.55)';fx.fillRect(0,0,w,h);
@@ -236,14 +246,15 @@ async function openMirror(){if(state!=='arrive')return;state='opening';clearTime
   /* เช็ดฝ้าออกหมดแบบนุ่มๆ */
   const t0=performance.now();await new Promise(r=>{const tk=()=>{const k=(performance.now()-t0)/900;fmg.save();fmg.globalCompositeOperation='destination-out';fmg.fillStyle=`rgba(0,0,0,${.12})`;fmg.fillRect(0,0,FM.width,FM.height);fmg.restore();if(k<1)requestAnimationFrame(tk);else r()};tk()});
   SFX.chime();await sleep(300);startClip()}
-function startClip(){state='play';rectClip(glass.getBoundingClientRect());play.classList.add('on');play.classList.remove('blocked');void play.offsetWidth;
+function startClip(){state='play';rectClip(glass.getBoundingClientRect());play.classList.add('on');play.classList.remove('blocked');play.classList.toggle('mute',!gest);void play.offsetWidth;
   requestAnimationFrame(()=>{['--ct','--cl','--cr','--cb','--rr'].forEach(k=>play.style.setProperty(k,'0px'))});
   if(DATA.clip)fadeTo(.0,600,()=>aud.pause());else fadeTo(.35,600);
   PL.restart();const p=PL.play();if(p&&p.catch)p.catch(()=>{play.classList.add('blocked')});
   clearTimeout(skipT);$('#skip').classList.remove('on');skipT=setTimeout(()=>$('#skip').classList.add('on'),3000);
   cancelAnimationFrame(barRaf);const bar=play.querySelector('.bar i');const tb=()=>{if(state!=='play')return;bar.style.width=(PL.dur?clamp(PL.cur/PL.dur,0,1)*100:0)+'%';barRaf=requestAnimationFrame(tb)};tb()}
+$('#unm').addEventListener('click',e=>{e.stopPropagation()});
 $('#tapPlay').addEventListener('click',e=>{e.stopPropagation();const p=PL.play();play.classList.remove('blocked');if(p&&p.catch)p.catch(()=>play.classList.add('blocked'))});
-play.addEventListener('click',e=>{if(e.target.closest('button')||state!=='play')return;if(PL.paused){PL.play();toast('เล่นต่อ',900)}else{PL.pause();toast('หยุดไว้ แตะเพื่อเล่นต่อ',1400)}});
+play.addEventListener('click',e=>{if(e.target.closest('button')||state!=='play'||performance.now()-gestAt<700)return;if(PL.paused){PL.play();toast('เล่นต่อ',900)}else{PL.pause();toast('หยุดไว้ แตะเพื่อเล่นต่อ',1400)}});
 $('#skip').addEventListener('click',e=>{e.stopPropagation();PL.pause();endClip()});
 async function endClip(){if(state!=='play')return;state='closing';cancelAnimationFrame(barRaf);
   if(!SNAP){SNAP=await grabSnap()}
@@ -255,14 +266,18 @@ async function endClip(){if(state!=='play')return;state='closing';cancelAnimatio
 async function grabSnap(){try{const el=PL.el,c=mk(720,Math.round(720*((el.videoHeight||el.height)/(el.videoWidth||el.width))||1280));c.getContext('2d').drawImage(el,0,0,c.width,c.height);c.getContext('2d').getImageData(0,0,1,1);return c}catch(e){return reflection(720,1280)}}
 
 /* ===== ข้อความลับ: เป่าให้กระจกขึ้นฝ้า ===== */
-let MIC=null,blowHold=0,fogAmt=0,breathT=0;
+let MIC=null,blowHold=0,fogAmt=0,breathT=0,PUFF=null;
 function startHide(){fmg.clearRect(0,0,FM.width,FM.height);fogA=1;fogAmt=0;msgGlow=0;
   hint('ยังมีอะไรซ่อนอยู่…<br><b>เป่าที่ไมค์</b> ให้จอขึ้นฝ้า');$('#meter').classList.add('on');
   $('#micB').hidden=EMBED||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia;$('#actBlow').classList.add('on');idle()}
 function hideTick(dt){if(state!=='hide'&&state!=='revealed')return;let b=blowHold;if(MIC)b=Math.max(b,MIC.level());
   if(state==='hide'&&b>.05){fogAmt=Math.min(1,fogAmt+b*dt*.42);breathT-=dt;if(breathT<=0){breathT=.22;SFX.breath(b)}
-    const w=FM.width,h=FM.height;for(let i=0;i<3;i++){const cx=w*(.5+(Math.random()-.5)*.5),cy=h*(.55+(Math.random()-.5)*.6),r=w*(.25+fogAmt*.6);const q=fmg.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(255,255,255,${b*.09})`);q.addColorStop(1,'rgba(255,255,255,0)');fmg.fillStyle=q;fmg.fillRect(0,0,w,h)}
-    fmg.fillStyle=`rgba(255,255,255,${b*.012})`;fmg.fillRect(0,0,w,h);
+    /* ไอหายใจเป็นก้อนฟุ้งจากกลางจอ ยิ่งเป่านานยิ่งแผ่กว้าง */
+    const w=FM.width,h=FM.height,S2=Math.min(w,h),RR=Math.random;fmg.globalCompositeOperation='source-over';
+    for(let i=0;i<3;i++){const a=RR()*6.28,dd=S2*(.05+.3*fogAmt)*RR(),cx=w*.5+Math.cos(a)*dd,cy=h*.55+Math.sin(a)*dd*1.3,r=S2*(.35+fogAmt*1.1)*(.7+RR()*.6),al=Math.min(1,(.05+b*.12)*dt*60);
+      if(PUFF){fmg.save();fmg.globalAlpha=al;fmg.translate(cx,cy);fmg.rotate(RR()*6.28);fmg.drawImage(PUFF[(RR()*PUFF.length)|0],-r,-r,r*2,r*2);fmg.restore()}
+      else{const q=fmg.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(255,255,255,${al})`);q.addColorStop(1,'rgba(255,255,255,0)');fmg.fillStyle=q;fmg.fillRect(0,0,w,h)}}
+    if(fogAmt>.75){fmg.fillStyle=`rgba(255,255,255,${b*.02})`;fmg.fillRect(0,0,w,h)}
     $('#meter i').style.width=fogAmt*100+'%';if(fogAmt>=1)revealed()}
   /* รอยข้อความไม่ขึ้นฝ้า (เหมือนรอยนิ้วที่เขียนไว้บนกระจก) */
   fmg.save();fmg.globalCompositeOperation='destination-out';fmg.globalAlpha=.85;fmg.drawImage(MSG,0,0,FM.width,FM.height);fmg.restore();
@@ -274,7 +289,7 @@ const hbDown=e=>{e.preventDefault();unlock();hbOn=true;blowHold=.75;hb.querySele
 const hbUp=()=>{hbOn=false;blowHold=0;hb.querySelector('i').style.transition='width .3s';hb.querySelector('i').style.width='0'};
 hb.addEventListener('pointerdown',hbDown);['pointerup','pointercancel','pointerleave'].forEach(ev=>hb.addEventListener(ev,hbUp));hb.addEventListener('contextmenu',e=>e.preventDefault());
 let BlowC=null;
-$('#micB').addEventListener('click',async()=>{unlock();if(MIC)return;try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});if(!BlowC)BlowC=(await import('./studio.js?v=3')).Blow;MIC=new BlowC(s,ac());MIC.stream=s;$('#micB').textContent='เป่าได้เลย';fadeTo(.2,500);toast('เป่าเบาๆ ใกล้ไมค์')}
+$('#micB').addEventListener('click',async()=>{unlock();if(MIC)return;try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(!BlowC)BlowC=(await import('./studio.js?v=4')).Blow;MIC=new BlowC(s,ac());MIC.stream=s;$('#micB').textContent='เป่าได้เลย';fadeTo(.2,500);toast('เป่าเบาๆ ใกล้ไมค์')}
   catch(e){toast('ใช้ไมค์ไม่ได้ กดค้างปุ่มข้างๆ แทนได้');$('#micB').hidden=true}});
 function stopMic(){if(MIC){MIC.close();MIC.stream.getTracks().forEach(t=>t.stop());MIC=null}fadeTo(.7,800)}
 
@@ -285,9 +300,9 @@ function showEnd(){state='end';buildBase();hint('',false);$('#hint').style.opaci
   $('#actEnd').classList.add('on')}
 $('#again').addEventListener('click',()=>{REPLAY=true;$('#endtx').classList.remove('on');$('#actEnd').classList.remove('on');startClip()});
 $('#reply').hidden=EMBED||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia;
-$('#reply').addEventListener('click',async()=>{const M=await import('./studio.js?v=3');aud.pause();const r=await M.openStudio({maxSec:60,useLabel:'เซฟลงเครื่อง',title:'เขียนตอบกลับ'});if(!muted)startMusic();if(!r)return;
+$('#reply').addEventListener('click',async()=>{const M=await import('./studio.js?v=4');aud.pause();const r=await M.openStudio({maxSec:60,useLabel:'เซฟลงเครื่อง',title:'เขียนตอบกลับ'});if(!muted)startMusic();if(!r)return;
   const ext=/mp4/.test(r.type)?'mp4':'webm';await M.saveBlob(r.blob,'mirror-reply.'+ext);toast('เซฟแล้ว ส่งคลิปนี้ให้ '+DATA.from+' ได้เลย',3200)});
-$('#story').addEventListener('click',async()=>{const b=await storyImg();const {saveBlob}=await import('./studio.js?v=3');await saveBlob(b,'mirror-message.jpg')});
+$('#story').addEventListener('click',async()=>{const b=await storyImg();const {saveBlob}=await import('./studio.js?v=4');await saveBlob(b,'mirror-message.jpg')});
 async function storyImg(){const c=mk(1080,1920),x=c.getContext('2d');x.fillStyle='#120e11';x.fillRect(0,0,1080,1920);
   if(SNAP)coverDraw(x,SNAP,1080,1920);else x.drawImage(reflection(1080,1920),0,0);
   const sh=x.createLinearGradient(0,0,0,1920);sh.addColorStop(0,'rgba(10,8,10,.35)');sh.addColorStop(.5,'rgba(10,8,10,0)');sh.addColorStop(1,'rgba(10,8,10,.78)');x.fillStyle=sh;x.fillRect(0,0,1080,1920);
@@ -299,14 +314,19 @@ async function storyImg(){const c=mk(1080,1920),x=c.getContext('2d');x.fillStyle
 
 /* ===== เริ่ม ===== */
 (async()=>{
+  /* คลิปของจริงเล่นทันที · คลิปตัวอย่างรอฟอนต์แป๊บนึง (มีตัวหนังสือในคลิป) */
+  if(!DATA.clip){try{await Promise.race([document.fonts.load('700 40px Charm','คิดถึงนะ'),sleep(1500)])}catch(e){}}
+  PL=DATA.clip?makeVideo():makeSample();PL.init();PL.onend=()=>endClip();
+  addEventListener('resize',()=>{W=0;size()});
+  size();requestAnimationFrame(frame);
+  endMenu($('#actEnd'));
+  startClip();
+  /* ระหว่างคลิปเล่น: โหลดรูปท้ายคลิป/ข้อความลายมือ/ฟอนต์/ก้อนไอ ไว้ใช้ตอนเป่า */
+  import('./studio.js?v=4').then(M=>{PUFF=M.puffs(4)}).catch(()=>{});
   if(DATA.snap){const i=await loadImg(srcOf(DATA.snap));if(i)SNAP=i}
   if(DATA.hide.type==='hand'){const i=await loadImg(srcOf(DATA.hide.img));if(i)MSGIMG=i;else DATA.hide={type:'text',text:SAMPLE_D.hideText}}
-  try{await Promise.race([document.fonts.load('700 40px Charm','ถึงรักคิดนะ'),sleep(1500)])}catch(e){}
-  PL=DATA.clip?makeVideo():makeSample();PL.init();PL.onend=()=>endClip();
-  addEventListener('resize',()=>{W=0;size();if(state==='arrive'){NM=null}});
-  size();fmg.fillStyle='#fff';fmg.fillRect(0,0,FM.width,FM.height);requestAnimationFrame(frame);
-  hint('<b>แตะที่จอ</b> หรือใช้นิ้วเช็ดฝ้า');idle();
-  endMenu($('#actEnd'));
+  try{await Promise.race([document.fonts.load('700 40px Charm','รักเธอที่สุด'),sleep(3000)])}catch(e){}
+  if(W)buildMsg();
 })();
 if(QA)window.__qa={get state(){return state},open:()=>openMirror(),end:()=>{PL.pause();endClip()},blow:()=>{blowHold=1},get fog(){return fogAmt},story:storyImg};
 </script>

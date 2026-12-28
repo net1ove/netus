@@ -19,15 +19,29 @@ export function loadHands(){
 
 /* ---------- เป่าไมค์: เสียงลมเป่า = ดัง + เสียงฟู่ (ไม่ใช่เสียงพูด) ---------- */
 export class Blow{
-  constructor(stream,ctx){this.ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();this.src=this.ctx.createMediaStreamSource(stream);
-    this.an=this.ctx.createAnalyser();this.an.fftSize=1024;this.an.smoothingTimeConstant=.3;this.src.connect(this.an);
-    this.t=new Float32Array(1024);this.f=new Float32Array(512);this.lv=0;try{this.ctx.resume()}catch(e){}}
+  constructor(stream,ctx){const AC=window.AudioContext||window.webkitAudioContext;let sr=0;try{sr=stream.getAudioTracks()[0].getSettings().sampleRate||0}catch(e){}
+    /* iPhone/iPad: ระบบเสียงที่สร้างก่อนเปิดไมค์ อัตราเสียงไม่ตรง = ได้ยินแต่ความเงียบ → สร้างใหม่หลังเปิดไมค์ */
+    if(!ctx||ctx.state==='closed'||(sr&&ctx.sampleRate!==sr)){ctx=null;try{ctx=new AC(sr?{sampleRate:sr}:undefined)}catch(e){ctx=new AC()}this.own=true}
+    this.ctx=ctx;this.src=ctx.createMediaStreamSource(stream);
+    this.an=ctx.createAnalyser();this.an.fftSize=1024;this.an.smoothingTimeConstant=.3;this.src.connect(this.an);
+    /* Safari ไม่ส่งเสียงเข้าตัววัด ถ้าไม่ต่อออกลำโพง → ต่อผ่านตัวหรี่เสียง 0 (ไม่มีเสียงออก) */
+    this.zero=ctx.createGain();this.zero.gain.value=0;this.an.connect(this.zero);this.zero.connect(ctx.destination);
+    this.t=new Float32Array(1024);this.f=new Float32Array(512);this.lv=0;this.r=0;this.fl=0;
+    this.wake=()=>{if(this.ctx.state!=='running')this.ctx.resume().catch(()=>{})};['pointerdown','touchend','click'].forEach(e=>document.addEventListener(e,this.wake,true));this.wake()}
   level(){const a=this.an;a.getFloatTimeDomainData(this.t);let r=0;for(let i=0;i<this.t.length;i++)r+=this.t[i]*this.t[i];r=Math.sqrt(r/this.t.length);
     a.getFloatFrequencyData(this.f);const bin=this.ctx.sampleRate/1024,i0=Math.max(1,Math.floor(250/bin)),i1=Math.min(511,Math.floor(6000/bin));let lg=0,ar=0,n=0;
-    for(let i=i0;i<i1;i++){const p=Math.pow(10,this.f[i]/10)+1e-12;lg+=Math.log(p);ar+=p;n++}
-    const flat=n?Math.exp(lg/n)/(ar/n):0,b=(r>.018&&flat>.07)?Math.min(1,(r-.018)*11+flat*.7):0;
+    for(let i=i0;i<i1;i++){const v=this.f[i];if(!isFinite(v))continue;const p=Math.pow(10,v/10)+1e-12;lg+=Math.log(p);ar+=p;n++}
+    const flat=n?Math.exp(lg/n)/(ar/n):0,b=(r>.014&&flat>.06)?Math.min(1,(r-.014)*12+flat*.7):0;this.r=r;this.fl=flat;
     this.lv+=(b-this.lv)*(b>this.lv?.45:.1);return this.lv}
-  close(){try{this.src.disconnect()}catch(e){}}}
+  close(){['pointerdown','touchend','click'].forEach(e=>document.removeEventListener(e,this.wake,true));try{this.src.disconnect();this.zero.disconnect()}catch(e){}if(this.own)try{this.ctx.close()}catch(e){}}}
+
+/* ---------- ก้อนไอหายใจ: ขอบฟุ้งไม่เรียบ (สุ่มลายเมฆ) ---------- */
+function vnoise(G){const t=new Float32Array((G+1)*(G+1));for(let i=0;i<t.length;i++)t[i]=Math.random();
+  return (x,y)=>{x*=G;y*=G;const xi=Math.min(G-1,x|0),yi=Math.min(G-1,y|0),fx=x-xi,fy=y-yi,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy),i=yi*(G+1)+xi,a=t[i],b=t[i+1],c=t[i+G+1],d=t[i+G+2];return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy}}
+export function puffs(n=4,S=160){const out=[];for(let k=0;k<n;k++){const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),im=g.createImageData(S,S),d=im.data,o=[vnoise(3),vnoise(6),vnoise(13)];
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const u=x/S,v=y/S,dx=u-.5,dy=v-.5,r=Math.sqrt(dx*dx+dy*dy)*2;if(r>=1)continue;
+    const nn=o[0](u,v)*.55+o[1](u,v)*.3+o[2](u,v)*.15;let a=(1-r)*1.7+(nn-.5)*1.5-.2;a=Math.max(0,Math.min(1,a))*(1-r*r);const j=(y*S+x)*4;d[j]=d[j+1]=d[j+2]=255;d[j+3]=a*255}
+  g.putImageData(im,0,0);out.push(c)}return out}
 
 /* ---------- ของใช้ร่วม ---------- */
 export const heartPath=(()=>{const p=new Path2D('M0 .32C-.18-.05-.62-.12-.62-.48-.62-.78-.3-.92 0-.62.3-.92.62-.78.62-.48.62-.12.18-.05 0 .32Z');return p})();
@@ -53,7 +67,7 @@ export class Engine{
     this.parts=[];this.hearts=[];this.drips=[];this.lab='none';this.cand='none';this.cc=0;this.wave=[];this.cd={heart:0,erase:0};this.hk=0;this.pen=null;this.tpen=null;this.sm=null;this.blowLv=0;this.fogBoost=0;this.fade=null;this.spr={};
     this.paletteHit=opt.paletteHit||null;this.size();
     try{this.actx=new (window.AudioContext||window.webkitAudioContext)();this.actx.resume().catch(()=>{})}catch(e){}
-    this.wake=()=>{if(this.actx&&this.actx.state!=='running')this.actx.resume().catch(()=>{})};document.addEventListener('pointerdown',this.wake,true);document.addEventListener('touchend',this.wake,true);
+    this.wake=()=>{if(this.actx&&this.actx.state!=='running')this.actx.resume().catch(()=>{});if(this.blow)this.blow.wake()};document.addEventListener('pointerdown',this.wake,true);document.addEventListener('touchend',this.wake,true);
     const P=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*this.W,y:(e.clientY-r.top)/r.height*this.H}};
     cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);this.tpen=P(e);this.tq=null;this.stroke(this.tpen,this.tpen,8)});
     cv.addEventListener('pointermove',e=>{if(!this.tpen)return;const p=P(e);if(D(p,this.tpen)<1.5)return;this.curve(this,'tq','tpen',p)});
@@ -63,7 +77,7 @@ export class Engine{
     this.cv.width=W;this.cv.height=H;this.ink=mk(W,H);this.ig=this.ink.getContext('2d');this.ink2=mk(W,H);this.ig2=this.ink2.getContext('2d');
     this.W2=W>>1;this.H2=H>>1;this.fm=mk(this.W2,this.H2);this.fmg=this.fm.getContext('2d');this.fl=mk(this.W2,this.H2);this.flg=this.fl.getContext('2d');
     this.tiny=mk(44,Math.round(44*H/W));this.tg=this.tiny.getContext('2d');this.chain=[88,176,352].map(w=>{const c=mk(w,Math.round(w*H/W)),g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';return [c,g]});
-    this.tex=fogTex(this.W2,this.H2);this.fmg.fillStyle='#fff';this.fmg.fillRect(0,0,this.W2,this.H2)}
+    this.tex=fogTex(this.W2,this.H2)}
   async start(){
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Object.assign(new Error('nocam'),{code:'nocam'});
     const vc={facingMode:'user',width:{ideal:1280},height:{ideal:720}};let s;
@@ -75,7 +89,7 @@ export class Engine{
     this.run=true;this.t0=performance.now();const loop=t=>{if(!this.run)return;this.tick(t);this.raf=requestAnimationFrame(loop)};this.raf=requestAnimationFrame(loop);
     loadHands().then(h=>{this.hl=h;this.on({type:'hands',ok:true})},e=>{this.on({type:'hands',ok:false,e})})}
   stop(){this.run=false;document.removeEventListener('pointerdown',this.wake,true);document.removeEventListener('touchend',this.wake,true);cancelAnimationFrame(this.raf);if(this.stream)this.stream.getTracks().forEach(t=>t.stop());if(this.blow)this.blow.close();this.stream=null}
-  setMode(m){if(m===this.mode)return;this.mode=m;this.pen=null;if(m==='fog'){this.fmg.globalCompositeOperation='source-over';this.fmg.fillStyle='rgba(255,255,255,.5)';this.fmg.fillRect(0,0,this.W2,this.H2);this.fogBoost=1.2}}
+  setMode(m){if(m===this.mode)return;this.mode=m;this.pen=null;if(m==='fog'){this.fmg.globalCompositeOperation='source-over';this.fmg.clearRect(0,0,this.W2,this.H2);this.bt=0}}
   clear(){if(this.mode==='fog'){this.fogBoost=.7}else{const c=document.createElement('canvas');c.width=this.W;c.height=this.H;const cg=c.getContext('2d');cg.drawImage(this.ink,0,0);cg.drawImage(this.ink2,0,0);this.fade={c,t:0};this.ig.clearRect(0,0,this.W,this.H);this.ig2.clearRect(0,0,this.W,this.H)}this.on({type:'erase'})}
   heart(x,y){const now=performance.now();if(now<this.cd.heart)return;this.cd.heart=now+2200;x=x??this.W/2;y=y??this.H*.45;
     const sz=this.S*.015;this.hDraw={x,y,sz,t:0,last:null,q:null,lp:null};
@@ -147,13 +161,18 @@ export class Engine{
     if(this.mode==='air'&&this.tip){g.save();g.globalCompositeOperation='lighter';const r=W*.012;const gr=g.createRadialGradient(this.tip.x,this.tip.y,0,this.tip.x,this.tip.y,r*3);gr.addColorStop(0,'#fff');gr.addColorStop(.3,this.color);gr.addColorStop(1,this.color+'00');g.fillStyle=gr;g.beginPath();g.arc(this.tip.x,this.tip.y,r*3,0,7);g.fill();g.restore()}
     if(this.onFrame)this.onFrame(dt)}
   fog(dt){const g=this.g,fm=this.fmg,fl=this.flg,W2=this.W2,H2=this.H2;
-    this.fogBoost=Math.max(0,this.fogBoost-dt);
-    const rate=Math.min(.5,(.00025+this.blowLv*.05+(this.fogBoost>0?.06:0))*dt*60);
-    fm.globalCompositeOperation='source-over';fm.fillStyle=`rgba(255,255,255,${rate})`;fm.fillRect(0,0,W2,H2);
+    this.fogBoost=Math.max(0,this.fogBoost-dt);if(!this.pf)this.pf=puffs(4);
+    /* เป่า (หรือกดค้างปุ่ม) = ไอหายใจเป็นก้อนฟุ้งจากกลางจอ ยิ่งเป่านานยิ่งแผ่กว้าง ขอบไม่เรียบเหมือนไอจริง */
+    const b=Math.max(this.blowLv,this.hold||0),S2=Math.min(W2,H2),pf=this.pf,R=Math.random;fm.globalCompositeOperation='source-over';
+    const puff=(x,y,r,a)=>{fm.save();fm.globalAlpha=Math.min(1,a);fm.translate(x,y);fm.rotate(R()*6.28);fm.drawImage(pf[(R()*pf.length)|0],-r,-r,r*2,r*2);fm.restore()};
+    if(b>.06){this.bt=Math.min(1,(this.bt||0)+dt*(.25+b*.45));const k=this.bt;
+      for(let i=0;i<3;i++){const a=R()*6.28,dd=S2*(.05+.3*k)*R();puff(W2*.5+Math.cos(a)*dd,H2*.52+Math.sin(a)*dd*1.3,S2*(.32+k*1.05)*(.7+R()*.6),(.03+b*.06)*dt*60)}}
+    else this.bt=Math.max(0,(this.bt||0)-dt*.5);
+    if(this.fogBoost>0)for(let i=0;i<4;i++)puff(R()*W2,R()*H2,S2*(.45+R()*.4),.2*dt*60);
     // ภาพฝ้า = กล้องเบลอ + ไอขาว + หยดน้ำ แล้วตัดด้วยหน้ากากฝ้า
     const tg=this.tg,tw=this.tiny.width,th=this.tiny.height;tg.save();tg.translate(tw,0);tg.scale(-1,1);cover(tg,this.v,tw,th);tg.restore();
     let src=this.tiny;for(const [c,cg] of this.chain){cg.drawImage(src,0,0,c.width,c.height);src=c}
-    fl.globalCompositeOperation='source-over';fl.globalAlpha=1;fl.imageSmoothingQuality='high';fl.drawImage(src,0,0,W2,H2);fl.fillStyle='rgba(232,236,248,.42)';fl.fillRect(0,0,W2,H2);fl.globalAlpha=.32;fl.drawImage(this.tex,0,0);fl.globalAlpha=1;
+    fl.globalCompositeOperation='source-over';fl.globalAlpha=1;fl.imageSmoothingQuality='high';fl.drawImage(src,0,0,W2,H2);/* ฝ้าจริงสีซีด ขาวหม่น */fl.globalCompositeOperation='saturation';fl.fillStyle='rgba(128,128,128,.7)';fl.fillRect(0,0,W2,H2);fl.globalCompositeOperation='source-over';fl.fillStyle='rgba(236,239,245,.58)';fl.fillRect(0,0,W2,H2);fl.globalAlpha=.4;fl.drawImage(this.tex,0,0);fl.globalAlpha=1;
     fl.globalCompositeOperation='destination-in';fl.drawImage(this.fm,0,0);fl.globalCompositeOperation='source-over';
     g.imageSmoothingQuality='high';g.drawImage(this.fl,0,0,this.W,this.H)}
   /* ---- อัดคลิป ---- */
@@ -196,6 +215,10 @@ const CSS=`
 .ms-st span{overflow:hidden;text-overflow:ellipsis}
 .ms-pal,.ms-br{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;padding:10px 8px;border-radius:999px;z-index:3;transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1)}
 .ms-pal{right:10px}.ms-br{left:10px}
+.ms-fogb{position:absolute;right:12px;top:50%;transform:translate(24px,-50%);opacity:0;pointer-events:none;width:78px;height:78px;border-radius:50%;color:#f5efe6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:1.15;z-index:3;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1),background .2s}
+.ms[data-mode=fog] .ms-fogb{opacity:1;pointer-events:auto;transform:translate(0,-50%)}.ms-fogb.on{background:rgba(245,239,230,.4);transform:translate(0,-50%) scale(.94)}
+.ms-fogb svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ms-dbg{position:absolute;left:8px;bottom:110px;z-index:9;background:rgba(0,40,0,.75);color:#7dffb4;font:11px/1.3 monospace;padding:6px 8px;border-radius:6px;white-space:pre;pointer-events:none}
 .ms[data-mode=fog] .ms-pal{opacity:0;pointer-events:none;transform:translate(20px,-50%)}.ms[data-mode=fog] .ms-br{opacity:0;pointer-events:none;transform:translate(-20px,-50%)}
 .ms-pal button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.85);padding:0;box-shadow:0 2px 8px rgba(0,0,0,.4);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
 .ms-pal button[aria-pressed=true]{transform:scale(1.28);box-shadow:0 0 0 3px rgba(255,255,255,.35),0 0 16px currentColor}
@@ -262,6 +285,8 @@ export function openStudio(o={}){
   <div class="ms-st ms-g"><i></i><span>กำลังเปิดกล้อง…</span></div>
   <div class="ms-pal ms-g" aria-label="สีปากกา">${COLORS.map((c,i)=>`<button type="button" data-c="${c}" aria-label="สี ${i+1}" aria-pressed="${c===COLORS[1]}" style="background:${c};color:${c}"></button>`).join('')}</div>
   <div class="ms-br ms-g" aria-label="แบบเส้น">${BRUSHES.map(b=>`<button type="button" data-b="${b.k}" aria-label="${b.n}" aria-pressed="${b.k==='neon'}">${IC[b.k]}</button>`).join('')}</div>
+  <button type="button" class="ms-fogb ms-g" aria-label="กดค้างให้ฝ้าขึ้น">${G.blow}<span>กดค้าง<br>ให้ฝ้าขึ้น</span></button>
+  <div class="ms-dbg" hidden></div>
   <div class="ms-bot"><button type="button" class="ms-sb ms-g ms-clr">${IC.trash}<span>ล้าง</span></button>
     <button type="button" class="ms-rec" aria-label="เริ่มอัด"><svg viewBox="0 0 82 82"><circle class="bg" cx="41" cy="41" r="38"/><circle class="pr" cx="41" cy="41" r="38"/></svg><i></i></button>
     <button type="button" class="ms-sb ms-g ms-help" aria-expanded="false">${IC.hand}<span>ท่ามือ</span></button></div>
@@ -271,7 +296,7 @@ export function openStudio(o={}){
     <li>${G.pal}<div><b>ชี้ที่แถบสี = เปลี่ยนสี</b><small>เลื่อนนิ้วไปแตะวงกลมสีทางขวา (โหมดวาด)</small></div></li>
     <li>${G.wave}<div><b>กางมือโบกไปมา = ลบ</b><small>โบกซ้าย-ขวา 2–3 ครั้ง</small></div></li>
     <li>${G.heart}<div><b>2 มือทำหัวใจ = หัวใจระเบิด</b><small>ปลายนิ้วชี้ชนกันข้างบน นิ้วโป้งชนกันข้างล่าง</small></div></li>
-    <li>${G.blow}<div><b>เป่าที่ไมค์ = ฝ้าหนาขึ้น</b><small>โหมดกระจกฝ้า แล้วใช้นิ้วเช็ดฝ้าเป็นตัวหนังสือ</small></div></li></ul>
+    <li>${G.blow}<div><b>เป่าที่ไมค์ = จอขึ้นฝ้า</b><small>โหมดกระจกฝ้า แล้วใช้นิ้วเช็ดฝ้าเป็นตัวหนังสือ</small></div></li></ul>
     <p style="margin:8px 0 6px;font-size:12.5px;color:rgba(245,239,230,.6)">ถ้ากล้องจับมือไม่ได้ ใช้นิ้วลากบนจอแทนได้</p></div>
   <div class="ms-cd"></div><div class="ms-tt ms-g"></div>
   <div class="ms-rv"><p class="cap">ดูคลิปก่อน ถ้าชอบแล้วกด "${o.useLabel||'ใช้คลิปนี้'}"</p><video playsinline controls></video><div class="row"><button type="button" class="again">อัดใหม่</button><button type="button" class="pri use">${o.useLabel||'ใช้คลิปนี้'}</button></div></div>
@@ -288,15 +313,18 @@ export function openStudio(o={}){
   if(/[?&]qa=1/.test(location.search))window.__msE=E;
   const LAB={point:'กำลังเขียน',fist:'หยุดเขียน',open:'โบกมือเพื่อลบ',heart:'หัวใจ!',other:'ชี้นิ้วชี้เพื่อเขียน',none:'ยกมือขึ้นมาในกล้อง'};
   function showSt(){if(!handsOK)return;const l=E.lab||'none';st(E.mode==='fog'&&l==='point'?'กำลังเช็ดฝ้า':LAB[l]||LAB.other,l==='none'?'':'ok')}
-  E.onFrame=()=>{if(E.mode==='fog'&&E.blowLv>.25)st('ฝ้ากำลังหนาขึ้น','ok')};
+  let fogMsg=false;E.onFrame=()=>{const on=E.mode==='fog'&&(E.blowLv>.2||E.hold);if(on){if(!fogMsg)st('ฝ้ากำลังขึ้น','ok');fogMsg=true}else if(fogMsg){fogMsg=false;if(handsOK)showSt();else st('ใช้นิ้วเขียนบนฝ้าได้เลย','ok')}};
   function setC(c){E.color=c;pal.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)))}
   pal.forEach(b=>b.addEventListener('click',()=>setC(b.dataset.c)));
   $$('.ms-br button').forEach(b=>b.addEventListener('click',()=>{E.brush=b.dataset.b;$$('.ms-br button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));toast(BRUSHES.find(x=>x.k===b.dataset.b).n)}));
   const mb=$$('.ms-mode button'),pl=$('.ms-mode .pl');
   function pill(){const b=mb.find(x=>x.getAttribute('aria-pressed')==='true');pl.style.width=b.offsetWidth+'px';pl.style.transform=`translateX(${b.offsetLeft-4}px)`}
-  mb.forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;E.setMode(m);R.dataset.mode=m;mb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pill();toast(m==='fog'?'ใช้นิ้วเช็ดฝ้า · เป่าให้ฝ้าหนาขึ้น':'ชี้นิ้วชี้เขียนกลางอากาศ');showSt()}));
+  mb.forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;E.setMode(m);R.dataset.mode=m;mb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pill();toast(m==='fog'?'เป่าที่ไมค์ (หรือกดค้างปุ่มข้างจอ) ให้จอขึ้นฝ้า แล้วใช้นิ้วเขียน':'ชี้นิ้วชี้เขียนกลางอากาศ');showSt()}));
   requestAnimationFrame(pill);addEventListener('resize',pill);
   $('.ms-clr').addEventListener('click',()=>E.clear());
+  {const fb=$('.ms-fogb');const on=e=>{e.preventDefault();E.wake();E.hold=.8;fb.classList.add('on')},off=()=>{E.hold=0;fb.classList.remove('on')};
+    fb.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(v=>fb.addEventListener(v,off));fb.addEventListener('contextmenu',e=>e.preventDefault())}
+  if(/[?&]dbg=1/.test(location.search)){const d=$('.ms-dbg');d.hidden=false;setInterval(()=>{const b=E.blow;d.textContent=b?`mic ${b.ctx.state} ${b.ctx.sampleRate}\nเสียง ${b.r.toFixed(3)} ฟู่ ${b.fl.toFixed(2)}\nเป่า ${E.blowLv.toFixed(2)}`:'ไม่มีไมค์'},150)}
   const hp=$('.ms-hp'),hb=$('.ms-help');hb.addEventListener('click',()=>{const on=!hp.classList.contains('on');hp.classList.toggle('on',on);hb.setAttribute('aria-expanded',String(on))});
   $('.ms-cv').addEventListener('pointerdown',()=>{hp.classList.remove('on');hb.setAttribute('aria-expanded','false')});
   let done;const P=new Promise(r=>{done=r});
