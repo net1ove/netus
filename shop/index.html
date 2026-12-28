@@ -22,7 +22,7 @@ body{font:500 16px/1.6 var(--sa);-webkit-font-smoothing:antialiased;-webkit-tap-
 #xbg{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #snowF{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}html.intro #snowF{display:none}
 .sncap{position:absolute;z-index:3;pointer-events:none;max-width:none;animation:snIn .9s var(--ease) both}@keyframes snIn{from{opacity:0}}
-#viewport{width:100%;overflow:hidden;position:relative;z-index:1}
+#viewport{width:100%;overflow:hidden;overflow:clip;position:relative;z-index:1}
 #stage{container-type:inline-size;width:100%;transform-origin:top left;position:relative}
 html[data-view="desktop"] #stage{width:1440px}
 html[data-view="tablet"] #stage{width:1180px}
@@ -851,7 +851,9 @@ const SRC={gacha:'../gacha/index.html?s=1376',ocean:'../ocean/index.html?embed=1
 
 /* สลับคอม/มือถือ */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
-function fit(){const SW=root.dataset.view==='desktop'?1440:root.dataset.view==='tablet'?1180:0;if(SW&&innerWidth<SW){const s=innerWidth/SW;stage.style.transform=`scale(${s})`;vp.style.height=stage.offsetHeight*s+'px'}else{stage.style.transform='';vp.style.height=''}fitPhone();moveInd()}
+function fit(){const SW=root.dataset.view==='desktop'?1440:root.dataset.view==='tablet'?1180:0;if(SW&&innerWidth<SW){const s=innerWidth/SW;stage.style.transform=`scale(${s})`;vp.style.height=stage.offsetHeight*s+'px'}else{stage.style.transform='';vp.style.height=''}fitPhone();centerShow();moveInd()}
+/* คอม/ไอแพด: เครื่องตัวอย่างอยู่กลางจอแนวตั้ง ค้างกลางจอตอนเลื่อน (ซินสั่ง 28 ธ.ค. เลือก ก) */
+function centerShow(){const sh=document.querySelector('.show'),wr=document.querySelector('.wrap');if(!sh||!wr)return;sh.style.top='';sh.style.marginTop='';if(root.dataset.view==='mobile'||stage.offsetWidth<900||!sh.offsetHeight)return;const s=stage.getBoundingClientRect().width/stage.offsetWidth||1,t=Math.max(20,(innerHeight/s-sh.offsetHeight)/2),n=(wr.getBoundingClientRect().top-stage.getBoundingClientRect().top)/s+parseFloat(getComputedStyle(wr).paddingTop);sh.style.top=t+'px';sh.style.marginTop=Math.max(0,t-n)+'px'}
 function setView(v){root.dataset.view=v;root.dataset.fx=v==='desktop'?'pointer':'touch';$$('.device-toggle button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===v)));try{localStorage.setItem('shop-view',v)}catch(e){}fit()}
 $$('.device-toggle button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.set)));
 addEventListener('resize',fit);new ResizeObserver(fit).observe(stage);
