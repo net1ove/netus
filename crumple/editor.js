@@ -1,0 +1,93 @@
+/* ตัวแต่งหน้าการ์ดในฟอร์ม (จดหมายยับ รอบ 6 · ซินสั่ง 29 ธ.ค.)
+   การ์ด 1:1.25 แบบเดียวกับหน้าเล่น: รูป (เลื่อน/ซูม) · สติกเกอร์ · เทปกาว · ปากกาวาด · สีกระดาษ · แสตมป์ด้านหลัง
+   พิกัดของตกแต่ง = หน่วยความกว้างการ์ด (x,y จากมุมซ้ายบน · y คูณความกว้าง) ตรงกับ CardKit.item
+   window.CEdit = {get(), set(d), drawBlob(), reset(), onChange(fn), photo(src|null), layout()} */
+(function(){
+const K=window.CardKit,$=s=>document.querySelector(s);
+const card=$('#ecard'),pp=$('#phb'),img=$('#phImg'),dk=$('#ecDk'),pen=$('#ecPen'),pg=pen.getContext('2d'),tray=$('#etray'),tabs=$('#etabs'),pin=$('[name="photo"]');
+const DEF=[{t:'s',k:'star',x:.875,y:.136,s:.21,r:12},{t:'s',k:'heart',x:.11,y:.85,s:.17,r:-14},{t:'s',k:'sparkle',x:.855,y:.855,s:.11,r:8}];
+const S={paper:'',deco:DEF.map(d=>({...d})),photoT:{x:0,y:0,s:1},stamp:0,pc:'#2b211b',pw:8};
+let strokes=[],base=null,sel=-1,tool='photo',hasPhoto=false,cb=null,cw=300;
+const changed=()=>{cb&&cb()};
+/* ===== เสียงเล็กๆ ===== */
+let AC=null;const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+function blip(f,d,v,type){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function rip(v){const a=ac();if(!a)return;const n=a.sampleRate*.18|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(Math.random()<.3?1:.3)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2600;g.gain.value=v||.12;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
+const SFX={pop:()=>{blip(880,.12,.08);blip(1320,.08,.04,'triangle')},tape:()=>rip(.14),del:()=>blip(300,.14,.06,'triangle'),tick:()=>blip(1500,.04,.03)};
+/* ===== ขนาดการ์ด ===== */
+function layout(){const r=card.getBoundingClientRect();cw=r.width||cw;card.style.setProperty('--cw',cw+'px')}
+new ResizeObserver(layout).observe(card);
+/* ===== สีกระดาษ ===== */
+function paint(){const p=K.PAPER[S.paper]||K.PAPER[''];card.style.background=S.paper?`linear-gradient(165deg,${p.a},${p.b})`:'linear-gradient(165deg,#fffdf9 0%,#f7f1e7 65%,#efe6d8)';card.style.setProperty('--capc',p.ink||'#4a2a22');card.classList.toggle('dark',!!p.ink)}
+/* ===== รูป: เลื่อน/ซูม ===== */
+function photoT(){const t=S.photoT,m=(t.s-1)/2;t.x=Math.max(-m,Math.min(m,t.x));t.y=Math.max(-m,Math.min(m,t.y));img.style.transform=`translate(${t.x*100}%,${t.y*100}%) scale(${t.s})`;const z=$('#ezoom');if(z)z.value=t.s}
+function photo(src){hasPhoto=!!src;if(src){img.src=src;img.hidden=false;S.photoT={x:0,y:0,s:1};photoT()}else{img.hidden=true;img.removeAttribute('src')}pp.classList.toggle('ok',hasPhoto);if(tool==='photo')fill()}
+/* ===== ของตกแต่ง ===== */
+function render(){dk.innerHTML='';S.deco.forEach((d,i)=>{const e=K.item(d);e.dataset.i=i;if(i===sel){e.classList.add('sel');e.insertAdjacentHTML('beforeend','<i class="ek-x" aria-label="ลบ"></i><i class="ek-r" aria-label="หมุน ย่อ ขยาย"></i>')}dk.appendChild(e)})}
+function place(i){const d=S.deco[i],e=dk.querySelector(`[data-i="${i}"]`);if(!e)return;e.style.left=(d.x*100)+'%';e.style.top=(d.y/1.25*100)+'%';e.style.width=(d.s*100)+'%';e.style.transform=`translate(-50%,-50%) rotate(${d.r}deg)`}
+function add(d){if(S.deco.length>=40){toast2('ติดได้สูงสุด 40 ชิ้นนะ');return}S.deco.push(d);sel=S.deco.length-1;render();const e=dk.querySelector(`[data-i="${sel}"]`);if(e&&e.animate)e.animate([{transform:`translate(-50%,-50%) rotate(${d.r}deg) scale(.3)`,opacity:0},{transform:`translate(-50%,-50%) rotate(${d.r}deg) scale(1.15)`,offset:.6},{transform:`translate(-50%,-50%) rotate(${d.r}deg)`,opacity:1}],{duration:380,easing:'cubic-bezier(.3,1.4,.5,1)'});
+  d.t==='t'?SFX.tape():SFX.pop();changed()}
+function toast2(t){if(window.toast)window.toast(t)}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+/* ลาก / หมุน / ลบ */
+let drag=null;
+card.addEventListener('pointerdown',e=>{ac();if(tool==='pen')return;const it=e.target.closest('.dk-i');
+  if(it){e.preventDefault();const i=+it.dataset.i,d=S.deco[i];if(e.target.classList.contains('ek-x')){S.deco.splice(i,1);sel=-1;render();SFX.del();changed();return}
+    if(sel!==i){sel=i;render()}const r=dk.querySelector(`[data-i="${i}"]`).getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    drag=e.target.classList.contains('ek-r')?{k:'r',i,cx,cy,a0:Math.atan2(e.clientY-cy,e.clientX-cx),d0:Math.hypot(e.clientX-cx,e.clientY-cy)||1,r0:d.r,s0:d.s}:{k:'m',i,px:e.clientX,py:e.clientY,x0:d.x,y0:d.y};
+    try{card.setPointerCapture(e.pointerId)}catch(_){}return}
+  if(sel>=0){sel=-1;render()}
+  if(e.target.closest('#phb')){if(!hasPhoto)return;if(tool==='photo'){e.preventDefault();drag={k:'p',px:e.clientX,py:e.clientY,x0:S.photoT.x,y0:S.photoT.y,w:pp.getBoundingClientRect().width};try{card.setPointerCapture(e.pointerId)}catch(_){}}}});
+card.addEventListener('pointermove',e=>{if(!drag)return;
+  if(drag.k==='m'){const d=S.deco[drag.i];d.x=Math.max(-.2,Math.min(1.2,drag.x0+(e.clientX-drag.px)/cw));d.y=Math.max(-.2,Math.min(1.45,drag.y0+(e.clientY-drag.py)/cw));place(drag.i)}
+  else if(drag.k==='r'){const d=S.deco[drag.i],a=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx),q=Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy);d.r=Math.round((drag.r0+(a-drag.a0)*180/Math.PI)*10)/10;d.s=Math.max(.06,Math.min(1.1,drag.s0*q/drag.d0));place(drag.i)}
+  else if(drag.k==='p'){S.photoT.x=drag.x0+(e.clientX-drag.px)/drag.w/S.photoT.s;S.photoT.y=drag.y0+(e.clientY-drag.py)/drag.w/S.photoT.s;photoT()}});
+pp.addEventListener('click',()=>{if(!hasPhoto&&tool!=='pen')pin.click()});
+document.addEventListener('pointerdown',e=>{if(sel>=0&&!e.target.closest('#ecard')&&!e.target.closest('#etray')){sel=-1;render()}});
+const up=()=>{if(drag){drag=null;changed()}};card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+card.addEventListener('wheel',e=>{if(tool!=='photo'||!hasPhoto)return;e.preventDefault();S.photoT.s=Math.max(1,Math.min(3,S.photoT.s*(e.deltaY<0?1.08:.93)));photoT();changed()},{passive:false});
+/* ===== ปากกา ===== */
+function redraw(){pg.clearRect(0,0,pen.width,pen.height);if(base)pg.drawImage(base,0,0,pen.width,pen.height);pg.lineCap='round';pg.lineJoin='round';
+  for(const s of strokes){pg.strokeStyle=s.c;pg.lineWidth=s.w;pg.beginPath();const p=s.p;pg.moveTo(p[0][0],p[0][1]);if(p.length<3)pg.lineTo(p[p.length-1][0]+.01,p[p.length-1][1]);else{for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;pg.quadraticCurveTo(p[i][0],p[i][1],mx,my)}pg.lineTo(p[p.length-1][0],p[p.length-1][1])}pg.stroke()}}
+let cur=null;const pt=e=>{const r=pen.getBoundingClientRect();return[(e.clientX-r.left)/r.width*pen.width,(e.clientY-r.top)/r.height*pen.height]};
+pen.addEventListener('pointerdown',e=>{if(tool!=='pen')return;e.preventDefault();ac();cur={c:S.pc,w:S.pw,p:[pt(e)]};strokes.push(cur);try{pen.setPointerCapture(e.pointerId)}catch(_){}redraw()});
+pen.addEventListener('pointermove',e=>{if(!cur)return;const q=pt(e),l=cur.p[cur.p.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>1.5){cur.p.push(q);redraw()}});
+const pend=()=>{if(cur){cur=null;changed()}};pen.addEventListener('pointerup',pend);pen.addEventListener('pointercancel',pend);
+const inked=()=>!!(base||strokes.length);
+function drawBlob(){return inked()?new Promise(r=>pen.toBlob(b=>r(b),'image/png')):Promise.resolve(null)}
+/* ===== แถบเครื่องมือ ===== */
+const PC=[['#ffffff','ขาว'],['#2b211b','ดำ'],['#d6403a','แดง'],['#f2c14e','เหลือง']],PW=[[4,'เส้นเล็ก'],[8,'กลาง'],[14,'ใหญ่']];
+function fill(){tray.className='etray t-'+tool;let h='';
+  if(tool==='photo')h=hasPhoto?`<label class="ez"><span>ซูม</span><input type="range" id="ezoom" min="1" max="3" step=".01" value="${S.photoT.s}"></label><div class="erow"><button type="button" class="pill-btn" id="ePick">เปลี่ยนรูป</button><button type="button" class="pill-btn" id="phX">เอารูปออก</button></div><p class="eh">ลากนิ้วบนรูปเพื่อเลื่อนตำแหน่ง</p>`
+    :`<div class="erow"><button type="button" class="pill-btn hl" id="ePick">เลือกรูปของเรา</button></div><p class="eh">ไม่ใส่รูปก็ได้ จะเป็นลายหัวใจแทน</p>`;
+  else if(tool==='stk')h='<div class="egrid">'+K.ORDER.map(k=>`<button type="button" class="es${K.WIDE[k]?' w':''}" data-k="${k}" aria-label="${k}">${K.STK[k]}</button>`).join('')+'</div>';
+  else if(tool==='tape')h='<div class="egrid tp">'+K.TORDER.map(k=>`<button type="button" class="et" data-k="${k}" aria-label="${k}"><i style="background:${K.TAPE[k].bg}"></i></button>`).join('')+'</div><p class="eh">แตะเทปเพื่อแปะ ลากไปวางตรงไหนก็ได้</p>';
+  else if(tool==='pen')h='<div class="erow pc">'+PC.map(([c,n])=>`<button type="button" class="ec${S.pc===c?' on':''}" data-c="${c}" aria-label="${n}" style="--c:${c}"></button>`).join('')+'<span class="sep"></span>'+PW.map(([w,n])=>`<button type="button" class="ew${S.pw===w?' on':''}" data-w="${w}" aria-label="${n}"><i style="width:${w+4}px;height:${w+4}px"></i></button>`).join('')+'</div><div class="erow"><button type="button" class="pill-btn" id="eUndo">ย้อน</button><button type="button" class="pill-btn" id="eClr">ลบที่วาด</button></div>';
+  else if(tool==='paper')h='<div class="egrid pp">'+K.PORDER.map(k=>{const p=K.PAPER[k];return`<button type="button" class="epp${S.paper===k?' on':''}" data-k="${k}"><i style="background:linear-gradient(165deg,${p.a},${p.b})"></i><span>${p.n}</span></button>`}).join('')+'</div>';
+  tray.innerHTML=h;const z=$('#ezoom');if(z)z.addEventListener('input',()=>{S.photoT.s=+z.value;photoT();changed()})}
+function setTool(t){tool=t;card.classList.toggle('penon',t==='pen');card.classList.toggle('pmode',t==='photo');tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(sel>=0&&t==='pen'){sel=-1;render()}fill();SFX.tick()}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.t)});
+tray.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();
+  if(b.id==='ePick'){pin.click();return}
+  if(b.classList.contains('es')){const k=b.dataset.k;add({t:'s',k,x:rnd(.3,.7),y:rnd(.35,.85),s:K.WIDE[k]?.36:.22,r:Math.round(rnd(-16,16))});return}
+  if(b.classList.contains('et')){add({t:'t',k:b.dataset.k,x:rnd(.4,.6),y:rnd(.03,.12),s:.36,r:Math.round(rnd(-12,12))});return}
+  if(b.classList.contains('ec')){S.pc=b.dataset.c;fill();SFX.tick();return}
+  if(b.classList.contains('ew')){S.pw=+b.dataset.w;fill();SFX.tick();return}
+  if(b.id==='eUndo'){if(strokes.length){strokes.pop();redraw();changed()}else if(base){base=null;redraw();changed()}return}
+  if(b.id==='eClr'){strokes=[];base=null;redraw();changed();return}
+  if(b.classList.contains('epp')){S.paper=b.dataset.k;paint();fill();SFX.pop();changed()}});
+/* ===== แสตมป์ (ด้านหลัง) ===== */
+const sr=$('#stpRow');if(sr){sr.innerHTML=[0,1,2,3].map(i=>`<button type="button" class="esp${i===S.stamp?' on':''}" data-i="${i}">${K.stamp(i)}</button>`).join('');
+  sr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.stamp=+b.dataset.i;sr.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ac();SFX.pop();changed()})}
+function stampUI(){if(sr)sr.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.i===S.stamp))}
+/* ===== API ===== */
+window.CEdit={
+  get(){return{paper:S.paper,deco:K.clean(S.deco),photoT:{x:+S.photoT.x.toFixed(4),y:+S.photoT.y.toFixed(4),s:+S.photoT.s.toFixed(3)},stamp:S.stamp}},
+  drawBlob,drawURL(){return inked()?pen.toDataURL('image/png'):null},
+  set(d){if(!d)return;if(typeof d.paper==='string'&&d.paper in K.PAPER)S.paper=d.paper;if(Array.isArray(d.deco))S.deco=K.clean(d.deco);if(d.photoT&&typeof d.photoT==='object')S.photoT={x:+d.photoT.x||0,y:+d.photoT.y||0,s:Math.max(1,Math.min(3,+d.photoT.s||1))};
+    if(d.stamp!=null)S.stamp=Math.max(0,Math.min(3,d.stamp|0));
+    if(d.draw){const im=new Image();im.onload=()=>{base=im;redraw()};im.src=d.draw}paint();render();photoT();stampUI();fill()},
+  reset(){S.paper='';S.deco=DEF.map(d=>({...d}));S.photoT={x:0,y:0,s:1};S.stamp=0;strokes=[];base=null;sel=-1;redraw();paint();render();photoT();stampUI();setTool('photo')},
+  onChange(f){cb=f},photo,layout,setTool};
+paint();render();layout();setTool('photo');
+})();

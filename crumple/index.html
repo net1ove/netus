@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#e6d2bf">
+<meta name="theme-color" content="#160e0d">
 <title>Sorry Letter · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sriracha&family=Charm:wght@400;700&family=Mali:wght@400;600&family=Itim&family=Charmonman:wght@400;700&family=Courier+Prime&family=Taviraj:wght@400;500&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Great+Vibes&family=Homemade+Apple&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Sriracha&family=Charm:wght@400;700&family=Mali:wght@400;600&family=Itim&family=Charmonman:wght@400;700&family=Courier+Prime&family=Taviraj:wght@400;500&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Great+Vibes&family=Homemade+Apple&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 /* ===== รอบ 5 (ซินสั่ง 29 ธ.ค.): ซองสมจริง + กล้องเคลื่อน · การ์ดรูปโพลารอยด์พลิกหลังเป็นจดหมาย · โพสต์อิทปลิวมาแปะ · ผนังกระดาษตกแต่ง ===== */
 :root{--ink:#3e2a22;--mute:rgba(62,42,34,.62);--gold:#c98a3c;--ease:cubic-bezier(.22,1,.36,1);--th:"Sriracha","Taviraj",cursive;--cf:"Sriracha","Taviraj",cursive;--tw:"Courier Prime","Taviraj",serif}
@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;background:#e6d2bf;color:var(--ink);overflow:hidd
 body{font:500 15px/1.55 var(--th);font-synthesis:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #stage{position:fixed;inset:0;overflow:hidden}
 #wallbox{position:absolute;left:-2%;top:-2%;width:104%;height:104%;will-change:transform}
-#wall,#leaf{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wall,#leaf,#room{position:absolute;inset:0;width:100%;height:100%;display:block}
 #leaf{mix-blend-mode:multiply;opacity:.9;transform-origin:85% 8%;animation:sway 8s ease-in-out infinite alternate}
 @keyframes sway{0%{transform:rotate(-.6deg) translate(-3px,-1px)}100%{transform:rotate(.8deg) translate(5px,3px)}}
 #sun{position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 40% at 66% 30%,rgba(255,236,200,.22),rgba(255,236,200,0) 70%);animation:sun 6s ease-in-out infinite alternate}
@@ -64,6 +64,7 @@ body{font:500 15px/1.55 var(--th);font-synthesis:none;-webkit-user-select:none;u
 .cap{position:absolute;left:7%;right:7%;bottom:0;height:calc(var(--cw)*.31);display:flex;align-items:center;justify-content:center;font:400 calc(var(--cw)*.078)/1.15 var(--cf);color:#4a2a22;text-align:center}
 .stk{position:absolute;filter:drop-shadow(0 calc(var(--cw)*.008) calc(var(--cw)*.01) rgba(60,30,20,.4))}
 .stk svg{display:block;width:100%;height:auto;overflow:visible}
+.dkl{position:absolute;inset:0;pointer-events:none}.drw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .gl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.26) 48%,rgba(255,255,255,0) 60%);background-size:280% 100%;background-position:var(--gx,80%) 0}
 .bk{background:radial-gradient(120% 90% at 28% 8%,#fffdf8,#faf3e7 55%,#f2e8d6)}
 .bk .dt{position:absolute;left:8%;top:6.5%;font:400 calc(var(--cw)*.042)/1 var(--cf);color:#80604f;letter-spacing:.02em;white-space:nowrap}
@@ -168,11 +169,18 @@ html:not(.sample) .sbadge{display:none}
 .rs-r::after{content:"";position:absolute;left:4%;right:4%;bottom:-11%;height:24%;border-radius:0 0 30% 30%/0 0 60% 60%;background:linear-gradient(180deg,#9b2330,#6e121c)}
 .rs-r::before{content:"";position:absolute;left:10%;right:10%;top:22%;height:30%;border-radius:4px;background:rgba(196,80,106,.16)}
 @media (prefers-reduced-motion:reduce){.hint i,#leaf,#sun{animation:none}.pad{transition-duration:.01s}.rst.idle .rs-b,.rst.idle .rs-sh{animation:none}}
+/* ===== รอบ 6: ห้องแสงเทียนริมทะเล ===== */
+html,body{background:#160e0d}
+.veil{background:#160e0d;color:rgba(243,226,200,.7)}
+.ttl .en{color:#fbe9cf;text-shadow:0 2px 18px rgba(0,0,0,.75),0 0 30px rgba(255,170,90,.25)}
+.ttl .th{color:#f0d3a8;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.msg,.end .tx{color:#fbe9cf;text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.6)}
+.end .nm{color:#f3a7ae;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
 <div id="stage">
-  <div id="wallbox"><canvas id="wall"></canvas><canvas id="leaf"></canvas><div id="sun"></div></div>
+  <div id="wallbox"><canvas id="room"></canvas></div>
   <div id="scene"><div id="cam" class="p3">
     <div class="csh" id="csh"></div>
     <div class="env p3" id="env">
@@ -257,7 +265,8 @@ html:not(.sample) .sbadge{display:none}
 </div>
 <audio id="aud" preload="auto" playsinline></audio><script src="../lib/vol.js?v=1"></script>
 <script src="../config.js"></script>
-<script src="wall.js?v=1"></script>
+<script src="candle.js?v=1"></script>
+<script src="card.js?v=1"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s);
@@ -283,14 +292,16 @@ const STR={th:{sub:'จดหมายขอโทษ',sample:'หน้าต�
 const FONTS={'':['"Sriracha","Taviraj",cursive','"Courier Prime","Taviraj",serif',['Sriracha','Courier Prime']],sriracha:['"Sriracha","Taviraj",cursive',0,['Sriracha']],charm:['"Charm","Taviraj",serif',0,['Charm']],mali:['"Mali","Taviraj",sans-serif',0,['Mali']],itim:['"Itim","Taviraj",cursive',0,['Itim']],
   charmonman:['"Charmonman","Taviraj",cursive',0,['Charmonman']],type:['"Courier Prime","Taviraj",serif',0,['Courier Prime','Taviraj']],
   en:['"Caveat","Sriracha",cursive','"Courier Prime","Taviraj",serif',['Caveat','Courier Prime']],caveat:['"Caveat","Sriracha",cursive',0,['Caveat']],dancing:['"Dancing Script","Charm",cursive',0,['Dancing Script']],vibes:['"Great Vibes","Charm",cursive',0,['Great Vibes']],
-  homemade:['"Homemade Apple","Sriracha",cursive',0,['Homemade Apple']],patrick:['"Patrick Hand","Mali",cursive',0,['Patrick Hand']]};
-const DATA={lang:'th',to:'',from:'',mode:'type',letter:'',ink:null,notes:[],coupon:'',end:'',music:null,musicStart:0,font:null,photo:null,date:null};
+  homemade:['"Homemade Apple","Sriracha",cursive',0,['Homemade Apple']],patrick:['"Patrick Hand","Mali",cursive',0,['Patrick Hand']],pixel:['"Pixelify Sans","Mali",sans-serif',0,['Pixelify Sans']]};
+const DATA={lang:'th',to:'',from:'',mode:'type',letter:'',ink:null,notes:[],coupon:'',end:'',music:null,musicStart:0,font:null,photo:null,date:null,paper:'',deco:null,draw:null,photoT:null,stamp:null};
 const SAMPLE=!PREVIEW&&!OCODE;if(SAMPLE)root.classList.add('sample');
 function applyDraft(d){if(!d)return;['to','from','letter','coupon','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=String(d[k]).trim()});
   DATA.lang=d.lang==='en'?'en':'th';DATA.mode=d.mode==='hand'?'hand':'type';if(d.ink)DATA.ink=d.ink;
   if(Array.isArray(d.notes))DATA.notes=d.notes.map(x=>String(x||'').trim()).filter(Boolean).slice(0,3);
   if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}
-  if(typeof d.font==='string'&&d.font in FONTS)DATA.font=d.font;if(d.photo)DATA.photo=d.photo;if(d.date&&!isNaN(new Date(d.date)))DATA.date=d.date}
+  if(typeof d.font==='string'&&d.font in FONTS)DATA.font=d.font;if(d.photo)DATA.photo=d.photo;if(d.date&&!isNaN(new Date(d.date)))DATA.date=d.date;
+  /* รอบ 6: แต่งหน้าการ์ดเอง */const K=window.CardKit;if(K){if(typeof d.paper==='string'&&d.paper in K.PAPER)DATA.paper=d.paper;if(Array.isArray(d.deco))DATA.deco=K.clean(d.deco);if(d.stamp!=null&&isFinite(+d.stamp))DATA.stamp=Math.abs(d.stamp|0)%4}
+  if(typeof d.draw==='string'&&d.draw)DATA.draw=d.draw;if(d.photoT&&typeof d.photoT==='object'){const n=v=>isFinite(+v)?+v:0,s=Math.min(4,Math.max(1,n(d.photoT.s)||1)),m=(s-1)/2;DATA.photoT={s,x:Math.max(-m,Math.min(m,n(d.photoT.x))),y:Math.max(-m,Math.min(m,n(d.photoT.y)))}}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__crumpleDraft}catch(e){}applyDraft(d)}
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
@@ -308,7 +319,7 @@ const COUPON=DATA.coupon||SM.coupon,END=DATA.end||SM.end,DATE=DATA.date?new Date
 $('#veil').textContent=T.loading;
 const loadImg=src=>new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';const to=setTimeout(()=>r(null),9000);im.onload=()=>{clearTimeout(to);r(im)};im.onerror=()=>{clearTimeout(to);r(null)};im.src=src});
 const FK=DATA.font!=null&&DATA.font in FONTS?DATA.font:(L==='en'?'en':''),FF=FONTS[FK];root.style.setProperty('--cf',FF[0]);root.style.setProperty('--tw',FF[1]||FF[0]);
-const [INK,PHOTO]=await Promise.all([HAND?loadImg(srcOf(DATA.ink)):null,DATA.photo?loadImg(srcOf(DATA.photo)):null]);
+const [INK,PHOTO,DRAW]=await Promise.all([HAND?loadImg(srcOf(DATA.ink)):null,DATA.photo?loadImg(srcOf(DATA.photo)):null,DATA.draw?loadImg(srcOf(DATA.draw)):null]);
 if(document.fonts)await Promise.race([Promise.all([document.fonts.ready,...FF[2].map(f=>document.fonts.load(`400 24px "${f}"`,'ถึงจากรักนะ Dear love'))]).catch(()=>{}),new Promise(r=>setTimeout(r,2800))]);
 
 /* ===== ใส่ข้อความ ===== */
@@ -316,8 +327,13 @@ $('#ttlS').textContent=T.sub;$('#sbadge').textContent=T.sample;$('#help').textCo
 $('#enTo').textContent=T.to+' '+TO;$('#enFrom').textContent=T.from+' '+FROM;$('#cap').textContent=L==='en'?'for '+TO+' ♡':TO+' ♡';
 $('#ldt').textContent=T.date(DATE);$('#lhi').textContent=T.hi(TO);$('#lsg').textContent=T.sign(FROM);$('#pmD').textContent=T.pd(DATE);$('#pmY').textContent=T.py(DATE);
 $('#tkK').textContent=T.ck;$('#tkC').textContent=COUPON;$('#tkFw').textContent=T.forw;$('#tkTo').textContent=TO;$('#tkFr').textContent=T.from;$('#tkFrom').textContent=FROM;$('#tkV').textContent=T.valid;$('#slot').innerHTML=T.slot;$('#stOk').textContent=T.stampOk;
-if(PHOTO){const im=document.createElement('img');im.src=PHOTO.src;im.alt='';$('#pp').appendChild(im)}
+if(PHOTO){const im=document.createElement('img');im.src=PHOTO.src;im.alt='';const t=DATA.photoT;if(t)im.style.transform=`translate(${t.x*100}%,${t.y*100}%) scale(${t.s})`;$('#pp').appendChild(im)}
 else $('#pp').insertAdjacentHTML('beforeend','<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ph1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c3a8"/><stop offset=".55" stop-color="#eaa2a4"/><stop offset="1" stop-color="#b9748a"/></linearGradient><radialGradient id="ph2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6e4" stop-opacity=".9"/><stop offset="1" stop-color="#fff6e4" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#ph1)"/><circle cx="68" cy="40" r="15" fill="#fff1d6" opacity=".85"/><circle cx="68" cy="40" r="30" fill="url(#ph2)" opacity=".55"/><g fill="#fff" opacity=".35"><circle cx="16" cy="22" r="5"/><circle cx="30" cy="12" r="2.6"/><circle cx="86" cy="70" r="4"/><circle cx="12" cy="64" r="3"/><circle cx="44" cy="30" r="1.8"/></g><path d="M0 82Q25 70 50 80T100 76V100H0z" fill="#8f5468" opacity=".55"/><path d="M50 74C36 64 31 57 33 51.5 35 46 43 45 47 50c1.2 1.4 2.2 2.8 3 4 .8-1.2 1.8-2.6 3-4 4-5 12-4 14 1.5 2 5.5-3 12.5-17 22.5z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".92"/><text x="50" y="92" text-anchor="middle" font-size="7.5" fill="#fff" opacity=".9" font-family="Caveat,cursive">you &amp; me</text></svg>');
+/* รอบ 6: สีกระดาษ สติกเกอร์ เทป ลายปากกา แสตมป์ */
+{const K=window.CardKit,fr=$('.cf.fr');if(K&&fr){const p=K.PAPER[DATA.paper];if(DATA.paper&&p){fr.style.background=`linear-gradient(165deg,${p.a},${p.b})`;if(p.ink)$('#cap').style.color=p.ink}
+  if(DATA.deco){fr.querySelectorAll('.stk').forEach(n=>n.remove());const L=document.createElement('div');L.className='dkl';fr.insertBefore(L,fr.querySelector('.gl'));K.deco(L,DATA.deco)}
+  if(DRAW){const im=document.createElement('img');im.className='drw';im.src=DRAW.src;im.alt='';fr.insertBefore(im,fr.querySelector('.gl'))}
+  if(DATA.stamp!=null){const st=$('.bk .stp');if(st)st.innerHTML=K.stamp(DATA.stamp)}}}
 
 /* ===== เสียง (สังเคราะห์เอง) ===== */
 let AC=null,MG=null,muted=false;
@@ -352,7 +368,7 @@ document.addEventListener('click',()=>{if(S.step>0&&!musicOn&&!muted)startMusic(
 $('#mus').addEventListener('click',()=>{muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted;if(MG)MG.gain.value=muted?0:1;if(!muted&&aud.paused)startMusic()});
 
 /* ===== ขนาด/ตำแหน่ง ===== */
-let W=0,H=0,DPR=1,U=1,WIDE=false,ITEMS=[];const G={};
+let W=0,H=0,DPR=1,U=1,WIDE=false,ITEMS=[],ROOM=null,AMB=null;const G={};
 const S={step:-1,t:0,last:0,at:0};
 const CAM={x:0,y:0,z:0,rx:0,ry:0,rz:0},ENV={x:0,y:0,z:0,rx:0,rz:0,s:1},CARD={x:0,y:0,z:0,rx:0,ry:0,rz:0,s:1,f:0},FLAP={a:0},FLIP={t:0,on:false,dir:1},TL={x:0,y:0,tx:0,ty:0},J={a:0,v:0};
 let shOp=0,shT=0;
@@ -365,7 +381,7 @@ function layout(){W=stage.clientWidth;H=stage.clientHeight;U=Math.min(W,H*.62)/3
   cshE.style.width=G.cw+'px';cshE.style.height=G.ch+'px';cshE.style.left=(-G.cw/2)+'px';cshE.style.top=(-G.ch/2)+'px';
   const sd=G.ew*.25;sealE.style.width=sd+'px';sealE.style.height=sd+'px';sealE.style.left=(G.ew/2-sd/2)+'px';sealE.style.top=(G.eh*.53-sd/2)+'px';sealE.style.transform='translateZ(4px)';
   $('#enm').style.fontSize=(G.ew*.074)+'px';$('#enFrom').style.fontSize='.68em';
-  const ww=W*1.04,wh=H*1.04;ITEMS=paintWall($('#wall'),ww,wh,DPR);paintLeaf($('#leaf'),ww,wh,DPR);
+  if(!ROOM){try{ROOM=CandleRoom.mount($('#room'),{dim:0})}catch(e){console.warn('room',e)}}else ROOM.resize();ITEMS=ROOM?ROOM.items:[];
   fx.width=W*DPR;fx.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0);
   if(!LB.dataset.fit)fitLetter()}
 /* ตำแหน่งตั้งต้นของแต่ละขั้น */
@@ -396,7 +412,7 @@ function go(n){S.step=n;S.at=S.t;poke();$('#ttl').classList.toggle('off',n!==0);
 
 /* ===== ขั้น 0 → 1: แตะตราครั่ง ซองเปิด ===== */
 let opening=false;
-function openSeal(){if(S.step!==0||opening)return;opening=true;poke();hint(null);ac();startMusic();SFX.crack();vib(18);
+function openSeal(){if(S.step!==0||opening)return;opening=true;poke();hint(null);ac();startMusic();if(!AMB&&AC){try{AMB=CandleRoom.ambient(AC,MG);AMB.vol(.4,2.5)}catch(e){}}SFX.crack();vib(18);
   $('#ttl').classList.add('off');tw(CAM,camTilt(),.95,easeIO);
   /* ครั่งแตกเป็น 2 ซีก กระเด็นร่วง */
   const r=sealE.getBoundingClientRect(),s=stage.getBoundingClientRect();
@@ -495,7 +511,7 @@ $('#help').addEventListener('click',()=>{const f=HELP[S.step];if(f)f()});
 /* ===== นิ้ว / เมาส์ ===== */
 let drag=null;
 function wallHit(x,y){const ox=W*.02,oy=H*.02;for(const it of ITEMS){if(Math.hypot(x+ox-it.x,y+oy-it.y)<Math.max(it.r,16*U))return it}return null}
-function egg(it,x,y){if(it.k==='star'){SFX.sparkle();burst(x,y,10,160,false)}else if(it.k==='heart'){tone(880,0,.3,'sine',.05);tone(1320,.08,.4,'sine',.03);for(let i=0;i<8;i++){const a=Math.random()*6.28;HEARTS.push({x,y,vx:Math.cos(a)*90*U,vy:Math.sin(a)*90*U-120*U,r:(4+Math.random()*4)*U,rot:Math.random(),life:1.4,c:['#ff7b8a','#ffb3c0'][i%2]})}}
+function egg(it,x,y){if(it.k==='candle'){const r=ROOM&&ROOM.poke(it.x,it.y);if(r==='out'){noise(0,.35,.06,700,.6,'bandpass',260);SFX.whoosh()}else{noise(0,.12,.05,2400,1.2);tone(220,0,.25,'triangle',.03,330)}return}if(it.k==='shell'){tone(1560,0,.5,'sine',.035);tone(2340,.05,.45,'sine',.02);burst(x,y,6,110,false);return}if(it.k==='star'){SFX.sparkle();burst(x,y,10,160,false)}else if(it.k==='heart'){tone(880,0,.3,'sine',.05);tone(1320,.08,.4,'sine',.03);for(let i=0;i<8;i++){const a=Math.random()*6.28;HEARTS.push({x,y,vx:Math.cos(a)*90*U,vy:Math.sin(a)*90*U-120*U,r:(4+Math.random()*4)*U,rot:Math.random(),life:1.4,c:['#ff7b8a','#ffb3c0'][i%2]})}}
   else{SFX.crinkle(5,.7);burst(x,y,6,120,false)}}
 scene.addEventListener('pointerdown',e=>{const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;poke();ac();
   const onCard=!!e.target.closest('#card'),onEnv=!!e.target.closest('#env');
@@ -534,14 +550,14 @@ function render(dt){
   const bob=RM?0:Math.sin(S.t*.7),fl1=RM?0:Math.sin(S.t*.55)*1.1,fl2=RM?0:Math.sin(S.t*.41+1)*1.4;
   cam.style.transform=`translate3d(0,0,${CAM.z}px) rotateX(${CAM.rx+fl1}deg) rotateY(${CAM.ry+fl2}deg) rotateZ(${CAM.rz}deg) translate3d(${CAM.x}px,${CAM.y}px,0)`;
   $('#wallbox').style.transform=`translate3d(${-(CAM.ry+fl2)*1.6}px,${(CAM.rx+fl1)*1.2-CAM.y*.012}px,0) scale(${1+CAM.z*.00012})`;
-  envE.style.transform=`translate3d(${ENV.x}px,${ENV.y}px,${ENV.z}px) rotateX(${ENV.rx}deg) rotateZ(${ENV.rz}deg) scale(${ENV.s})`;
+  const ef=S.step<=0&&!opening&&!RM?Math.sin(S.t*1.1)*5*U:0;envE.style.transform=`translate3d(${ENV.x}px,${ENV.y+ef}px,${ENV.z}px) rotateX(${ENV.rx}deg) rotateZ(${ENV.rz}deg) scale(${ENV.s})`;
   flapE.style.transform=`translateZ(9px) rotateX(${FLAP.a}deg)`;
   /* การ์ด: เอียงตามนิ้ว + ตอนพลิกยกขึ้นหาคน เอียง หมุนนิด */
   TL.x=lerp(TL.x,S.step>=2&&S.step<=4?TL.tx:0,.06);TL.y=lerp(TL.y,S.step>=2&&S.step<=4?TL.ty:0,.06);
   J.v+=(-J.a*120-J.v*9)*dt;J.a+=J.v*dt;
   let f=CARD.f,arc=0;if(FLIP.on&&FLIP.o){const k=FLIP.o.k;f=FLIP.o.f0+(FLIP.o.f1-FLIP.o.f0)*k;arc=Math.sin(Math.PI*k)}
   const hero=S.step>=2,by=hero&&!RM?bob*3*U:0,dz=FLIP.dir;
-  cardE.style.transform=`translate3d(${CARD.x}px,${CARD.y+by-arc*30*U}px,${CARD.z+arc*130}px) rotateZ(${CARD.rz+arc*dz*-7+J.a*.6}deg) rotateX(${CARD.rx+TL.y-arc*20+J.a}deg) rotateY(${CARD.ry+f+TL.x}deg) scale(${CARD.s})`;
+  cardE.style.transform=`translate3d(${CARD.x}px,${CARD.y+by+ef-arc*30*U}px,${CARD.z+arc*130}px) rotateZ(${CARD.rz+arc*dz*-7+J.a*.6}deg) rotateX(${CARD.rx+TL.y-arc*20+J.a}deg) rotateY(${CARD.ry+f+TL.x}deg) scale(${CARD.s})`;
   const vis=Math.abs(Math.cos((f+TL.x)*Math.PI/180));cardE.style.setProperty('--gx',(50-(TL.x*4)-(f%180)*.4)+'%');
   shT=pulled||S.step>=2?1:0;shOp=lerp(shOp,shT,.06);
   cshE.style.opacity=(shOp*(.62-.3*arc)).toFixed(3);

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6d3c0">
 <title>Sorry Letter · เขียนจดหมาย</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Sriracha&family=Charm:wght@400;700&family=Mali:wght@400;600&family=Itim&family=Charmonman:wght@400;700&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Great+Vibes&family=Homemade+Apple&family=Patrick+Hand&family=Courier+Prime&family=Taviraj:wght@400&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Sriracha&family=Charm:wght@400;700&family=Mali:wght@400;600&family=Itim&family=Charmonman:wght@400;700&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Great+Vibes&family=Homemade+Apple&family=Patrick+Hand&family=Pixelify+Sans:wght@500&family=Courier+Prime&family=Taviraj:wght@400&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#4a2a18;--mute:rgba(74,42,24,.62);--line:rgba(110,60,30,.18);--rose:#c9424a;--gold:#b8862f;--ease:cubic-bezier(.22,1,.36,1);--th:"IBM Plex Sans Thai",system-ui,sans-serif;--hand:"Sriracha","IBM Plex Sans Thai",cursive;--type:"Courier Prime","Taviraj",serif}
 *{box-sizing:border-box}
@@ -232,10 +232,88 @@ input,textarea{font:inherit;color:inherit;-webkit-appearance:none;appearance:non
 .fopt.on .lb{color:#c4506a}
 .fsheet .done{display:block;width:100%;margin-top:14px}
 @media (prefers-reduced-motion:reduce){#bgl{animation:none}}
+/* ===== รอบ 6: ห้องแสงเทียนริมทะเล + แต่งหน้าการ์ดเอง ===== */
+html,body{background:#160e0d}
+.top{background:linear-gradient(180deg,rgba(22,14,13,.92) 62%,rgba(22,14,13,0))}
+.brand{color:#f3d7a8}
+.eye{background:rgba(255,240,220,.08);border-color:rgba(243,215,168,.25);color:#f3e2c8}
+.steps button{background:rgba(255,240,220,.06);border-color:rgba(243,215,168,.16);color:rgba(243,226,200,.7)}
+.steps button i{background:rgba(243,215,168,.14)}
+.steps button.on{background:#f3d7a8;color:#3a2010}
+.steps button.on i{background:rgba(58,32,16,.15);color:#3a2010}
+.cap h2,.hero h1,.hero .th{color:#fbe9cf}
+.hero .k{color:#e8b775}
+.cap p,.hero .lead,.hero .lsub,.cap .opt{color:rgba(251,233,207,.76)}
+.cap h2,.cap p,.cap .opt,.hero h1,.hero .th,.hero .k,.hero .lead,.hero .lsub{text-shadow:0 1px 14px rgba(0,0,0,.7),0 0 3px rgba(0,0,0,.45)}
+.seg,.lang{background:rgba(255,240,220,.08);border-color:rgba(243,215,168,.2)}
+.seg button,.lang button{color:rgba(243,226,200,.72)}
+.seg .pill,.lang .pill{background:#f3d7a8}
+.seg button.on,.lang button.on{color:#3a2010}
+.fsheet .lang{background:rgba(255,250,244,.62);border-color:rgba(122,58,34,.18)}.fsheet .lang button{color:rgba(90,45,24,.66)}.fsheet .lang .pill{background:#7a3a22}.fsheet .lang button.on{color:#fff3e6}
+.pill-btn{background:rgba(255,240,220,.08);border-color:rgba(243,215,168,.24);color:#f3e2c8}
+.pill-btn.hl{background:#f3d7a8;color:#3a2010}
+.nav{background:linear-gradient(0deg,rgba(22,14,13,.94) 55%,rgba(22,14,13,0))}
+.nav .btn:not(.pri){background:rgba(255,240,220,.1);border-color:rgba(243,215,168,.24);color:#f3e2c8}
+.clr{color:rgba(243,226,200,.6)}
+.live{background:#160e0d}
+/* แท็บเครื่องมือ */
+.etabs{display:flex;gap:4px;width:min(92vw,400px);padding:4px;margin:0 auto 12px;border-radius:16px;background:rgba(255,240,220,.07);border:1px solid rgba(243,215,168,.16)}
+.etabs button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border:0;border-radius:12px;background:none;color:rgba(243,226,200,.66);font:600 11.5px/1.1 var(--th);cursor:pointer;transition:background .3s var(--ease),color .3s,transform .15s var(--ease)}
+.etabs button:active{transform:scale(.94)}
+.etabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.etabs button.on{background:#f3d7a8;color:#3a2010}
+/* การ์ด 1:1.25 แบบเดียวกับหน้าเล่น */
+.ecard{--cw:300px;position:relative;width:min(80vw,330px,calc((100vh - 430px)*.8));width:min(80vw,330px,calc((100dvh - 430px)*.8));min-width:220px;aspect-ratio:4/5;padding:calc(var(--cw)*.06) calc(var(--cw)*.06) 0;border-radius:4px;box-shadow:0 30px 40px -22px rgba(0,0,0,.85),0 3px 6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(120,80,40,.1);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ecard .phb{border-radius:2px}
+.ecard .phb input{pointer-events:none}
+.ecard .phb img{transform-origin:50% 50%;pointer-events:none;-webkit-user-drag:none;will-change:transform}
+.ecard.pmode .phb.ok{cursor:grab}
+.ecard .pcap{height:calc(var(--cw)*.31);min-height:0;padding:0 6px;color:var(--capc,#4a2418);font:400 calc(var(--cw)*.078)/1.15 var(--cf)}
+.ecdk{position:absolute;inset:0;z-index:4;pointer-events:none}
+.ecdk .dk-i{pointer-events:auto;cursor:grab;touch-action:none}
+.penon .ecdk .dk-i,.penon .phb{pointer-events:none}
+.dk-i.sel{outline:1.5px dashed rgba(201,66,74,.95);outline-offset:5px}
+.ek-x,.ek-r{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:auto;cursor:pointer;z-index:2}
+.ek-x{left:-19px;top:-19px}.ek-r{right:-19px;bottom:-19px;cursor:nwse-resize}
+.ek-x::before,.ek-x::after{content:"";position:absolute;left:7px;right:7px;top:12px;height:2px;background:#c9424a;border-radius:2px;transform:rotate(45deg)}.ek-x::after{transform:rotate(-45deg)}
+.ek-r::before{content:"";position:absolute;inset:7px;border:2px solid #4a2418;border-radius:50%;border-top-color:transparent}
+#ecPen{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;touch-action:none}
+.penon #ecPen{pointer-events:auto;cursor:crosshair}
+/* ถาดของ */
+.etray{width:min(92vw,400px);min-height:84px;margin:14px auto 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.egrid{display:flex;gap:8px;overflow-x:auto;width:100%;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.egrid::-webkit-scrollbar{display:none}
+.es,.et{flex:0 0 58px;height:58px;padding:8px;border-radius:14px;border:1px solid rgba(243,215,168,.18);background:rgba(255,240,220,.07);cursor:pointer;display:grid;place-items:center;transition:transform .15s var(--ease)}
+.es.w{flex-basis:92px}
+.es svg{width:100%;height:100%;overflow:visible}
+.et{flex-basis:84px}.et i{display:block;width:66px;height:20px;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.es:active,.et:active,.epp:active,.ec:active,.ew:active,.esp:active{transform:scale(.92)}
+.epp{flex:0 0 60px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;border:0;background:none;color:rgba(243,226,200,.75);font:500 11.5px/1 var(--th);cursor:pointer;transition:transform .15s var(--ease)}
+.epp i{width:42px;height:52px;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.4);outline:2px solid transparent;outline-offset:3px;transition:outline-color .25s}
+.epp.on i{outline-color:#f3d7a8}.epp.on{color:#f3d7a8}
+.erow{display:flex;gap:8px;align-items:center;justify-content:center;width:100%}
+.erow .pill-btn{flex:1;max-width:180px}
+.erow.pc{gap:9px}
+.ec{width:32px;height:32px;padding:0;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.28);cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.4);transition:transform .15s var(--ease)}
+.ec.on{border-color:#f3d7a8;box-shadow:0 0 0 3px rgba(243,215,168,.35)}
+.ew{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(243,215,168,.22);background:rgba(255,240,220,.06);display:grid;place-items:center;cursor:pointer;transition:transform .15s var(--ease)}
+.ew i{display:block;border-radius:50%;background:#f3e2c8}
+.ew.on{background:rgba(243,215,168,.25);border-color:#f3d7a8}
+.sep{width:1px;height:24px;background:rgba(243,215,168,.2)}
+.ez{display:flex;align-items:center;gap:10px;width:min(80vw,300px);color:#f3e2c8;font:600 13px var(--th)}
+.ez input{flex:1;accent-color:#f3d7a8;-webkit-appearance:auto;appearance:auto}
+.eh{margin:0;font-size:12.5px;color:rgba(243,226,200,.62);text-align:center}
+.bkx{display:flex;justify-content:center;margin-top:12px;width:min(80vw,300px)}
+.stpw{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px}
+.stpl{font:600 13px var(--th);color:rgba(243,226,200,.75)}
+.stprow{display:flex;gap:10px}
+.esp{width:50px;padding:3px;border:0;border-radius:6px;background:none;cursor:pointer;outline:2px solid transparent;outline-offset:2px;transition:outline-color .25s,transform .15s var(--ease)}
+.esp svg{display:block;width:100%;height:auto}
+.esp.on{outline-color:#f3d7a8}
 </style>
 </head>
 <body class="home">
-<canvas id="bg"></canvas><canvas id="bgl"></canvas>
+<canvas id="bg"></canvas>
 <div id="app">
 <header class="top">
   <div class="r1"><div class="brand">Smooth It Out</div>
@@ -265,20 +343,26 @@ input,textarea{font:inherit;color:inherit;-webkit-appearance:none;appearance:non
   </section>
 
   <section class="st" data-s="2" id="lsec">
-    <div class="cap"><h2 id="c2h">ด้านหน้าการ์ด: รูปของเรา</h2><p id="c2p">แฟนดึงการ์ดขึ้นจากซองแล้วเจอรูปนี้ก่อน แตะพลิกการ์ดแล้วเจอจดหมายด้านหลัง</p></div>
+    <div class="cap"><h2 id="c2h">ด้านหน้าการ์ด: แต่งให้เป็นของเรา</h2><p id="c2p">แฟนดึงการ์ดขึ้นจากซองแล้วเจอรูปนี้ก่อน แตะพลิกการ์ดแล้วเจอจดหมายด้านหลัง</p></div>
     <div class="seg" id="sideSeg"><span class="pill"></span><button type="button" data-v="fr" class="on">หน้า · รูป</button><button type="button" data-v="bk">หลัง · จดหมาย</button></div>
     <div class="cardf fr" id="cardf">
       <div class="pf">
-        <div class="obj pola"><svg class="stk" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.6 10.6 11.4 1-8.7 7.5 2.6 11.2L20 27.4l-9.9 5.9 2.6-11.2L4 14.6l11.4-1z" fill="#f2c24b" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>
-          <label class="phb" id="phb"><input type="file" accept="image/*" name="photo"><img id="phImg" alt="" hidden><span class="phe"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10.5" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>แตะเพื่อใส่รูป<small>ไม่ใส่ก็ได้ จะเป็นลายหัวใจแทน</small></span></label>
-          <div class="pcap"><span class="pfor">for</span><span class="vTo">ที่รัก</span><span>♡</span></div></div>
-        <div class="fliprow"><button type="button" class="pill-btn hl" id="toBk">พลิกไปเขียนจดหมาย</button><button type="button" class="pill-btn" id="phX" hidden>เอารูปออก</button></div>
+        <div class="etabs" id="etabs"><button type="button" data-t="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>รูป</button><button type="button" data-t="stk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.5 5.4 5.9.6-4.4 4 1.3 5.8L12 16.4l-5.3 2.9L8 13.5 3.6 9.5l5.9-.6z"/></svg>สติกเกอร์</button><button type="button" data-t="tape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5l15-4 1.5 5.5-15 4z"/><path d="M6 9l1 4M9.5 8l1 4M13 7l1 4M16.5 6l1 4" opacity=".55"/></svg>เทปกาว</button><button type="button" data-t="pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/></svg>ปากกา</button><button type="button" data-t="paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14.5 3.5V8H19"/></svg>กระดาษ</button></div>
+        <div class="obj ecard" id="ecard">
+          <div class="phb" id="phb"><input type="file" accept="image/*" name="photo" tabindex="-1"><img id="phImg" alt="" hidden draggable="false"><span class="phe"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10.5" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>แตะเพื่อใส่รูป<small>ไม่ใส่ก็ได้ จะเป็นลายหัวใจแทน</small></span></div>
+          <div class="pcap"><span class="pfor">for</span><span class="vTo">ที่รัก</span><span>♡</span></div>
+          <div class="ecdk" id="ecDk"></div><canvas id="ecPen" width="600" height="750"></canvas>
+        </div>
+        <div class="etray" id="etray"></div>
+        <div class="fliprow"><button type="button" class="pill-btn hl" id="toBk">พลิกไปเขียนจดหมาย</button></div>
       </div>
       <div class="pl">
         <div class="seg" id="modeSeg"><span class="pill"></span><button type="button" data-m="type" class="on">พิมพ์ดีด</button><button type="button" data-m="hand">ลายมือ</button></div>
         <div class="wt"><div class="obj sheet-p"><textarea name="letter" maxlength="700" placeholder="เรื่องเมื่อวาน เราขอโทษนะ…" data-enph="About yesterday, I'm sorry…"></textarea><span class="lcnt" id="lcnt">0 / 700</span></div></div>
         <div class="wh"><div class="obj sheet-p inkbox"><canvas width="900" height="1200"></canvas><span>เขียนจดหมายด้วยนิ้ว<br>ลงบนกระดาษแผ่นนี้ได้เลย</span></div>
           <div class="inkrow"><button type="button" class="pill-btn iu">ย้อน</button><button type="button" class="pill-btn ic">ลบหมด</button></div></div>
+        <div class="bkx"><button type="button" class="pill-btn" data-font>เลือกฟอนต์ตัวหนังสือ</button></div>
+        <div class="stpw"><span class="stpl">แสตมป์มุมจดหมาย</span><div class="stprow" id="stpRow"></div></div>
       </div>
     </div>
   </section>
@@ -332,7 +416,9 @@ input,textarea{font:inherit;color:inherit;-webkit-appearance:none;appearance:non
 <div class="fsheet" id="fsheet"><div class="in"><h3>เลือกฟอนต์</h3><div class="lang" data-lang><span class="pill"></span><button type="button" data-l="th" class="on">ภาษาไทย</button><button type="button" data-l="en">English</button></div><p class="mute">ใช้กับทุกตัวหนังสือที่คุณเขียน ทั้งซอง การ์ด จดหมาย โพสต์อิท และคูปอง</p><div id="fopts"></div><button type="button" class="btn pri done" id="fdone">เสร็จแล้ว</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="../config.js"></script>
-<script src="wall.js?v=1"></script>
+<script src="candle.js?v=1"></script>
+<script src="card.js?v=1"></script>
+<script src="editor.js?v=1"></script>
 <script src="../lib/supabase.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -374,22 +460,23 @@ function mountPad(x){const box=x.el.querySelector('.inkbox'),c=box.querySelector
 mountPad(X);
 /* บันทึกในเครื่อง (ข้อความ + ลายมือ ไม่เก็บเพลง) */
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
-let svT=0;function save(){clearTimeout(svT);svT=setTimeout(async()=>{const d={};$$('#f input[type=text],#f textarea').forEach(e=>{d[e.name]=e.value});d.mode=X.mode;d.ink=X.inkFull?await b2d(X.inkFull):null;
-  try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){d.ink=null;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}}},300)}
+let svT=0;function save(){clearTimeout(svT);svT=setTimeout(async()=>{const d={};$$('#f input[type=text],#f textarea').forEach(e=>{d[e.name]=e.value});d.mode=X.mode;d.ce=CEdit.get();d.draw=CEdit.drawURL();d.ink=X.inkFull?await b2d(X.inkFull):null;
+  try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){d.ink=null;d.draw=null;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}}},300)}
 let D={};try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 $$('#f input[type=text],#f textarea').forEach(e=>{if(typeof D[e.name]==='string')e.value=D[e.name]});lc();
+CEdit.set({...(D.ce||{}),draw:D.draw||null});CEdit.onChange(save);
 if(D.mode==='hand')setMode('hand');if(D.ink)fetch(D.ink).then(r=>r.blob()).then(b=>X.pad.load(b)).catch(()=>{});
 $('#f').addEventListener('input',e=>{if(e.target.type==='text'||e.target.tagName==='TEXTAREA')save()});
 document.addEventListener('change',e=>{const i=e.target;if(i.name!=='music')return;const f=i.files[0];if(!f)return;files.music=f;const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false});
 function collect(){const hand=X.mode==='hand';return{tpl:'crumple',to:V('to').trim(),from:V('from').trim(),mode:hand?'hand':'type',letter:hand?'':lta.value.trim(),ink:hand?X.inkFull:null,
-  notes:['n0','n1','n2'].map(V).map(s=>s.trim()).filter(Boolean),coupon:V('coupon').trim(),end:V('end').trim(),music:files.music||null,musicStart:secs(V('trackAt')),font:V('font'),photo:files.photo||null,lang:V('lang')==='en'?'en':'th',date:new Date().toISOString()}}
+  notes:['n0','n1','n2'].map(V).map(s=>s.trim()).filter(Boolean),coupon:V('coupon').trim(),end:V('end').trim(),music:files.music||null,musicStart:secs(V('trackAt')),font:V('font'),photo:files.photo||null,lang:V('lang')==='en'?'en':'th',date:new Date().toISOString(),...CEdit.get(),draw:CEdit.drawURL()}}
 $('#go').addEventListener('click',()=>{window.__crumpleDraft=collect();save();
   const Lv=document.createElement('div');Lv.className='live';
   Lv.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">กลับไปแก้</button>';
   document.body.appendChild(Lv);document.documentElement.style.overflow='hidden';
   Lv.querySelector('.live-x').addEventListener('click',()=>{Lv.remove();document.documentElement.style.overflow=''})});
 $('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();delete files.music;lc();X.pad.reset();setMode('type');
-  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;try{localStorage.removeItem(KEY)}catch(e){}toast('ล้างแล้ว');resetPhoto();setSide('fr');setLang('th',1);refresh();show(1)});
+  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;try{localStorage.removeItem(KEY)}catch(e){}toast('ล้างแล้ว');resetPhoto();CEdit.reset();setSide('fr');setLang('th',1);refresh();show(1)});
 /* ===== ส่งให้ร้าน ===== */
 let MB=null;const mb=async()=>MB||(MB=await import('../lib/mediabunny.min.js'));
 async function toAudio(file,start){
@@ -420,6 +507,7 @@ async function send(){
   const id=WO?WO.o:(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
   const jobs=[];if(d.ink)jobs.push({f:d.ink,k:'p',name:'letter',set:x=>{d.ink=x}});
   if(d.photo)jobs.push({f:d.photo,k:'i',name:'photo',set:x=>{d.photo=x}});
+  if(d.draw){try{const b=await (await fetch(d.draw)).blob();jobs.push({f:b,k:'p',name:'draw',set:x=>{d.draw=x}})}catch(_){d.draw=null}}
   if(d.music)jobs.push({f:d.music,k:'a',name:'song',set:x=>{d.music=x}});
   try{
     const sb=window.supabase.createClient(NETUS.url,NETUS.key,{auth:{persistSession:false}});let n=0;
@@ -489,7 +577,7 @@ function jumpMiss(d){let s=0,el=null;if(!d.to||!d.from){s=1;el=$(d.to?'[name="fr
   show(s);setTimeout(()=>{const o=SECS[s].querySelector('.obj');if(o){o.classList.remove('shake');void o.offsetWidth;o.classList.add('shake')}if(el&&!coarse)el.focus()},cur===s?0:650)}
 /* ฟอนต์ที่เลือก ('' = ปากกา + จดหมายพิมพ์ดีด แบบเดิม) */
 const FONTS={th:[['','ปากกา + พิมพ์ดีด','"Sriracha","Taviraj",cursive','"Courier Prime","Taviraj",serif'],['sriracha','ปากกาเมจิก','"Sriracha","Taviraj",cursive'],['charm','ตัวเขียนสวย','"Charm","Taviraj",serif'],['mali','กลมน่ารัก','"Mali","Taviraj",sans-serif'],['itim','ลายมือปากกา','"Itim","Taviraj",cursive'],['charmonman','ตัวเขียนหวาน','"Charmonman","Taviraj",cursive'],['type','พิมพ์ดีดทั้งหมด','"Courier Prime","Taviraj",serif']],
-  en:[['en','ปากกา + พิมพ์ดีด','"Caveat","Sriracha",cursive','"Courier Prime","Taviraj",serif'],['caveat','ลายมือ Caveat','"Caveat","Sriracha",cursive'],['dancing','ตัวเขียน Dancing','"Dancing Script","Charm",cursive'],['vibes','ตัวเขียนหรู Vibes','"Great Vibes","Charm",cursive'],['homemade','ลายมือจริง Apple','"Homemade Apple","Sriracha",cursive'],['patrick','ปากกาน่ารัก Patrick','"Patrick Hand","Mali",cursive'],['type','พิมพ์ดีดทั้งหมด','"Courier Prime","Taviraj",serif']]};
+  en:[['en','ปากกา + พิมพ์ดีด','"Caveat","Sriracha",cursive','"Courier Prime","Taviraj",serif'],['caveat','ลายมือ Caveat','"Caveat","Sriracha",cursive'],['dancing','ตัวเขียน Dancing','"Dancing Script","Charm",cursive'],['vibes','ตัวเขียนหรู Vibes','"Great Vibes","Charm",cursive'],['homemade','ลายมือจริง Apple','"Homemade Apple","Sriracha",cursive'],['patrick','ปากกาน่ารัก Patrick','"Patrick Hand","Mali",cursive'],['pixel','ตัวพิกเซล Pixel','"Pixelify Sans","Mali",sans-serif'],['type','พิมพ์ดีดทั้งหมด','"Courier Prime","Taviraj",serif']]};
 const LG=()=>V('lang')==='en'?'en':'th';
 function applyFont(k){const L=FONTS[LG()],f=L.find(x=>x[0]===k)||L[0];const e=$('[name="font"]');e.value=f[0];document.documentElement.style.setProperty('--cf',f[2]);document.documentElement.style.setProperty('--lf',f[3]||f[2]);
   $$('.fopt').forEach(o=>o.classList.toggle('on',o.dataset.k===f[0]))}
@@ -509,17 +597,18 @@ setLang(V('lang')||'th',1);
 /* ขั้น 2: การ์ด หน้า = รูปโพลารอยด์ · หลัง = จดหมาย (พลิกด้วยการหมุน) */
 const cardf=$('#cardf');let side='fr';
 function setSide(v,anim){if(v===side)return;const go=()=>{side=v;cardf.classList.toggle('fr',v==='fr');cardf.classList.toggle('bk',v==='bk');const sg=$('#sideSeg');sg.classList.toggle('bk',v==='bk');sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-    $('#c2h').textContent=v==='fr'?'ด้านหน้าการ์ด: รูปของเรา':'ด้านหลังการ์ด: จดหมายขอโทษ';$('#c2p').textContent=v==='fr'?'แฟนดึงการ์ดขึ้นจากซองแล้วเจอรูปนี้ก่อน แตะพลิกการ์ดแล้วเจอจดหมายด้านหลัง':'แฟนพลิกการ์ดแล้วจดหมายจะพิมพ์ขึ้นทีละตัว หรือลายมือจะค่อยๆ ปรากฏ'};
+    $('#c2h').textContent=v==='fr'?'ด้านหน้าการ์ด: แต่งให้เป็นของเรา':'ด้านหลังการ์ด: จดหมายขอโทษ';$('#c2p').textContent=v==='fr'?'แฟนดึงการ์ดขึ้นจากซองแล้วเจอรูปนี้ก่อน แตะพลิกการ์ดแล้วเจอจดหมายด้านหลัง':'แฟนพลิกการ์ดแล้วจดหมายจะพิมพ์ขึ้นทีละตัว หรือลายมือจะค่อยๆ ปรากฏ'};
   if(!anim||RM||!cardf.animate){go();return}const d=v==='bk'?1:-1;
   cardf.animate([{transform:'rotateY(0deg)'},{transform:`rotateY(${d*90}deg)`}],{duration:220,easing:'cubic-bezier(.5,0,.75,0)'}).onfinish=()=>{go();cardf.animate([{transform:`rotateY(${-d*90}deg)`},{transform:'rotateY(0deg)'}],{duration:420,easing:'cubic-bezier(.22,1.3,.36,1)'})}}
 $('#sideSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSide(b.dataset.v,1)});
 $('#toBk').addEventListener('click',()=>setSide('bk',1));
-function resetPhoto(){delete files.photo;const im=$('#phImg');im.hidden=true;im.removeAttribute('src');$('#phb').classList.remove('ok');$('#phX').hidden=true;const i=$('[name="photo"]');if(i)i.value=''}
-document.addEventListener('change',e=>{const i=e.target;if(i.name!=='photo')return;const f=i.files[0];if(!f)return;files.photo=f;const im=$('#phImg');im.src=URL.createObjectURL(f);im.hidden=false;$('#phb').classList.add('ok');$('#phX').hidden=false;refresh()});
-$('#phX').addEventListener('click',()=>{resetPhoto();refresh()});
-/* ผนังกระดาษตกแต่ง + แสงหน้าต่าง (wall.js เดียวกับหน้าเล่น) */
-(()=>{const cv=$('#bg'),lf=$('#bgl');let W=0,H=0;function build(){W=innerWidth;H=innerHeight;const d=Math.min(2,devicePixelRatio||1);try{paintWall(cv,W,H,d);paintLeaf(lf,W,H,d)}catch(e){console.warn('wall',e)}}
-  build();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(Math.abs(innerWidth-W)>40||Math.abs(innerHeight-H)>120)build()},200)})})();
+function resetPhoto(){delete files.photo;CEdit.photo(null);const i=$('[name="photo"]');if(i)i.value=''}
+document.addEventListener('change',e=>{const i=e.target;if(i.name!=='photo')return;const f=i.files[0];if(!f)return;files.photo=f;CEdit.photo(URL.createObjectURL(f));refresh();save()});
+document.addEventListener('click',e=>{if(e.target.closest('#phX')){resetPhoto();refresh();save()}});
+$$('[data-font]').forEach(b=>b.addEventListener('click',()=>$('#fontB').click()));
+/* ห้องแสงเทียนริมทะเล (candle.js เดียวกับหน้าเล่น) */
+(()=>{let R=null,W=innerWidth,H=innerHeight;try{R=CandleRoom.mount($('#bg'),{dim:.18})}catch(e){console.warn('room',e);return}
+  let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(Math.abs(innerWidth-W)>40||Math.abs(innerHeight-H)>120){W=innerWidth;H=innerHeight;R.resize()}},200)})})();
 refresh();
 </script>
 </body>
