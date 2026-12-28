@@ -62,7 +62,7 @@ body{font:500 15px/1.55 var(--th);font-synthesis:none;-webkit-user-select:none;u
 .pp img,.pp svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pp::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.14));box-shadow:inset 0 0 calc(var(--cw)*.045) rgba(0,0,0,.3)}
 .cap{display:none;position:absolute;left:7%;right:7%;bottom:0;height:calc(var(--cw)*.31);display:flex;align-items:center;justify-content:center;font:400 calc(var(--cw)*.078)/1.15 var(--cf);color:#4a2a22;text-align:center}
-.stk{position:absolute;filter:drop-shadow(0 calc(var(--cw)*.008) calc(var(--cw)*.01) rgba(60,30,20,.4))}
+.stk{position:absolute;filter:drop-shadow(0 .6px .7px rgba(50,25,15,.5)) drop-shadow(0 calc(var(--cw)*.009) calc(var(--cw)*.012) rgba(50,25,15,.26))}
 .stk svg{display:block;width:100%;height:auto;overflow:visible}
 .dkl{position:absolute;inset:0;pointer-events:none}.drw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .gl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.26) 48%,rgba(255,255,255,0) 60%);background-size:280% 100%;background-position:var(--gx,80%) 0}
@@ -132,7 +132,7 @@ html:not(.sample) .sbadge{display:none}
 .end.on{opacity:1;transform:none}
 .end .tx{max-width:460px;margin:0 auto;font:400 clamp(22px,6.2vw,30px)/1.42 var(--cf);color:#4a2420;text-shadow:0 0 16px rgba(255,248,238,1),0 0 5px rgba(255,248,238,1);text-wrap:balance}
 .end .nm{margin-top:10px;font:400 clamp(17px,4.6vw,21px)/1.2 var(--cf);color:#b2404f;text-shadow:0 0 12px rgba(255,248,238,1)}
-.end .row{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.end .row{display:flex;justify-content:center;gap:10px;margin-top:4px}
 /* คูปอง = ตั๋วกระดาษครีม + ตรายาง 3D (คงจากรอบ 3) */
 .pad{position:absolute;left:50%;aspect-ratio:1/1.02;z-index:3;opacity:0;filter:drop-shadow(0 20px 24px rgba(60,30,15,.45)) drop-shadow(0 2px 3px rgba(60,30,15,.25));transform:translate(-50%,46vh) rotate(9deg) scale(.5);transition:opacity .45s var(--ease),transform 1.05s cubic-bezier(.3,1.42,.6,1),left 1s var(--ease),top 1s var(--ease)}
 .pad.on{opacity:1;transform:translate(-50%,0) rotate(-2deg)}
@@ -259,7 +259,7 @@ html,body{background:#160e0d}
     <div class="hint" id="hint"><i></i><span></span></div>
     <div class="btns" id="btns"></div>
     <button class="help" id="help" type="button"></button>
-    <div class="end" id="end"><div class="tx" id="endTx"></div><div class="nm" id="endNm"></div><div class="row"><button class="b pri" id="again" type="button"></button></div></div>
+    <div class="end" id="end"><div class="row"><button class="b pri" id="again" type="button"></button></div></div>
     <div class="toast" id="toast"></div>
   </div>
   <button class="mus" id="mus" type="button" aria-label="sound"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
@@ -268,7 +268,7 @@ html,body{background:#160e0d}
 <audio id="aud" preload="auto" playsinline></audio><script src="../lib/vol.js?v=1"></script>
 <script src="../config.js"></script>
 <script src="candle.js?v=1"></script>
-<script src="card.js?v=2"></script><script src="stickers.js?v=1"></script>
+<script src="card.js?v=3"></script><script src="stickers.js?v=1"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s);
@@ -310,12 +310,13 @@ function applyDraft(d){if(!d)return;['to','from','letter','coupon','end'].forEac
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__crumpleDraft}catch(e){}applyDraft(d)}
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
-  if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:400 18px Sriracha,sans-serif;color:#4a2a22;background:#e6d2bf"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน<br><small style="opacity:.6">This link has expired or is not active yet</small></p></div>';return}
+  if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:400 18px Sriracha,sans-serif;color:#4a2a22;background:#e6d2bf"><p>This link has expired or is not active yet</p></div>';return}
   applyDraft(d)}
 /* ตัวอย่างหน้าร้าน = ออเดอร์จริง (ซินสั่ง 23 ธ.ค.) โหลดไม่ได้ใช้ตัวอย่างวาดเอง */
 const SAMPLE_CODE='8c13788d01be4c5e';
 if(SAMPLE){try{const d=await getOrder(SAMPLE_CODE);if(d)applyDraft(d)}catch(e){}}
-const L=DATA.lang,T=STR[L],SM=SAMPLES[L];root.lang=L;
+/* รอบ 11: คำตายตัวเป็นอังกฤษเสมอ · ข้อความตัวอย่าง/ฟอนต์ตามภาษาที่ลูกค้าพิมพ์ (มีอักษรไทย หรือไม่มีตัวอังกฤษเลย = ไทย) */
+const TXT=[DATA.to,DATA.from,DATA.letter,DATA.coupon,...(DATA.notes||[])].join(' '),L=/[\u0e00-\u0e7f]/.test(TXT)||!/[A-Za-z]/.test(TXT)?'th':'en',T=STR.en,SM=SAMPLES[L];root.lang=L;
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${String(p).split('/').map(encodeURIComponent).join('/')}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
 const TO=DATA.to||SM.to,FROM=DATA.from||SM.from,HAND=DATA.mode==='hand'&&!!DATA.ink,LETTER=DATA.letter||SM.letter;
@@ -324,13 +325,13 @@ const TOEN=DATA.toEn||(/^[\x20-\x7e]+$/.test(DATA.to)?DATA.to:(SAMPLE?'My Love':
 const COUPON=DATA.coupon||SM.coupon,END=DATA.end||SM.end,DATE=DATA.date?new Date(DATA.date):new Date();
 $('#veil').textContent=T.loading;
 const loadImg=src=>new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';const to=setTimeout(()=>r(null),9000);im.onload=()=>{clearTimeout(to);r(im)};im.onerror=()=>{clearTimeout(to);r(null)};im.src=src});
-const FK=DATA.font!=null&&DATA.font in FONTS?DATA.font:(L==='en'?'en':''),FF=FONTS[FK];root.style.setProperty('--cf',FF[0]);root.style.setProperty('--tw',FF[1]||FF[0]);
+const FK=DATA.font&&DATA.font in FONTS?DATA.font:(L==='en'?'en':''),FF=FONTS[FK];root.style.setProperty('--cf',FF[0]);root.style.setProperty('--tw',FF[1]||FF[0]);
 const [INK,PHOTO,DRAW]=await Promise.all([HAND?loadImg(srcOf(DATA.ink)):null,DATA.photo?loadImg(srcOf(DATA.photo)):null,DATA.draw?loadImg(srcOf(DATA.draw)):null]);
 if(document.fonts)await Promise.race([Promise.all([document.fonts.ready,...FF[2].map(f=>document.fonts.load(`400 24px "${f}"`,'ถึงจากรักนะ Dear love')),document.fonts.load(`400 40px "${NF}"`,TOEN)]).catch(()=>{}),new Promise(r=>setTimeout(r,2800))]);
 
 /* ===== ใส่ข้อความ ===== */
 $('#ttlS').textContent=T.sub;$('#sbadge').textContent=T.sample;$('#help').textContent=T.help;$('#again').textContent=T.again;
-$('#enm').textContent=TOEN;$('#cap').textContent=L==='en'?'for '+TO+' ♡':TO+' ♡';
+$('#enm').textContent=TOEN;$('#cap').textContent='for '+TO+' ♡';
 $('#ldt').textContent=T.date(DATE);$('#lhi').textContent=T.hi(TO);$('#lsg').textContent=T.sign(FROM);$('#pmD').textContent=T.pd(DATE);$('#pmY').textContent=T.py(DATE);
 $('#tkK').textContent=T.ck;$('#tkC').textContent=COUPON;$('#tkNm').textContent=TOEN;$('#slot').innerHTML=T.slot;$('#stOk').textContent=T.stampOk;
 if(PHOTO){const im=document.createElement('img');im.src=PHOTO.src;im.alt='';const t=DATA.photoT;if(t)im.style.transform=`translate(${t.x*100}%,${t.y*100}%) scale(${t.s})`;$('#pp').appendChild(im)}
@@ -506,7 +507,7 @@ rst.addEventListener('pointerdown',e=>{e.preventDefault();stampIt()});
 /* ===== ขั้น 6: จบ (การ์ด + คูปองเป็นของที่เก็บไว้) ===== */
 function showEnd(){const sz=pad.offsetWidth,cs=cardSmall(true);tw(CARD,cs,1,easeIO);pad.classList.add('small');
   const top=Math.max(56,H*.075),cardBot=top+G.ch*cs.s,px=WIDE?W/2+G.cw*G.hs*.3:W*.66;pad.style.left=px+'px';pad.style.top=(top+8*U)+'px';const padBot=top+8*U+sz*1.02*.83;
-  $('#endTx').textContent=END;$('#endNm').textContent=FROM+' & '+TO;const e=$('#end');e.style.top=(Math.max(cardBot,padBot)+16*U)+'px';
+  /* รอบ 11: ไม่มีข้อความจบ/ชื่อ */const e=$('#end');e.style.top=(Math.max(cardBot,padBot)+16*U)+'px';
   later(600,()=>{if(S.step===6){e.classList.add('on');SFX.sparkle()}})}
 function again(){$('#end').classList.remove('on');pad.classList.remove('on','small');$('#nts').innerHTML='';$('#fly').innerHTML='';sulks=0;noteBusy=false;typed=false;pulled=false;opening=false;firstFlip=true;clearTimeout(typing);
   TW.length=0;FLIP.on=false;Object.assign(CAM,camHome());Object.assign(ENV,{x:0,y:G.ey,z:0,rx:0,rz:0,s:1});Object.assign(CARD,cardIn());FLAP.a=0;sealE.classList.remove('gone');buildLetter();fitLetter();go(0)}

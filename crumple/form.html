@@ -286,6 +286,9 @@ html,body{background:#160e0d}
 .ek-x{left:-19px;top:-19px}.ek-r{right:-19px;bottom:-19px;cursor:nwse-resize}
 .ek-x::before,.ek-x::after{content:"";position:absolute;left:7px;right:7px;top:12px;height:2px;background:#c9424a;border-radius:2px;transform:rotate(45deg)}.ek-x::after{transform:rotate(-45deg)}
 .ek-r::before{content:"";position:absolute;inset:7px;border:2px solid #4a2418;border-radius:50%;border-top-color:transparent}
+.ek-ov{position:absolute;left:0;top:0;width:0;height:0;z-index:7;pointer-events:none;display:none}.ek-ov.on{display:block}
+.ek-ov>i{left:-13px;top:-13px;right:auto;bottom:auto;touch-action:none;-webkit-touch-callout:none}
+.cardf.bk~.ek-ov,.studio:not([data-st="1"]) .ek-ov{display:none!important}
 #ecPen{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;touch-action:none}
 .penon #ecPen{pointer-events:auto;cursor:crosshair}
 /* ถาดของ */
@@ -294,6 +297,10 @@ html,body{background:#160e0d}
 .egrid::-webkit-scrollbar{display:none}
 .es,.et{flex:0 0 58px;height:58px;padding:8px;border-radius:14px;border:1px solid rgba(243,215,168,.18);background:rgba(255,240,220,.07);cursor:pointer;display:grid;place-items:center;transition:transform .15s var(--ease)}
 .es.w{flex-basis:92px}
+/* รอบ 11: สติกเกอร์เรียงลงมาเป็นตาราง หลายแถว เลื่อนขึ้นลง */
+.t-stk .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));grid-auto-rows:56px;grid-auto-flow:row dense;overflow-x:hidden;overflow-y:auto;max-height:196px;padding:4px 4px 8px;overscroll-behavior:contain;scrollbar-width:thin}
+.t-stk .egrid .es{height:auto;width:auto}.t-stk .egrid .es.w{grid-column:span 2}
+.panel .t-stk .egrid{max-height:min(46vh,330px)}
 .epk{display:flex;gap:6px;width:100%;overflow-x:auto;scrollbar-width:none;padding:0 2px}.epk::-webkit-scrollbar{display:none}
 .epkb{flex:none;height:30px;padding:0 14px;border-radius:999px;border:1px solid rgba(243,215,168,.22);background:none;color:rgba(255,240,220,.7);font:inherit;font-size:13px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
 .epkb.on{background:rgba(255,240,220,.92);color:#3a2a20;border-color:transparent}
@@ -343,7 +350,7 @@ body:not(.home) .top{background:rgba(22,14,13,.97)}
 .cardf{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.45,.05,.3,1)}
 .cshd{position:absolute;inset:2%;border-radius:6px;background:rgba(20,8,4,.75);filter:blur(14px);opacity:0;pointer-events:none}
 .cardf.bk{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:4px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 30px 40px -22px rgba(0,0,0,.85),0 3px 6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(120,80,40,.1)}
+.face{position:absolute;inset:0;border-radius:4px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 1px 1px rgba(0,0,0,.45),0 3px 5px -1px rgba(10,4,2,.45),0 12px 20px -6px rgba(10,4,2,.55),0 34px 46px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(120,80,40,.1),inset 0 1px 0 rgba(255,236,200,.5)}
 .st .ecard{width:auto;min-width:0;aspect-ratio:auto;padding:0;position:absolute}
 .cardf.bk .ecard{pointer-events:none}
 /* iOS: ผืนผ้าใบ (ปากกา) ทะลุไปโผล่ด้านหลัง → ซ่อนหน้าที่หันหนีตอนพลิกถึงครึ่งทาง */
@@ -439,7 +446,7 @@ body:not(.home) .top{background:rgba(22,14,13,.97)}
 .envx{position:absolute;display:none;pointer-events:none}
 .envx.on{display:block}
 .envx>i{position:absolute;inset:0;display:block}
-.envx .xb{z-index:2;border-radius:6px;background:linear-gradient(160deg,#efe0cb,#e0cab0);box-shadow:0 30px 40px -24px rgba(0,0,0,.85),0 3px 6px rgba(0,0,0,.3)}
+.envx .xb{z-index:2;border-radius:6px;background:linear-gradient(160deg,#efe0cb,#e0cab0);box-shadow:0 1px 1px rgba(0,0,0,.4),0 4px 6px -1px rgba(10,4,2,.42),0 14px 22px -8px rgba(10,4,2,.55),0 34px 46px -22px rgba(0,0,0,.8)}
 .envx .el{z-index:4;clip-path:polygon(0 0,50% 56%,0 100%);background:linear-gradient(90deg,#f3e7d6,#e6d3ba)}
 .envx .er{z-index:4;clip-path:polygon(100% 0,50% 56%,100% 100%);background:linear-gradient(270deg,#efe1cd,#e2cdb1)}
 .envx .eo{z-index:4;clip-path:polygon(0 100%,50% 40%,100% 100%);background:linear-gradient(180deg,#f2e5d2,#f8efe3 60%,#efe0cb);border-radius:0 0 6px 6px}
@@ -450,26 +457,18 @@ body:not(.home) .top{background:rgba(22,14,13,.97)}
 @media (prefers-reduced-motion:reduce){.cardf{transition:none}}
 </style>
 </head>
-<body class="home">
+<body>
 <canvas id="bg"></canvas>
 <div id="app">
 <header class="top" id="top">
   <div class="r1"><div class="brand">Smooth It Out</div>
-    <div class="tools"><button type="button" class="eye" id="fontB" aria-label="เลือกฟอนต์"><svg viewBox="0 0 24 24"><path d="M4 18.5L9 5.5l5 13M5.8 14h6.4"/><path d="M15.5 12.5c.6-1 1.6-1.5 2.7-1.5 1.7 0 2.8 1 2.8 2.7v4.8M21 15.3c-1.2-.6-5.5-.7-5.5 1.6 0 1 .8 1.7 2 1.7 1.6 0 3.5-1 3.5-3.3"/></svg>ฟอนต์</button><button type="button" class="eye" id="go"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>ดูก่อน</button></div></div>
+    <div class="tools"><button type="button" class="eye" id="fontB" aria-label="Font"><svg viewBox="0 0 24 24"><path d="M4 18.5L9 5.5l5 13M5.8 14h6.4"/><path d="M15.5 12.5c.6-1 1.6-1.5 2.7-1.5 1.7 0 2.8 1 2.8 2.7v4.8M21 15.3c-1.2-.6-5.5-.7-5.5 1.6 0 1 .8 1.7 2 1.7 1.6 0 3.5-1 3.5-3.3"/></svg>Font</button><button type="button" class="eye" id="go"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Preview</button></div></div>
   <nav class="steps" id="steps" aria-label="ขั้นตอน">
-    <button type="button" data-s="1"><i><b>1</b></i>แต่งการ์ด</button><button type="button" data-s="2"><i><b>2</b></i>โพสต์อิท</button><button type="button" data-s="3"><i><b>3</b></i>ปิดซอง</button>
+    <button type="button" data-s="1"><i><b>1</b></i>Card</button><button type="button" data-s="2"><i><b>2</b></i>Notes</button><button type="button" data-s="3"><i><b>3</b></i>Seal</button>
   </nav>
 </header>
 <form id="f" onsubmit="return false" autocomplete="off">
-  <input type="text" name="font" hidden><input type="text" name="lang" hidden><input type="text" name="nameFont" hidden>
-  <section class="st hero on" data-s="0">
-    <div class="k">Sorry Letter</div>
-    <h1>Smooth It Out</h1>
-    <p class="th">จดหมายขอโทษ ง้อแฟน</p>
-    <div class="obj env mini" aria-hidden="true"><div class="eb"></div><div class="el"></div><div class="er"></div><div class="ebt"></div><div class="etp"></div><div class="seal"></div></div>
-    <div class="hbtns"><button type="button" class="cta" id="start">เริ่มเขียน</button><a class="cta ghost" href="index.html?v=1404" target="_blank" rel="noopener">ดูตัวอย่าง</a></div>
-    <p class="lead">เขียนลงบนซอง กระดาษ และโน้ตได้เลย แฟนจะเปิดเจอแบบเดียวกันนี้</p>
-  </section>
+  <input type="text" name="font" hidden><input type="text" name="nameFont" hidden>
 
   <section class="st studio" data-s="1" id="studio" data-st="1">
     <div class="desk" id="desk"><div class="fpen" id="fpen" aria-hidden="true"><svg viewBox="0 0 320 36"><defs><linearGradient id="fpB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3526"/><stop offset=".35" stop-color="#2a1610"/><stop offset=".7" stop-color="#160b07"/><stop offset="1" stop-color="#3b2118"/></linearGradient><linearGradient id="fpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7b0"/><stop offset=".5" stop-color="#c8963e"/><stop offset="1" stop-color="#8a5f22"/></linearGradient><linearGradient id="fpN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d0"/><stop offset=".55" stop-color="#d6ab55"/><stop offset="1" stop-color="#94672a"/></linearGradient></defs>
@@ -494,7 +493,6 @@ body:not(.home) .top{background:rgba(22,14,13,.97)}
       <div class="bp" data-i="1" style="--pc:#ffc4d0"><span class="bt" data-en="Sorry #2">ง้อครั้งที่ 2</span><textarea name="n1" maxlength="60" placeholder="ซื้อชานมไข่มุกไปง้อด้วย หวานน้อยแบบที่เธอชอบ" data-enph="Bubble tea is on me. Less sugar, just how you like it."></textarea></div>
       <div class="bp" data-i="2" style="--pc:#c3e6ff"><span class="bt" data-en="Sorry #3">ง้อครั้งที่ 3</span><textarea name="n2" maxlength="60" placeholder="ถ้ายังงอน เราจะรอตรงนี้ จนกว่าเธอจะยิ้มนะ" data-enph="If you're still upset, I'll wait right here until you smile."></textarea></div>
       <div class="bp" data-i="3" style="--pc:#ffb8c8"><span class="bt" data-en="SORRY COUPON">คูปองง้อ</span><textarea name="coupon" maxlength="40" placeholder="เลี้ยงตั๋วหนัง 1 เรื่อง เธอเลือกเองเลย" data-enph="One movie night. You pick the film."></textarea><span class="pe"><span data-en="For">สำหรับ</span> <b class="vToEn">My Love</b></span></div>
-      <div class="bp" data-i="4" style="--pc:#fff0c4"><span class="bt" data-en="The end">ข้อความตอนจบ</span><textarea name="end" maxlength="90" placeholder="ขอบคุณที่ยังอยู่ตรงนี้ด้วยกันนะ" data-enph="Thank you for still being here with me"></textarea></div>
       <div class="bp tall" data-i="5" style="--pc:#cdebd8"><span class="bt">ใบสุดท้าย · ส่งถึงร้าน</span>
         <label class="fl"><span>เบอร์โทรของคุณ <i class="req">ต้องใส่</i></span><input type="text" name="contact" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="08x-xxx-xxxx"></label>
         <div class="fl"><span>เพลงตอนแฟนเปิดซอง <small>(คลิปหรือไฟล์เพลง)</small></span>
@@ -505,38 +503,36 @@ body:not(.home) .top{background:rgba(22,14,13,.97)}
     </div>
     <aside class="panel" id="panel">
       <div class="pg pg-card">
-        <div class="mtabs" id="mtabs"><span class="pill"></span><button type="button" data-t="pic" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>รูป</button><button type="button" data-t="write"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.4L16.5 4.3a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"/><path d="M14.5 6.3l3.2 3.2"/></svg>เขียน</button></div>
+        <div class="mtabs" id="mtabs"><span class="pill"></span><button type="button" data-t="pic" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>Photo</button><button type="button" data-t="write"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.4L16.5 4.3a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"/><path d="M14.5 6.3l3.2 3.2"/></svg>Write</button></div>
         <div class="pane on" data-p="pic">
-          <div class="etabs" id="etabs"><button type="button" data-t="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>รูป</button><button type="button" data-t="stk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.5 5.4 5.9.6-4.4 4 1.3 5.8L12 16.4l-5.3 2.9L8 13.5 3.6 9.5l5.9-.6z"/></svg>สติกเกอร์</button><button type="button" data-t="tape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5l15-4 1.5 5.5-15 4z"/><path d="M6 9l1 4M9.5 8l1 4M13 7l1 4M16.5 6l1 4" opacity=".55"/></svg>เทปกาว</button><button type="button" data-t="pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.4L16.5 4.3a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"/></svg>ปากกา</button><button type="button" data-t="paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4"/></svg>กระดาษ</button></div>
+          <div class="etabs" id="etabs"><button type="button" data-t="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>Photo</button><button type="button" data-t="stk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.5 5.4 5.9.6-4.4 4 1.3 5.8L12 16.4l-5.3 2.9L8 13.5 3.6 9.5l5.9-.6z"/></svg>Sticker</button><button type="button" data-t="tape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5l15-4 1.5 5.5-15 4z"/><path d="M6 9l1 4M9.5 8l1 4M13 7l1 4M16.5 6l1 4" opacity=".55"/></svg>Tape</button><button type="button" data-t="pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.4L16.5 4.3a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"/></svg>Pen</button><button type="button" data-t="paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4"/></svg>Paper</button></div>
           <div class="etray" id="etray"></div>
-          <button type="button" class="cta2" id="toWrite">พลิกไปเขียน →</button>
+          <button type="button" class="cta2" id="toWrite">Next →</button>
         </div>
         <div class="pane" data-p="write">
           <div class="fh"><span>ข้อความในจดหมาย</span><span class="lcnt" id="lcnt">0 / 700</span></div>
-          <div class="seg mini" id="modeSeg"><span class="pill"></span><button type="button" data-m="type" class="on">พิมพ์</button><button type="button" data-m="hand">เขียนด้วยนิ้ว</button></div>
+          <div class="seg mini" id="modeSeg"><span class="pill"></span><button type="button" data-m="type" class="on">Type</button><button type="button" data-m="hand">Handwrite</button></div>
           <div class="wt"><textarea name="letter" maxlength="700" placeholder="เรื่องเมื่อวาน เราขอโทษนะ…" data-enph="About yesterday, I'm sorry…"></textarea></div>
-          <div class="wh"><p class="eh2">เขียนลงบนการ์ดด้านบนได้เลย ใช้นิ้วเดียว</p><div class="erow"><button type="button" class="pill-btn iu">ย้อน</button><button type="button" class="pill-btn ic">ลบหมด</button></div></div>
-          <div class="langw"><span class="stpl">ภาษาในการ์ดที่แฟนเห็น</span><div class="lang" data-lang><span class="pill"></span><button type="button" data-l="th" class="on">ภาษาไทย</button><button type="button" data-l="en">English</button></div></div>
+          <div class="wh"><p class="eh2">เขียนลงบนการ์ดด้านบนได้เลย ใช้นิ้วเดียว</p><div class="erow"><button type="button" class="pill-btn iu">Undo</button><button type="button" class="pill-btn ic">Clear</button></div></div>
           <div class="two"><label class="fx"><span data-en="To">ถึง</span><input type="text" name="to" maxlength="20" placeholder="ชื่อแฟน" enterkeyhint="next"></label><label class="fx"><span data-en="From">จาก</span><input type="text" name="from" maxlength="20" placeholder="ชื่อคุณ" enterkeyhint="next"></label></div>
           <label class="fx"><span>ชื่อคนรับบนซอง <small>ภาษาอังกฤษ · ขึ้นบนซองกับคูปอง</small></span><input type="text" class="en" name="toEn" maxlength="24" placeholder="My Love" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
           <div class="nfs" id="nfs" aria-label="ฟอนต์ชื่อบนซอง"></div>
           <label class="fx"><span>วันที่บนการ์ด</span><input type="date" name="date"></label>
-          <div class="bkx"><button type="button" class="pill-btn" data-font>เลือกฟอนต์ตัวหนังสือ</button></div>
+          <div class="bkx"><button type="button" class="pill-btn" data-font>Font</button></div>
           <div class="stpw"><span class="stpl">แสตมป์มุมการ์ด</span><div class="stprow" id="stpRow"></div></div>
-          <button type="button" class="cta2" id="toNotes">เขียนเสร็จแล้ว →</button>
+          <button type="button" class="cta2" id="toNotes">Next →</button>
         </div>
       </div>
       <div class="pg pg-notes">
         <h3 id="nT"></h3><p class="mute" id="nP"></p>
         <div class="nchips" id="nchips"></div>
-        <div class="acts"><button type="button" class="btn ghost" id="nBack">ย้อน</button><button type="button" class="btn pri" id="nGo">แปะเลย →</button></div>
-        <button type="button" class="clr" id="nSkip">ข้ามใบนี้ ใช้ข้อความตัวอย่าง</button>
+        <div class="acts"><button type="button" class="btn ghost" id="nBack">Back</button><button type="button" class="btn pri" id="nGo">Next →</button></div>
+        <button type="button" class="clr" id="nSkip">Skip</button>
       </div>
       <div class="pg pg-seal wait" id="pgSeal">
         <div class="ey">Almost there</div><h3 id="sT">กำลังปิดซอง…</h3><p class="mute" id="sP">แสตมป์ ใส่การ์ดลงซอง แล้วปิดด้วยตราครั่ง</p>
-        <ul class="chk" id="chk"></ul>
-        <div class="acts col"><button class="btn pri" id="send" type="button">ส่งให้ร้าน</button><button class="btn" id="go2" type="button">ดูแบบที่แฟนเห็น</button></div>
-        <button class="clr" id="reEdit" type="button">กลับไปแก้</button><button class="clr" id="clear" type="button">ล้างทั้งหมด เริ่มใหม่</button>
+        <div class="acts col"><button class="btn pri" id="send" type="button">Send</button><button class="btn" id="go2" type="button">Preview</button></div>
+        <button class="clr" id="reEdit" type="button">Edit</button><button class="clr" id="clear" type="button">Start over</button>
       </div>
     </aside>
   </section>
@@ -545,15 +541,15 @@ body:not(.home) .top{background:rgba(22,14,13,.97)}
 <div class="sheet" id="sheet"><div class="card">
   <div class="eyebrow" id="shE">กำลังส่ง</div><h2 id="shT">เตรียมไฟล์</h2><p class="mute" id="shP">อย่าปิดหน้านี้ระหว่างส่ง</p>
   <div class="pbar"><i id="shB"></i></div>
-  <div id="shDone" hidden><div class="code" id="shCode"></div><p class="mute">ร้านจะตรวจ แล้วส่งลิงก์ให้คุณทางแชต</p><button class="btn pri" id="shOk" type="button">เรียบร้อย</button></div>
-  <div id="shErr" hidden><p class="err" id="shErrT"></p><button class="btn pri" id="shRetry" type="button">ลองส่งอีกครั้ง</button><button class="btn ghost" id="shClose" type="button">ปิด</button></div>
+  <div id="shDone" hidden><div class="code" id="shCode"></div><p class="mute">ร้านจะตรวจ แล้วส่งลิงก์ให้คุณทางแชต</p><button class="btn pri" id="shOk" type="button">Done</button></div>
+  <div id="shErr" hidden><p class="err" id="shErrT"></p><button class="btn pri" id="shRetry" type="button">Retry</button><button class="btn ghost" id="shClose" type="button">Close</button></div>
 </div></div>
-<div class="fsheet" id="fsheet"><div class="in"><h3>เลือกฟอนต์</h3><div class="lang" data-lang><span class="pill"></span><button type="button" data-l="th" class="on">ภาษาไทย</button><button type="button" data-l="en">English</button></div><p class="mute">ใช้กับทุกตัวหนังสือที่คุณเขียน ทั้งซอง การ์ด จดหมาย โพสต์อิท และคูปอง</p><div id="fopts"></div><button type="button" class="btn pri done" id="fdone">เสร็จแล้ว</button></div></div>
+<div class="fsheet" id="fsheet"><div class="in"><h3>เลือกฟอนต์</h3><p class="mute">ใช้กับทุกตัวหนังสือที่คุณเขียน ทั้งซอง การ์ด จดหมาย โพสต์อิท และคูปอง</p><div id="fopts"></div><button type="button" class="btn pri done" id="fdone">Done</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="../config.js"></script>
 <script src="candle.js?v=1"></script>
-<script src="card.js?v=2"></script><script src="stickers.js?v=1"></script>
-<script src="editor.js?v=4"></script>
+<script src="card.js?v=3"></script><script src="stickers.js?v=1"></script>
+<script src="editor.js?v=6"></script>
 <script src="../lib/supabase.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -574,10 +570,10 @@ function tone(f,d,v){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.
 const FX={flip:()=>noise(.32,2200,.07),fly:()=>noise(.5,1400,.06,.5),stick:()=>{noise(.07,3000,.08);tone(520,.08,.03)},slide:()=>noise(.8,900,.06,.4),close:()=>noise(.25,700,.1),thud:()=>{tone(120,.22,.3);noise(.09,500,.12)}};
 /* ===== ข้อความด้านหลังการ์ด (เหมือนหน้าเล่น) ===== */
 const MON={th:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
-const LG=()=>V('lang')==='en'?'en':'th';
+const LG=()=>{const t=['to','from','letter','coupon','n0','n1','n2'].map(V).join(' ');return /[\u0e00-\u0e7f]/.test(t)||!/[A-Za-z]/.test(t)?'th':'en'};
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function dateVal(){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(V('date'));return m?new Date(+m[1],m[2]-1,+m[3],12):new Date()}
-const fmtDate=d=>LG()==='en'?`${d.getDate()} ${MON.en[d.getMonth()]} ${d.getFullYear()}`:`${d.getDate()} ${MON.th[d.getMonth()]} ${d.getFullYear()+543}`;
+const fmtDate=d=>`${d.getDate()} ${MON.en[d.getMonth()]} ${d.getFullYear()}`;
 const NFONTS=[['vibes','Great Vibes'],['parisienne','Parisienne'],['pinyon','Pinyon Script'],['allura','Allura'],['sacramento','Sacramento'],['alex','Alex Brush'],['dancing','Dancing Script']];
 const TOEN=()=>{const e=V('toEn').trim(),t=V('to').trim();return e||(/^[\x20-\x7e]+$/.test(t)?t:'My Love')};
 /* ===== จดหมาย: พิมพ์ / เขียนด้วยนิ้วบนการ์ด ===== */
@@ -635,7 +631,7 @@ const FSEL='#f input[type=text],#f input[type=date],#f textarea';
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
 let svT=0;function save(){clearTimeout(svT);svT=setTimeout(async()=>{const d={};$$(FSEL).forEach(e=>{d[e.name]=e.value});d.mode=X.mode;d.ce=CEdit.get();d.draw=CEdit.drawURL();d.ink=X.inkFull?await b2d(X.inkFull):null;
   try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){d.ink=null;d.draw=null;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}}},300)}
-let D={};try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+/* ซินสั่ง 29 ธ.ค.: ไม่มีหน้าแรก ไม่ต่อของเดิม เปิดใหม่ = เริ่มใหม่ */let D={};try{localStorage.removeItem(KEY)}catch(e){}
 $$(FSEL).forEach(e=>{if(typeof D[e.name]==='string')e.value=D[e.name]});lc();
 if(!V('date'))$('[name="date"]').value=ymd(new Date());
 CEdit.set({...(D.ce||{}),draw:D.draw||null});CEdit.onChange(()=>{save();renderBack()});
@@ -644,15 +640,15 @@ $('#f').addEventListener('input',e=>{const t=e.target;if(t.name==='toEn'){const 
   if(t.type==='text'||t.type==='date'||t.tagName==='TEXTAREA')save();refresh()});
 document.addEventListener('change',e=>{const i=e.target;if(i.name!=='music')return;const f=i.files[0];if(!f)return;files.music=f;const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false;refresh()});
 function collect(){const hand=X.mode==='hand';return{tpl:'crumple',to:V('to').trim(),from:V('from').trim(),toEn:V('toEn').trim(),nameFont:V('nameFont')||'vibes',mode:hand?'hand':'type',letter:hand?'':lta.value.trim(),ink:hand?X.inkFull:null,
-  notes:['n0','n1','n2'].map(V).map(s=>s.trim()).filter(Boolean),coupon:V('coupon').trim(),end:V('end').trim(),music:files.music||null,musicStart:secs(V('trackAt')),font:V('font'),photo:files.photo||null,lang:V('lang')==='en'?'en':'th',date:dateVal().toISOString(),...CEdit.get(),draw:CEdit.drawURL()}}
+  notes:['n0','n1','n2'].map(V).map(s=>s.trim()).filter(Boolean),coupon:V('coupon').trim(),end:V('end').trim(),music:files.music||null,musicStart:secs(V('trackAt')),font:V('font'),photo:files.photo||null,lang:LG(),date:dateVal().toISOString(),...CEdit.get(),draw:CEdit.drawURL()}}
 $('#go').addEventListener('click',()=>{window.__crumpleDraft=collect();save();
   const Lv=document.createElement('div');Lv.className='live';
-  Lv.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">กลับไปแก้</button>';
+  Lv.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">Back</button>';
   document.body.appendChild(Lv);document.documentElement.style.overflow='hidden';
   Lv.querySelector('.live-x').addEventListener('click',()=>{Lv.remove();document.documentElement.style.overflow=''})});
 $('#go2').addEventListener('click',()=>$('#go').click());
 $('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();delete files.music;lc();X.pad.reset();setMode('type');$('[name="date"]').value=ymd(new Date());
-  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;try{localStorage.removeItem(KEY)}catch(e){}toast('ล้างแล้ว');resetPhoto();CEdit.reset();setLang('th',1);setNF('vibes',1);pasted.clear();renderPasted();refresh();go(1);setTab('pic')});
+  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;try{localStorage.removeItem(KEY)}catch(e){}toast('ล้างแล้ว');resetPhoto();CEdit.reset();curLG=null;setLang();setNF('vibes',1);pasted.clear();renderPasted();refresh();go(1);setTab('pic')});
 /* ===== ส่งให้ร้าน ===== */
 let MB=null;const mb=async()=>MB||(MB=await import('../lib/mediabunny.min.js'));
 async function toAudio(file,start){
@@ -701,7 +697,7 @@ async function send(){
     const data=JSON.parse(JSON.stringify(d,(k,v)=>v instanceof Blob?null:v));
     const {data:no,error}=await (WO?sb.rpc('submit_paid',{p_id:id,p_token:WO.t,p_data:data,p_contact:V('contact').replace(/\D/g,'')}):sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact').replace(/\D/g,'')}));
     if(error)throw new Error(error.message);
-    $('#shE').textContent='ส่งแล้ว';sh('ร้านได้รับแล้ว','เลขออเดอร์ของคุณ',1);$('#shCode').textContent=String(no).toUpperCase();if(WO){$('#shDone .mute').textContent='ร้านจะตรวจงาน แล้วลิงก์จะขึ้นในหน้าออเดอร์ของคุณ';$('#shOk').textContent='กลับไปหน้าออเดอร์';$('#shOk').onclick=()=>{location.href='../order.html?o='+WO.o+'&t='+WO.t}}$('#shDone').hidden=false;
+    $('#shE').textContent='ส่งแล้ว';sh('ร้านได้รับแล้ว','เลขออเดอร์ของคุณ',1);$('#shCode').textContent=String(no).toUpperCase();if(WO){$('#shDone .mute').textContent='ร้านจะตรวจงาน แล้วลิงก์จะขึ้นในหน้าออเดอร์ของคุณ';$('#shOk').textContent='Back to order';$('#shOk').onclick=()=>{location.href='../order.html?o='+WO.o+'&t='+WO.t}}$('#shDone').hidden=false;
   }catch(e){$('#shE').textContent='ส่งไม่สำเร็จ';sh('ลองอีกครั้งได้','',null);$('#shErrT').textContent=String(e.message||e);$('#shErr').hidden=false}
   finally{sending=false}}
 $('#send').addEventListener('click',send);$('#shRetry').addEventListener('click',send);
@@ -713,7 +709,7 @@ $$('.seal').forEach(s=>{s.innerHTML='<svg viewBox="-50 -50 100 100"><defs><radia
   const g=s.querySelector('radialGradient');s.querySelector('path').setAttribute('fill','url(#'+g.id+')')});
 /* ===== ด้านหลังการ์ด: อัปเดตตามที่พิมพ์ ===== */
 function fitBack(){const cw=cardw.offsetWidth||300,lb=$('#bLb');let fs=cw*.05;lb.style.fontSize=fs+'px';for(let i=0;i<40&&lb.scrollHeight>lb.clientHeight+1&&fs>cw*.034;i++){fs*=.95;lb.style.fontSize=fs+'px'}}
-function renderBack(){const en=LG()==='en',to=V('to').trim()||(en?'my love':'ที่รัก');$('#bHi').textContent=en?'Dear '+to+',':'ถึง '+to;$('#bDt').textContent=fmtDate(dateVal());
+function renderBack(){const en=LG()==='en',to=V('to').trim()||(en?'my love':'ที่รัก');$('#bHi').textContent='Dear '+to+',';$('#bDt').textContent=fmtDate(dateVal());
   const lb=$('#bLb');lb.innerHTML='<i class="sgap"></i><i class="sgap2"></i>';lb.appendChild(document.createTextNode(lta.value||lta.placeholder));lb.classList.toggle('ph',!lta.value);fitBack();
   if(window.CardKit)$('#bStp').innerHTML=CardKit.stamp(CEdit.get().stamp);
   const n=TOEN();$('#xnm').textContent=n;$$('.vToEn').forEach(e=>e.textContent=n);$$('.nf').forEach(b=>b.textContent=n)}
@@ -725,16 +721,17 @@ $('#nfs').addEventListener('click',e=>{const b=e.target.closest('.nf');if(!b)ret
 setNF(V('nameFont')||'vibes',1);
 const FONTS={th:[['','ปากกา + พิมพ์ดีด','"Sriracha","Taviraj",cursive','"Courier Prime","Taviraj",serif'],['sriracha','ปากกาเมจิก','"Sriracha","Taviraj",cursive'],['charm','ตัวเขียนสวย','"Charm","Taviraj",serif'],['mali','กลมน่ารัก','"Mali","Taviraj",sans-serif'],['itim','ลายมือปากกา','"Itim","Taviraj",cursive'],['charmonman','ตัวเขียนหวาน','"Charmonman","Taviraj",cursive'],['type','พิมพ์ดีดทั้งหมด','"Courier Prime","Taviraj",serif']],
   en:[['en','ปากกา + พิมพ์ดีด','"Caveat","Sriracha",cursive','"Courier Prime","Taviraj",serif'],['caveat','ลายมือ Caveat','"Caveat","Sriracha",cursive'],['dancing','ตัวเขียน Dancing','"Dancing Script","Charm",cursive'],['vibes','ตัวเขียนหรู Vibes','"Great Vibes","Charm",cursive'],['homemade','ลายมือจริง Apple','"Homemade Apple","Sriracha",cursive'],['patrick','ปากกาน่ารัก Patrick','"Patrick Hand","Mali",cursive'],['pixel','ตัวพิกเซล Pixel','"Pixelify Sans","Mali",sans-serif'],['type','พิมพ์ดีดทั้งหมด','"Courier Prime","Taviraj",serif']]};
-function applyFont(k){const L=FONTS[LG()],f=L.find(x=>x[0]===k)||L[0];const e=$('[name="font"]');e.value=f[0];document.documentElement.style.setProperty('--cf',f[2]);document.documentElement.style.setProperty('--lf',f[3]||f[2]);
-  $$('.fopt').forEach(o=>o.classList.toggle('on',o.dataset.k===f[0]))}
-function fontList(){const en=LG()==='en';$('#fopts').innerHTML=FONTS[LG()].map(f=>`<button type="button" class="fopt" data-k="${f[0]}"><span class="sm" style="font-family:${f[2].replace(/"/g,"'")}">${en?'To':'ถึง'} <b class="vTo" style="font-weight:400">${en?'my love':'ที่รัก'}</b><small style="font-family:${(f[3]||f[2]).replace(/"/g,"'")}">${en?"I'm sorry, I miss you":'เราขอโทษนะ คิดถึงเธอ'}</small></span><span class="lb">${f[1]}</span></button>`).join('')}
-/* ภาษาในของขวัญ: th | en · สลับป้าย/ตัวอย่างในฟอร์มให้ตรงกับที่แฟนจะเห็น */
-function setLang(l,quiet){l=l==='en'?'en':'th';$('[name="lang"]').value=l;document.documentElement.classList.toggle('en',l==='en');
-  $$('[data-lang]').forEach(g=>{g.classList.toggle('en',l==='en');g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===l))});
-  $$('[data-en]').forEach(e=>{if(e.dataset.th==null)e.dataset.th=e.textContent;e.textContent=l==='en'?e.dataset.en:e.dataset.th});
+const FALL=[...FONTS.th,...FONTS.en.filter(f=>f[0]!=='en'&&f[0]!=='type')];
+function applyFont(k){const f=(k===''&&LG()==='en')?FONTS.en[0]:(FALL.find(x=>x[0]===k)||FALL[0]);const e=$('[name="font"]');e.value=f[0]==='en'?'':f[0];document.documentElement.style.setProperty('--cf',f[2]);document.documentElement.style.setProperty('--lf',f[3]||f[2]);
+  $$('.fopt').forEach(o=>o.classList.toggle('on',o.dataset.k===(f[0]==='en'?'':f[0])))}
+function fontList(){const en=LG()==='en';$('#fopts').innerHTML=FALL.map(f=>f[0]===''&&en?['',f[1],FONTS.en[0][2],FONTS.en[0][3]]:f).map(f=>`<button type="button" class="fopt" data-k="${f[0]}"><span class="sm" style="font-family:${f[2].replace(/"/g,"'")}">${en?'To':'ถึง'} <b class="vTo" style="font-weight:400">${en?'my love':'ที่รัก'}</b><small style="font-family:${(f[3]||f[2]).replace(/"/g,"'")}">${en?"I'm sorry, I miss you":'เราขอโทษนะ คิดถึงเธอ'}</small></span><span class="lb">${f[1]}</span></button>`).join('')}
+/* รอบ 11: ไม่มีเลือกภาษา · ป้ายเป็นอังกฤษ (ตรงกับที่แฟนเห็น) · ตัวอย่าง/ฟอนต์ตามภาษาที่ลูกค้าพิมพ์ */
+let curLG=null;function setLang(){const l=LG();document.documentElement.classList.add('en');
+  $$('[data-en]').forEach(e=>{e.textContent=e.dataset.en});
+  if(l===curLG)return;curLG=l;
   $$('[data-enph]').forEach(e=>{if(e.dataset.thph==null)e.dataset.thph=e.placeholder;e.placeholder=l==='en'?e.dataset.enph:e.dataset.thph});
-  fontList();applyFont(V('font'));refresh();if(!quiet)save()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lang] button');if(!b)return;if(b.dataset.l!==LG()){setLang(b.dataset.l);toast(b.dataset.l==='en'?'ของขวัญเป็นภาษาอังกฤษ':'ของขวัญเป็นภาษาไทย')}});
+  fontList();applyFont(V('font'));refresh()}
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[name=to],[name=from],[name=letter],[name=coupon],[name=n0],[name=n1],[name=n2]'))setLang()});
 $('#fontB').addEventListener('click',()=>{refresh();$('#fsheet').classList.add('on')});
 $('#fdone').addEventListener('click',()=>$('#fsheet').classList.remove('on'));
 $('#fsheet').addEventListener('click',e=>{if(e.target.id==='fsheet')e.target.classList.remove('on');const o=e.target.closest('.fopt');if(!o)return;applyFont(o.dataset.k);save();
@@ -774,8 +771,8 @@ $('#toWrite').addEventListener('click',()=>{setTab('write');window.scrollTo({top
 $('#toNotes').addEventListener('click',()=>{const miss=[];if(!V('to').trim())miss.push('ถึง');if(!V('from').trim())miss.push('จาก');if(!(X.mode==='hand'?X.inkFull:lta.value.trim()))miss.push('ข้อความ');
   if(miss.length){toast('ยังไม่ได้เขียน: '+miss.join(', '));shake(miss[0]==='ข้อความ'?(X.mode==='hand'?cardw:$('.wt')):$(`[name="${miss[0]==='ถึง'?'to':'from'}"]`));return}go(2)});
 function shake(el){if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');if(el.focus&&el.tagName==='INPUT'&&!coarse)el.focus()}
-function go(n,push){n=Math.max(0,Math.min(3,n));if(n===stage)return;const prev=stage;stage=n;
-  B.classList.toggle('home',n===0);$('.st.hero').classList.toggle('on',n===0);studio.classList.toggle('on',n>0);studio.dataset.st=n;
+function go(n,push){n=Math.max(1,Math.min(3,n));if(n===stage)return;const prev=stage;stage=n;
+  studio.classList.toggle('on',n>0);studio.dataset.st=n;
   $$('#steps button').forEach(x=>x.classList.toggle('on',+x.dataset.s===n));
   if(prev===3)unseal();if(prev===2&&n!==2)closeNote();
   if(n>0)sizeCard();
@@ -785,28 +782,26 @@ function go(n,push){n=Math.max(0,Math.min(3,n));if(n===stage)return;const prev=s
   if(n===2){flip('bk');hint(HINT.notes);renderPasted();setTimeout(()=>openNote(firstNote()),RM?0:450)}
   if(n===3){hint('');sealRun()}
   refresh();window.scrollTo(0,0);if(push!==false)try{history.pushState({s:n},'')}catch(e){}}
-try{history.replaceState({s:0},'')}catch(e){}
-addEventListener('popstate',e=>{const s=e.state&&typeof e.state.s==='number'?e.state.s:0;if(document.querySelector('.live'))return;go(s,false)});
-$('#start').addEventListener('click',()=>{ac();go(1)});
+try{history.replaceState({s:1},'')}catch(e){}
+addEventListener('popstate',e=>{const s=e.state&&typeof e.state.s==='number'?e.state.s:1;if(document.querySelector('.live'))return;go(s,false)});
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=+b.dataset.s;if(s>1&&stage<2&&!readyCard()){toast('เขียนจดหมายให้เสร็จก่อนนะ');setTab('write');return}go(s)});
 const readyCard=()=>!!(V('to').trim()&&V('from').trim()&&(X.mode==='hand'?X.inkFull:lta.value.trim()));
 const phoneOk=()=>/^0\d{8,9}$/.test(V('contact').replace(/\D/g,''));
-if(Object.keys(D).some(k=>k!=='mode'&&k!=='date'&&D[k]))$('#start').textContent='เขียนต่อจากที่ค้างไว้';
 /* ===== ขั้น 2: โพสต์อิทปลิวมาให้เขียนทีละใบ ===== */
-const BPS=$$('.bp'),NM=['n0','n1','n2','coupon','end','contact'];
+/* รอบ 11: เอาโพสต์อิทตอนจบ (data-i=4) ออก → ใช้ ORDER */const BPS=[];$$('.bp').forEach(e=>BPS[+e.dataset.i]=e);const ORDER=[0,1,2,3,5],nxtN=i=>ORDER[ORDER.indexOf(i)+1],prvN=i=>ORDER[ORDER.indexOf(i)-1],NM=['n0','n1','n2','coupon','end','contact'];
 const NINFO=[['โน้ตง้อ ใบที่ 1','แฟนกด "ยังงอนอยู่" ครั้งแรก โน้ตใบนี้จะปลิวมาแปะทับจดหมาย'],['โน้ตง้อ ใบที่ 2','กด "ยังงอนอยู่" ครั้งที่ 2 ใบนี้ปลิวมาแปะต่อ'],['โน้ตง้อ ใบที่ 3','ใบสุดท้ายของปุ่ม "ยังงอนอยู่" (กดได้ 3 ครั้ง)'],
   ['คูปองง้อ','แฟนกด "หายงอนแล้ว" คูปองนี้จะเลื่อนขึ้นมา แล้วแฟนกดตรายางปั๊มให้ใช้ได้'],['ข้อความตอนจบ','ขึ้นหลังแฟนปั๊มคูปองแล้ว'],['ใบสุดท้าย · ส่งถึงร้าน','ใส่เบอร์ให้ร้านติดต่อกลับ (ต้องใส่) แล้วเลือกเพลงที่จะเล่นตอนแฟนเปิดซอง']];
-const NP=[[.07,.14,-6],[.5,.2,5],[.27,.4,-3]],NW=.36,FL=[.5,.67,.83];
-const pasted=new Set();NM.forEach((n,i)=>{if(i<5&&V(n).trim())pasted.add(i)});if(phoneOk())pasted.add(5);
+const NP=[[.07,.14,-6],[.5,.2,5],[.27,.4,-3]],NW=.36,FL={3:.58,5:.78},FR={3:-4,5:3};
+const pasted=new Set();NM.forEach((n,i)=>{if(i<5&&i!==4&&V(n).trim())pasted.add(i)});if(phoneOk())pasted.add(5);
 let ni=-1;
-const firstNote=()=>{for(let i=0;i<6;i++)if(!pasted.has(i))return i;return 0};
+const firstNote=()=>{for(const i of ORDER)if(!pasted.has(i))return i;return 0};
 function placeBP(el){const d=desk.getBoundingClientRect(),c=cardw.getBoundingClientRect(),tall=el.classList.contains('tall');
   const s=Math.round(Math.min(d.width*.8,(d.height-20)*(tall?.74:.92),tall?330:360)),h=tall?Math.round(Math.min(d.height-16,s*1.36)):s;
   el.style.width=s+'px';el.style.height=h+'px';el.style.left=Math.round(c.left-d.left+c.width/2-s/2)+'px';el.style.top=Math.round(Math.max(6,Math.min(d.height-h-6,c.top-d.top+c.height/2-h/2)))+'px'}
-function chips(){$('#nchips').innerHTML=NINFO.map((x,i)=>`<button type="button" data-i="${i}" class="${i===ni?'on':''} ${pasted.has(i)?'ok':''}" style="--pc:${BPS[i].style.getPropertyValue('--pc')}"><i></i>${['ใบ 1','ใบ 2','ใบ 3','คูปอง','ตอนจบ','ส่ง'][i]}</button>`).join('')}
+function chips(){$('#nchips').innerHTML=ORDER.map(i=>`<button type="button" data-i="${i}" class="${i===ni?'on':''} ${pasted.has(i)?'ok':''}" style="--pc:${BPS[i].style.getPropertyValue('--pc')}"><i></i>${['Note 1','Note 2','Note 3','Coupon','','Send'][i]}</button>`).join('')}
 async function openNote(i){if(stage!==2)return;if(ni>=0&&ni!==i){const o=BPS[ni];o.getAnimations().forEach(a=>a.cancel());o.classList.remove('on')}
   ni=i;const el=BPS[i];placeBP(el);el.classList.add('on');el.getAnimations().forEach(a=>a.cancel());
-  $('#nT').textContent=NINFO[i][0];$('#nP').textContent=NINFO[i][1];$('#nGo').textContent=i<5?'แปะเลย →':'ปิดซองเลย →';$('#nSkip').style.display=i>=5?'none':'';chips();
+  $('#nT').textContent=NINFO[i][0];$('#nP').textContent=NINFO[i][1];$('#nGo').textContent=i<5?'Next →':'Seal →';$('#nSkip').style.display=i>=5?'none':'';chips();
   cardw.style.transition='opacity .4s';cardw.style.opacity=.55;
   const sx=(i%2?1:-1)*(innerWidth*.7),r=(i%2?1:-1)*24;ac();FX.fly();
   await anim(el,[{transform:`translate(${sx}px,-38vh) rotate(${r}deg) scale(.55)`,opacity:.2},{transform:`translate(${-sx*.04}px,10px) rotate(${-r*.12}deg) scale(1.03)`,opacity:1,offset:.62},{transform:`translate(0,-3px) rotate(${r*.03}deg) scale(.995)`,offset:.82},{transform:'rotate(-1.5deg)',opacity:1}],{duration:1050,easing:'cubic-bezier(.25,.8,.3,1)'});
@@ -817,20 +812,20 @@ async function pasteNote(){if(ni<0)return;const i=ni,el=BPS[i];
     pasted.add(5);await anim(el,[{transform:'rotate(-1.5deg)'},{transform:'translateY(30%) rotate(6deg) scale(.4)',opacity:0}],{duration:450,easing:'cubic-bezier(.5,0,.75,0)'});el.classList.remove('on');ni=-1;cardw.style.opacity='';renderPasted();go(3);return}
   document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
   const a=el.getBoundingClientRect(),c=cardw.getBoundingClientRect();let tx,ty,tw,th,rot;
-  if(i<3){tw=c.width*NW;th=tw;tx=c.left+c.width*NP[i][0];ty=c.top+c.height*NP[i][1];rot=NP[i][2]}else{tw=c.width*.15;th=c.height*.24;tx=c.left+c.width*FL[i-3]-tw/2;ty=c.top-c.height*.11;rot=0}
+  if(i<3){tw=c.width*NW;th=tw;tx=c.left+c.width*NP[i][0];ty=c.top+c.height*NP[i][1];rot=NP[i][2]}else{tw=c.width*.15;th=c.height*.24;tx=c.left+c.width*FL[i]-tw/2;ty=c.top-c.height*.11;rot=0}
   const k=tw/a.width,dx=tx-a.left,dy=ty-a.top;ac();FX.fly();
   await anim(el,[{transform:'rotate(-1.5deg)',transformOrigin:'0 0'},{transform:`translate(${dx*.5}px,${dy*.5-30}px) rotate(${rot*.5+8}deg) scale(${(1+k)/2})`,transformOrigin:'0 0',offset:.5},{transform:`translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${k},${th/a.height})`,transformOrigin:'0 0'}],{duration:620,easing:'cubic-bezier(.45,.05,.3,1)'});
-  FX.stick();pasted.add(i);el.classList.remove('on');el.getAnimations().forEach(x=>x.cancel());ni=-1;renderPasted(i);await wait(220);openNote(i+1)}
+  FX.stick();pasted.add(i);el.classList.remove('on');el.getAnimations().forEach(x=>x.cancel());ni=-1;renderPasted(i);await wait(220);openNote(nxtN(i))}
 function renderPasted(just){const P=$('#pits'),F=$('#flags');P.innerHTML='';F.innerHTML='';const cw=cardw.offsetWidth;
   for(let i=0;i<3;i++){if(!pasted.has(i))continue;const t=V(NM[i]).trim(),n=document.createElement('div');n.className='pit'+(t?'':' ph');n.dataset.i=i;
     n.style.cssText=`--pc:${BPS[i].style.getPropertyValue('--pc')};left:${NP[i][0]*100}%;top:${NP[i][1]*100}%;width:${NW*100}%;height:${NW*150}%;transform:rotate(${NP[i][2]}deg)`;n.textContent=t||BPS[i].querySelector('textarea').placeholder;P.appendChild(n)}
-  for(let i=3;i<6;i++){if(!pasted.has(i))continue;const f=document.createElement('div');f.className='flag';f.dataset.i=i;f.style.cssText=`--pc:${BPS[i].style.getPropertyValue('--pc')};left:${FL[i-3]*100-7.5}%;transform:rotate(${[-4,3,-2][i-3]}deg)`;f.textContent=['คูปอง','ตอนจบ','ส่ง'][i-3];F.appendChild(f)}
+  for(const i of [3,5]){if(!pasted.has(i))continue;const f=document.createElement('div');f.className='flag';f.dataset.i=i;f.style.cssText=`--pc:${BPS[i].style.getPropertyValue('--pc')};left:${FL[i]*100-7.5}%;transform:rotate(${FR[i]}deg)`;F.appendChild(f)}
   if(just!=null&&!RM){const e=(just<3?P:F).querySelector(`[data-i="${just}"]`);if(e)e.animate([{scale:'1.08'},{scale:'.97',offset:.6},{scale:'1'}],{duration:320,easing:'ease-out'})}}
 $('#pits').addEventListener('click',e=>{const n=e.target.closest('.pit');if(n&&stage===2)openNote(+n.dataset.i)});
 $('#flags').addEventListener('click',e=>{const n=e.target.closest('.flag');if(n&&stage===2)openNote(+n.dataset.i)});
 $('#nchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openNote(+b.dataset.i)});
 $('#nGo').addEventListener('click',pasteNote);$('#nSkip').addEventListener('click',pasteNote);
-$('#nBack').addEventListener('click',()=>{if(ni>0)openNote(ni-1);else{go(1);setTab('write')}});
+$('#nBack').addEventListener('click',()=>{if(ni>0)openNote(prvN(ni));else{go(1);setTab('write')}});
 /* ===== ขั้น 3: แสตมป์ → การ์ดลงซอง → ปิดฝา → ตราครั่ง → ชื่อบนซอง ===== */
 const envx=$('#envx'),xf=$('#xf'),xseal=$('#xseal'),xnm=$('#xnm');let sealTok=0;
 function fitName(){const w=envx.offsetWidth;let fs=w*.1;xnm.style.fontSize=fs+'px';for(let i=0;i<30&&xnm.scrollWidth>xnm.clientWidth+1&&fs>w*.05;i++){fs*=.93;xnm.style.fontSize=fs+'px'}}
@@ -865,6 +860,7 @@ async function sealRun(){const tok=++sealTok,ok=()=>tok===sealTok&&stage===3;con
   await anim(cardw,[{transform:`perspective(1100px) translateY(${lift}px) scale(${s}) rotate(-1.5deg)`},{transform:`perspective(1100px) translateY(${cy0+EH*.02}px) scale(${s}) rotate(0deg)`}],{duration:950,easing:'cubic-bezier(.55,0,.35,1)'});if(!ok())return;
   /* ปิดฝา */
   xf.classList.add('shut');FX.close();await anim(xf,[{transform:'perspective(1000px) rotateX(180deg)'},{transform:'perspective(1000px) rotateX(0deg)'}],{duration:650,easing:'cubic-bezier(.5,0,.3,1)'});if(!ok())return;
+  /* รอบ 11: ฝาปิดแล้วซ่อนการ์ดไว้ในซอง (ตอนซองโยก ซองเป็นชั้นเดียว การ์ดเคยโผล่ทับ) */cardw.style.visibility='hidden';
   /* ตราครั่ง */
   await anim(xseal,[{transform:'translate(-50%,-50%) scale(2.2) rotate(-25deg)',opacity:0},{transform:'translate(-50%,-50%) scale(.9) rotate(4deg)',opacity:1,offset:.75},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:520,easing:'cubic-bezier(.4,0,.3,1)'});FX.thud();
   if(!RM&&desk.animate)desk.animate([{transform:'translateY(0)'},{transform:'translateY(3px)'},{transform:'translateY(0)'}],{duration:220});
@@ -872,17 +868,12 @@ async function sealRun(){const tok=++sealTok,ok=()=>tok===sealTok&&stage===3;con
   await wait(250);if(!ok())return;
   /* ชื่อคนรับเขียนขึ้นบนซอง */
   await anim(xnm,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],{duration:1100,easing:'cubic-bezier(.4,.1,.4,1)'});if(!ok())return;
-  pg.classList.remove('wait');$('#sT').textContent='ปิดซองแล้ว พร้อมส่ง';$('#sP').textContent=WO?'กดส่งให้ร้าน แล้วร้านจะตรวจงาน ลิงก์จะขึ้นในหน้าออเดอร์ของคุณ':'กดส่งให้ร้าน ร้านจะตรวจ แล้วส่งลิงก์ให้คุณทางแชต';refresh()}
-function unseal(){sealTok++;cardw.style.transformOrigin='';[cardw,$('#cshd'),xf,xseal,xnm,$('#bStp'),$('#pits'),$('#flags'),...envx.querySelectorAll('i')].forEach(e=>e.getAnimations&&e.getAnimations().forEach(a=>a.cancel()));envx.classList.remove('on');xf.classList.remove('shut');$('#pgSeal').classList.add('wait')}
+  pg.classList.remove('wait');$('#sT').textContent='ปิดซองแล้ว พร้อมส่ง';$('#sP').textContent=WO?'กด Send แล้วร้านจะตรวจงาน ลิงก์จะขึ้นในหน้าออเดอร์ของคุณ':'กด Send ร้านจะตรวจ แล้วส่งลิงก์ให้คุณทางแชต';refresh()}
+function unseal(){sealTok++;cardw.style.transformOrigin='';cardw.style.visibility='';[cardw,$('#cshd'),xf,xseal,xnm,$('#bStp'),$('#pits'),$('#flags'),...envx.querySelectorAll('i')].forEach(e=>e.getAnimations&&e.getAnimations().forEach(a=>a.cancel()));envx.classList.remove('on');xf.classList.remove('shut');$('#pgSeal').classList.add('wait')}
 $('#reEdit').addEventListener('click',()=>{go(1);setTab('write')});
 /* ===== เช็กลิสต์ก่อนส่ง ===== */
 function refresh(){$$('#steps button').forEach(b=>{const s=+b.dataset.s;b.classList.toggle('ok',s!==stage&&(s===1?readyCard():s===2?pasted.has(5)&&phoneOk():false))});
-  const L=[['ชื่อ ถึง/จาก',V('to').trim()&&V('from').trim()?'ok':'need','w'],['จดหมาย',(X.mode==='hand'?X.inkFull:lta.value.trim())?'ok':'need','w'],[V('toEn').trim()?'ชื่อบนซอง':'ชื่อบนซอง · ใช้ '+TOEN(),V('toEn').trim()?'ok':'','w'],
-    [files.photo?'รูปหน้าการ์ด':'ยังไม่ใส่รูป',files.photo?'ok':'','p'],[['n0','n1','n2'].some(n=>V(n).trim())?'โน้ตง้อ':'โน้ตง้อ · ใช้ตัวอย่าง',['n0','n1','n2'].some(n=>V(n).trim())?'ok':'',0],
-    [V('coupon').trim()?'คูปอง':'คูปอง · ใช้ตัวอย่าง',V('coupon').trim()?'ok':'',3],[V('end').trim()?'ข้อความจบ':'ข้อความจบ · ใช้ตัวอย่าง',V('end').trim()?'ok':'',4],[files.music?'เพลง':'ยังไม่ได้เลือกเพลง',files.music?'ok':'',5],['เบอร์โทร',phoneOk()?'ok':'need',5]];
-  $('#chk').innerHTML=L.map(([t,c,g])=>`<li class="${c}" data-g="${g}">${t}</li>`).join('');
   if(stage!==3||!envx.classList.contains('on'))renderBack();if(stage===2)chips()}
-$('#chk').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const g=li.dataset.g;if(g==='w'||g==='p'){go(1);setTab(g==='w'?'write':'pic')}else{go(2);setTimeout(()=>openNote(+g),RM?0:500)}});
 function jumpMiss(d){if(!d.to||!d.from||!(d.mode==='hand'?d.ink:d.letter)){go(1);setTab('write');setTimeout(()=>shake(!d.to?$('[name="to"]'):!d.from?$('[name="from"]'):$('.wt')),300)}else{go(2);setTimeout(()=>openNote(5),RM?0:500)}}
 $('[name="to"]').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('[name="from"]').focus()}});
 $('[name="from"]').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('[name="toEn"]').focus()}});
@@ -893,8 +884,8 @@ document.addEventListener('change',()=>setTimeout(refresh,0));
   let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(Math.abs(innerWidth-W)>40||Math.abs(innerHeight-H)>120){W=innerWidth;H=innerHeight;R.resize()}},200)})})();
 new ResizeObserver(()=>fitBack()).observe(cardw);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitBack();if(stage===3)fitName()});
-setLang(V('lang')||'th',1);
-refresh();
+setLang();
+refresh();go(1,false);
 
 </script>
 </body>

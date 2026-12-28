@@ -80,8 +80,8 @@ function item(d){const e=document.createElement('div');e.className='dk-i '+(d.t=
 function deco(el,list){el.querySelectorAll('.dk-i').forEach(n=>n.remove());(list||[]).forEach(d=>{if(d&&(d.t==='t'||STK[d.k]))el.appendChild(item(d))})}
 /* ตรวจข้อมูลจากออเดอร์ (กันค่าแปลกๆ) */
 function clean(list){if(!Array.isArray(list))return [];const n=v=>{v=+v;return isFinite(v)?v:0};return list.slice(0,40).map(d=>({t:d&&d.t==='t'?'t':'s',k:String(d&&d.k||''),x:Math.min(1.2,Math.max(-.2,n(d.x))),y:Math.min(1.45,Math.max(-.2,n(d.y))),s:Math.min(1.2,Math.max(.05,n(d.s)||.2)),r:Math.max(-360,Math.min(360,n(d.r)))})).filter(d=>d.t==='t'?TAPE[d.k]:STK[d.k])}
-const CSS=`.dk-i{position:absolute;pointer-events:none}.dk-s svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 1px 1.4px rgba(60,30,20,.35)) drop-shadow(0 2px 3px rgba(60,30,20,.12))}
-.dk-t{aspect-ratio:3.4/1}.dk-t>i{position:absolute;inset:0;display:block;box-shadow:0 1px 2px rgba(60,30,20,.18);clip-path:polygon(0 6%,3% 0,6% 8%,9% 0,12% 6%,15% 0,85% 0,88% 7%,91% 0,94% 6%,97% 0,100% 7%,100% 93%,97% 100%,94% 92%,91% 100%,88% 94%,85% 100%,15% 100%,12% 93%,9% 100%,6% 94%,3% 100%,0 92%)}`;
+const CSS=`.dk-i{position:absolute;pointer-events:none}.dk-s svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 .6px .7px rgba(50,25,15,.5)) drop-shadow(0 3px 4px rgba(50,25,15,.24))}
+.dk-t{aspect-ratio:3.4/1}.dk-t>i{position:absolute;inset:0;display:block;box-shadow:0 1px 1.5px rgba(50,25,15,.26),0 2px 4px rgba(50,25,15,.1);clip-path:polygon(0 6%,3% 0,6% 8%,9% 0,12% 6%,15% 0,85% 0,88% 7%,91% 0,94% 6%,97% 0,100% 7%,100% 93%,97% 100%,94% 92%,91% 100%,88% 94%,85% 100%,15% 100%,12% 93%,9% 100%,6% 94%,3% 100%,0 92%)}`;
 if(!document.getElementById('dk-css')){const s=document.createElement('style');s.id='dk-css';s.textContent=CSS;document.head.appendChild(s)}
 window.CardKit={STK,ORDER,WIDE,TAPE,TORDER,PAPER,PORDER,stamp,deco,item,clean};
 })();
