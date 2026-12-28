@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#160e0d">
 <title>Sorry Letter · เขียนจดหมาย</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Sriracha&family=Charm:wght@400;700&family=Mali:wght@400;600&family=Itim&family=Charmonman:wght@400;700&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Great+Vibes&family=Parisienne&family=Pinyon+Script&family=Allura&family=Sacramento&family=Alex+Brush&family=Homemade+Apple&family=Patrick+Hand&family=Pixelify+Sans:wght@500&family=Courier+Prime&family=Taviraj:wght@400&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Fredoka:wght@600&family=Sriracha&family=Charm:wght@400;700&family=Mali:wght@400;600&family=Itim&family=Charmonman:wght@400;700&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Great+Vibes&family=Parisienne&family=Pinyon+Script&family=Allura&family=Sacramento&family=Alex+Brush&family=Homemade+Apple&family=Patrick+Hand&family=Pixelify+Sans:wght@500&family=Courier+Prime&family=Taviraj:wght@400&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 
 :root{--ink:#4a2a18;--mute:rgba(74,42,24,.62);--line:rgba(110,60,30,.18);--rose:#c9424a;--gold:#b8862f;--ease:cubic-bezier(.22,1,.36,1);--th:"IBM Plex Sans Thai",system-ui,sans-serif;--hand:"Sriracha","IBM Plex Sans Thai",cursive;--type:"Courier Prime","Taviraj",serif}
@@ -53,6 +53,9 @@ input,textarea{font:inherit;color:inherit;-webkit-appearance:none;appearance:non
 .hero .mini{width:min(64vw,250px);margin:30px auto 34px;transform:rotate(-5deg)}
 .cta{height:56px;padding:0 30px;border:0;border-radius:999px;background:linear-gradient(180deg,#e2665e,#b8343e);color:#fff6ee;font:600 17px/1 var(--th);box-shadow:0 14px 28px -14px rgba(160,40,40,.9),inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;transition:transform .15s var(--ease)}
 .cta:active{transform:scale(.96)}
+.hbtns{display:flex;flex-direction:column;align-items:center;gap:12px;margin:22px auto 4px;width:min(78vw,300px)}.hbtns .cta{width:100%;display:grid;place-items:center;text-decoration:none}
+.cta.ghost{background:rgba(255,240,220,.08);color:#f6e3c4;border:1px solid rgba(243,215,168,.38);box-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.langw{display:flex;flex-direction:column;gap:6px;margin:2px 0 12px}.langw .lang{margin:0;width:100%}
 .hero .sub{margin-top:12px;font-size:13px;color:var(--mute)}
 /* ซอง */
 .env{width:min(88vw,420px);aspect-ratio:1.5;filter:drop-shadow(0 22px 22px rgba(120,55,25,.3)) drop-shadow(0 2px 3px rgba(120,55,25,.18))}
@@ -286,6 +289,9 @@ html,body{background:#160e0d}
 .egrid::-webkit-scrollbar{display:none}
 .es,.et{flex:0 0 58px;height:58px;padding:8px;border-radius:14px;border:1px solid rgba(243,215,168,.18);background:rgba(255,240,220,.07);cursor:pointer;display:grid;place-items:center;transition:transform .15s var(--ease)}
 .es.w{flex-basis:92px}
+.epk{display:flex;gap:6px;width:100%;overflow-x:auto;scrollbar-width:none;padding:0 2px}.epk::-webkit-scrollbar{display:none}
+.epkb{flex:none;height:30px;padding:0 14px;border-radius:999px;border:1px solid rgba(243,215,168,.22);background:none;color:rgba(255,240,220,.7);font:inherit;font-size:13px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.epkb.on{background:rgba(255,240,220,.92);color:#3a2a20;border-color:transparent}
 .es svg{width:100%;height:100%;overflow:visible}
 .et{flex-basis:84px}.et i{display:block;width:66px;height:20px;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .es:active,.et:active,.epp:active,.ec:active,.ew:active,.esp:active{transform:scale(.92)}
@@ -334,7 +340,9 @@ body:not(.home) .top{background:rgba(22,14,13,.97)}
 .face{position:absolute;inset:0;border-radius:4px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 30px 40px -22px rgba(0,0,0,.85),0 3px 6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(120,80,40,.1)}
 .st .ecard{width:auto;min-width:0;aspect-ratio:auto;padding:0;position:absolute}
 .cardf.bk .ecard{pointer-events:none}
-.ecard .phb{position:absolute;inset:0;width:auto;aspect-ratio:auto;border:0;border-radius:0;background:linear-gradient(160deg,#f2dccb,#e4c2b4)}
+/* iOS: ผืนผ้าใบ (ปากกา) ทะลุไปโผล่ด้านหลัง → ซ่อนหน้าที่หันหนีตอนพลิกถึงครึ่งทาง */
+.cardf .face{transition:visibility 0s .38s}.cardf.bk .ecard,.cardf:not(.bk) #ebk{visibility:hidden}
+.ecard .phb{position:absolute;inset:calc(var(--cw)*.045);box-shadow:0 0 0 1px rgba(60,40,30,.12);width:auto;aspect-ratio:auto;border:0;border-radius:0;background:linear-gradient(160deg,#f2dccb,#e4c2b4)}
 .ecard .phb:not(.ok){outline:2px dashed rgba(196,80,106,.45);outline-offset:-10px}
 .ecard .phe{font-size:calc(var(--cw)*.042)}.ecard .phe svg{width:calc(var(--cw)*.09);height:calc(var(--cw)*.09)}
 .ecard .phb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.14));box-shadow:inset 0 0 calc(var(--cw)*.045) rgba(0,0,0,.3)}
@@ -453,9 +461,7 @@ body:not(.home) .top{background:rgba(22,14,13,.97)}
     <h1>Smooth It Out</h1>
     <p class="th">จดหมายขอโทษ ง้อแฟน</p>
     <div class="obj env mini" aria-hidden="true"><div class="eb"></div><div class="el"></div><div class="er"></div><div class="ebt"></div><div class="etp"></div><div class="seal"></div></div>
-    <div class="lang" data-lang><span class="pill"></span><button type="button" data-l="th" class="on">ภาษาไทย</button><button type="button" data-l="en">English</button></div>
-    <p class="lsub">ภาษาของจดหมายที่แฟนเห็น (ปุ่ม "ยังงอนอยู่ / หายงอนแล้ว" และคำในการ์ด)</p>
-    <button type="button" class="cta" id="start">เริ่มเขียนจดหมาย</button>
+    <div class="hbtns"><button type="button" class="cta" id="start">เริ่มเขียน</button><a class="cta ghost" href="index.html?v=1404" target="_blank" rel="noopener">ดูตัวอย่าง</a></div>
     <p class="lead">เขียนลงบนซอง กระดาษ และโน้ตได้เลย แฟนจะเปิดเจอแบบเดียวกันนี้</p>
   </section>
 
@@ -500,6 +506,7 @@ body:not(.home) .top{background:rgba(22,14,13,.97)}
           <div class="seg mini" id="modeSeg"><span class="pill"></span><button type="button" data-m="type" class="on">พิมพ์</button><button type="button" data-m="hand">เขียนด้วยนิ้ว</button></div>
           <div class="wt"><textarea name="letter" maxlength="700" placeholder="เรื่องเมื่อวาน เราขอโทษนะ…" data-enph="About yesterday, I'm sorry…"></textarea></div>
           <div class="wh"><p class="eh2">เขียนลงบนการ์ดด้านบนได้เลย ใช้นิ้วเดียว</p><div class="erow"><button type="button" class="pill-btn iu">ย้อน</button><button type="button" class="pill-btn ic">ลบหมด</button></div></div>
+          <div class="langw"><span class="stpl">ภาษาในการ์ดที่แฟนเห็น</span><div class="lang" data-lang><span class="pill"></span><button type="button" data-l="th" class="on">ภาษาไทย</button><button type="button" data-l="en">English</button></div></div>
           <div class="two"><label class="fx"><span data-en="To">ถึง</span><input type="text" name="to" maxlength="20" placeholder="ชื่อแฟน" enterkeyhint="next"></label><label class="fx"><span data-en="From">จาก</span><input type="text" name="from" maxlength="20" placeholder="ชื่อคุณ" enterkeyhint="next"></label></div>
           <label class="fx"><span>ชื่อคนรับบนซอง <small>ภาษาอังกฤษ · ขึ้นบนซองกับคูปอง</small></span><input type="text" class="en" name="toEn" maxlength="24" placeholder="My Love" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
           <div class="nfs" id="nfs" aria-label="ฟอนต์ชื่อบนซอง"></div>
@@ -535,8 +542,8 @@ body:not(.home) .top{background:rgba(22,14,13,.97)}
 <div class="toast" id="toast"></div>
 <script src="../config.js"></script>
 <script src="candle.js?v=1"></script>
-<script src="card.js?v=1"></script>
-<script src="editor.js?v=2"></script>
+<script src="card.js?v=2"></script><script src="stickers.js?v=1"></script>
+<script src="editor.js?v=3"></script>
 <script src="../lib/supabase.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -585,7 +592,7 @@ function mountInk(x){const c=$('#inkC'),g=c.getContext('2d');const P=x.pad={base
   const commit=()=>{clearTimeout(dT);dT=setTimeout(()=>{const has=P.base||P.strokes.length;if(!has){setInk(x,null).then(save);return}c.toBlob(b=>setInk(x,b).then(save),'image/png')},250)};
   const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
   c.addEventListener('pointerdown',e=>{if(pid!==null||stage!==1||tab!=='write')return;pid=e.pointerId;e.preventDefault();try{c.setPointerCapture(pid)}catch(_){}cur={w:lw(),p:[pt(e)]};P.strokes.push(cur);bk.classList.add('inkok');redraw()});
-  c.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];(ev.length?ev:[e]).forEach(v=>cur.p.push(pt(v)));redraw()});
+  c.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];const l0=cur.p[cur.p.length-1];(ev.length?ev:[e]).forEach(v=>cur.p.push(pt(v)));const l1=cur.p[cur.p.length-1];redraw();const sn=window.CEdit&&CEdit.snd;if(sn)sn.scratch(Math.hypot(l1[0]-l0[0],l1[1]-l0[1])/8)});
   const up=e=>{if(e.pointerId!==pid)return;pid=null;cur=null;commit()};
   c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
   $('.wh .iu').addEventListener('click',()=>{if(P.strokes.length)P.strokes.pop();else if(P.base)P.base=null;else return;redraw();if(!P.base&&!P.strokes.length)bk.classList.remove('inkok');commit()});
@@ -593,6 +600,13 @@ function mountInk(x){const c=$('#inkC'),g=c.getContext('2d');const P=x.pad={base
   P.reset=()=>{P.base=null;P.strokes=[];redraw();bk.classList.remove('inkok');x.ink=null;x.inkFull=null};
   P.load=blob=>createImageBitmap(blob).then(b=>{P.base=b;redraw();setInk(x,blob)}).catch(()=>{})}
 mountInk(X);
+/* เสียงพิมพ์ดีดทุกตัวอักษร (ช่องจดหมาย ถึง จาก ชื่อบนซอง) */
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('textarea[name="letter"],input[name="to"],input[name="from"],input[name="toEn"]'))return;const sn=window.CEdit&&CEdit.snd;if(!sn)return;
+  const it=e.inputType||'';if(it.startsWith('insert')||it.startsWith('delete'))sn.key(it==='insertLineBreak'||it.startsWith('delete'))});
+/* เลือกแสตมป์: แสตมป์ใหม่ลอยใหญ่ เอียง มีเงา แล้วหล่นลงมุมการ์ด ตุ้บ */
+$('#stpRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!window.CardKit)return;const st=$('#bStp');st.getAnimations().forEach(a=>a.cancel());st.innerHTML=CardKit.stamp(CEdit.get().stamp);flip('bk');
+  if(RM){CEdit.snd.thud();return}const sh='drop-shadow(0 1px 1.5px rgba(60,30,20,.25))';
+  anim(st,[{transform:'translate(-38%,-70%) scale(1.6) rotate(-13deg)',filter:'drop-shadow(10px 18px 12px rgba(40,20,10,.35))',opacity:.0},{transform:'translate(-38%,-70%) scale(1.6) rotate(-13deg)',filter:'drop-shadow(10px 18px 12px rgba(40,20,10,.35))',opacity:1,offset:.12},{transform:'translate(-6%,-8%) scale(1.06) rotate(-3deg)',filter:'drop-shadow(3px 5px 4px rgba(40,20,10,.3))',opacity:1,offset:.82},{transform:'none',filter:sh,opacity:1}],{duration:520,easing:'cubic-bezier(.5,0,.75,.4)'}).then(()=>{CEdit.snd.thud();if(!RM)anim(cardw,[{transform:'none'},{transform:'translateY(1.5px) scale(.996)'},{transform:'none'}],{duration:160})})});
 /* ===== บันทึกในเครื่อง (ข้อความ + ลายมือ ไม่เก็บเพลง) ===== */
 const FSEL='#f input[type=text],#f input[type=date],#f textarea';
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});

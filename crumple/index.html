@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#160e0d">
 <title>Sorry Letter · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Sriracha&family=Charm:wght@400;700&family=Mali:wght@400;600&family=Itim&family=Charmonman:wght@400;700&family=Courier+Prime&family=Taviraj:wght@400;500&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Great+Vibes&family=Parisienne&family=Pinyon+Script&family=Allura&family=Sacramento&family=Alex+Brush&family=Homemade+Apple&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Fredoka:wght@600&family=Sriracha&family=Charm:wght@400;700&family=Mali:wght@400;600&family=Itim&family=Charmonman:wght@400;700&family=Courier+Prime&family=Taviraj:wght@400;500&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Great+Vibes&family=Parisienne&family=Pinyon+Script&family=Allura&family=Sacramento&family=Alex+Brush&family=Homemade+Apple&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 /* ===== รอบ 5 (ซินสั่ง 29 ธ.ค.): ซองสมจริง + กล้องเคลื่อน · การ์ดรูปโพลารอยด์พลิกหลังเป็นจดหมาย · โพสต์อิทปลิวมาแปะ · ผนังกระดาษตกแต่ง ===== */
 :root{--ink:#3e2a22;--mute:rgba(62,42,34,.62);--gold:#c98a3c;--ease:cubic-bezier(.22,1,.36,1);--th:"Sriracha","Taviraj",cursive;--cf:"Sriracha","Taviraj",cursive;--tw:"Courier Prime","Taviraj",serif}
@@ -58,7 +58,7 @@ body{font:500 15px/1.55 var(--th);font-synthesis:none;-webkit-user-select:none;u
 .cf{position:absolute;inset:0;border-radius:3px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(120,80,50,.07)}
 .cf.bk{transform:rotateY(180deg)}
 .fr{background:linear-gradient(165deg,#fffdf9 0%,#f7f1e7 65%,#efe6d8);padding:0}
-.pp{position:absolute;inset:0;overflow:hidden;background:#3a2a25}
+.pp{position:absolute;inset:calc(var(--cw)*.045);overflow:hidden;background:#3a2a25;box-shadow:0 0 0 1px rgba(60,40,30,.12)}
 .pp img,.pp svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pp::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.14));box-shadow:inset 0 0 calc(var(--cw)*.045) rgba(0,0,0,.3)}
 .cap{display:none;position:absolute;left:7%;right:7%;bottom:0;height:calc(var(--cw)*.31);display:flex;align-items:center;justify-content:center;font:400 calc(var(--cw)*.078)/1.15 var(--cf);color:#4a2a22;text-align:center}
@@ -268,7 +268,7 @@ html,body{background:#160e0d}
 <audio id="aud" preload="auto" playsinline></audio><script src="../lib/vol.js?v=1"></script>
 <script src="../config.js"></script>
 <script src="candle.js?v=1"></script>
-<script src="card.js?v=1"></script>
+<script src="card.js?v=2"></script><script src="stickers.js?v=1"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s);

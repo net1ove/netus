@@ -6,7 +6,7 @@
 const K=window.CardKit,$=s=>document.querySelector(s);
 const card=$('#ecard'),pp=$('#phb'),img=$('#phImg'),dk=$('#ecDk'),pen=$('#ecPen'),pg=pen.getContext('2d'),tray=$('#etray'),tabs=$('#etabs'),pin=$('[name="photo"]');
 /* รอบ 7: การ์ดแนวนอน 3:2 · y ยังเป็นหน่วยเดิม (ความสูงการ์ด = 1.25) เพื่อให้ข้อมูลเก่าใช้ต่อได้ */
-const DEF=[{t:'s',k:'star',x:.915,y:.16,s:.13,r:12},{t:'s',k:'heart',x:.075,y:.89,s:.11,r:-14},{t:'s',k:'sparkle',x:.905,y:.94,s:.07,r:8}];
+const DEF=[];
 const S={paper:'',deco:DEF.map(d=>({...d})),photoT:{x:0,y:0,s:1},stamp:0,pc:'#2b211b',pw:8};
 let strokes=[],base=null,sel=-1,tool='photo',hasPhoto=false,cb=null,cw=300,ch=200;
 const changed=()=>{cb&&cb()};
@@ -14,7 +14,18 @@ const changed=()=>{cb&&cb()};
 let AC=null;const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
 function blip(f,d,v,type){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
 function rip(v){const a=ac();if(!a)return;const n=a.sampleRate*.18|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(Math.random()<.3?1:.3)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2600;g.gain.value=v||.12;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
-const SFX={pop:()=>{blip(880,.12,.08);blip(1320,.08,.04,'triangle')},tape:()=>rip(.14),del:()=>blip(300,.14,.06,'triangle'),tick:()=>blip(1500,.04,.03)};
+/* เสียงแบบในคลิป: คีย์พิมพ์ดีด (ตีแป้น + ปล่อยแป้น) · ปากกาขูดกระดาษ · แสตมป์ตุ้บ · สติกเกอร์ป๊อป */
+let NZ=null;const nz=a=>{if(!NZ){const n=a.sampleRate*.4|0;NZ=a.createBuffer(1,n,a.sampleRate);const c=NZ.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1}return NZ};
+function burst(d,f,q,v,hp,at){const a=ac();if(!a)return;const t=a.currentTime+(at||0),s=a.createBufferSource(),b=a.createBiquadFilter(),h=a.createBiquadFilter(),g=a.createGain();s.buffer=nz(a);s.playbackRate.value=.8+Math.random()*.4;
+  b.type='bandpass';b.frequency.value=f;b.Q.value=q;h.type='highpass';h.frequency.value=hp||200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(h);h.connect(b);b.connect(g);g.connect(a.destination);s.start(t,Math.random()*.3,d+.02)}
+function body(f,d,v,at){const a=ac();if(!a)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}
+let lastScr=0;
+const SND={key:big=>{const r=.85+Math.random()*.3;burst(.11,2900*r,.7,big?.34:.26,900);body(190*r,.06,.1);burst(.045,3600*r,1.2,.06,1500,.11)},
+  scratch:sp=>{const a=ac();if(!a)return;const n=a.currentTime;if(n-lastScr<.09)return;lastScr=n;const v=Math.min(.09,.025+sp*.012);burst(.07,2200+Math.random()*1800,.6,v,700)},
+  thud:()=>{body(92,.22,.42);burst(.12,260,.8,.14,40);burst(.05,1400,1,.05,600)},
+  peel:()=>{burst(.16,1800,.5,.1,500);blip(760,.1,.05,'triangle')}};
+const SFX={pop:()=>{SND.peel();blip(880,.12,.06);blip(1320,.08,.03,'triangle')},tape:()=>rip(.14),del:()=>blip(300,.14,.06,'triangle'),tick:()=>blip(1500,.04,.03)};
 /* ===== ขนาดการ์ด ===== */
 function layout(){cw=card.offsetWidth||cw;ch=card.offsetHeight||ch;card.style.setProperty('--cw',cw+'px')}
 new ResizeObserver(layout).observe(card);
@@ -52,16 +63,18 @@ function redraw(){pg.clearRect(0,0,pen.width,pen.height);if(base)pg.drawImage(ba
   for(const s of strokes){pg.strokeStyle=s.c;pg.lineWidth=s.w;pg.beginPath();const p=s.p;pg.moveTo(p[0][0],p[0][1]);if(p.length<3)pg.lineTo(p[p.length-1][0]+.01,p[p.length-1][1]);else{for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;pg.quadraticCurveTo(p[i][0],p[i][1],mx,my)}pg.lineTo(p[p.length-1][0],p[p.length-1][1])}pg.stroke()}}
 let cur=null;const pt=e=>{const r=pen.getBoundingClientRect();return[(e.clientX-r.left)/r.width*pen.width,(e.clientY-r.top)/r.height*pen.height]};
 pen.addEventListener('pointerdown',e=>{if(tool!=='pen')return;e.preventDefault();ac();cur={c:S.pc,w:S.pw,p:[pt(e)]};strokes.push(cur);try{pen.setPointerCapture(e.pointerId)}catch(_){}redraw()});
-pen.addEventListener('pointermove',e=>{if(!cur)return;const q=pt(e),l=cur.p[cur.p.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>1.5){cur.p.push(q);redraw()}});
+pen.addEventListener('pointermove',e=>{if(!cur)return;const q=pt(e),l=cur.p[cur.p.length-1],dd=Math.hypot(q[0]-l[0],q[1]-l[1]);if(dd>1.5){cur.p.push(q);redraw();SND.scratch(dd/6)}});
 const pend=()=>{if(cur){cur=null;changed()}};pen.addEventListener('pointerup',pend);pen.addEventListener('pointercancel',pend);
 const inked=()=>!!(base||strokes.length);
 function drawBlob(){return inked()?new Promise(r=>pen.toBlob(b=>r(b),'image/png')):Promise.resolve(null)}
 /* ===== แถบเครื่องมือ ===== */
 const PC=[['#ffffff','ขาว'],['#2b211b','ดำ'],['#d6403a','แดง'],['#f2c14e','เหลือง']],PW=[[4,'เส้นเล็ก'],[8,'กลาง'],[14,'ใหญ่']];
+let pk='';
 function fill(){tray.className='etray t-'+tool;let h='';
   if(tool==='photo')h=hasPhoto?`<label class="ez"><span>ซูม</span><input type="range" id="ezoom" min="1" max="3" step=".01" value="${S.photoT.s}"></label><div class="erow"><button type="button" class="pill-btn" id="ePick">เปลี่ยนรูป</button><button type="button" class="pill-btn" id="phX">เอารูปออก</button></div><p class="eh">ลากนิ้วบนรูปเพื่อเลื่อนตำแหน่ง</p>`
     :`<div class="erow"><button type="button" class="pill-btn hl" id="ePick">เลือกรูปของเรา</button></div><p class="eh">ไม่ใส่รูปก็ได้ จะเป็นลายหัวใจแทน</p>`;
-  else if(tool==='stk')h='<div class="egrid">'+K.ORDER.map(k=>`<button type="button" class="es${K.WIDE[k]?' w':''}" data-k="${k}" aria-label="${k}">${K.STK[k]}</button>`).join('')+'</div>';
+  else if(tool==='stk'){const PK=K.PACKS||[{id:'all',n:'สติกเกอร์',keys:K.ORDER}],P=PK.find(p=>p.id===pk)||PK[0];
+    h=(PK.length>1?'<div class="epk">'+PK.map(p=>`<button type="button" class="epkb${p===P?' on':''}" data-p="${p.id}">${p.n}</button>`).join('')+'</div>':'')+'<div class="egrid">'+P.keys.map(k=>`<button type="button" class="es${K.WIDE[k]?' w':''}" data-k="${k}" aria-label="${k}">${K.STK[k]}</button>`).join('')+'</div>'}
   else if(tool==='tape')h='<div class="egrid tp">'+K.TORDER.map(k=>`<button type="button" class="et" data-k="${k}" aria-label="${k}"><i style="background:${K.TAPE[k].bg}"></i></button>`).join('')+'</div><p class="eh">แตะเทปเพื่อแปะ ลากไปวางตรงไหนก็ได้</p>';
   else if(tool==='pen')h='<div class="erow pc">'+PC.map(([c,n])=>`<button type="button" class="ec${S.pc===c?' on':''}" data-c="${c}" aria-label="${n}" style="--c:${c}"></button>`).join('')+'<span class="sep"></span>'+PW.map(([w,n])=>`<button type="button" class="ew${S.pw===w?' on':''}" data-w="${w}" aria-label="${n}"><i style="width:${w+4}px;height:${w+4}px"></i></button>`).join('')+'</div><div class="erow"><button type="button" class="pill-btn" id="eUndo">ย้อน</button><button type="button" class="pill-btn" id="eClr">ลบที่วาด</button></div>';
   else if(tool==='paper')h='<div class="egrid pp">'+K.PORDER.map(k=>{const p=K.PAPER[k];return`<button type="button" class="epp${S.paper===k?' on':''}" data-k="${k}"><i style="background:linear-gradient(165deg,${p.a},${p.b})"></i><span>${p.n}</span></button>`}).join('')+'</div>';
@@ -70,7 +83,8 @@ function setTool(t){tool=t;card.classList.toggle('penon',t==='pen');card.classLi
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.t)});
 tray.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();
   if(b.id==='ePick'){pin.click();return}
-  if(b.classList.contains('es')){const k=b.dataset.k;add({t:'s',k,x:rnd(.3,.7),y:rnd(.35,.9),s:K.WIDE[k]?.24:.14,r:Math.round(rnd(-16,16))});return}
+  if(b.classList.contains('epkb')){pk=b.dataset.p;fill();SFX.tick();return}
+  if(b.classList.contains('es')){const k=b.dataset.k,P=(K.PACKS||[]).find(p=>p.keys.includes(k));add({t:'s',k,x:rnd(.3,.7),y:rnd(.35,.9),s:K.WIDE[k]?.24:(P&&P.s)||.14,r:Math.round(rnd(-16,16))});return}
   if(b.classList.contains('et')){add({t:'t',k:b.dataset.k,x:rnd(.4,.6),y:rnd(.04,.14),s:.26,r:Math.round(rnd(-12,12))});return}
   if(b.classList.contains('ec')){S.pc=b.dataset.c;fill();SFX.tick();return}
   if(b.classList.contains('ew')){S.pw=+b.dataset.w;fill();SFX.tick();return}
@@ -79,10 +93,10 @@ tray.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   if(b.classList.contains('epp')){S.paper=b.dataset.k;paint();fill();SFX.pop();changed()}});
 /* ===== แสตมป์ (ด้านหลัง) ===== */
 const sr=$('#stpRow');if(sr){sr.innerHTML=[0,1,2,3].map(i=>`<button type="button" class="esp${i===S.stamp?' on':''}" data-i="${i}">${K.stamp(i)}</button>`).join('');
-  sr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.stamp=+b.dataset.i;sr.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ac();SFX.pop();changed()})}
+  sr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.stamp=+b.dataset.i;sr.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ac();changed()})}
 function stampUI(){if(sr)sr.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.i===S.stamp))}
 /* ===== API ===== */
-window.CEdit={
+window.CEdit={snd:SND,
   get(){return{paper:S.paper,deco:K.clean(S.deco),photoT:{x:+S.photoT.x.toFixed(4),y:+S.photoT.y.toFixed(4),s:+S.photoT.s.toFixed(3)},stamp:S.stamp}},
   drawBlob,drawURL(){return inked()?pen.toDataURL('image/png'):null},
   set(d){if(!d)return;if(typeof d.paper==='string'&&d.paper in K.PAPER)S.paper=d.paper;if(Array.isArray(d.deco))S.deco=K.clean(d.deco);if(d.photoT&&typeof d.photoT==='object')S.photoT={x:+d.photoT.x||0,y:+d.photoT.y||0,s:Math.max(1,Math.min(3,+d.photoT.s||1))};
