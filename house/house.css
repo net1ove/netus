@@ -66,3 +66,5 @@ input[type=range]{width:100%;accent-color:var(--rs);height:32px}
 .top:has(.done:not([hidden]))~.bot{top:calc(126px + var(--sat))}@media(min-width:760px){.top:has(.done:not([hidden]))~.bot{top:auto}}
 @media(prefers-reduced-motion:reduce){.done{animation:none}}
 @media(max-width:759px){body:has(.done:not([hidden])) #toasts{top:calc(132px + var(--sat));bottom:auto;right:64px;left:10px;width:auto;transform:none}}
+
+@media(min-width:760px){.pcard>.rowx.sc{flex-wrap:wrap}}
