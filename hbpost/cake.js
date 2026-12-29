@@ -16,7 +16,9 @@ HB.cakeClean=function(c){const d=HB.cakeDefault();if(!c||typeof c!=='object')ret
   if(c.on===false)d.on=false;
   for(const [k,L] of [['shape',HB.CAKE_SHAPES],['col',HB.CAKE_COLS],['cream',HB.CREAM_COLS],['tip',HB.TIPS],['cc',HB.CANDLE_COLS]])if(L.some(x=>x[0]===c[k]))d[k]=c[k];
   if(c.cnd==='spark')d.cnd='spark';
-  if(Array.isArray(c.st))d.st=c.st.slice(0,80).filter(s=>s&&Array.isArray(s.p)).map(s=>({t:HB.TIPS.some(x=>x[0]===s.t)?s.t:'round',c:HB.CREAM_COLS.some(x=>x[0]===s.c)?s.c:'white',p:s.p.slice(0,3*2400).map(v=>Math.round(+v||0))}));
+  if(Array.isArray(c.st)){let n=0;/* จำกัดที่จำนวนจุดรวม (ฟอร์มหยุดรับที่ ~1600 จุด) ไม่จำกัดจำนวนเส้น: แตะทีละจุดหลายร้อยครั้งต้องขึ้นครบ */
+    for(const s of c.st){if(n>=2400)break;if(!s||!Array.isArray(s.p)||s.p.length<3)continue;const p=s.p.slice(0,3*Math.floor((2400-n))).map(v=>Math.round(+v||0));p.length-=p.length%3;if(!p.length)continue;n+=p.length/3;
+      d.st.push({t:HB.TIPS.some(x=>x[0]===s.t)?s.t:'round',c:HB.CREAM_COLS.some(x=>x[0]===s.c)?s.c:'white',p})}}
   return d};
 
 /* ---------- สี ---------- */
