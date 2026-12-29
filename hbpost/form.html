@@ -7,7 +7,7 @@
 <title>Birthday Post · Make your letter · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Sriracha&family=Courier+Prime&family=Sarabun:wght@400&family=VT323&family=Chakra+Petch:wght@400&family=Fredoka:wght@500;600;700&family=Mitr:wght@500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="card.css?v=1424">
+<link rel="stylesheet" href="card.css?v=1426">
 <style>
 :root{--ease:cubic-bezier(.22,1,.36,1);--red:#c8312c;--ink:#2e2724;--mute:rgba(46,39,36,.55);--line:rgba(46,39,36,.16)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -82,8 +82,8 @@ button{font:inherit;color:inherit}
 .seg{display:flex;gap:16px}
 .seg button{border:0;background:none;cursor:pointer;padding:2px 0;color:var(--mute);border-bottom:2px solid transparent;transition:color .2s,border-color .3s}
 .seg button.on{color:var(--ink);border-bottom-color:var(--red)}
-.stamps{display:flex;gap:12px}
-.stamps button{width:46px;height:56px;border:0;padding:0;background:none;cursor:pointer;position:relative;transition:transform .2s var(--ease)}
+.stamps{display:flex;gap:8px;flex:1;min-width:0;justify-content:flex-end}
+.stamps button{width:min(42px,17%);aspect-ratio:46/56;height:auto;flex:0 1 auto;border:0;padding:0;background:none;cursor:pointer;position:relative;transition:transform .2s var(--ease)}
 .stamps button .hb-stp{position:absolute;inset:0;width:100%;right:auto;top:auto;--u:3.4px}
 .stamps button.on{transform:translateY(-3px)}
 .stamps button.on::after{content:"";position:absolute;left:20%;right:20%;bottom:-8px;height:2px;background:var(--red);border-radius:2px}
@@ -161,7 +161,7 @@ html.narrow #panel{background:linear-gradient(180deg,rgba(15,23,48,0),rgba(15,23
 </head>
 <body>
 <div id="desk">
-  <div id="top"><div class="brand">Net<i>1ove</i></div><nav id="mtabs"><button type="button" data-t="pic" class="on">Picture</button><button type="button" data-t="wri">Writing</button></nav></div>
+  <div id="top"><div class="brand">Net<i>1ove</i></div><nav id="mtabs"><button type="button" data-t="pic" class="on">Picture</button><button type="button" data-t="wri">Writing</button><button type="button" data-t="ext">Extras</button></nav></div>
   <div id="stage"></div>
   <div id="panel">
     <!-- หน้า 1: แต่งรูป -->
@@ -182,6 +182,11 @@ html.narrow #panel{background:linear-gradient(180deg,rgba(15,23,48,0),rgba(15,23
       <label class="fl"><span>Date</span><input id="date" type="date"></label>
       <div class="opt"><span>Lettering</span><div class="seg" id="fonts"><button type="button" data-f="typed" style="font-family:'Courier Prime',monospace">Typed</button><button type="button" data-f="hand" class="on" style="font-family:Caveat,cursive;font-size:19px">Handwritten</button><button type="button" data-f="pixel" style="font-family:VT323,monospace;font-size:19px">Pixel</button></div></div>
       <div class="opt"><span>Stamp</span><div class="stamps" id="stamps"></div></div>
+      <button class="big" type="button" id="toExt">Next: extras →</button>
+    </section>
+    <!-- หน้า 2.5: ของแถม (ตราประทับดาว + โพสต์อิท) -->
+    <section class="pg" id="pgExt">
+      <p class="sent">Pick the postmark ink and add a post-it. You can see it on the letter.</p>
       <div class="opt"><span>Postmark</span><div class="pms" id="pms"></div></div>
       <div class="fl" style="margin-top:12px"><span>Post-it <b id="ncnt">0 / 80</b></span>
         <div class="pnote"><div class="pad" id="pad"><textarea id="note" maxlength="80" placeholder="Write anything"></textarea></div>
@@ -210,7 +215,7 @@ html.narrow #panel{background:linear-gradient(180deg,rgba(15,23,48,0),rgba(15,23
   <div id="shErr" hidden><p id="shErrT"></p><button class="big" type="button" id="shRetry">Try again</button><button class="big line" type="button" id="shClose">Close</button></div></div></div>
 <script src="../config.js?v=1"></script>
 <script src="../lib/supabase.js"></script>
-<script src="card.js?v=1424"></script>
+<script src="card.js?v=1426"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
@@ -345,10 +350,10 @@ $('#stamps').innerHTML=HB.STAMPS.map(s=>`<button type="button" data-s="${s[0]}" 
 $('#stamps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(ST.stamp===b.dataset.s){dropStamp();return}const pv=(card.querySelector('.hb-stp .hb-stpi')||{}).innerHTML;ST.stamp=b.dataset.s;marks();back();dropStamp(pv);say('Now a stamp')});
 $('#fonts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.font=b.dataset.f;marks();back();HB.sfx.tap()});
 $('#pms').innerHTML=HB.PMINKS.map(p=>`<button type="button" data-k="${p[0]}" aria-label="${p[0]} postmark"><svg viewBox="0 0 24 24"><path d="${HB.starPath(12,12.6,10,4.6)}" fill="none" stroke="${p[1]}" stroke-width="1.8" stroke-linejoin="round"/></svg></button>`).join('');
-$('#pms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.pm=b.dataset.k;HB.sfx.tap();marks();save()});
+$('#pms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.pm=b.dataset.k;HB.sfx.tap();marks();save();extPrev()});
 $('#nsw').innerHTML=HB.NOTES.map(n=>`<button type="button" data-k="${n[0]}" style="background:${n[1]}" aria-label="${n[0]} post-it"></button>`).join('');
-$('#nsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.nc=b.dataset.k;HB.sfx.tap();marks();save()});
-$('#note').addEventListener('input',ev=>{keySnd('note',ev);$('#ncnt').textContent=V('note').length+' / 80';save()});
+$('#nsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.nc=b.dataset.k;HB.sfx.tap();marks();save();extPrev()});
+$('#note').addEventListener('input',ev=>{keySnd('note',ev);$('#ncnt').textContent=V('note').length+' / 80';save();extPrev()});
 function marks(){$$('#papers button').forEach(b=>b.classList.toggle('on',b.dataset.p===ST.paper));$$('#stamps button').forEach(b=>b.classList.toggle('on',b.dataset.s===ST.stamp));$$('#fonts button').forEach(b=>b.classList.toggle('on',b.dataset.f===ST.font));$$('#pms button').forEach(b=>b.classList.toggle('on',b.dataset.k===ST.pm));$$('#nsw button').forEach(b=>b.classList.toggle('on',b.dataset.k===ST.nc));$('#pad').style.setProperty('--nc',HB.noteCol(ST.nc));$('#ncnt').textContent=V('note').length+' / 80'}
 
 /* ===== ปากกา ===== */
@@ -375,10 +380,15 @@ $('#ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 let busy=false;
 async function flipTo(bk){if(flipped===bk)return;flipped=bk;SEL=null;drawSel();penW.hidden=true;HB.sfx.flip();
   await HB.flipFx(card,bk,880);if(!bk&&ST.tool==='pen'){penW.hidden=false;penRest()}}
-function page(n){$$('.pg').forEach(p=>p.classList.toggle('on',p.id===n));$$('#mtabs button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='pic'&&n==='pgPic')||(b.dataset.t==='wri'&&n==='pgWri')));$('#mtabs').style.visibility=n==='pgSend'?'hidden':''}
-function goPic(){page('pgPic');flipTo(false);setTool(ST.tool)}
-function goWri(){page('pgWri');flipTo(true);back();say(V('msg')?'Who is it for?':'What do you want to tell them?')}
-$('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||sealed||busy)return;HB.sfx.tap();b.dataset.t==='pic'?goPic():goWri()});
+function page(n){$$('.pg').forEach(p=>p.classList.toggle('on',p.id===n));$$('#mtabs button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='pic'&&n==='pgPic')||(b.dataset.t==='wri'&&n==='pgWri')||(b.dataset.t==='ext'&&n==='pgExt')));$('#mtabs').style.visibility=n==='pgSend'?'hidden':''}
+function goPic(){card.classList.remove('hb-noted');page('pgPic');flipTo(false);setTool(ST.tool)}
+function goWri(){card.classList.remove('hb-noted');page('pgWri');flipTo(true);back();say(V('msg')?'Who is it for?':'What do you want to tell them?')}
+/* แท็บ Extras: การ์ดโชว์ตราดาวสีที่เลือก + โพสต์อิทจริงให้ดูก่อน */
+const onExt=()=>$('#pgExt').classList.contains('on');
+function extPrev(){if(!onExt())return;back({sealed:true});card.classList.toggle('hb-noted',!!V('note').trim())}
+function goExt(){page('pgExt');flipTo(true);extPrev();say('A little extra?')}
+$('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||sealed||busy)return;HB.sfx.tap();const t=b.dataset.t;t==='pic'?goPic():t==='ext'?goExt():goWri()});
+$('#toExt').addEventListener('click',()=>{HB.sfx.tap();goExt()});
 $('#toWrite').addEventListener('click',()=>{HB.sfx.tap();goWri()});
 
 /* ===== เขียน ===== */
@@ -395,7 +405,8 @@ $('#to').addEventListener('focus',()=>say('Who is it for?'));$('#from').addEvent
 /* ===== ปิดผนึก ===== */
 let sealed=false,env=null;
 async function seal(){if(busy)return;const d=dataNow();
-  if(!d.msg){toast('Write a message first');$('#msg').focus();return}if(!d.from){toast('Add your name in From');$('#from').focus();return}if(!d.to){toast('Add their name in To');$('#to').focus();return}
+  if(!d.msg||!d.from||!d.to){goWri();setTimeout(()=>{if(!d.msg){toast('Write a message first');$('#msg').focus()}else if(!d.from){toast('Add your name in From');$('#from').focus()}else{toast('Add their name in To');$('#to').focus()}},450);return}
+  card.classList.remove('hb-noted');back();
   busy=true;$('#panel').classList.add('out');$('#undo').hidden=true;say('Now a stamp');HB.ac();
   const u=cw.offsetWidth/100,ZS=root.classList.contains('narrow')?1.08:1.18;
   /* ซูมเข้ามุมแสตมป์ */
