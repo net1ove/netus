@@ -125,13 +125,33 @@ HB.RSTAMP=`<svg viewBox="0 0 240 200" class="hb-rst"><defs><linearGradient id="r
  <path d="M86 128q0-120 34-120t34 120z" fill="url(#rsH)"/><path d="M98 110q0-80 18-92" stroke="#fff" stroke-width="5" opacity=".16" fill="none" stroke-linecap="round"/></svg>`;
 
 /* ===== ครั่ง (ทองเบจ) ===== */
-HB.WAX=`<svg viewBox="0 0 120 120" class="hb-wax"><defs><radialGradient id="wxG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f4e0b0"/><stop offset=".55" stop-color="#d6b077"/><stop offset="1" stop-color="#a47b45"/></radialGradient>
- <radialGradient id="wxI" cx=".6" cy=".65" r=".7"><stop offset="0" stop-color="#ead1a0"/><stop offset="1" stop-color="#b48a52"/></radialGradient></defs>
+/* ===== ตราครั่ง: ตัวอักษร A–Z × สี แดง/ทอง/ดำ (ซินสั่ง 30 ธ.ค.) ===== */
+HB.WAXC={gold:{n:'Gold',a:'#f4e0b0',b:'#d6b077',c:'#a47b45',i0:'#ead1a0',i1:'#b48a52',rim:'#9c7440',hl:'#f8e8c4',ink:'#8e6634',lt:'#fbf0d4'},
+  red:{n:'Red',a:'#e88a7c',b:'#b8322a',c:'#7a1612',i0:'#c9483d',i1:'#8c1c16',rim:'#6e1410',hl:'#f2a497',ink:'#5e0f0b',lt:'#f6b3a8'},
+  black:{n:'Black',a:'#6c6a70',b:'#2d2c31',c:'#121115',i0:'#3a393f',i1:'#18171b',rim:'#0b0b0d',hl:'#8d8b93',ink:'#0d0d10',lt:'#b9b7c0',lo:.85}};
+HB.WAXL='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+let UID=0;HB.uid=svg=>{const n=++UID;return svg.replace(/id="([\w-]+)"/g,`id="$1_${n}"`).replace(/url\(#([\w-]+)\)/g,`url(#$1_${n})`)};
+HB.waxSVG=function(L,k){const c=HB.WAXC[k]||HB.WAXC.gold;L=HB.WAXL.includes(L)?L:'N';
+  return HB.uid(`<svg viewBox="0 0 120 120" class="hb-wax"><defs><radialGradient id="wxG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="${c.a}"/><stop offset=".55" stop-color="${c.b}"/><stop offset="1" stop-color="${c.c}"/></radialGradient>
+ <radialGradient id="wxI" cx=".6" cy=".65" r=".7"><stop offset="0" stop-color="${c.i0}"/><stop offset="1" stop-color="${c.i1}"/></radialGradient></defs>
  <path d="M60 6c14 0 18 6 28 9s18 12 20 24s8 18 4 30s-8 20-16 28s-22 14-36 14s-24-4-34-12s-14-18-16-30s0-22 6-32s14-18 26-24s10-7 18-7z" fill="url(#wxG)"/>
- <circle cx="60" cy="60" r="38" fill="url(#wxI)"/><circle cx="60" cy="60" r="38" fill="none" stroke="#9c7440" stroke-width="2.5" opacity=".7"/><circle cx="60" cy="60" r="33" fill="none" stroke="#f8e8c4" stroke-width="1.4" opacity=".6"/>
- <path d="M45 79V42h3l24 32V42" fill="none" stroke="#8e6634" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 42h12M66 42h12M40 79h12" stroke="#8e6634" stroke-width="3.6" stroke-linecap="round"/>
- <path d="M44 78V41h3l24 32V41" fill="none" stroke="#fbf0d4" stroke-width="1.4" opacity=".7" stroke-linejoin="round"/>
- <path d="M30 34q10-12 24-14" stroke="#fff" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round"/></svg>`;
+ <circle cx="60" cy="60" r="38" fill="url(#wxI)"/><circle cx="60" cy="60" r="38" fill="none" stroke="${c.rim}" stroke-width="2.5" opacity=".7"/><circle cx="60" cy="60" r="33" fill="none" stroke="${c.hl}" stroke-width="1.4" opacity=".6"/>
+ <g font-family="'Playfair Display','Times New Roman',serif" font-weight="600" font-size="50" text-anchor="middle">
+ <text x="61.2" y="78.4" fill="${c.lt}" opacity="${c.lo||.55}">${L}</text><text x="60" y="77" fill="${c.ink}">${L}</text><text x="59.4" y="76.2" fill="none" stroke="${c.rim}" stroke-width=".8" opacity=".6">${L}</text></g>
+ <path d="M30 34q10-12 24-14" stroke="#fff" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round"/></svg>`)};
+HB.WAX=HB.waxSVG('N','gold');
+HB.dropSVG=k=>{const c=HB.WAXC[k]||HB.WAXC.gold;return HB.uid(`<svg viewBox="0 0 40 56"><defs><radialGradient id="wdG" cx=".38" cy=".62" r=".7"><stop offset="0" stop-color="${c.a}"/><stop offset=".55" stop-color="${c.b}"/><stop offset="1" stop-color="${c.c}"/></radialGradient></defs><path d="M20 1C24 14 37 27 37 38.5A17 17 0 0 1 3 38.5C3 27 16 14 20 1z" fill="url(#wdG)"/><ellipse cx="13.5" cy="37" rx="3.6" ry="5.6" fill="#fff" opacity=".35"/></svg>`)};
+/* สีซอง (ซินสั่ง 30 ธ.ค.) */
+HB.ENVS=[['cream','#f3ede3'],['white','#fbf9f5'],['blush','#f1d6d3'],['sage','#d7dfca'],['sky','#d3e0ee'],['kraft','#d4b78e']];
+function hx(h){h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
+function shd(h,k){return'#'+hx(h).map(v=>Math.max(0,Math.min(255,Math.round(k<1?v*k:v+(255-v)*(k-1)))).toString(16).padStart(2,'0')).join('')}
+HB.styleEnv=function(e,o={}){const base=(HB.ENVS.find(x=>x[0]===o.env)||HB.ENVS[0])[1];
+  e.querySelector('.hb-eback').style.backgroundColor=base;e.querySelector('.hb-fo').style.backgroundColor=shd(base,1.08);
+  const st=(id,a,b)=>{const g=e.querySelector(`[id^="${id}_"]`);if(!g)return;const s=g.querySelectorAll('stop');s[0].setAttribute('stop-color',shd(base,a));s[1].setAttribute('stop-color',shd(base,b))};
+  st('epL',.955,1.01);st('epR',.94,.995);st('epB',1.06,.985);
+  e.querySelectorAll('.hb-epocket path[stroke]').forEach((p,i)=>{if(p.getAttribute('stroke')!=='#fff')p.setAttribute('stroke',shd(base,i?.88:.82))});
+  e.querySelector('.hb-ewax').innerHTML=HB.waxSVG(o.wl||'N',o.wax||'gold');e.querySelector('.hb-wdrop').innerHTML=HB.dropSVG(o.wax||'gold');
+  e.querySelector('.hb-ewax').style.filter=o.wax==='black'?'drop-shadow(calc(var(--u)*.2) calc(var(--u)*.45) calc(var(--u)*.35) rgba(10,8,6,.5))':''};
 
 /* ===== วันที่ ===== */
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -199,7 +219,7 @@ HB.fitMsg=function(c,t){const B=c.querySelector('.hb-back'),m=B.querySelector('.
 
 /* ===== ซอง ===== */
 HB.makeEnv=function(){const e=document.createElement('div');e.className='hb-env';
-  e.innerHTML=`<div class="hb-eshd"></div><div class="hb-eback"><div class="hb-liner"></div></div><div class="hb-eslot"></div>
+  e.innerHTML=HB.uid(`<div class="hb-eshd"></div><div class="hb-eback"><div class="hb-liner"></div></div><div class="hb-eslot"></div>
    <svg class="hb-epocket" viewBox="0 0 150 100" preserveAspectRatio="none"><defs><linearGradient id="epL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e2d4"/><stop offset="1" stop-color="#f3eee4"/></linearGradient>
     <linearGradient id="epR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#e6dfd1"/><stop offset="1" stop-color="#f1ebe1"/></linearGradient><linearGradient id="epB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f7f3ec"/><stop offset="1" stop-color="#efe8dc"/></linearGradient></defs>
     <path d="M0 0L75 54L0 100z" fill="url(#epL)"/><path d="M150 0L75 54L150 100z" fill="url(#epR)"/><path d="M0 100L75 46L150 100z" fill="url(#epB)"/>
@@ -209,7 +229,7 @@ HB.makeEnv=function(){const e=document.createElement('div');e.className='hb-env'
    <div class="hb-fcs"><i></i></div>
    <div class="hb-flap"><div class="hb-fo"><b class="hb-fsd"></b></div><div class="hb-fi"><div class="hb-liner"></div><b class="hb-fsd"></b></div></div>
    <div class="hb-ewax">${HB.WAX}</div><i class="hb-glow"></i>
-   <div class="hb-wdrop"><svg viewBox="0 0 40 56"><defs><radialGradient id="wdG" cx=".38" cy=".62" r=".7"><stop offset="0" stop-color="#f4e0b0"/><stop offset=".55" stop-color="#d6b077"/><stop offset="1" stop-color="#a47b45"/></radialGradient></defs><path d="M20 1C24 14 37 27 37 38.5A17 17 0 0 1 3 38.5C3 27 16 14 20 1z" fill="url(#wdG)"/><ellipse cx="13.5" cy="37" rx="3.6" ry="5.6" fill="#fff" opacity=".35"/></svg></div>`;
+   <div class="hb-wdrop"><svg viewBox="0 0 40 56"><defs><radialGradient id="wdG" cx=".38" cy=".62" r=".7"><stop offset="0" stop-color="#f4e0b0"/><stop offset=".55" stop-color="#d6b077"/><stop offset="1" stop-color="#a47b45"/></radialGradient></defs><path d="M20 1C24 14 37 27 37 38.5A17 17 0 0 1 3 38.5C3 27 16 14 20 1z" fill="url(#wdG)"/><ellipse cx="13.5" cy="37" rx="3.6" ry="5.6" fill="#fff" opacity=".35"/></svg></div>`);
   e.querySelectorAll('.hb-eback,.hb-fo').forEach(p=>p.insertAdjacentHTML('afterbegin',`<i class="hb-gr" style="background-image:url(${HB.grain()})"></i>`));
   const ro=new ResizeObserver(()=>e.style.setProperty('--u',(e.clientWidth/100)+'px'));ro.observe(e);
   return e};

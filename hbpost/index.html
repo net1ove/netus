@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0f1730">
 <title>Birthday Post · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Sriracha&family=Courier+Prime&family=Sarabun:wght@400&family=VT323&family=Chakra+Petch:wght@400&family=Fredoka:wght@500;600;700&family=Mitr:wght@500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=DM+Sans:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="card.css?v=1428">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Sriracha&family=Courier+Prime&family=Sarabun:wght@400&family=VT323&family=Chakra+Petch:wght@400&family=Fredoka:wght@500;600;700&family=Mitr:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,400;1,500&family=DM+Sans:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="card.css?v=1431">
 <style>
 :root{--ease:cubic-bezier(.22,1,.36,1);--red:#c8312c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -83,8 +83,8 @@ html,body{background:#0f1730}body{color:#f3ead9}
 </div>
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js?v=1"></script>
-<script src="card.js?v=1428"></script>
-<script src="cake.js?v=1428"></script>
+<script src="card.js?v=1431"></script>
+<script src="cake.js?v=1431"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -102,7 +102,7 @@ const SAMPLE=!PREVIEW&&!OCODE;if(SAMPLE)root.classList.add('sample');
 function applyDraft(d){if(!d)return;['to','from','date','msg','font','stamp','paper'].forEach(k=>{if(d[k]!=null&&String(d[k]).trim()!=='')DATA[k]=String(d[k])});
   if(Array.isArray(d.objs))DATA.objs=d.objs.filter(o=>o&&(o.t==='st'||o.t==='tp'||(o.t==='ph'&&o.src)));
   DATA.note=String(d.note||'').slice(0,80);DATA.nc=String(d.nc||'yellow');DATA.pm=String(d.pm||'black');
-  DATA.cake=d.cake?HB.cakeClean(d.cake):null;DATA.ink=d.ink||null;if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
+  DATA.cake=d.cake?HB.cakeClean(d.cake):null;if(HB.ENVS.some(x=>x[0]===d.env))DATA.env=d.env;if(HB.WAXC[d.wax])DATA.wax=d.wax;if(HB.WAXL.includes(d.wl))DATA.wl=d.wl;DATA.ink=d.ink||null;if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__hbpostDraft}catch(e){}applyDraft(d)}
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
@@ -126,7 +126,7 @@ $('#iFrom').textContent=DATA.from;
 $('#buddy').innerHTML=HB.MASCOT+'<div class="hb-say" id="say"></div>';
 let sayT=0;function say(t){const s=$('#say');clearTimeout(sayT);s.classList.add('hide');sayT=setTimeout(()=>{s.textContent=t;s.classList.toggle('hide',!t)},220)}
 
-const card=HB.makeCard(),env=HB.makeEnv();
+const card=HB.makeCard(),env=HB.makeEnv();HB.styleEnv(env,{env:DATA.env,wax:DATA.wax,wl:DATA.wl});
 HB.setPaper(card,DATA.paper);
 DATA.objs.forEach(o=>{const e=HB.objEl(o,o.t==='ph'?srcOf(o.src):null);card.querySelector('.hb-objs').appendChild(e)});
 if(DATA.ink){const i=card.querySelector('.hb-inkimg');i.src=srcOf(DATA.ink);i.hidden=false}
