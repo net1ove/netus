@@ -7,7 +7,7 @@
 <title>Birthday Post · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Sriracha&family=Courier+Prime&family=Sarabun:wght@400&family=VT323&family=Chakra+Petch:wght@400&family=Fredoka:wght@500;600;700&family=Mitr:wght@500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=DM+Sans:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="card.css?v=1426">
+<link rel="stylesheet" href="card.css?v=1428">
 <style>
 :root{--ease:cubic-bezier(.22,1,.36,1);--red:#c8312c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -43,6 +43,24 @@ html.sample .sbadge{display:inline-block}
 
 /* ===== โทนกลางคืน น้ำเงิน แสงเทียน ===== */
 html,body{background:#0f1730}body{color:#f3ead9}
+/* เค้ก + เป่าเทียน */
+#cakeLay{position:absolute;inset:0;z-index:11;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:calc(env(safe-area-inset-top) + 56px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+#cakeLay.on{display:flex}
+#cakeLay .ckbg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 60%,rgba(8,10,26,.82),rgba(3,4,14,.94));opacity:0;transition:opacity 1.2s var(--ease)}
+#cakeLay.on .ckbg{opacity:1}
+#cakeLay.dark .ckbg{opacity:1;background:radial-gradient(120% 80% at 50% 60%,rgba(4,5,16,.78),rgba(1,2,8,.96))}
+.ckt{position:relative;margin:0;font:italic 400 clamp(28px,6vw,44px)/1.15 "Playfair Display","Sriracha",serif;color:#f6ecd8;text-shadow:0 2px 18px rgba(255,190,110,.35)}
+.cks{position:relative;margin:6px 0 0;font-size:15px;color:rgba(243,234,217,.72);min-height:1.5em}
+.ckw{position:relative;flex:0 0 auto}
+.ckw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
+.ckbt{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:96px}
+.ckor{margin:0;font-size:14px;color:rgba(243,234,217,.62)}
+.ckmeter{width:150px;height:4px;border-radius:9px;background:rgba(243,234,217,.16);overflow:hidden;opacity:0;transition:opacity .4s}
+.ckmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd9a0,#ff9e6e);border-radius:9px}
+.ckmeter.on{opacity:1}
+.ckdn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.ckdn[hidden]{display:none}
+.ckfade{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.ckfade.hid{opacity:0;transform:translateY(8px);pointer-events:none}
 .brand,#mus,#intro h1{color:#f3ead9}
 .btn.ghost{background:rgba(20,30,62,.55);color:#f3ead9;border-color:rgba(243,234,217,.28)}
 </style>
@@ -55,11 +73,18 @@ html,body{background:#0f1730}body{color:#f3ead9}
   <canvas id="cf"></canvas>
   <div id="intro"><h1><b id="iFrom">เรา</b> sent you a letter</h1><button class="btn red" id="open" type="button">Open it</button></div>
   <div id="buddy" class="hb-buddy"></div>
+  <div id="cakeLay"><div class="ckbg"></div>
+    <p class="ckt ckfade" id="ckT">Make a wish</p><p class="cks ckfade" id="ckS">Close your eyes, make a wish…</p>
+    <div class="ckw" id="ckW"><canvas id="ckCv"></canvas></div>
+    <div class="ckbt"><div class="ckfade" id="ckA" style="display:flex;flex-direction:column;align-items:center;gap:10px"><button class="btn red" id="ckBlow" type="button">Blow out the candle</button><div class="ckmeter" id="ckM"><i></i></div><p class="ckor" id="ckOr">or tap the flame</p></div>
+      <div class="ckdn ckfade hid" id="ckD" hidden><button class="btn ghost" id="ckBack" type="button">Back to the letter</button><button class="btn ghost" id="ckRe" type="button">Light it again</button></div></div>
+  </div>
   <div id="bar"><button class="btn ghost" id="again" type="button">Open again</button></div>
 </div>
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js?v=1"></script>
-<script src="card.js?v=1426"></script>
+<script src="card.js?v=1428"></script>
+<script src="cake.js?v=1428"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -70,14 +95,14 @@ function anim(el,k,o){const a=el.animate(k,Object.assign({fill:'forwards',easing
 
 /* ===== ข้อมูล ===== */
 const DATA={to:'ที่รัก',from:'เรา',date:'',msg:'สุขสันต์วันเกิดนะ\nขอให้ปีนี้เป็นปีที่ใจดีกับเธอที่สุด ยิ้มเยอะๆ กินของอร่อยเยอะๆ แล้วก็อยู่กับเราไปนานๆ นะ',
-  font:'hand',stamp:'cake',paper:'cream',ink:null,music:null,musicStart:0,pm:'navy',note:'คืนนี้ยังมีเซอร์ไพรส์\nรออยู่นะ',nc:'yellow',
+  font:'hand',stamp:'cake',paper:'cream',ink:null,music:null,musicStart:0,pm:'navy',note:'คืนนี้ยังมีเซอร์ไพรส์\nรออยู่นะ',nc:'yellow',cake:Object.assign(HB.cakeDefault(),{col:'pink',cream:'white',cnd:'big',cc:'gold',st:HB.cakeSample('round')}),
   objs:[{t:'ph',src:'sample.jpg',x:.5,y:.5,w:.47,r:0,ar:1.333},{t:'tp',k:'pink',x:.33,y:.19,w:.17,r:-14},{t:'tp',k:'butter',x:.69,y:.82,w:.16,r:-8},
     {t:'st',k:'cake',x:.16,y:.7,w:.19,r:-8},{t:'st',k:'balloons',x:.85,y:.27,w:.18,r:8},{t:'st',k:'hbd',x:.17,y:.24,w:.16,r:-10},{t:'st',k:'heart',x:.83,y:.72,w:.12,r:12},{t:'st',k:'sparkle',x:.73,y:.13,w:.09,r:0}]};
 const SAMPLE=!PREVIEW&&!OCODE;if(SAMPLE)root.classList.add('sample');
 function applyDraft(d){if(!d)return;['to','from','date','msg','font','stamp','paper'].forEach(k=>{if(d[k]!=null&&String(d[k]).trim()!=='')DATA[k]=String(d[k])});
   if(Array.isArray(d.objs))DATA.objs=d.objs.filter(o=>o&&(o.t==='st'||o.t==='tp'||(o.t==='ph'&&o.src)));
   DATA.note=String(d.note||'').slice(0,80);DATA.nc=String(d.nc||'yellow');DATA.pm=String(d.pm||'black');
-  DATA.ink=d.ink||null;if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
+  DATA.cake=d.cake?HB.cakeClean(d.cake):null;DATA.ink=d.ink||null;if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__hbpostDraft}catch(e){}applyDraft(d)}
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
@@ -126,7 +151,41 @@ function placeIntro(){const b=envAt('intro');setBox(env,b);env.style.transform='
 
 let phase=0,typed=false,typing=0,flipping=false,noted=false,noteT=0;
 /* โพสต์อิท: ลอยมาแปะหลังอ่านจบ (ข้อความพิมพ์ครบ) ถ้าคนส่งเขียนไว้ */
-function noteGo(ms){clearTimeout(noteT);if(noted||!(DATA.note||'').trim())return;noteT=setTimeout(()=>{if(noted||!card.classList.contains('bk')||flipping)return;noted=true;HB.noteIn(card)},ms)}
+function noteGo(ms){clearTimeout(noteT);if(noted||!(DATA.note||'').trim()){cakeGo(ms+2200);return}noteT=setTimeout(()=>{if(noted||!card.classList.contains('bk')||flipping)return;noted=true;HB.noteIn(card);cakeGo(3600)},ms)}
+/* ===== เค้ก: ขึ้นมาหลังอ่านจบ/โพสต์อิทแปะ เป่าไมค์ให้เทียนดับ (แตะเปลวไฟแทนได้) ===== */
+const hasCake=()=>!!(DATA.cake&&DATA.cake.on);
+let caked=false,cakeT=0,CK=null,micStop=null,lkA=0,taps=0;
+function lightTo(v,ms){cancelAnimationFrame(lkA);const a=HB.lightK,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);HB.lightK=a+(v-a)*(1-Math.pow(1-k,3));if(k<1)lkA=requestAnimationFrame(f)};lkA=requestAnimationFrame(f)}
+function ckSize(){const W=innerWidth,H=innerHeight,w=Math.min(W*.9,(H-300)*400/440,520);const e=$('#ckW');e.style.width=w+'px';e.style.height=w*440/400+'px';if(CK&&CK.fit())CK.redraw()}
+function cakeGo(ms){clearTimeout(cakeT);if(caked||!hasCake())return;cakeT=setTimeout(()=>{if(caked||phase<3||flipping||typing)return cakeGo(1200);showCake()},ms)}
+async function showCake(){caked=true;const L=$('#cakeLay');ckSize();
+  if(!CK){CK=new HB.Cake($('#ckCv'),{data:DATA.cake,sound:true,onOut:cakeOut});}else{CK.set(DATA.cake)}
+  CK.relight();CK.play();taps=0;
+  $('#ckT').textContent='Make a wish';$('#ckS').textContent='Close your eyes, make a wish…';$('#ckOr').textContent='or tap the flame';
+  $('#ckA').classList.remove('hid');$('#ckD').hidden=true;$('#ckD').classList.add('hid');$('#ckBlow').hidden=false;$('#ckM').classList.remove('on');
+  $('#bar').classList.remove('on');L.classList.remove('dark');L.classList.add('on');lightTo(.55,1400);HB.cakeSfx.rise();say('Make a wish first');
+  anim($('#ckW'),[{transform:`translateY(${innerHeight*.45}px) scale(.82)`,opacity:0},{opacity:1,offset:.35},{transform:'translateY(-8px) scale(1.01)',offset:.8},{transform:'none'}],{duration:RM?10:1300,easing:'cubic-bezier(.2,.8,.25,1)'});
+  [$('#ckT'),$('#ckS'),$('#ckA')].forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:RM?10:700,delay:RM?0:700+i*160,fill:'backwards'}))}
+function micOff(){if(micStop){try{micStop()}catch(e){}micStop=null}aud.volume=.8;$('#ckM').classList.remove('on')}
+$('#ckBlow').addEventListener('click',async e=>{e.stopPropagation();HB.ac();if(!CK||!CK.lit)return;HB.sfx.tap();
+  if(micStop)return;$('#ckOr').textContent='Getting the mic…';
+  try{aud.volume=.2;const bar=$('#ckM').querySelector('i');
+    micStop=await HB.blowMic(v=>{if(!CK||!CK.lit)return;bar.style.width=Math.min(100,CK.wind*100)+'%';if(v>.004)CK.blow(Math.min(.05,v*.5),1)});
+    $('#ckBlow').hidden=true;$('#ckM').classList.add('on');$('#ckOr').textContent='Blow on your phone, or tap the flame';say('Blow!')}
+  catch(err){aud.volume=.8;$('#ckBlow').hidden=true;$('#ckOr').textContent='No mic? Tap the flame to blow it out';say('Tap the flame!')}});
+$('#ckCv').addEventListener('click',e=>{if(!CK||!CK.lit)return;HB.ac();const hit=CK.hitFlame(e.clientX,e.clientY);if(!hit){$('#ckOr').textContent='Tap right on the flame';return}
+  taps++;CK.blow(taps>=3?1.2:.42,e.clientX<CK.cv.getBoundingClientRect().left+CK.cv.getBoundingClientRect().width/2?1:-1);HB.cakeSfx.puff();if(CK.lit)$('#ckOr').textContent=taps===1?'Again!':'One more!'});
+function cakeOut(){const L=$('#cakeLay');micOff();L.classList.add('dark');lightTo(.28,900);$('#ckA').classList.add('hid');$('#ckT').classList.add('hid');$('#ckS').classList.add('hid');say('');
+  setTimeout(()=>{if(!caked)return;HB.cakeSfx.win();try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}
+    const r=$('#ckW').getBoundingClientRect();HB.sfx.confetti();HB.confetti(cf,innerWidth/2,r.top+r.height*.35);
+    $('#ckT').textContent='Happy birthday, '+DATA.to;$('#ckS').textContent='Your wish is on its way';$('#ckT').classList.remove('hid');$('#ckS').classList.remove('hid');
+    $('#ckD').hidden=false;requestAnimationFrame(()=>$('#ckD').classList.remove('hid'));say('Happy birthday!')},1500)}
+function cakeHide(){const L=$('#cakeLay');micOff();clearTimeout(cakeT);if(CK)CK.stop();L.classList.remove('on','dark');lightTo(1,1200);$('#bar').classList.add('on')}
+$('#ckBack').addEventListener('click',()=>{HB.sfx.tap();cakeHide();say('Tap the letter to flip it')});
+$('#ckRe').addEventListener('click',()=>{HB.sfx.tap();HB.cakeSfx.rise();CK.relight();taps=0;$('#cakeLay').classList.remove('dark');lightTo(.55,900);
+  $('#ckD').classList.add('hid');setTimeout(()=>{$('#ckD').hidden=true},400);$('#ckT').textContent='Make another wish';$('#ckS').textContent='Close your eyes…';
+  $('#ckA').classList.remove('hid');$('#ckBlow').hidden=!!micStop;$('#ckOr').textContent='or tap the flame';say('Make a wish first')});
+addEventListener('resize',()=>{if($('#cakeLay').classList.contains('on'))ckSize()});
 function resetScene(){scene.innerHTML='';env.classList.remove('open');env.classList.remove('nowax');env.getAnimations({subtree:true}).forEach(a=>a.cancel());card.getAnimations({subtree:true}).forEach(a=>a.cancel());
   card.classList.remove('bk','tap');card.style.cssText='';card.style.setProperty('--pc',HB.paper(DATA.paper));
   const slot=env.querySelector('.hb-eslot');slot.appendChild(card);card.style.position='absolute';card.style.left='4%';card.style.top='5%';card.style.width='92%';
@@ -135,7 +194,7 @@ function resetScene(){scene.innerHTML='';env.classList.remove('open');env.classL
   scene.appendChild(env);layout();placeIntro();
   /* ลอยเบาๆ รอแตะ */
   if(!RM)env.animate([{translate:'0 0'},{translate:'0 -6px'},{translate:'0 0'}],{duration:3600,iterations:Infinity,easing:'ease-in-out'});
-  $('#intro').classList.remove('gone');$('#bar').classList.remove('on');HB.renderBack(card,DATA,{sealed:true,noMsg:true});typed=false;clearTimeout(noteT);noted=false;card.classList.remove('hb-noted');
+  $('#intro').classList.remove('gone');$('#bar').classList.remove('on');HB.renderBack(card,DATA,{sealed:true,noMsg:true});typed=false;clearTimeout(noteT);noted=false;card.classList.remove('hb-noted');if(typeof cakeHide==='function'&&caked){cakeHide();$('#bar').classList.remove('on')}caked=false;clearTimeout(cakeT);HB.lightK=1;
   say(SAMPLE?'Special delivery! Open it':'Special delivery for you!');phase=0}
 resetScene();
 addEventListener('resize',()=>{layout();if(phase===0)placeIntro();else if(phase>=3){setBox(card,cardFinal())}});
@@ -188,7 +247,7 @@ async function typeMsg(){const m=card.querySelector('.hb-msg'),t=[...DATA.msg];c
   typing=0;typed=true;noteGo(1300);setTimeout(()=>{const c=m.querySelector('.cur');if(c)c.remove()},1400)}
 $('#again').addEventListener('click',()=>{HB.sfx.tap();resetScene()});
 
-if(QA)window.__qa={open,flip,phase:()=>phase,finishType,DATA};
+if(QA)window.__qa={open,flip,phase:()=>phase,finishType,DATA,showCake,cake:()=>CK,caked:()=>caked};
 })();
 </script>
 </body>

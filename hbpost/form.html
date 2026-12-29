@@ -7,7 +7,7 @@
 <title>Birthday Post · Make your letter · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Sriracha&family=Courier+Prime&family=Sarabun:wght@400&family=VT323&family=Chakra+Petch:wght@400&family=Fredoka:wght@500;600;700&family=Mitr:wght@500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="card.css?v=1426">
+<link rel="stylesheet" href="card.css?v=1428">
 <style>
 :root{--ease:cubic-bezier(.22,1,.36,1);--red:#c8312c;--ink:#2e2724;--mute:rgba(46,39,36,.55);--line:rgba(46,39,36,.16)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -121,6 +121,22 @@ html.narrow #mtabs{gap:16px}
 html.narrow #pgSend .sent{margin-top:30px}
 html.narrow .sgrid{grid-template-columns:repeat(6,1fr);max-height:none}
 @media (prefers-reduced-motion:reduce){.hb-masc,.hb-masc .arm{animation:none}}
+/* แท็บเค้ก */
+#cakeBox{position:absolute;display:none;z-index:6}
+#cakeBox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+html.caking #cakeBox{display:block;animation:pgIn .5s var(--ease)}
+html.caking .cw{opacity:0;pointer-events:none;transition:opacity .35s}
+html.caking #undo{display:none}
+#cakeBox.off canvas{opacity:.22;filter:grayscale(.5);pointer-events:none;transition:opacity .4s}
+#cakeBox .ckno{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:15px;color:var(--mute);display:none}
+#cakeBox.off .ckno{display:block}
+.ckc{display:flex;gap:9px;flex-wrap:wrap}
+.ckc button{width:30px;height:30px;border:0;padding:0;border-radius:50%;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 3px 7px -3px rgba(0,0,0,.6);transition:transform .2s var(--ease)}
+.ckc button.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ink)}
+.ckc button:active{transform:scale(.92)}
+#pgCake .seg{flex-wrap:wrap;gap:6px 14px}
+#ckOpts.off{opacity:.35;pointer-events:none}
+.cktool{display:flex;gap:18px;margin:-4px 0 10px 78px}
 
 /* ===== โทนกลางคืน น้ำเงิน แสงเทียน (ซินสั่ง 30 ธ.ค.) ===== */
 :root{--ink:#f3ead9;--mute:rgba(243,234,217,.62);--line:rgba(243,234,217,.18)}
@@ -161,8 +177,9 @@ html.narrow #panel{background:linear-gradient(180deg,rgba(15,23,48,0),rgba(15,23
 </head>
 <body>
 <div id="desk">
-  <div id="top"><div class="brand">Net<i>1ove</i></div><nav id="mtabs"><button type="button" data-t="pic" class="on">Picture</button><button type="button" data-t="wri">Writing</button><button type="button" data-t="ext">Extras</button></nav></div>
+  <div id="top"><div class="brand">Net<i>1ove</i></div><nav id="mtabs"><button type="button" data-t="pic" class="on">Picture</button><button type="button" data-t="wri">Writing</button><button type="button" data-t="ext">Extras</button><button type="button" data-t="cake">Cake</button></nav></div>
   <div id="stage"></div>
+  <div id="cakeBox"><canvas id="ckCv"></canvas><div class="ckno">No cake this time</div></div>
   <div id="panel">
     <!-- หน้า 1: แต่งรูป -->
     <section class="pg on" id="pgPic">
@@ -191,6 +208,21 @@ html.narrow #panel{background:linear-gradient(180deg,rgba(15,23,48,0),rgba(15,23
       <div class="fl" style="margin-top:12px"><span>Post-it <b id="ncnt">0 / 80</b></span>
         <div class="pnote"><div class="pad" id="pad"><textarea id="note" maxlength="80" placeholder="Write anything"></textarea></div>
           <div class="side"><div class="nsw" id="nsw"></div><small>Sticks on after they finish reading (optional)</small></div></div></div>
+      <button class="big" type="button" id="toCake">Next: cake →</button>
+    </section>
+    <!-- หน้า 2.7: ทำเค้ก (บีบครีมเอง) -->
+    <section class="pg" id="pgCake">
+      <p class="sent" id="ckLead">Make them a cake. Drag on the cake to pipe cream. They blow out the candle after reading.</p>
+      <div class="opt"><span>Cake</span><div class="seg" id="ckOn"><button type="button" data-v="1" class="on">Add a cake</button><button type="button" data-v="0">No cake</button></div></div>
+      <div id="ckOpts">
+        <div class="opt"><span>Shape</span><div class="seg" id="ckShape"></div></div>
+        <div class="opt"><span>Colour</span><div class="ckc" id="ckCol"></div></div>
+        <div class="opt"><span>Cream</span><div class="ckc" id="ckCream"></div></div>
+        <div class="opt"><span>Tip</span><div class="seg" id="ckTip"></div></div>
+        <div class="cktool"><button type="button" class="lk" id="ckUndo">Undo cream</button><button type="button" class="lk" id="ckClear">Clear cream</button></div>
+        <div class="opt"><span>Candle</span><div class="seg" id="ckCnd"><button type="button" data-v="big">Big candle</button><button type="button" data-v="spark">Sparkler</button></div></div>
+        <div class="opt" id="ckCcRow"><span>Wax</span><div class="ckc" id="ckCc"></div></div>
+      </div>
       <button class="big" type="button" id="seal">Seal my letter →</button>
     </section>
     <!-- หน้า 3: ส่ง -->
@@ -215,7 +247,8 @@ html.narrow #panel{background:linear-gradient(180deg,rgba(15,23,48,0),rgba(15,23
   <div id="shErr" hidden><p id="shErrT"></p><button class="big" type="button" id="shRetry">Try again</button><button class="big line" type="button" id="shClose">Close</button></div></div></div>
 <script src="../config.js?v=1"></script>
 <script src="../lib/supabase.js"></script>
-<script src="card.js?v=1426"></script>
+<script src="card.js?v=1428"></script>
+<script src="cake.js?v=1428"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
@@ -228,7 +261,7 @@ if(WO)$('#ctWrap').hidden=true;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
 
 /* ===== สถานะ ===== */
-const ST={objs:[],paper:'cream',strokes:[],ink:'black',size:10,font:'hand',stamp:'cake',pm:'black',nc:'yellow',tool:'photo'};
+const ST={objs:[],paper:'cream',strokes:[],ink:'black',size:10,font:'hand',stamp:'cake',pm:'black',nc:'yellow',tool:'photo',cake:HB.cakeDefault()};
 const photos=new Map();/* id -> {blob,url} */let pid=0;
 HB.desk($('#desk'));
 $('#buddy').innerHTML=HB.MASCOT+'<div class="hb-say" id="say"></div>';
@@ -250,7 +283,10 @@ function layout(){const W=innerWidth,H=innerHeight,narrow=W<820||W<H*1.05;root.c
   const cwid=Math.min(L.w*(narrow?.88:.8),(L.h-(narrow?96:220))*1.5,780);
   Object.assign(stage.style,{left:L.x+'px',top:L.y+'px',width:L.w+'px',height:L.h+'px'});
   Object.assign(cw.style,{width:cwid+'px',height:cwid/1.5+'px',left:(L.w-cwid)/2+'px',top:(narrow?(L.h-56-cwid/1.5)/2:(L.h-cwid/1.5)/2)+'px',transform:`rotate(${TH}deg)`});
-  card.style.setProperty('--u',cwid/100+'px');if(SEL)drawSel()}
+  card.style.setProperty('--u',cwid/100+'px');if(SEL)drawSel();
+  /* กล่องเค้ก: สัดส่วน 400x440 พอดีพื้นที่เวที */
+  {const ch=L.h-(narrow?40:120),cwd=Math.min(L.w*.94,ch*400/440,620),chh=cwd*440/400;
+   Object.assign($('#cakeBox').style,{left:L.x+(L.w-cwd)/2+'px',top:L.y+(narrow?(L.h-chh)/2-6:(L.h-chh)/2)+'px',width:cwd+'px',height:chh+'px'})}}
 let SEL=null;
 
 /* ===== วัตถุ ===== */
@@ -380,21 +416,47 @@ $('#ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 let busy=false;
 async function flipTo(bk){if(flipped===bk)return;flipped=bk;SEL=null;drawSel();penW.hidden=true;HB.sfx.flip();
   await HB.flipFx(card,bk,880);if(!bk&&ST.tool==='pen'){penW.hidden=false;penRest()}}
-function page(n){$$('.pg').forEach(p=>p.classList.toggle('on',p.id===n));$$('#mtabs button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='pic'&&n==='pgPic')||(b.dataset.t==='wri'&&n==='pgWri')||(b.dataset.t==='ext'&&n==='pgExt')));$('#mtabs').style.visibility=n==='pgSend'?'hidden':''}
+const PGT={pic:'pgPic',wri:'pgWri',ext:'pgExt',cake:'pgCake'};
+function page(n){$$('.pg').forEach(p=>p.classList.toggle('on',p.id===n));$$('#mtabs button').forEach(b=>b.classList.toggle('on',PGT[b.dataset.t]===n));
+  root.classList.toggle('caking',n==='pgCake');if(n==='pgCake')ckInit();else if(CK)CK.stop();$('#mtabs').style.visibility=n==='pgSend'?'hidden':''}
 function goPic(){card.classList.remove('hb-noted');page('pgPic');flipTo(false);setTool(ST.tool)}
 function goWri(){card.classList.remove('hb-noted');page('pgWri');flipTo(true);back();say(V('msg')?'Who is it for?':'What do you want to tell them?')}
 /* แท็บ Extras: การ์ดโชว์ตราดาวสีที่เลือก + โพสต์อิทจริงให้ดูก่อน */
 const onExt=()=>$('#pgExt').classList.contains('on');
 function extPrev(){if(!onExt())return;back({sealed:true});card.classList.toggle('hb-noted',!!V('note').trim())}
 function goExt(){page('pgExt');flipTo(true);extPrev();say('A little extra?')}
-$('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||sealed||busy)return;HB.sfx.tap();const t=b.dataset.t;t==='pic'?goPic():t==='ext'?goExt():goWri()});
+function goCake(){card.classList.remove('hb-noted');page('pgCake');flipTo(true);say(ST.cake.on?'Squeeze some cream!':'No cake? Okay!')}
+$('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||sealed||busy)return;HB.sfx.tap();const t=b.dataset.t;t==='pic'?goPic():t==='ext'?goExt():t==='cake'?goCake():goWri()});
 $('#toExt').addEventListener('click',()=>{HB.sfx.tap();goExt()});
+$('#toCake').addEventListener('click',()=>{HB.sfx.tap();goCake()});
+/* ===== เค้ก ===== */
+let CK=null;const ckStash={};
+function ckInit(){if(!CK){CK=new HB.Cake($('#ckCv'),{data:ST.cake,edit:true});ST.cake=CK.d;
+    CK.onChange=()=>{save();ckMarks()};CK.onFull=()=>toast('That is plenty of cream!');CK.onStart=()=>say('Squish…')}
+  CK.fit();CK.redraw();CK.play();ckMarks()}
+function ckSeg(id,L,key){const el=$('#'+id);el.innerHTML=L.map(([k,n])=>`<button type="button" data-v="${k}">${n}</button>`).join('')}
+function ckSw(id,L){$('#'+id).innerHTML=L.map(([k,c])=>`<button type="button" data-v="${k}" aria-label="${k}" style="background:${c}"></button>`).join('')}
+ckSeg('ckShape',HB.CAKE_SHAPES);ckSeg('ckTip',HB.TIPS);ckSw('ckCol',HB.CAKE_COLS);ckSw('ckCream',HB.CREAM_COLS);ckSw('ckCc',HB.CANDLE_COLS);
+function ckMarks(){const c=ST.cake;const on=(id,v)=>$$('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
+  on('ckOn',c.on?1:0);on('ckShape',c.shape);on('ckCol',c.col);on('ckCream',c.cream);on('ckTip',c.tip);on('ckCnd',c.cnd);on('ckCc',c.cc);
+  $('#ckCcRow').hidden=c.cnd!=='big';$('#ckOpts').classList.toggle('off',!c.on);$('#cakeBox').classList.toggle('off',!c.on);
+  $('#ckUndo').disabled=$('#ckClear').disabled=!c.st.length}
+function ckSet(fn){const b=fn;return e=>{const t=e.target.closest('button');if(!t)return;HB.sfx.tap();b(t.dataset.v);if(CK)CK.redraw();ckMarks();save()}}
+$('#ckOn').addEventListener('click',ckSet(v=>{ST.cake.on=v==='1';say(ST.cake.on?'Squeeze some cream!':'No cake? Okay!')}));
+$('#ckShape').addEventListener('click',ckSet(v=>{const c=ST.cake;if(v===c.shape)return;ckStash[c.shape]=c.st;c.st=ckStash[v]||[];c.shape=v}));
+$('#ckCol').addEventListener('click',ckSet(v=>{ST.cake.col=v}));
+$('#ckCream').addEventListener('click',ckSet(v=>{ST.cake.cream=v}));
+$('#ckTip').addEventListener('click',ckSet(v=>{ST.cake.tip=v}));
+$('#ckCnd').addEventListener('click',ckSet(v=>{ST.cake.cnd=v;if(CK)CK.relight()}));
+$('#ckCc').addEventListener('click',ckSet(v=>{ST.cake.cc=v}));
+$('#ckUndo').addEventListener('click',()=>{if(!CK)return;HB.sfx.tap();CK.undo();ckMarks();save()});
+$('#ckClear').addEventListener('click',()=>{if(!CK||!ST.cake.st.length)return;HB.sfx.tap();ckStash.__c=ST.cake.st.slice();CK.clear();ckMarks();save();toast('Cream cleared')});
 $('#toWrite').addEventListener('click',()=>{HB.sfx.tap();goWri()});
 
 /* ===== เขียน ===== */
 const V=id=>($('#'+id).value||'');
 const todayISO=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-function dataNow(){return{to:V('to').trim(),from:V('from').trim(),date:V('date')||todayISO(),msg:V('msg').trim(),font:ST.font,stamp:ST.stamp,pm:ST.pm,note:V('note').trim(),nc:ST.nc}}
+function dataNow(){return{to:V('to').trim(),from:V('from').trim(),date:V('date')||todayISO(),msg:V('msg').trim(),font:ST.font,stamp:ST.stamp,pm:ST.pm,note:V('note').trim(),nc:ST.nc,cake:ST.cake}}
 function back(o={}){HB.renderBack(card,dataNow(),o);$('#cnt').textContent=V('msg').length+' / 220'}
 const LEN={};let kT=0;function keySnd(id,ev){const v=V(id),n=v.length,p=LEN[id]??n;LEN[id]=n;const t=performance.now();if(t-kT<28)return;kT=t;
   if(n<p)HB.sfx.key('del');else if(n>p){const c=v.slice(-1),d=ev&&ev.data;HB.sfx.key(/\s/.test(d!=null?d.slice(-1):c)?'sp':'')}}
@@ -406,7 +468,7 @@ $('#to').addEventListener('focus',()=>say('Who is it for?'));$('#from').addEvent
 let sealed=false,env=null;
 async function seal(){if(busy)return;const d=dataNow();
   if(!d.msg||!d.from||!d.to){goWri();setTimeout(()=>{if(!d.msg){toast('Write a message first');$('#msg').focus()}else if(!d.from){toast('Add your name in From');$('#from').focus()}else{toast('Add their name in To');$('#to').focus()}},450);return}
-  card.classList.remove('hb-noted');back();
+  card.classList.remove('hb-noted');back();root.classList.remove('caking');if(CK)CK.stop();
   busy=true;$('#panel').classList.add('out');$('#undo').hidden=true;say('Now a stamp');HB.ac();
   const u=cw.offsetWidth/100,ZS=root.classList.contains('narrow')?1.08:1.18;
   /* ซูมเข้ามุมแสตมป์ */
@@ -479,13 +541,13 @@ function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).m
 
 /* ===== บันทึกในเครื่อง ===== */
 const KEY='hbpost-draft'+(WO?'-'+WO.o.slice(0,8):'');let svT=0;
-function save(){clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({objs:ST.objs.map(clean),paper:ST.paper,strokes:ST.strokes,font:ST.font,stamp:ST.stamp,pm:ST.pm,nc:ST.nc,note:V('note'),to:V('to'),from:V('from'),date:V('date'),msg:V('msg'),contact:V('contact'),trackAt:V('trackAt')}))}catch(e){}},400)}
+function save(){clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({objs:ST.objs.map(clean),paper:ST.paper,strokes:ST.strokes,font:ST.font,stamp:ST.stamp,pm:ST.pm,nc:ST.nc,cake:ST.cake,note:V('note'),to:V('to'),from:V('from'),date:V('date'),msg:V('msg'),contact:V('contact'),trackAt:V('trackAt')}))}catch(e){}},400)}
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 async function savePhotos(){try{const o={};for(const [k,v] of photos)if(ST.objs.some(x=>x.pid===k))o[k]=await b2d(v.blob);localStorage.setItem(KEY+'-ph',JSON.stringify(o))}catch(e){}}
 async function load(){let d=null,ph={};try{d=JSON.parse(localStorage.getItem(KEY)||'null');ph=JSON.parse(localStorage.getItem(KEY+'-ph')||'{}')}catch(e){}
   if(!d){$('#date').value=todayISO();return}
   for(const k in ph){try{const b=await (await fetch(ph[k])).blob();photos.set(k,{blob:b,url:URL.createObjectURL(b)})}catch(e){}}
-  ST.objs=(d.objs||[]).filter(o=>o.t!=='ph'||photos.has(o.pid));ST.paper=d.paper||'cream';ST.strokes=d.strokes||[];ST.font=d.font||'hand';ST.stamp=d.stamp||'cake';ST.pm=d.pm||'black';ST.nc=d.nc||'yellow';
+  ST.objs=(d.objs||[]).filter(o=>o.t!=='ph'||photos.has(o.pid));ST.paper=d.paper||'cream';ST.strokes=d.strokes||[];ST.font=d.font||'hand';ST.stamp=d.stamp||'cake';ST.pm=d.pm||'black';ST.nc=d.nc||'yellow';ST.cake=HB.cakeClean(d.cake);
   ['to','from','msg','note','contact','trackAt'].forEach(k=>{if(d[k])$('#'+k).value=d[k]});$('#date').value=d.date||todayISO();HB.setPaper(card,ST.paper);redrawInk()}
 
 /* ===== รวมข้อมูล ===== */
@@ -495,7 +557,7 @@ async function collect(){const d=dataNow();return{tpl:'hbpost',...d,paper:ST.pap
   objs:ST.objs.map(o=>{const c=clean(o);if(c.t==='ph'){c.src=(photos.get(c.pid)||{}).blob||null;delete c.pid}for(const k of['x','y','w','r','ar'])if(typeof c[k]==='number')c[k]=Math.round(c[k]*1e4)/1e4;return c}).filter(o=>o.t!=='ph'||o.src),
   ink:await inkBlob(),music,musicStart:secs(V('trackAt'))}}
 $('#prev').addEventListener('click',async()=>{HB.sfx.tap();window.__hbpostDraft=await collect();
-  const Lv=document.createElement('div');Lv.className='live';Lv.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">Back</button>';
+  const Lv=document.createElement('div');Lv.className='live';Lv.innerHTML='<iframe src="index.html?preview=1" allow="autoplay; microphone"></iframe><button type="button" class="live-x">Back</button>';
   document.body.appendChild(Lv);Lv.querySelector('.live-x').addEventListener('click',()=>Lv.remove())});
 
 /* ===== ส่งให้ร้าน ===== */
@@ -539,7 +601,7 @@ document.addEventListener('pointerdown',()=>HB.ac(),{once:true});
 (async()=>{await load();layout();render();marks();back();setTool('photo');HIST.length=0;$('#undo').disabled=true;
   say(ST.objs.length?'Welcome back! Keep going':'Start with a photo')})();
 addEventListener('resize',()=>{if(!sealed&&!busy){layout()}});
-if(/[?&]qa=1/.test(location.search))window.__qa={ST,select,addObj,seal,collect,goWri,goPic,setTool,layout};
+if(/[?&]qa=1/.test(location.search))window.__qa={ST,select,addObj,seal,collect,goWri,goPic,setTool,layout,ck:()=>CK};
 })();
 </script>
 </body>

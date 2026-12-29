@@ -232,8 +232,8 @@ HB.desk=function(el,opt={}){el.classList.add('hb-desk');
     /* เปลวเทียน: คลื่นช้าหลายความถี่ + สั่นสุ่มที่กรองให้นุ่ม */
     nz1+=(Math.random()-.5-nz1*.08)*.6;nz2+=(nz1-nz2)*.12;
     const f=RM?.9:Math.max(.55,Math.min(1.05,.86+.06*Math.sin(now*.0021)+.04*Math.sin(now*.0067+1.3)+.025*Math.sin(now*.017+2.1)+nz2*.05));
-    gl.style.opacity=f.toFixed(3);gl.style.transform=`scale(${(1+(f-.86)*.12).toFixed(4)})`;
-    const g=el.ownerDocument.querySelectorAll('.hb-glow');for(const e of g)e.style.opacity=(.62+(f-.86)*1.6).toFixed(3);
+    const LK=HB.lightK;gl.style.opacity=(f*LK).toFixed(3);gl.style.transform=`scale(${(1+(f-.86)*.12).toFixed(4)})`;
+    const g=el.ownerDocument.querySelectorAll('.hb-glow');for(const e of g)e.style.opacity=((.62+(f-.86)*1.6)*LK).toFixed(3);
     for(const p of FL){if(!RM){p.y+=p.vy;p.x+=p.vx+Math.sin(now*.0006+p.ph)*.06}if(p.y<-6){p.y=H+6;p.x=Math.random()*W}
       const near=Math.max(0,1-Math.hypot(p.x/W-.94,p.y/H-.1)*1.1),tw=.5+.5*Math.sin(now*.0016+p.ph*3);
       x.globalAlpha=Math.min(1,(.12+near*.75)*(.55+.45*tw)*f);x.fillStyle=near>.3?'#ffe2b0':'#c9d4f5';
@@ -259,11 +259,12 @@ HB.confetti=function(cv,ox,oy,opt={}){const x=cv.getContext('2d'),dpr=Math.min(2
     x.globalAlpha=1;if(alive)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})(t0)};
 
 /* ===== เสียง (สังเคราะห์เอง) ===== */
-let AC=null,OUT=null;HB.muted=false;
+let AC=null,OUT=null;HB.muted=false;HB.out=()=>{HB.ac();return OUT};HB.lightK=1;
 HB.ac=function(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;OUT=AC.createGain();OUT.connect(c);c.connect(AC.destination)}if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
 function nz(d,f0,f1,v,q,t0=0,type='bandpass'){const a=HB.ac();if(!a||HB.muted)return;const n=Math.max(1,a.sampleRate*d|0),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++){const t=i/n;c[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.min(1,t*3)),.5)*(1-t)}
   const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime+t0;s.buffer=b;fl.type=type;fl.Q.value=q||1;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+d);g.gain.value=v;s.connect(fl);fl.connect(g);g.connect(OUT);s.start(t)}
 function tn(f,d,v,t0=0,type='sine',f2){const a=HB.ac();if(!a||HB.muted)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(OUT);o.start(t);o.stop(t+d+.05)}
+HB.nz=nz;HB.tn=tn;
 HB.sfx={
   tap:()=>{nz(.05,2400,1800,.18,2);tn(880,.08,.05)},
   pop:()=>{tn(520,.12,.16,0,'sine',1100);nz(.06,3000,1200,.12,1.5)},
