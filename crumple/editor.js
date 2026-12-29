@@ -45,7 +45,7 @@ function hand(){const e=sel>=0&&tool!=='pen'?dk.querySelector(`[data-i="${sel}"]
   const at=(el,x,y)=>{el.style.transform=`translate(${bx+x*c-y*sn}px,${by+x*sn+y*c}px)`};at(oX,-w,-h);at(oR,w,h);ov.classList.add('on')}
 function render(){dk.innerHTML='';S.deco.forEach((d,i)=>{const e=K.item(d);e.dataset.i=i;if(i===sel)e.classList.add('sel');dk.appendChild(e)});hand()}
 function place(i){const d=S.deco[i],e=dk.querySelector(`[data-i="${i}"]`);if(!e)return;const up=e.classList.contains('lift');e.style.left=(d.x*100)+'%';e.style.top=(d.y/1.25*100)+'%';e.style.width=(d.s*100)+'%';e.style.transform=`translate(-50%,-50%) rotate(${d.r}deg)`+(up?' translate(3%,-6%) scale(1.12)':'');if(i===sel)hand()}
-function add(d){if(S.deco.length>=40){toast2('ติดได้สูงสุด 40 ชิ้นนะ');return}S.deco.push(d);sel=S.deco.length-1;render();const e=dk.querySelector(`[data-i="${sel}"]`);
+function add(d){if(S.deco.length>=40){toast2('40 items max');return}S.deco.push(d);sel=S.deco.length-1;render();const e=dk.querySelector(`[data-i="${sel}"]`);
   /* แบบในคลิป: ของชิ้นใหม่ลอยสูงเหนือการ์ด (ใหญ่ เอียง เงาไกล) แล้วหล่นลงแปะ */
   const T=`translate(-50%,-50%) rotate(${d.r}deg)`;
   if(e&&e.animate&&!RMo){e.animate([{transform:`${T} translate(26%,-34%) rotate(-9deg) scale(1.5)`,filter:'drop-shadow(14px 22px 10px rgba(40,20,10,.34))',opacity:0},{transform:`${T} translate(26%,-34%) rotate(-9deg) scale(1.5)`,filter:'drop-shadow(14px 22px 10px rgba(40,20,10,.34))',opacity:1,offset:.14},{transform:`${T} translate(2%,-3%) scale(1.04)`,filter:'drop-shadow(3px 5px 3px rgba(40,20,10,.26))',offset:.84},{transform:T,filter:'drop-shadow(0 0 0 rgba(40,20,10,0))',opacity:1}],{duration:480,easing:'cubic-bezier(.5,0,.7,.45)'});
@@ -85,14 +85,14 @@ const pend=()=>{if(cur){cur=null;changed()}};pen.addEventListener('pointerup',pe
 const inked=()=>!!(base||strokes.length);
 function drawBlob(){return inked()?new Promise(r=>pen.toBlob(b=>r(b),'image/png')):Promise.resolve(null)}
 /* ===== แถบเครื่องมือ ===== */
-const PC=[['#ffffff','ขาว'],['#2b211b','ดำ'],['#d6403a','แดง'],['#f2c14e','เหลือง']],PW=[[4,'เส้นเล็ก'],[8,'กลาง'],[14,'ใหญ่']];
+const PC=[['#ffffff','White'],['#2b211b','Black'],['#d6403a','Red'],['#f2c14e','Yellow']],PW=[[4,'Thin'],[8,'Medium'],[14,'Thick']];
 let pk='';
 function fill(fx){tray.className='etray t-'+tool;let h='';
-  if(tool==='photo')h=hasPhoto?`<label class="ez"><span>Zoom</span><input type="range" id="ezoom" min="1" max="3" step=".01" value="${S.photoT.s}"></label><div class="erow"><button type="button" class="pill-btn" id="ePick">Change</button><button type="button" class="pill-btn" id="phX">Remove</button></div><p class="eh">ลากนิ้วบนรูปเพื่อเลื่อนตำแหน่ง</p>`
-    :`<div class="erow"><button type="button" class="pill-btn hl" id="ePick">Choose photo</button></div><p class="eh">ไม่ใส่รูปก็ได้ จะเป็นลายหัวใจแทน</p>`;
-  else if(tool==='stk'){const PK=K.PACKS||[{id:'all',n:'สติกเกอร์',keys:K.ORDER}],P=PK.find(p=>p.id===pk)||PK[0];
+  if(tool==='photo')h=hasPhoto?`<label class="ez"><span>Zoom</span><input type="range" id="ezoom" min="1" max="3" step=".01" value="${S.photoT.s}"></label><div class="erow"><button type="button" class="pill-btn" id="ePick">Change</button><button type="button" class="pill-btn" id="phX">Remove</button></div><p class="eh">Drag the photo to move it</p>`
+    :`<div class="erow"><button type="button" class="pill-btn hl" id="ePick">Choose photo</button></div><p class="eh">No photo? A heart pattern fills in</p>`;
+  else if(tool==='stk'){const PK=K.PACKS||[{id:'all',n:'Stickers',keys:K.ORDER}],P=PK.find(p=>p.id===pk)||PK[0];
     h=(PK.length>1?'<div class="epk">'+PK.map(p=>`<button type="button" class="epkb${p===P?' on':''}" data-p="${p.id}">${p.ne||p.n}</button>`).join('')+'</div>':'')+'<div class="egrid">'+P.keys.map(k=>`<button type="button" class="es${K.WIDE[k]?' w':''}" data-k="${k}" aria-label="${k}">${K.STK[k]}</button>`).join('')+'</div>'}
-  else if(tool==='tape')h='<div class="egrid tp">'+K.TORDER.map(k=>`<button type="button" class="et" data-k="${k}" aria-label="${k}"><i style="background:${K.TAPE[k].bg}"></i></button>`).join('')+'</div><p class="eh">แตะเทปเพื่อแปะ ลากไปวางตรงไหนก็ได้</p>';
+  else if(tool==='tape')h='<div class="egrid tp">'+K.TORDER.map(k=>`<button type="button" class="et" data-k="${k}" aria-label="${k}"><i style="background:${K.TAPE[k].bg}"></i></button>`).join('')+'</div><p class="eh">Tap a tape to stick it, then drag it anywhere</p>';
   else if(tool==='pen')h='<div class="erow pc">'+PC.map(([c,n])=>`<button type="button" class="ec${S.pc===c?' on':''}" data-c="${c}" aria-label="${n}" style="--c:${c}"></button>`).join('')+'<span class="sep"></span>'+PW.map(([w,n])=>`<button type="button" class="ew${S.pw===w?' on':''}" data-w="${w}" aria-label="${n}"><i style="width:${w+4}px;height:${w+4}px"></i></button>`).join('')+'</div><div class="erow"><button type="button" class="pill-btn" id="eUndo">Undo</button><button type="button" class="pill-btn" id="eClr">Clear</button></div>';
   else if(tool==='paper')h='<div class="egrid pp">'+K.PORDER.map(k=>{const p=K.PAPER[k];return`<button type="button" class="epp${S.paper===k?' on':''}" data-k="${k}"><i style="background:linear-gradient(165deg,${p.a},${p.b})"></i><span>${p.ne||p.n}</span></button>`}).join('')+'</div>';
   tray.innerHTML=h;if(fx&&!RMo&&tray.animate){const its=tray.querySelectorAll('.egrid>button');if(its.length)its.forEach((b,i)=>b.animate([{opacity:0,transform:'translateY(8px) scale(.9)'},{opacity:1,transform:'none'}],{duration:320,delay:Math.min(i,14)*28,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));

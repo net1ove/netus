@@ -316,7 +316,7 @@ if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
 const SAMPLE_CODE='8c13788d01be4c5e';
 if(SAMPLE){try{const d=await getOrder(SAMPLE_CODE);if(d)applyDraft(d)}catch(e){}}
 /* รอบ 11: คำตายตัวเป็นอังกฤษเสมอ · ข้อความตัวอย่าง/ฟอนต์ตามภาษาที่ลูกค้าพิมพ์ (มีอักษรไทย หรือไม่มีตัวอังกฤษเลย = ไทย) */
-const TXT=[DATA.to,DATA.from,DATA.letter,DATA.coupon,...(DATA.notes||[])].join(' '),L=/[\u0e00-\u0e7f]/.test(TXT)||!/[A-Za-z]/.test(TXT)?'th':'en',T=STR.en,SM=SAMPLES[L];root.lang=L;
+const TXT=[DATA.to,DATA.from,DATA.letter,DATA.coupon,...(DATA.notes||[])].join(' '),L=/[\u0e00-\u0e7f]/.test(TXT)||!/[A-Za-z]/.test(TXT)?'th':'en',T=STR.en,SM=SAMPLES.en;root.lang=L;
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${String(p).split('/').map(encodeURIComponent).join('/')}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
 const TO=DATA.to||SM.to,FROM=DATA.from||SM.from,HAND=DATA.mode==='hand'&&!!DATA.ink,LETTER=DATA.letter||SM.letter;
