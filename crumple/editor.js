@@ -37,9 +37,10 @@ function paint(){const p=K.PAPER[S.paper]||K.PAPER[''];card.style.background=S.p
 /* รอบ 15: ปรับรูปแบบในคลิป ซูมออกให้เห็นทั้งรูปได้ (s<1) เลื่อนได้ทุกทางที่รูปล้นกรอบ */
 function geom(){const bw=pp.offsetWidth||cw,bh=pp.offsetHeight||ch,iw=img.naturalWidth||bw,ih=img.naturalHeight||bh,c=Math.max(bw/iw,bh/ih);return{bw,bh,iw,ih,c,smin:Math.min(1,Math.min(bw/iw,bh/ih)/c),ok:!!img.naturalWidth}}
 function photoT(){const t=S.photoT,g=geom();if(g.ok){t.s=Math.max(g.smin,Math.min(3,t.s));const mx=Math.abs(g.iw*g.c*t.s-g.bw)/2/g.bw,my=Math.abs(g.ih*g.c*t.s-g.bh)/2/g.bh;t.x=Math.max(-mx,Math.min(mx,t.x));t.y=Math.max(-my,Math.min(my,t.y))}
-  img.style.transform=`translate(${t.x*100}%,${t.y*100}%) scale(${t.s})`;pp.style.background=t.s<.999?'#fbf6ee':'';const z=$('#ezoom');if(z){z.min=g.smin.toFixed(3);z.value=t.s}}
+  if(g.ok){const wd=g.iw/g.ih>g.bw/g.bh;img.classList.toggle('fitw',wd);img.classList.toggle('fith',!wd)}phw.style.transform=`translate(${t.x*100}%,${t.y*100}%) scale(${t.s})`;pp.classList.toggle('whole',hasPhoto&&t.s<.999);const z=$('#ezoom');if(z){z.min=g.smin.toFixed(3);z.value=t.s}}
+const phw=document.createElement('span');phw.className='phw';img.parentNode.insertBefore(phw,img);phw.appendChild(img);
 img.addEventListener('load',()=>{if(hasPhoto)photoT()});
-function photo(src){hasPhoto=!!src;if(src){img.src=src;img.hidden=false;S.photoT={x:0,y:0,s:1};photoT()}else{img.hidden=true;img.removeAttribute('src')}pp.classList.toggle('ok',hasPhoto);if(tool==='photo')fill()}
+function photo(src){hasPhoto=!!src;if(src){img.src=src;img.hidden=false;S.photoT={x:0,y:0,s:1};photoT()}else{img.hidden=true;img.removeAttribute('src')}pp.classList.toggle('ok',hasPhoto);if(!hasPhoto)pp.classList.remove('whole');if(tool==='photo')fill()}
 /* ===== ของตกแต่ง ===== */
 /* รอบ 11: ปุ่มลบ/หมุน อยู่ชั้นลอยนอกหน้าการ์ด (หน้าการ์ดตัดขอบ overflow:hidden → สติกเกอร์ชิดขอบแล้วปุ่มโดนตัดหาย) */
 const ov=document.createElement('div');ov.className='ek-ov';ov.innerHTML='<i class="ek-x" aria-label="Delete"></i><i class="ek-r" aria-label="Rotate / resize"></i>';(card.closest('#cardw')||card.parentNode).appendChild(ov);
