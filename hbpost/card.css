@@ -89,7 +89,7 @@
 .hb-fo,.hb-fi{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50.6% 99%,49.4% 99%)}
 .hb-fo{background-color:#f5f0e7}
 .hb-fo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(120,90,60,.06))}
-.hb-fi{transform:scaleY(-1);visibility:hidden}
+.hb-fi{visibility:hidden}
 .hb-fi .hb-liner{inset:0}
 .hb-env.open .hb-flap{z-index:1;filter:none}
 .hb-env.open .hb-fo{visibility:hidden}.hb-env.open .hb-fi{visibility:visible}

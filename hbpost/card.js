@@ -138,6 +138,26 @@ HB.makeCard=function(){HB.defs();const c=document.createElement('div');c.classNa
 HB.setPaper=(c,k)=>c.style.setProperty('--pc',HB.paper(k));
 
 /* วัตถุบนการ์ด: {t:'ph'|'st'|'tp', k, x,y (สัดส่วนการ์ด), w (สัดส่วนความกว้างการ์ด), r (องศา), ar (รูป: กว้าง/สูง)} */
+/* พลิกการ์ดแบบกระดาษ: ยกขึ้น เอียงนิดๆ หมุน แล้ววางลงเด้งเบาๆ · เงาบางลงตอนยก ไม่เป็นแท่งตอนตั้งฉาก */
+HB.flipFx=function(card,toBack,T){T=T||900;const lf=card.querySelector('.hb-flip'),sh=card.querySelector('.hb-shd'),lift=card.querySelector('.hb-lift'),u=card.offsetWidth/100,
+  a=toBack?0:180,b=toBack?180:0,d=b-a,s=toBack?1:-1,P='perspective('+(u*420).toFixed(0)+'px) ',R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [lf,sh,lift].forEach(e=>e&&e.getAnimations().forEach(x=>x.cancel()));
+  if(R){card.classList.toggle('bk',toBack);lf.style.transform=`rotateY(${b}deg)`;return Promise.resolve()}
+  const up='cubic-bezier(.35,0,.6,.6)',dn='cubic-bezier(.3,.4,.3,1)',z=n=>(n*u).toFixed(1)+'px';
+  const k=[{transform:`${P}translateZ(0) rotateY(${a}deg) rotateX(0deg) rotateZ(0deg)`,easing:up},
+    {transform:`${P}translateZ(${z(6)}) rotateY(${a+d*.22}deg) rotateX(${7*s}deg) rotateZ(${-1.6*s}deg)`,offset:.2,easing:up},
+    {transform:`${P}translateZ(${z(11)}) rotateY(${a+d*.5}deg) rotateX(${9*s}deg) rotateZ(${-2.2*s}deg)`,offset:.5,easing:dn},
+    {transform:`${P}translateZ(${z(6)}) rotateY(${a+d*.84}deg) rotateX(${3*s}deg) rotateZ(${-.8*s}deg)`,offset:.76,easing:dn},
+    {transform:`${P}translateZ(${z(.6)}) rotateY(${b+4*s}deg) rotateX(${-1.2*s}deg) rotateZ(${.3*s}deg)`,offset:.9,easing:'ease-in-out'},
+    {transform:`${P}translateZ(0) rotateY(${b}deg) rotateX(0deg) rotateZ(0deg)`}];
+  const o={duration:T,easing:'linear',fill:'forwards'};
+  lf.animate(k,o);
+  lift&&lift.animate([{transform:'translateY(0) scale(1)'},{transform:`translateY(${z(-1.6)}) scale(1.045)`,offset:.48},{transform:'translateY(0) scale(.995)',offset:.88},{transform:'none'}],{duration:T,easing:'ease-in-out'});
+  sh&&sh.animate([{transform:`translate(${z(1.6)},${z(2)}) scaleX(1)`,filter:`blur(${z(.5)})`,opacity:1},
+    {transform:`translate(${z(3.6)},${z(5.4)}) scaleX(.62)`,filter:`blur(${z(2)})`,opacity:.42,offset:.5},
+    {transform:`translate(${z(1.3)},${z(1.6)}) scaleX(1.01)`,filter:`blur(${z(.4)})`,opacity:1,offset:.9},
+    {transform:`translate(${z(1.6)},${z(2)}) scaleX(1)`,filter:`blur(${z(.5)})`,opacity:1}],{duration:T,easing:'ease-in-out'});
+  return new Promise(r=>{setTimeout(()=>{card.classList.toggle('bk',toBack)},T*.5);setTimeout(()=>{HB.sfx.press&&HB.sfx.press();r()},T*.9)})};
 HB.objEl=function(o,src){const e=document.createElement('div');e.className='hb-o hb-'+o.t;
   if(o.t==='ph'){const i=document.createElement('img');i.alt='';i.draggable=false;if(src)i.src=src;e.appendChild(i);e.insertAdjacentHTML('beforeend','<i class="gl"></i>')}
   else if(o.t==='st')e.innerHTML=HB.stickerSVG(o.k);
@@ -230,6 +250,9 @@ HB.sfx={
   crack:()=>{nz(.08,3200,1400,.35,1.4);nz(.06,1800,900,.25,1.2,.05);tn(220,.1,.08)},
   confetti:()=>{tn(300,.12,.3,0,'sine',900);nz(.5,5000,1800,.22,.8,.04);for(let i=0;i<10;i++)tn(1400+Math.random()*1800,.08,.03,.1+Math.random()*.6,'triangle')},
   scratch:(v)=>{nz(.05,3800,3000,.05*(v||1),3)},
-  chime:()=>{[784,988,1175,1568].forEach((f,i)=>tn(f,.9,.07,i*.09,'triangle'))}
+  chime:()=>{[784,988,1175,1568].forEach((f,i)=>tn(f,.9,.07,i*.09,'triangle'))},
+  lift:()=>{nz(.2,2200,6400,.11,1.1);nz(.06,7000,5000,.035,3,.12)},
+  press:()=>{tn(160,.1,.16,0,'sine',85);nz(.05,1300,500,.26,1.1);nz(.1,5600,4200,.045,2.5,.025)},
+  key:(k)=>{const r=.9+Math.random()*.2;if(k==='del'){nz(.025,1500*r,1100,.09,2)}else if(k==='sp'){nz(.045,1100*r,650,.2,1.2);tn(130*r,.05,.06)}else{nz(.03,2700*r,1800,.15,1.8);tn(340*r,.035,.03,0,'triangle')}}
 };
 })();
