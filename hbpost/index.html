@@ -105,6 +105,9 @@ function applyDraft(d){if(!d)return;['to','from','date','msg','font','stamp','pa
   DATA.cake=d.cake?HB.cakeClean(d.cake):null;if(HB.ENVS.some(x=>x[0]===d.env))DATA.env=d.env;if(HB.WAXC[d.wax])DATA.wax=d.wax;if(HB.WAXL.includes(d.wl))DATA.wl=d.wl;DATA.ink=d.ink||null;if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__hbpostDraft}catch(e){}applyDraft(d)}
+/* ตัวอย่างหน้าร้าน = ออเดอร์จริง (ซินสั่ง 30 ธ.ค.) โหลดไม่ได้ใช้ตัวอย่างวาดเอง */
+const SAMPLE_CODE='417847dfd70c27b1';
+if(SAMPLE&&!QA){let d=null;try{d=await getOrder(SAMPLE_CODE)}catch(e){}if(d)applyDraft(d)}
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px \'IBM Plex Sans Thai\',sans-serif;color:#2e2724;background:#f3c79c"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}

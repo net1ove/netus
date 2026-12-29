@@ -553,6 +553,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
         <button role="tab" data-t="seed" aria-selected="false"><span>Flower for You</span><small>ดอกไม้ให้เธอ</small></button>
         <button role="tab" data-t="fireworks" aria-selected="false"><span>Love Fireworks</span><small>พลุบอกรัก</small></button>
         <button role="tab" data-t="plush" aria-selected="false"><span>Teddy for You</span><small>ตุ๊กตาแทนใจ</small></button>
+        <button role="tab" data-t="hbpost" aria-selected="false"><span>Birthday Post</span><small>จดหมายวันเกิด</small></button>
         <button role="tab" data-t="degree" aria-selected="false"><span>Proud of You</span><small>ปริญญาบัตร</small></button>
       </div>
     </div>
@@ -681,6 +682,22 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
         <p class="mcr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>เพลงในตัวอย่าง: <b>รอจะบอกคำนั้น</b> – Karn The Parkinson</span></p>
         <div class="pkg" data-tpl="scent"><div><b>30 วัน</b><small>ลิงก์ใช้ได้ 30 วัน นับจากวันที่ร้านอนุมัติ</small><em data-p="normal">฿000</em></div><div><b>ถาวร</b><small>เก็บไว้ตลอด ไม่มีวันหมดอายุ</small><em data-p="premium">฿000</em></div></div>
         <div class="acts"><a class="buy" href="../order.html?tpl=scent">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../scent/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+      </section>
+      <section class="pane" data-p="hbpost">
+        <h2>Birthday Post <span class="sw"><i style="background:#17224a"></i><i style="background:#d9b06a"></i><i style="background:#c8312c"></i></span></h2>
+        <p class="thn"><b>จดหมายวันเกิด</b> · วันเกิด · โปสการ์ดที่คุณแต่งเอง ส่งถึงมือในซองผนึกครั่ง</p>
+        <p>แต่งการ์ดด้วยรูป สติกเกอร์ เทป และลายมือของคุณ ผนึกซองด้วยตราครั่งตัวอักษรที่เลือกเอง แล้วทำเค้กให้เขาเป่าเทียนตอนท้าย</p>
+        <ol class="steps">
+          <li style="--i:0"><b>01</b>ซองจดหมายลอยมา แตะเปิด เพลงของคุณเริ่มเล่น</li>
+          <li style="--i:1"><b>02</b>ตราครั่งแตก ฝาซองเปิด การ์ดเลื่อนออกมา มีคอนเฟตติ</li>
+          <li style="--i:2"><b>03</b>เห็นหน้ารูปที่คุณแต่ง แตะพลิกอ่านข้อความที่พิมพ์ทีละตัว</li>
+          <li style="--i:3"><b>04</b>โพสต์อิทลอยมาแปะบนการ์ด</li>
+          <li style="--i:4"><b>05</b>เค้กที่คุณบีบครีมเองลอยขึ้นมา อธิษฐาน แล้วเป่าใส่มือถือให้เทียนดับ</li>
+          <li style="--i:5"><b>06</b>Happy birthday ขึ้นพร้อมคอนเฟตติ กลับไปอ่านจดหมายได้</li>
+        </ol>
+        <div class="chips"><span>แต่งการ์ดเอง</span><span>รูป สติกเกอร์ เทป ลายมือ</span><span>แสตมป์ + ตราดาว</span><span>ซอง + ตราครั่ง A–Z</span><span>บีบครีมทำเค้กเอง</span><span>เป่าเทียนจริง</span><span>เพลงของคุณ</span></div>
+        <div class="pkg" data-tpl="hbpost"><div><b>30 วัน</b><small>ลิงก์ใช้ได้ 30 วัน นับจากวันที่ร้านอนุมัติ</small><em data-p="normal">฿000</em></div><div><b>ถาวร</b><small>เก็บไว้ตลอด ไม่มีวันหมดอายุ</small><em data-p="premium">฿000</em></div></div>
+        <div class="acts"><a class="buy" href="../order.html?tpl=hbpost">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../hbpost/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="momtin">
         <h2>Love You, Mom <span class="sw"><i style="background:#2f5c96"></i><i style="background:#efe2cb"></i><i style="background:#b23a35"></i></span></h2>
@@ -813,14 +830,14 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
   <button type="button" data-set="desktop" aria-label="มุมมองคอม" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="10" rx="1.2"/><path d="M2.5 18.5h19"/><path d="M10.5 18.5l.5-1h2l.5 1"/></svg></button>
   <button type="button" data-set="mobile" aria-label="มุมมองมือถือ" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.75 5.25h2.5"/><path d="M11.4 18.5h1.2"/></svg></button>
 </nav>
-<script src="../config.js?v=1386"></script>
+<script src="../config.js?v=1434"></script>
 <script src="snow.js?v=3"></script>
 <script>(()=>{if(!window.NETUS||!NETUS.priceOf)return;document.querySelectorAll('.pkg[data-tpl] em[data-p]').forEach(e=>{const v=NETUS.priceOf(e.closest('.pkg').dataset.tpl,e.dataset.p);if(v>0)e.textContent='฿'+v.toLocaleString('th-TH')})})()</script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,stage=$('#stage'),vp=$('#viewport');
-const SRC={gacha:'../gacha/index.html?s=1376',ocean:'../ocean/index.html?embed=1&s=1381',wish:'../wish/index.html?embed=1&s=1381',passport:'../passport/index.html?embed=1&s=1381',keepsake:'../keepsake/index.html?embed=1&s=1381',lantern:'../lantern/index.html?embed=1&s=1381',scent:'../scent/index.html?embed=1&s=1381',momtin:'../momtin/index.html?embed=1&s=1381',cozy:'../cozy/index.html?embed=1&s=1381',papercut:'../papercut/index.html?embed=1&s=1381',seed:'../seed/index.html?embed=1&s=1381',fireworks:'../fireworks/index.html?embed=1&s=1381',plush:'../plush/index.html?embed=1&s=1381',degree:'../degree/index.html?embed=1&s=1388'};
+const SRC={gacha:'../gacha/index.html?s=1376',ocean:'../ocean/index.html?embed=1&s=1381',wish:'../wish/index.html?embed=1&s=1381',passport:'../passport/index.html?embed=1&s=1381',keepsake:'../keepsake/index.html?embed=1&s=1381',lantern:'../lantern/index.html?embed=1&s=1381',scent:'../scent/index.html?embed=1&s=1381',momtin:'../momtin/index.html?embed=1&s=1381',cozy:'../cozy/index.html?embed=1&s=1381',papercut:'../papercut/index.html?embed=1&s=1381',seed:'../seed/index.html?embed=1&s=1381',fireworks:'../fireworks/index.html?embed=1&s=1381',plush:'../plush/index.html?embed=1&s=1381',degree:'../degree/index.html?embed=1&s=1388',hbpost:'../hbpost/index.html?embed=1&s=1434'};
 
 /* สลับคอม/มือถือ */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
@@ -858,7 +875,7 @@ show.addEventListener('pointerleave',()=>{phone.style.setProperty('--ry','0deg')
 
 /* หมวด: #general #birthday ... ไม่มี hash = หน้าเลือกหมวด (ปุ่มย้อนกลับของเบราว์เซอร์ใช้ได้) */
 const CATS={general:{e:'หมวดทั่วไป · 3 แบบ',h:'ใช้ได้ทุกโอกาส',l:'ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย',t:['gacha','ocean','plush']},
-  birthday:{e:'หมวดวันเกิด · 2 แบบ',h:'ของขวัญวันเกิดให้คนพิเศษ',l:'เค้กส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ น้ำหอมทำมาให้แฟน ใส่รูป ข้อความ และเพลงของคุณเอง ลองแตะเล่นในจอได้เลย',t:['wish','scent']},
+  birthday:{e:'หมวดวันเกิด · 3 แบบ',h:'ของขวัญวันเกิดให้คนพิเศษ',l:'เค้กส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ น้ำหอมทำมาให้แฟน ใส่รูป ข้อความ และเพลงของคุณเอง ลองแตะเล่นในจอได้เลย',t:['wish','scent','hbpost']},
   anniv:{e:'หมวดครบรอบ · 2 แบบ',h:'ฉลองวันครบรอบของเรา',l:'ใส่รูป ข้อความ และเพลงของคุณเอง ลองแตะเล่นในจอได้เลย',t:['keepsake','papercut']},
   xmas:{e:'หมวดคริสต์มาส · 1 แบบ',h:'คืนคริสต์มาสของเราสองคน',l:'ใส่รูป คลิป จดหมาย และเพลงของคุณเอง ลองแตะเล่นในจอได้เลย',t:['cozy']},
   confess:{e:'หมวดสารภาพรัก · 2 แบบ',h:'บอกรักแบบที่เขาจะไม่ลืม',l:'ใส่รูป ข้อความ และเพลงของคุณเอง ลองแตะเล่นในจอได้เลย',t:['seed','fireworks']},
@@ -869,8 +886,8 @@ const CATS={general:{e:'หมวดทั่วไป · 3 แบบ',h:'ใช
 const SUBS={fest:{e:'หมวดเทศกาล · 7 เทศกาล',h:'ส่งความรู้สึกในวันเทศกาล',l:'เลือกเทศกาลที่จะให้ ตอนนี้มีคริสต์มาสกับปีใหม่แล้ว เทศกาลอื่นเร็วๆ นี้'},
   family:{e:'หมวดครอบครัว · 4 หมวดย่อย',h:'บอกพ่อแม่ในสิ่งที่ไม่กล้าพูด',l:'ขอโทษ ขอบคุณ วันพ่อ วันแม่ ส่งเป็นเว็บแทนคำพูด ตอนนี้มีวันแม่แล้ว หมวดอื่นเร็วๆ นี้'}};
 const cats=$('#cats'),gen=$('#general'),sub=$('#sub');let cur=null,curS=null;
-const TCAT={gacha:'general',ocean:'general',wish:'birthday',passport:'friend',keepsake:'anniv',lantern:'newyear',scent:'birthday',momtin:'mother',cozy:'xmas',papercut:'anniv',seed:'confess',fireworks:'confess',plush:'general',degree:'congrats'};
-const TNAME={gacha:['Love Gacha','กาชาปองบอกรัก'],ocean:['Our Ocean','ทะเลของเรา'],wish:['Birthday Cake','เค้กวันเกิด'],passport:['Best Friends','บ้านเพื่อนรัก'],keepsake:['Memory Box','กล่องความทรงจำ'],lantern:['Sky Lantern','โคมลอยขอพร'],scent:['Birthday Perfume','น้ำหอมวันเกิด'],momtin:["Love You, Mom",'กล่องคุกกี้ของแม่'],cozy:['Christmas Night','คืนคริสต์มาสของเรา'],papercut:['Paper Lantern','โคมไฟกระดาษ'],seed:['Flower for You','ดอกไม้ให้เธอ'],fireworks:['Love Fireworks','พลุบอกรัก'],plush:['Teddy for You','ตุ๊กตาแทนใจ'],degree:['Proud of You','ปริญญาบัตร']};
+const TCAT={gacha:'general',ocean:'general',wish:'birthday',passport:'friend',keepsake:'anniv',lantern:'newyear',scent:'birthday',momtin:'mother',cozy:'xmas',papercut:'anniv',seed:'confess',fireworks:'confess',plush:'general',degree:'congrats',hbpost:'birthday'};
+const TNAME={hbpost:['Birthday Post','จดหมายวันเกิด'],gacha:['Love Gacha','กาชาปองบอกรัก'],ocean:['Our Ocean','ทะเลของเรา'],wish:['Birthday Cake','เค้กวันเกิด'],passport:['Best Friends','บ้านเพื่อนรัก'],keepsake:['Memory Box','กล่องความทรงจำ'],lantern:['Sky Lantern','โคมลอยขอพร'],scent:['Birthday Perfume','น้ำหอมวันเกิด'],momtin:["Love You, Mom",'กล่องคุกกี้ของแม่'],cozy:['Christmas Night','คืนคริสต์มาสของเรา'],papercut:['Paper Lantern','โคมไฟกระดาษ'],seed:['Flower for You','ดอกไม้ให้เธอ'],fireworks:['Love Fireworks','พลุบอกรัก'],plush:['Teddy for You','ตุ๊กตาแทนใจ'],degree:['Proud of You','ปริญญาบัตร']};
 const TAGS={degree:['เรียนจบ','รับปริญญา']};
 const gal=$('#gal');let curG=null,curD=null;
 function galDraw(c){const C=CATS[c],g=$('#gphones');$('#galE').textContent=C.e;$('#galH').textContent=C.h;$('#galL').textContent=C.l;
