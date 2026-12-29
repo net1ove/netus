@@ -139,25 +139,24 @@ HB.setPaper=(c,k)=>c.style.setProperty('--pc',HB.paper(k));
 
 /* วัตถุบนการ์ด: {t:'ph'|'st'|'tp', k, x,y (สัดส่วนการ์ด), w (สัดส่วนความกว้างการ์ด), r (องศา), ar (รูป: กว้าง/สูง)} */
 /* พลิกการ์ดแบบกระดาษ: ยกขึ้น เอียงนิดๆ หมุน แล้ววางลงเด้งเบาๆ · เงาบางลงตอนยก ไม่เป็นแท่งตอนตั้งฉาก */
-HB.flipFx=function(card,toBack,T){T=T||900;const lf=card.querySelector('.hb-flip'),sh=card.querySelector('.hb-shd'),lift=card.querySelector('.hb-lift'),u=card.offsetWidth/100,
-  a=toBack?0:180,b=toBack?180:0,d=b-a,s=toBack?1:-1,P='perspective('+(u*420).toFixed(0)+'px) ',R=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [lf,sh,lift].forEach(e=>e&&e.getAnimations().forEach(x=>x.cancel()));
+HB.bz=function(x1,y1,x2,y2){const B=(t,a,b)=>3*a*t*(1-t)*(1-t)+3*b*t*t*(1-t)+t*t*t;
+  return x=>{let lo=0,hi=1,t=x;for(let i=0;i<24;i++){t=(lo+hi)/2;if(B(t,x1,x2)<x)lo=t;else hi=t}return B(t,y1,y2)}};
+HB.tAt=function(E,y){let lo=0,hi=1;for(let i=0;i<24;i++){const m=(lo+hi)/2;if(E(m)<y)lo=m;else hi=m}return(lo+hi)/2};
+/* พลิกการ์ดแบบกระดาษจริง: ความเร็วต่อเนื่องเส้นเดียว (สุ่มคีย์เฟรมจากสมการ) ยก-เอียงตามความสูง สลับหน้าบน compositor */
+HB.flipFx=function(card,toBack,T){T=T||820;const lf=card.querySelector('.hb-flip'),sh=card.querySelector('.hb-shd'),lift=card.querySelector('.hb-lift'),
+  fr=card.querySelector('.hb-front'),bf=card.querySelector('.hb-back'),u=card.offsetWidth/100,a=toBack?0:180,b=toBack?180:0,d=b-a,
+  P='perspective('+(u*400).toFixed(0)+'px) ',R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [lf,sh,lift,fr,bf].forEach(e=>e&&e.getAnimations().forEach(x=>x.cancel()));card.classList.remove('hb-flp');
   if(R){card.classList.toggle('bk',toBack);lf.style.transform=`rotateY(${b}deg)`;return Promise.resolve()}
-  const up='cubic-bezier(.35,0,.6,.6)',dn='cubic-bezier(.3,.4,.3,1)',z=n=>(n*u).toFixed(1)+'px';
-  const k=[{transform:`${P}translateZ(0) rotateY(${a}deg) rotateX(0deg) rotateZ(0deg)`,easing:up},
-    {transform:`${P}translateZ(${z(6)}) rotateY(${a+d*.22}deg) rotateX(${7*s}deg) rotateZ(${-1.6*s}deg)`,offset:.2,easing:up},
-    {transform:`${P}translateZ(${z(11)}) rotateY(${a+d*.5}deg) rotateX(${9*s}deg) rotateZ(${-2.2*s}deg)`,offset:.5,easing:dn},
-    {transform:`${P}translateZ(${z(6)}) rotateY(${a+d*.84}deg) rotateX(${3*s}deg) rotateZ(${-.8*s}deg)`,offset:.76,easing:dn},
-    {transform:`${P}translateZ(${z(.6)}) rotateY(${b+4*s}deg) rotateX(${-1.2*s}deg) rotateZ(${.3*s}deg)`,offset:.9,easing:'ease-in-out'},
-    {transform:`${P}translateZ(0) rotateY(${b}deg) rotateX(0deg) rotateZ(0deg)`}];
-  const o={duration:T,easing:'linear',fill:'forwards'};
-  lf.animate(k,o);
-  lift&&lift.animate([{transform:'translateY(0) scale(1)'},{transform:`translateY(${z(-1.6)}) scale(1.045)`,offset:.48},{transform:'translateY(0) scale(.995)',offset:.88},{transform:'none'}],{duration:T,easing:'ease-in-out'});
-  sh&&sh.animate([{transform:`translate(${z(1.6)},${z(2)}) scaleX(1)`,filter:`blur(${z(.5)})`,opacity:1},
-    {transform:`translate(${z(3.6)},${z(5.4)}) scaleX(.62)`,filter:`blur(${z(2)})`,opacity:.42,offset:.5},
-    {transform:`translate(${z(1.3)},${z(1.6)}) scaleX(1.01)`,filter:`blur(${z(.4)})`,opacity:1,offset:.9},
-    {transform:`translate(${z(1.6)},${z(2)}) scaleX(1)`,filter:`blur(${z(.5)})`,opacity:1}],{duration:T,easing:'ease-in-out'});
-  return new Promise(r=>{setTimeout(()=>{card.classList.toggle('bk',toBack)},T*.5);setTimeout(()=>{HB.sfx.press&&HB.sfx.press();r()},T*.9)})};
+  const E=HB.bz(.42,0,.2,1),N=40,K=[],S=[],z=n=>(n*u).toFixed(2)+'px',tm=HB.tAt(E,.5);
+  for(let i=0;i<=N;i++){const t=i/N,p=E(t),h=Math.sin(Math.PI*p),th=a+d*p,c=Math.abs(Math.cos(th*Math.PI/180));
+    K.push({offset:t,transform:`${P}translate3d(0,${z(-1.6*h)},${z(8*h)}) rotateZ(${(-1.1*h).toFixed(2)}deg) rotateX(${(4*h).toFixed(2)}deg) rotateY(${th.toFixed(2)}deg)`});
+    if(sh)S.push({offset:t,transform:`translate(${z(1.6+3*h)},${z(2+5*h)}) scale(${(.42+.58*c).toFixed(3)},${(1-.06*h).toFixed(3)})`,filter:`blur(${z(.45+3.2*h)})`,opacity:(1-.55*h).toFixed(3)})}
+  const o={duration:T,easing:'linear',fill:'forwards'},A=lf.animate(K,o);sh&&sh.animate(S,{duration:T,easing:'linear'});
+  /* สองหน้าเห็นได้ระหว่างพลิก แล้วสลับด้วย opacity ตรงจังหวะตั้งฉากพอดี */
+  card.classList.add('hb-flp');const sw=(e,v0)=>e&&e.animate([{opacity:v0},{opacity:v0,offset:tm},{opacity:1-v0,offset:Math.min(1,tm+.001)},{opacity:1-v0}],o);
+  sw(fr,toBack?1:0);sw(bf,toBack?0:1);
+  return A.finished.then(()=>{card.classList.toggle('bk',toBack);card.classList.remove('hb-flp');[fr,bf].forEach(e=>e&&e.getAnimations().forEach(x=>x.cancel()))},()=>{})};
 HB.objEl=function(o,src){const e=document.createElement('div');e.className='hb-o hb-'+o.t;
   if(o.t==='ph'){const i=document.createElement('img');i.alt='';i.draggable=false;if(src)i.src=src;e.appendChild(i);e.insertAdjacentHTML('beforeend','<i class="gl"></i>')}
   else if(o.t==='st')e.innerHTML=HB.stickerSVG(o.k);
@@ -188,8 +187,10 @@ HB.makeEnv=function(){const e=document.createElement('div');e.className='hb-env'
     <path d="M0 100L75 46L150 100" fill="none" stroke="#cfc4b2" stroke-width=".5"/><path d="M0 0L75 54M150 0L75 54" fill="none" stroke="#d8cfbf" stroke-width=".35"/>
     <path d="M1 99L75 47" stroke="#fff" stroke-width=".6" opacity=".7"/></svg>
    <div class="hb-etxt"><b class="hb-eto">To you</b><small class="hb-efr"></small></div>
-   <div class="hb-flap"><div class="hb-fo"></div><div class="hb-fi"><div class="hb-liner"></div></div></div>
-   <div class="hb-ewax">${HB.WAX}</div>`;
+   <div class="hb-fcs"><i></i></div>
+   <div class="hb-flap"><div class="hb-fo"><b class="hb-fsd"></b></div><div class="hb-fi"><div class="hb-liner"></div><b class="hb-fsd"></b></div></div>
+   <div class="hb-ewax">${HB.WAX}</div>
+   <div class="hb-wdrop"><svg viewBox="0 0 40 56"><defs><radialGradient id="wdG" cx=".38" cy=".62" r=".7"><stop offset="0" stop-color="#f4e0b0"/><stop offset=".55" stop-color="#d6b077"/><stop offset="1" stop-color="#a47b45"/></radialGradient></defs><path d="M20 1C24 14 37 27 37 38.5A17 17 0 0 1 3 38.5C3 27 16 14 20 1z" fill="url(#wdG)"/><ellipse cx="13.5" cy="37" rx="3.6" ry="5.6" fill="#fff" opacity=".35"/></svg></div>`;
   e.querySelectorAll('.hb-eback,.hb-fo').forEach(p=>p.insertAdjacentHTML('afterbegin',`<i class="hb-gr" style="background-image:url(${HB.grain()})"></i>`));
   const ro=new ResizeObserver(()=>e.style.setProperty('--u',(e.clientWidth/100)+'px'));ro.observe(e);
   return e};

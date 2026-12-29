@@ -24,6 +24,7 @@
   box-shadow:inset 0 0 0 .6px rgba(140,110,80,.28),0 .5px 1px rgba(90,50,20,.3),0 calc(var(--u)*.18) 0 -.5px rgba(170,140,110,.55)}
 .hb-back{transform:rotateY(180deg)}
 .hb-card.bk .hb-front{visibility:hidden}.hb-card:not(.bk) .hb-back{visibility:hidden}
+.hb-card.hb-flp .hb-face{visibility:visible}
 .hb-pap{position:absolute;inset:0;background-size:240px;mix-blend-mode:multiply;opacity:.7;pointer-events:none}
 .hb-gr{position:absolute;inset:0;background-size:240px;mix-blend-mode:multiply;opacity:.6;pointer-events:none}
 .hb-face::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -96,6 +97,12 @@
 .hb-ewax{position:absolute;left:50%;top:53%;width:18%;transform:translate(-50%,-50%);z-index:6;filter:drop-shadow(calc(var(--u)*.2) calc(var(--u)*.45) calc(var(--u)*.35) rgba(80,45,15,.42))}
 .hb-ewax svg{display:block;width:100%}
 .hb-env.nowax .hb-ewax{display:none}
+.hb-fsd{position:absolute;inset:0;background:#3a2412;opacity:0;pointer-events:none}
+.hb-fcs{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;pointer-events:none;opacity:0;transform-origin:50% 0;filter:blur(calc(var(--u)*1.2))}
+.hb-fcs i{position:absolute;inset:0;background:rgba(70,40,15,.55);clip-path:polygon(2% 0,98% 0,50% 96%)}
+.hb-env.hb-fmv .hb-fo,.hb-env.hb-fmv .hb-fi{visibility:visible}
+.hb-wdrop{position:absolute;left:50%;top:53%;width:7%;z-index:7;display:none;pointer-events:none;filter:drop-shadow(calc(var(--u)*.3) calc(var(--u)*.6) calc(var(--u)*.5) rgba(80,45,15,.35))}
+.hb-wdrop svg{display:block;width:100%}
 
 /* ===== ตัวการ์ตูน + ฟองคำพูด ===== */
 .hb-buddy{display:flex;align-items:flex-end;gap:6px;pointer-events:none}
