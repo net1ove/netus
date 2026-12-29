@@ -146,7 +146,7 @@ input,textarea{font:inherit;color:inherit;-webkit-appearance:none;appearance:non
 .mfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .mfile .ic{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(196,80,106,.12);color:#c4506a}
 .mfile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
-.mfile b{display:block;font-weight:600}.mfile small{display:block;color:var(--mute);font-size:13px}.mfile.ok{border-style:solid}
+.mfile>span:last-child{flex:1;min-width:0}.mfile b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mfile small{display:block;color:var(--mute);font-size:13px}.mfile.ok{border-style:solid}
 #mprev{width:100%;margin-top:10px}
 .chk{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
 .chk li{display:flex;align-items:center;gap:5px;padding:4px 10px 4px 7px;border-radius:999px;background:rgba(122,58,34,.07);font:500 12.5px/1.3 var(--th);color:var(--mute);cursor:pointer}
@@ -598,7 +598,11 @@ function tone(f,d,v){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.
 const flut=(n,v)=>{for(let k=0;k<n;k++)setTimeout(()=>noise(.04+Math.random()*.07,1900+Math.random()*3400,(v||.06)*(.6+Math.random()*.6),1.4),Math.random()*420)};
 const FX={flip:()=>{noise(.32,2200,.15);flut(3,.05)},fly:()=>{noise(.55,1300,.16,.5);flut(6)},stick:()=>{noise(.07,3000,.12);tone(520,.08,.06)},slide:()=>{noise(.8,900,.15,.4);flut(3,.05)},close:()=>{noise(.25,700,.2);flut(2,.06)},thud:()=>{tone(120,.22,.3);noise(.09,500,.14)},
   tap:()=>{noise(.035,2700,.09,1.2);tone(820,.05,.04)},
-  stamp:()=>{tone(150,.11,.24);noise(.045,1000,.24,.9);setTimeout(()=>noise(.022,3900,.14,2),24);setTimeout(()=>{noise(.2,2300,.07,.5);flut(2,.04)},150);setTimeout(()=>noise(.16,1700,.05,.5),330)},key:()=>{noise(.03,2500+Math.random()*900,.12,1.3);tone(150,.05,.05)}};
+  stamp:(D=1500,dl=0)=>{const a=ac();if(!a)return;const t0=a.currentTime+dl,o=OUT(a),sw=(at,d,f0,f1,v,q)=>{const n=a.sampleRate*d|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let k=0;k<n;k++){const x=k/n;c[k]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*x),1.6)}
+    const src=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),t=t0+at;src.buffer=b;fl.type='bandpass';fl.Q.value=q||1.1;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.value=v;src.connect(fl);fl.connect(g);g.connect(o);src.start(t)},L=D*.905/1000;
+    [[.1,.36],[.31,.34],[.52,.3],[.71,.24]].forEach(([p,d],k)=>sw(D*p/1000,d,k%2?2600:1500,k%2?1500:2600,.05+k*.012,.9));
+    sw(L,.05,1400,700,.42,.7);sw(L,.035,380,200,.3,1.2);sw(L+.018,.012,4800,4200,.16,2.5);sw(L+.12,.16,2400,3600,.08,1.4);sw(L+.31,.15,3400,2300,.06,1.4)},
+  key:()=>{noise(.03,2500+Math.random()*900,.12,1.3);tone(150,.05,.05)}};
 /* รอบ 13: ทุกปุ่มมีเสียง (ถ้าปุ่มนั้นไม่มีเสียงของตัวเอง) + พิมพ์มีเสียงแป้น */
 document.addEventListener('click',e=>{const b=e.target.closest('button,select,label,[role=button],.chip,input[type=checkbox],input[type=radio]');if(!b)return;const t=performance.now();setTimeout(()=>{if((window.__snd||0)<t-2){ac();FX.tap()}},0)},true);
 {let lk=0;document.addEventListener('input',e=>{const el=e.target;if(!el.matches||!el.matches('textarea,input[type=text],input:not([type])'))return;const n=performance.now();if(n-lk<45)return;lk=n;ac();FX.key()},true)}
@@ -659,13 +663,20 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches
   const it=e.inputType||'';if(it.startsWith('insert')||it.startsWith('delete'))sn.key(it==='insertLineBreak'||it.startsWith('delete'))});
 /* เลือกแสตมป์: แสตมป์ใหม่ลอยใหญ่ เอียง มีเงา แล้วหล่นลงมุมการ์ด ตุ้บ */
 /* รอบ 16: แปะแสตมป์แบบสมจริง: ลอยพลิ้วลงมา กดแปะ (ยุบนิด) แล้วรีดให้ติด + เสียงใหม่ */
-function stampDrop(st,fin){const E='cubic-bezier(.33,.1,.3,1)',D=880,sh=(x,y,b,a)=>`drop-shadow(${x}px ${y}px ${b}px rgba(40,20,10,${a}))`;setTimeout(()=>{ac();FX.stamp()},D*.8);
-  return anim(st,[{transform:'translate(-34%,-78%) scale(1.55) rotate(-15deg)',filter:sh(14,24,14,.32),opacity:0,easing:E},{transform:'translate(-30%,-66%) scale(1.5) rotate(-11deg)',filter:sh(13,22,13,.34),opacity:1,offset:.12,easing:E},
-    {transform:'translate(-14%,-28%) scale(1.26) rotate(5deg)',filter:sh(8,14,9,.32),opacity:1,offset:.46,easing:E},{transform:'translate(-3%,-5%) scale(1.06) rotate(-2deg)',filter:sh(3,5,4,.3),opacity:1,offset:.72,easing:'cubic-bezier(.5,0,.9,.5)'},
-    {transform:'translate(0,0) scale(.965) rotate(.4deg)',filter:sh(0,1,1,.32),opacity:1,offset:.8},{transform:'scale(1.012)',filter:sh(0,1.5,2,.26),opacity:1,offset:.9},{transform:'none',filter:fin,opacity:1}],{duration:RM?1:D})}
-$('#stpRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!window.CardKit)return;const st=$('#bStp');st.getAnimations().forEach(a=>a.cancel());st.innerHTML=CardKit.stamp(CEdit.get().stamp);flip('bk');
+function stampDrop(st,fin,dl=0){const D=1500,P='perspective(700px) ',sh=(x,y,b,a)=>`drop-shadow(${x}px ${y}px ${b}px rgba(40,20,10,${a}))`,S='ease-in-out';if(!RM){ac();FX.stamp(D,dl/1000)}
+  /* รอบ 18: ลอยพลิ้วลงแบบกระดาษ: ส่ายซ้ายขวา 4 ครั้ง เอียง 3D (rotateY/X) เงาหดและคมขึ้นตามความสูง แล้วแตะลงนุ่มๆ */
+  return anim(st,[{transform:P+'translate(-60%,-150%) scale(1.75) rotate(-18deg) rotateY(30deg) rotateX(10deg)',filter:sh(18,30,16,.26),opacity:0,easing:S},
+    {transform:P+'translate(-52%,-136%) scale(1.72) rotate(-14deg) rotateY(26deg) rotateX(9deg)',filter:sh(18,30,16,.28),opacity:1,offset:.07,easing:S},
+    {transform:P+'translate(24%,-96%) scale(1.55) rotate(11deg) rotateY(-28deg) rotateX(-8deg)',filter:sh(14,24,13,.3),opacity:1,offset:.29,easing:S},
+    {transform:P+'translate(-26%,-54%) scale(1.36) rotate(-9deg) rotateY(22deg) rotateX(6deg)',filter:sh(10,17,10,.31),opacity:1,offset:.5,easing:S},
+    {transform:P+'translate(13%,-21%) scale(1.17) rotate(6deg) rotateY(-13deg) rotateX(-3deg)',filter:sh(6,10,6,.31),opacity:1,offset:.7,easing:S},
+    {transform:P+'translate(-3%,-4%) scale(1.04) rotate(-2deg) rotateY(4deg) rotateX(1deg)',filter:sh(2,4,3,.3),opacity:1,offset:.85,easing:'ease-in'},
+    {transform:P+'translate(0,0) scale(.985) rotate(.3deg) rotateY(0deg) rotateX(0deg)',filter:sh(0,1,1,.3),opacity:1,offset:.91,easing:'ease-out'},
+    {transform:P+'translate(0,0) scale(1.005) rotate(0deg) rotateY(0deg) rotateX(0deg)',filter:sh(0,1.5,2,.26),opacity:1,offset:.96},
+    {transform:P+'translate(0,0) scale(1) rotate(0deg) rotateY(0deg) rotateX(0deg)',filter:fin,opacity:1}],{duration:RM?1:D,delay:RM?0:dl,fill:'both'})}
+$('#stpRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!window.CardKit)return;const st=$('#bStp');st.getAnimations().forEach(a=>a.cancel());st.innerHTML=CardKit.stamp(CEdit.get().stamp);const wb=cardf.classList.contains('bk');flip('bk');
   if(RM){FX.stamp();return}const sh='drop-shadow(0 1px 1.5px rgba(60,30,20,.25))';
-  stampDrop(st,sh).then(()=>{if(!RM)anim(cardw,[{transform:'none'},{transform:'translateY(1.5px) scale(.996)'},{transform:'none'}],{duration:160})})});
+  stampDrop(st,sh,wb?0:720).then(()=>{if(!RM)anim(cardw,[{transform:'none'},{transform:'translateY(1.5px) scale(.996)'},{transform:'none'}],{duration:160})})});
 /* ===== บันทึกในเครื่อง (ข้อความ + ลายมือ ไม่เก็บเพลง) ===== */
 const FSEL='#f input[type=text],#f input[type=date],#f textarea';
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
