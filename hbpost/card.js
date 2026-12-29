@@ -240,11 +240,11 @@ HB.desk=function(el,opt={}){el.classList.add('hb-desk');
       if(p.b){x.globalAlpha*=.35;x.beginPath();x.arc(p.x,p.y,p.s*2.6,0,6.283);x.fill();x.globalAlpha*=1.8}x.beginPath();x.arc(p.x,p.y,p.s,0,6.283);x.fill()}
     requestAnimationFrame(tick)})();
   if(opt.lights){const L=el.querySelector('.hb-lights');const draw=()=>{const w=el.clientWidth,h=Math.min(140,el.clientHeight*.2);L.setAttribute('viewBox',`0 0 ${w} ${h}`);L.style.height=h+'px';
-      let d='',b='';const segs=[[-20,h*.25,w*.22,h*.62,w*.42,h*.3],[w*.58,h*.32,w*.78,h*.7,w+20,h*.22]];
+      let d='',b='';const segs=[[-20,h*.25,w*.25,h*.62,w*.5,h*.28],[w*.5,h*.28,w*.75,h*.68,w+20,h*.22]];/* ต่อกันเป็นเส้นเดียว ไม่มีช่องว่างตรงกลาง */
       segs.forEach(([x0,y0,x1,y1,x2,y2],si)=>{d+=`M${x0} ${y0}Q${x1} ${y1+h*.25} ${x2} ${y2}`;for(let i=1;i<9;i++){const t=i/9,bx=(1-t)*(1-t)*x0+2*(1-t)*t*x1+t*t*x2,by=(1-t)*(1-t)*y0+2*(1-t)*t*(y1+h*.25)+t*t*y2;
         b+=`<g class="bulb" style="animation-delay:${(-(si*9+i)*0.37).toFixed(2)}s"><circle cx="${bx}" cy="${by+3}" r="14" fill="url(#lgG)"/><circle cx="${bx}" cy="${by+3}" r="2.6" fill="#fffbe6"/></g>`}
         d+=` M${x0} ${y0+4}Q${x1+30} ${y1+h*.18} ${x2} ${y2+5}`});
-      L.innerHTML=`<defs><radialGradient id="lgG"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc35e" stop-opacity="0"/></radialGradient></defs><path d="${d}" fill="none" stroke="#5a3a22" stroke-width="1.3" opacity=".75"/>${b}`};
+      L.innerHTML=`<defs><radialGradient id="lgG"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc35e" stop-opacity="0"/></radialGradient></defs><path d="${d}" fill="none" stroke="#5a3a22" stroke-width="1.3" opacity=".75"/><path d="M${w*.5-3} ${h*.28-3}q3 6 6 0" fill="none" stroke="#8a6a4a" stroke-width="1.4" stroke-linecap="round"/><circle cx="${w*.5}" cy="${h*.28-4}" r="2.6" fill="#b89a72"/><circle cx="${w*.5-.8}" cy="${h*.28-4.8}" r=".9" fill="#f4e6cc"/>${b}`};
     draw();addEventListener('resize',draw)}};
 
 /* ===== คอนเฟตติ + ริบบิ้นม้วน ===== */
