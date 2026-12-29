@@ -68,20 +68,38 @@ HB.stickerSVG=k=>{const s=HB.ST.find(x=>x[0]===k);return s?`<svg viewBox="-10 -1
 HB.STAMPS=[
 ['cake','#f6c9cf',`<rect width="80" height="100" fill="#f6c9cf"/><circle cx="64" cy="20" r="10" fill="#fbe3a0"/><path d="M0 74q20-8 40 0t40 0v26H0z" fill="#f3a8b5"/><g transform="translate(14 30) scale(.52)">${HB.ST[0][1]}</g><text x="8" y="94" font-family="Fredoka,sans-serif" font-size="9" font-weight="700" fill="#b8323b">HBD</text><text x="72" y="94" text-anchor="end" font-family="Fredoka,sans-serif" font-size="8" font-weight="600" fill="#b8323b">฿9</text>`],
 ['sky','#bfe1f2',`<rect width="80" height="100" fill="#bfe1f2"/><path d="M8 30q6-8 14-4q6-8 14 0q8 0 8 6H8z" fill="#fff"/><path d="M46 60q5-6 11-3q5-6 11 0q6 0 6 5H46z" fill="#fff"/><path d="M0 82q22-10 44-2t36-4v24H0z" fill="#8fd18a"/><g transform="translate(14 14) scale(.55)">${HB.ST[3][1]}</g><text x="72" y="95" text-anchor="end" font-family="Fredoka,sans-serif" font-size="8" font-weight="600" fill="#1f5f7d">฿9</text>`],
-['gift','#cfe8d6',`<rect width="80" height="100" fill="#cfe8d6"/><g fill="#fff" opacity=".7"><circle cx="12" cy="14" r="3"/><circle cx="66" cy="22" r="2.5"/><circle cx="20" cy="70" r="2"/><circle cx="70" cy="64" r="3"/></g><g transform="translate(13 22) scale(.55)">${HB.ST[4][1]}</g><text x="8" y="94" font-family="Fredoka,sans-serif" font-size="8.5" font-weight="700" fill="#2f6b46">FOR YOU</text>`]
+['gift','#cfe8d6',`<rect width="80" height="100" fill="#cfe8d6"/><g fill="#fff" opacity=".7"><circle cx="12" cy="14" r="3"/><circle cx="66" cy="22" r="2.5"/><circle cx="20" cy="70" r="2"/><circle cx="70" cy="64" r="3"/></g><g transform="translate(13 22) scale(.55)">${HB.ST[4][1]}</g><text x="8" y="94" font-family="Fredoka,sans-serif" font-size="8.5" font-weight="700" fill="#2f6b46">FOR YOU</text>`],
+['night','#22305e',`<rect width="80" height="100" fill="#22305e"/><g fill="#ffe7a8">${[[10,14,1.4],[24,9,.9],[40,18,1.1],[70,40,1.2],[8,46,.9],[60,10,.8]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}"/>`).join('')}</g><path d="M66 10a12 12 0 1 0 8 20a9.5 9.5 0 1 1-8-20z" fill="#f6d06c"/><circle cx="40" cy="44" r="20" fill="#ffcf7a" opacity=".22"/><circle cx="40" cy="44" r="11" fill="#ffe0a0" opacity=".3"/><g transform="translate(14 26) scale(.52)">${(HB.ST.find(x=>x[0]==='candle')||HB.ST[0])[1]}</g><text x="8" y="94" font-family="Fredoka,sans-serif" font-size="9" font-weight="700" fill="#f6d06c">HBD</text><text x="72" y="94" text-anchor="end" font-family="Fredoka,sans-serif" font-size="8" font-weight="600" fill="#f6d06c">฿9</text>`],
+['wish','#2c2452',`<rect width="80" height="100" fill="#2c2452"/><path d="M0 82q20-6 40 0t40 0v18H0z" fill="#3b3170"/><g fill="#ffe7a8">${[[12,12,1.2],[66,16,1.4],[30,30,.9],[70,52,1],[8,58,1.1],[50,8,.8]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}"/>`).join('')}</g><path d="M58 22l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#fff3c8"/><circle cx="38" cy="40" r="22" fill="#ff9ec0" opacity=".14"/><g transform="translate(12 16) scale(.54)">${(HB.ST.find(x=>x[0]==='balloons')||HB.ST[0])[1]}</g><text x="8" y="94" font-family="Fredoka,sans-serif" font-size="9" font-weight="700" fill="#ffd1e0">WISH</text><text x="72" y="94" text-anchor="end" font-family="Fredoka,sans-serif" font-size="8" font-weight="600" fill="#ffd1e0">฿9</text>`]
 ];
 HB.stampSVG=k=>{const s=HB.STAMPS.find(x=>x[0]===k)||HB.STAMPS[0];return `<svg viewBox="0 0 80 100" preserveAspectRatio="none">${s[2]}<rect x="2" y="2" width="76" height="96" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/></svg>`};
 
 /* ===== ตราไปรษณีย์ (ประทับทับแสตมป์) ===== */
 const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-HB.postmarkSVG=dt=>{const d=dt instanceof Date?dt:new Date();return `<svg viewBox="0 0 200 110" class="hb-pm"><g filter="url(#hbink)" fill="none" stroke="#2f2826" stroke-width="3.2">
-  <circle cx="55" cy="55" r="46"/><circle cx="55" cy="55" r="33" stroke-width="2"/>
-  <path id="pmA" d="M17 55a38 38 0 0 1 76 0" stroke="none"/><path id="pmB" d="M15 55a40 40 0 0 0 80 0" stroke="none"/>
-  <text font-family="Fredoka,sans-serif" font-size="10.5" font-weight="600" fill="#2f2826" stroke="none" letter-spacing="1.6"><textPath href="#pmA" startOffset="50%" text-anchor="middle">NET1OVE POST</textPath></text>
-  <text font-family="Fredoka,sans-serif" font-size="9.5" font-weight="600" fill="#2f2826" stroke="none" letter-spacing="1.4"><textPath href="#pmB" startOffset="50%" text-anchor="middle">BIRTHDAY MAIL</textPath></text>
-  <text x="55" y="53" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="17" font-weight="700" fill="#2f2826" stroke="none">${String(d.getDate()).padStart(2,'0')} ${MON[d.getMonth()]}</text>
-  <text x="55" y="70" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="12" font-weight="600" fill="#2f2826" stroke="none">${d.getFullYear()}</text>
-  ${[0,1,2,3,4].map(i=>`<path d="M104 ${24+i*15}q12-7 24 0t24 0t24 0t20 0"/>`).join('')}</g></svg>`};
+HB.PMINKS=[['black','#2f2826'],['navy','#24396a'],['red','#b9342c'],['gold','#a8781e'],['plum','#6b3d7a']];
+HB.pmInk=k=>(HB.PMINKS.find(x=>x[0]===k)||HB.PMINKS[0])[1];
+HB.starPath=(cx,cy,R,r)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;d+=(i?'L':'M')+(cx+Math.cos(a)*q).toFixed(1)+' '+(cy+Math.sin(a)*q).toFixed(1)}return d+'z'};
+HB.postmarkSVG=(dt,ink)=>{const d=dt instanceof Date?dt:new Date(),c=HB.pmInk(ink);return `<svg viewBox="0 0 200 110" class="hb-pm"><g filter="url(#hbink)" fill="none" stroke="${c}" stroke-width="3.2" stroke-linejoin="round">
+  <path d="${HB.starPath(55,58,52,24)}"/><path d="${HB.starPath(55,58,43,19.5)}" stroke-width="1.6"/>
+  <text x="55" y="59" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="12" font-weight="700" fill="${c}" stroke="none">${String(d.getDate()).padStart(2,'0')} ${MON[d.getMonth()]}</text>
+  <text x="55" y="71" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="9" font-weight="600" fill="${c}" stroke="none">${d.getFullYear()}</text>
+  <path d="M104 46q34-14 70-34" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M106 64q36-8 76-10" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <path d="${HB.starPath(180,12,9,4)}" fill="${c}" stroke="none"/><path d="${HB.starPath(188,54,6.5,3)}" fill="${c}" stroke="none"/><path d="${HB.starPath(150,30,4.5,2)}" fill="${c}" stroke="none"/>
+  <text x="104" y="96" font-family="Fredoka,sans-serif" font-size="8.5" font-weight="600" fill="${c}" stroke="none" letter-spacing="1.3" textLength="88" lengthAdjust="spacingAndGlyphs">NET1OVE POST</text></g></svg>`};
+
+/* ===== โพสต์อิท (ลูกค้าเลือกสี + พิมพ์เอง) ===== */
+HB.NOTES=[['yellow','#f8e27c'],['pink','#f7b8c6'],['blue','#acd5f1'],['mint','#c3e6ad'],['peach','#f9c690']];
+HB.noteCol=k=>(HB.NOTES.find(x=>x[0]===k)||HB.NOTES[0])[1];
+HB.setNote=function(c,d){const n=c.querySelector('.hb-note');if(!n)return;const t=(d.note||'').trim();n.style.setProperty('--nc',HB.noteCol(d.nc));
+  const p=n.querySelector('.hb-nt');p.textContent=t;p.style.fontSize=`calc(var(--u) * ${t.length>60?2.5:t.length>36?2.9:t.length>16?3.4:4})`;return !!t};
+/* ลอยเข้ามาจากมุมขวาบน ยกสูงเงาใหญ่ แล้วแปะลงมุมการ์ด */
+HB.noteIn=function(c){const n=c.querySelector('.hb-note'),i=n.querySelector('.hb-ni'),u=c.offsetWidth/100,R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  c.classList.add('hb-noted');i.getAnimations().forEach(a=>a.cancel());if(R)return Promise.resolve();HB.sfx.lift&&HB.sfx.lift();
+  const sh=h=>`drop-shadow(${(u*(.3+h*2.2)).toFixed(1)}px ${(u*(.5+h*3.6)).toFixed(1)}px ${(u*(.4+h*2.6)).toFixed(1)}px rgba(10,14,34,${(.42-h*.18).toFixed(2)}))`;
+  const A=i.animate([{transform:`translate(${-60*u}px,${-70*u}px) rotate(28deg) scale(1.35)`,filter:sh(1),opacity:0,easing:'cubic-bezier(.25,.6,.3,1)'},
+    {opacity:1,offset:.25},{transform:`translate(${-2*u}px,${-3*u}px) rotate(-9deg) scale(1.12)`,filter:sh(.75),offset:.72,easing:'cubic-bezier(.5,0,.6,1)'},
+    {transform:'rotate(-5deg) scale(.97)',filter:sh(0),offset:.9},{transform:'rotate(-5deg) scale(1)',filter:sh(0),opacity:1}],{duration:1250});
+  setTimeout(()=>{HB.sfx.press&&HB.sfx.press()},1250*.88);return A.finished.catch(()=>{})};
 
 /* ===== ตัวการ์ตูนประจำร้าน: คัพเค้กตัวเล็ก (วาดเอง) ===== */
 HB.MASCOT=`<svg viewBox="0 0 80 84" class="hb-masc"><g ${S} stroke-width="2.4"><path d="M18 46h44l-6 30H24z" fill="#fff"/><path d="M28 48l2 26M40 48v27M52 48l-2 26" stroke-width="1.4" opacity=".5"/>
@@ -111,8 +129,8 @@ HB.WAX=`<svg viewBox="0 0 120 120" class="hb-wax"><defs><radialGradient id="wxG"
  <radialGradient id="wxI" cx=".6" cy=".65" r=".7"><stop offset="0" stop-color="#ead1a0"/><stop offset="1" stop-color="#b48a52"/></radialGradient></defs>
  <path d="M60 6c14 0 18 6 28 9s18 12 20 24s8 18 4 30s-8 20-16 28s-22 14-36 14s-24-4-34-12s-14-18-16-30s0-22 6-32s14-18 26-24s10-7 18-7z" fill="url(#wxG)"/>
  <circle cx="60" cy="60" r="38" fill="url(#wxI)"/><circle cx="60" cy="60" r="38" fill="none" stroke="#9c7440" stroke-width="2.5" opacity=".7"/><circle cx="60" cy="60" r="33" fill="none" stroke="#f8e8c4" stroke-width="1.4" opacity=".6"/>
- <path d="M60 80C46 70 38 62 39 52c1-7 9-10 14-6c3 2 5 4 7 7c2-3 4-5 7-7c5-4 13-1 14 6c1 10-7 18-21 28z" fill="none" stroke="#8e6634" stroke-width="3"/>
- <path d="M60 80C46 70 38 62 39 52c1-7 9-10 14-6" fill="none" stroke="#fbf0d4" stroke-width="1.4" opacity=".7" transform="translate(-1 -1)"/>
+ <path d="M45 79V42h3l24 32V42" fill="none" stroke="#8e6634" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 42h12M66 42h12M40 79h12" stroke="#8e6634" stroke-width="3.6" stroke-linecap="round"/>
+ <path d="M44 78V41h3l24 32V41" fill="none" stroke="#fbf0d4" stroke-width="1.4" opacity=".7" stroke-linejoin="round"/>
  <path d="M30 34q10-12 24-14" stroke="#fff" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round"/></svg>`;
 
 /* ===== วันที่ ===== */
@@ -127,10 +145,11 @@ HB.FSCALE={typed:1,hand:1.32,pixel:1.34};
 /* ===== สร้าง DOM การ์ด ===== */
 HB.makeCard=function(){HB.defs();const c=document.createElement('div');c.className='hb-card';
   c.innerHTML=`<div class="hb-lift"><div class="hb-shd"></div><div class="hb-flip">
-   <div class="hb-face hb-front"><div class="hb-pap"></div><div class="hb-objs"></div><img class="hb-inkimg" alt="" hidden><canvas class="hb-ink" width="1500" height="1000"></canvas><div class="hb-light"></div></div>
+   <div class="hb-face hb-front"><div class="hb-pap"></div><div class="hb-objs"></div><img class="hb-inkimg" alt="" hidden><canvas class="hb-ink" width="1500" height="1000"></canvas><div class="hb-light"></div><i class="hb-glow"></i></div>
    <div class="hb-face hb-back"><div class="hb-pap"></div><div class="hb-lines"></div>
      <div class="hb-dt"></div><div class="hb-hi"></div><div class="hb-msg"></div><div class="hb-fr"></div><div class="hb-ft">NET1OVE POST · BIRTHDAY MAIL</div>
-     <div class="hb-stp"><div class="hb-stpi"></div></div><div class="hb-pmk"></div><div class="hb-light"></div></div>
+     <div class="hb-stp"><div class="hb-stpi"></div></div><div class="hb-pmk"></div><div class="hb-light"></div><i class="hb-glow"></i></div>
+   <div class="hb-note"><div class="hb-ni"><p class="hb-nt"></p></div></div>
   </div></div>`;
   c.querySelectorAll('.hb-pap').forEach(p=>p.style.backgroundImage=`url(${HB.grain()})`);
   const ro=new ResizeObserver(()=>c.style.setProperty('--u',(c.clientWidth/100)+'px'));ro.observe(c);c.style.setProperty('--u',(c.clientWidth/100||3)+'px');
@@ -144,9 +163,9 @@ HB.bz=function(x1,y1,x2,y2){const B=(t,a,b)=>3*a*t*(1-t)*(1-t)+3*b*t*t*(1-t)+t*t
 HB.tAt=function(E,y){let lo=0,hi=1;for(let i=0;i<24;i++){const m=(lo+hi)/2;if(E(m)<y)lo=m;else hi=m}return(lo+hi)/2};
 /* พลิกการ์ดแบบกระดาษจริง: ความเร็วต่อเนื่องเส้นเดียว (สุ่มคีย์เฟรมจากสมการ) ยก-เอียงตามความสูง สลับหน้าบน compositor */
 HB.flipFx=function(card,toBack,T){T=T||820;const lf=card.querySelector('.hb-flip'),sh=card.querySelector('.hb-shd'),lift=card.querySelector('.hb-lift'),
-  fr=card.querySelector('.hb-front'),bf=card.querySelector('.hb-back'),u=card.offsetWidth/100,a=toBack?0:180,b=toBack?180:0,d=b-a,
+  fr=card.querySelector('.hb-front'),bf=card.querySelector('.hb-back'),nt=card.querySelector('.hb-note'),u=card.offsetWidth/100,a=toBack?0:180,b=toBack?180:0,d=b-a,
   P='perspective('+(u*400).toFixed(0)+'px) ',R=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [lf,sh,lift,fr,bf].forEach(e=>e&&e.getAnimations().forEach(x=>x.cancel()));card.classList.remove('hb-flp');
+  [lf,sh,lift,fr,bf,nt].forEach(e=>e&&e.getAnimations().forEach(x=>x.cancel()));card.classList.remove('hb-flp');
   if(R){card.classList.toggle('bk',toBack);lf.style.transform=`rotateY(${b}deg)`;return Promise.resolve()}
   const E=HB.bz(.42,0,.2,1),N=40,K=[],S=[],z=n=>(n*u).toFixed(2)+'px',tm=HB.tAt(E,.5);
   for(let i=0;i<=N;i++){const t=i/N,p=E(t),h=Math.sin(Math.PI*p),th=a+d*p,c=Math.abs(Math.cos(th*Math.PI/180));
@@ -155,8 +174,8 @@ HB.flipFx=function(card,toBack,T){T=T||820;const lf=card.querySelector('.hb-flip
   const o={duration:T,easing:'linear',fill:'forwards'},A=lf.animate(K,o);sh&&sh.animate(S,{duration:T,easing:'linear'});
   /* สองหน้าเห็นได้ระหว่างพลิก แล้วสลับด้วย opacity ตรงจังหวะตั้งฉากพอดี */
   card.classList.add('hb-flp');const sw=(e,v0)=>e&&e.animate([{opacity:v0},{opacity:v0,offset:tm},{opacity:1-v0,offset:Math.min(1,tm+.001)},{opacity:1-v0}],o);
-  sw(fr,toBack?1:0);sw(bf,toBack?0:1);
-  return A.finished.then(()=>{card.classList.toggle('bk',toBack);card.classList.remove('hb-flp');[fr,bf].forEach(e=>e&&e.getAnimations().forEach(x=>x.cancel()))},()=>{})};
+  sw(fr,toBack?1:0);sw(bf,toBack?0:1);sw(nt,toBack?0:1);
+  return A.finished.then(()=>{card.classList.toggle('bk',toBack);card.classList.remove('hb-flp');[fr,bf,nt].forEach(e=>e&&e.getAnimations().forEach(x=>x.cancel()))},()=>{})};
 HB.objEl=function(o,src){const e=document.createElement('div');e.className='hb-o hb-'+o.t;
   if(o.t==='ph'){const i=document.createElement('img');i.alt='';i.draggable=false;if(src)i.src=src;e.appendChild(i);e.insertAdjacentHTML('beforeend','<i class="gl"></i>')}
   else if(o.t==='st')e.innerHTML=HB.stickerSVG(o.k);
@@ -172,7 +191,7 @@ HB.renderBack=function(c,d,o={}){const B=c.querySelector('.hb-back'),f=d.font||'
   HB.fitMsg(c,d.msg||'');if(!o.noMsg)B.querySelector('.hb-msg').textContent=d.msg||'';
   B.querySelector('.hb-fr').textContent=d.from?`From ${d.from}`:'';
   B.querySelector('.hb-stpi').innerHTML=HB.stampSVG(d.stamp);
-  B.querySelector('.hb-pmk').innerHTML=o.sealed?HB.postmarkSVG(HB.parseDate(d.date)):''};
+  HB.setNote(c,d);B.querySelector('.hb-pmk').innerHTML=o.sealed?HB.postmarkSVG(HB.parseDate(d.date),d.pm):''};
 
 /* ย่อตัวหนังสือให้พอดีพื้นที่ (วัดด้วยข้อความเต็ม) */
 HB.fitMsg=function(c,t){const B=c.querySelector('.hb-back'),m=B.querySelector('.hb-msg'),keep=m.innerHTML;let k=1;B.style.setProperty('--mk',1);m.textContent=t;
@@ -189,7 +208,7 @@ HB.makeEnv=function(){const e=document.createElement('div');e.className='hb-env'
    <div class="hb-etxt"><b class="hb-eto">To you</b><small class="hb-efr"></small></div>
    <div class="hb-fcs"><i></i></div>
    <div class="hb-flap"><div class="hb-fo"><b class="hb-fsd"></b></div><div class="hb-fi"><div class="hb-liner"></div><b class="hb-fsd"></b></div></div>
-   <div class="hb-ewax">${HB.WAX}</div>
+   <div class="hb-ewax">${HB.WAX}</div><i class="hb-glow"></i>
    <div class="hb-wdrop"><svg viewBox="0 0 40 56"><defs><radialGradient id="wdG" cx=".38" cy=".62" r=".7"><stop offset="0" stop-color="#f4e0b0"/><stop offset=".55" stop-color="#d6b077"/><stop offset="1" stop-color="#a47b45"/></radialGradient></defs><path d="M20 1C24 14 37 27 37 38.5A17 17 0 0 1 3 38.5C3 27 16 14 20 1z" fill="url(#wdG)"/><ellipse cx="13.5" cy="37" rx="3.6" ry="5.6" fill="#fff" opacity=".35"/></svg></div>`;
   e.querySelectorAll('.hb-eback,.hb-fo').forEach(p=>p.insertAdjacentHTML('afterbegin',`<i class="hb-gr" style="background-image:url(${HB.grain()})"></i>`));
   const ro=new ResizeObserver(()=>e.style.setProperty('--u',(e.clientWidth/100)+'px'));ro.observe(e);
@@ -197,20 +216,28 @@ HB.makeEnv=function(){const e=document.createElement('div');e.className='hb-env'
 
 /* ===== พื้นโต๊ะกระดาษพีช + เศษกระดาษสี + ไฟประดับ ===== */
 HB.desk=function(el,opt={}){el.classList.add('hb-desk');
-  el.insertAdjacentHTML('afterbegin',`<div class="hb-dbase"></div><canvas class="hb-dflk"></canvas><canvas class="hb-dfall"></canvas><div class="hb-dlight"></div>${opt.lights?'<svg class="hb-lights" preserveAspectRatio="none"></svg>':''}`);
-  const st=el.querySelector('.hb-dflk'),fc=el.querySelector('.hb-dfall'),COL=['#d9432f','#d9432f','#e4664f','#6fa84e','#f7efe2','#fbf6ec','#e8b14a','#c73a2c'];
+  el.insertAdjacentHTML('afterbegin',`<div class="hb-dbase"></div><canvas class="hb-dflk"></canvas><div class="hb-dglow"></div><canvas class="hb-dfall"></canvas><div class="hb-dlight"></div>${opt.lights?'<svg class="hb-lights" preserveAspectRatio="none"></svg>':''}`);
+  const st=el.querySelector('.hb-dflk'),fc=el.querySelector('.hb-dfall'),gl=el.querySelector('.hb-dglow');
   let W=0,H=0,dpr=1,FL=[];
-  function shape(x,cx,cy,s,a,col){x.save();x.translate(cx,cy);x.rotate(a);x.fillStyle=col;x.beginPath();const n=3+(Math.random()*3|0);for(let i=0;i<n;i++){const t=i/n*6.283+Math.random()*.6,r=s*(.55+Math.random()*.6);i?x.lineTo(Math.cos(t)*r,Math.sin(t)*r):x.moveTo(Math.cos(t)*r,Math.sin(t)*r)}x.closePath();x.fill();x.restore()}
+  /* ผงฝุ่นนิ่งบนโต๊ะ + ละอองลอยในแสงเทียน (ใกล้แสงสว่างกว่า) */
   function paint(){W=el.clientWidth;H=el.clientHeight;dpr=Math.min(2,devicePixelRatio||1);[st,fc].forEach(c=>{c.width=W*dpr;c.height=H*dpr});
-    const x=st.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(W*H/2600);
-    for(let i=0;i<n;i++){const s=1.2+Math.random()*Math.random()*4.2,blur=Math.random()<.22;x.filter=blur?'blur(1.6px)':'none';x.globalAlpha=blur?.45:.8+Math.random()*.2;shape(x,Math.random()*W,Math.random()*H,s,Math.random()*6.3,COL[Math.random()*COL.length|0])}
-    x.filter='none';x.globalAlpha=1;
-    FL=Array.from({length:Math.round(W*H/26000)+8},()=>({x:Math.random()*W,y:Math.random()*H,s:1.6+Math.random()*3.2,a:Math.random()*6.3,va:(Math.random()-.5)*.03,vy:.12+Math.random()*.3,vx:(Math.random()-.5)*.15,c:COL[Math.random()*COL.length|0],ph:Math.random()*6,b:Math.random()<.35}))}
+    const x=st.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(W*H/3200);
+    for(let i=0;i<n;i++){const px=Math.random()*W,py=Math.random()*H,near=Math.max(0,1-Math.hypot(px/W-.94,py/H-.1)*1.25);
+      x.globalAlpha=.08+near*.35*Math.random();x.fillStyle=Math.random()<.5+near*.4?'#ffd9a0':'#9fb2e6';x.beginPath();x.arc(px,py,.4+Math.random()*1.1,0,6.283);x.fill()}
+    x.globalAlpha=1;
+    FL=Array.from({length:Math.round(W*H/30000)+10},()=>({x:Math.random()*W,y:Math.random()*H,s:.6+Math.random()*1.7,vy:-(.04+Math.random()*.12),vx:(Math.random()-.5)*.08,ph:Math.random()*6.3,b:Math.random()<.3}))}
   paint();let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(paint,120)});
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  (function tick(){const x=fc.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-    for(const f of FL){if(!RM){f.y+=f.vy;f.x+=f.vx+Math.sin((f.y+f.ph*40)/60)*.15;f.a+=f.va}if(f.y>H+8){f.y=-8;f.x=Math.random()*W}
-      x.save();x.translate(f.x,f.y);x.rotate(f.a);x.scale(1,Math.abs(Math.cos(f.a*2))*.7+.3);x.globalAlpha=f.b?.4:.85;x.filter=f.b?'blur(2px)':'none';x.fillStyle=f.c;x.fillRect(-f.s,-f.s*.6,f.s*2,f.s*1.2);x.restore()}
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let nz1=0,nz2=0;
+  (function tick(now){now=now||0;const x=fc.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+    /* เปลวเทียน: คลื่นช้าหลายความถี่ + สั่นสุ่มที่กรองให้นุ่ม */
+    nz1+=(Math.random()-.5-nz1*.08)*.6;nz2+=(nz1-nz2)*.12;
+    const f=RM?.9:Math.max(.55,Math.min(1.05,.86+.06*Math.sin(now*.0021)+.04*Math.sin(now*.0067+1.3)+.025*Math.sin(now*.017+2.1)+nz2*.05));
+    gl.style.opacity=f.toFixed(3);gl.style.transform=`scale(${(1+(f-.86)*.12).toFixed(4)})`;
+    const g=el.ownerDocument.querySelectorAll('.hb-glow');for(const e of g)e.style.opacity=(.62+(f-.86)*1.6).toFixed(3);
+    for(const p of FL){if(!RM){p.y+=p.vy;p.x+=p.vx+Math.sin(now*.0006+p.ph)*.06}if(p.y<-6){p.y=H+6;p.x=Math.random()*W}
+      const near=Math.max(0,1-Math.hypot(p.x/W-.94,p.y/H-.1)*1.1),tw=.5+.5*Math.sin(now*.0016+p.ph*3);
+      x.globalAlpha=Math.min(1,(.12+near*.75)*(.55+.45*tw)*f);x.fillStyle=near>.3?'#ffe2b0':'#c9d4f5';
+      if(p.b){x.globalAlpha*=.35;x.beginPath();x.arc(p.x,p.y,p.s*2.6,0,6.283);x.fill();x.globalAlpha*=1.8}x.beginPath();x.arc(p.x,p.y,p.s,0,6.283);x.fill()}
     requestAnimationFrame(tick)})();
   if(opt.lights){const L=el.querySelector('.hb-lights');const draw=()=>{const w=el.clientWidth,h=Math.min(140,el.clientHeight*.2);L.setAttribute('viewBox',`0 0 ${w} ${h}`);L.style.height=h+'px';
       let d='',b='';const segs=[[-20,h*.25,w*.22,h*.62,w*.42,h*.3],[w*.58,h*.32,w*.78,h*.7,w+20,h*.22]];

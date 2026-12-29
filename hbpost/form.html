@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eeb07c">
+<meta name="theme-color" content="#0f1730">
 <title>Birthday Post · Make your letter · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Sriracha&family=Courier+Prime&family=Sarabun:wght@400&family=VT323&family=Chakra+Petch:wght@400&family=Fredoka:wght@500;600;700&family=Mitr:wght@500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="card.css?v=1418">
+<link rel="stylesheet" href="card.css?v=1421">
 <style>
 :root{--ease:cubic-bezier(.22,1,.36,1);--red:#c8312c;--ink:#2e2724;--mute:rgba(46,39,36,.55);--line:rgba(46,39,36,.16)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -121,6 +121,42 @@ html.narrow #mtabs{gap:16px}
 html.narrow #pgSend .sent{margin-top:30px}
 html.narrow .sgrid{grid-template-columns:repeat(6,1fr);max-height:none}
 @media (prefers-reduced-motion:reduce){.hb-masc,.hb-masc .arm{animation:none}}
+
+/* ===== โทนกลางคืน น้ำเงิน แสงเทียน (ซินสั่ง 30 ธ.ค.) ===== */
+:root{--ink:#f3ead9;--mute:rgba(243,234,217,.62);--line:rgba(243,234,217,.18)}
+html,body{background:#0f1730}
+.addph{border-color:rgba(243,234,217,.4);background:rgba(255,255,255,.05)}
+.thumb .x,.sel button{--ink:#2e2724}
+.sel .bx{border-color:rgba(243,234,217,.55)}
+.sgrid button:hover{background:rgba(255,255,255,.08)}
+.sw button{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 3px 8px -4px rgba(0,0,0,.6)}
+.big.line{box-shadow:inset 0 0 0 1.3px rgba(243,234,217,.55)}
+.fl input,.fl textarea{color-scheme:dark}
+.fl input{border-bottom-color:rgba(243,234,217,.28)}
+.fl textarea{background:repeating-linear-gradient(180deg,transparent 0 calc(1.6em - 1px),rgba(243,234,217,.2) 0 1.6em)}
+.fl input::placeholder,.fl textarea::placeholder{color:rgba(243,234,217,.4)}
+.fileb{border-color:rgba(243,234,217,.4);background:rgba(255,255,255,.05)}.fileb.ok{border-color:rgba(243,234,217,.65)}
+#toast{background:#f6efe2;color:#1b2340}
+#sheet{background:rgba(3,6,18,.55)}#sheet .in{--ink:#2e2724;--mute:rgba(46,39,36,.55);color:var(--ink)}
+.live{background:#0f1730}
+html.narrow #panel{background:linear-gradient(180deg,rgba(15,23,48,0),rgba(15,23,48,.92) 30px,#111a36 80px)}
+
+/* ตราประทับดาว เลือกสีหมึก + โพสต์อิท */
+.pms{display:flex;gap:10px}
+.pms button{width:34px;height:34px;border:0;padding:0;border-radius:50%;background:rgba(255,250,242,.92);cursor:pointer;display:grid;place-items:center;position:relative;transition:transform .2s var(--ease)}
+.pms button svg{width:22px;height:22px}
+.pms button.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ink)}
+.pms button:active,.nsw button:active{transform:scale(.92)}
+.pnote{display:flex;gap:16px;align-items:center;margin:4px 0 6px}
+.pnote .pad{position:relative;flex:0 0 128px;width:128px;height:128px;transform:rotate(-2.5deg);filter:drop-shadow(2px 5px 6px rgba(0,0,0,.45))}
+.pnote .pad::before{content:"";position:absolute;inset:0;background:var(--nc,#f8e27c);background-image:linear-gradient(180deg,rgba(0,0,0,.07) 0,rgba(0,0,0,.07) 17%,rgba(255,255,255,.12) 17.5%,rgba(255,255,255,0) 40%);clip-path:polygon(0 0,100% 0,100% 86%,88% 100%,0 100%);transition:background-color .3s}
+.pnote textarea{position:absolute;inset:21% 8% 9%;width:84%;height:70%;border:0;background:transparent;resize:none;outline:none;padding:0;text-align:center;font:600 19px/1.12 "Caveat","Sriracha",cursive;color:#2b2420}
+.pnote textarea::placeholder{color:rgba(43,36,32,.45)}
+.pnote .side{display:flex;flex-direction:column;gap:10px}
+.nsw{display:flex;gap:8px;flex-wrap:wrap}
+.nsw button{width:28px;height:28px;border:0;padding:0;border-radius:6px;cursor:pointer;position:relative;box-shadow:0 3px 7px -3px rgba(0,0,0,.6);transition:transform .2s var(--ease)}
+.nsw button.on::after{content:"";position:absolute;inset:-4px;border-radius:9px;border:2px solid var(--ink)}
+.pnote small{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -146,6 +182,10 @@ html.narrow .sgrid{grid-template-columns:repeat(6,1fr);max-height:none}
       <label class="fl"><span>Date</span><input id="date" type="date"></label>
       <div class="opt"><span>Lettering</span><div class="seg" id="fonts"><button type="button" data-f="typed" style="font-family:'Courier Prime',monospace">Typed</button><button type="button" data-f="hand" class="on" style="font-family:Caveat,cursive;font-size:19px">Handwritten</button><button type="button" data-f="pixel" style="font-family:VT323,monospace;font-size:19px">Pixel</button></div></div>
       <div class="opt"><span>Stamp</span><div class="stamps" id="stamps"></div></div>
+      <div class="opt"><span>Postmark</span><div class="pms" id="pms"></div></div>
+      <div class="fl" style="margin-top:12px"><span>Post-it <b id="ncnt">0 / 80</b></span>
+        <div class="pnote"><div class="pad" id="pad"><textarea id="note" maxlength="80" placeholder="Write anything"></textarea></div>
+          <div class="side"><div class="nsw" id="nsw"></div><small>Sticks on after they finish reading (optional)</small></div></div></div>
       <button class="big" type="button" id="seal">Seal my letter →</button>
     </section>
     <!-- หน้า 3: ส่ง -->
@@ -170,7 +210,7 @@ html.narrow .sgrid{grid-template-columns:repeat(6,1fr);max-height:none}
   <div id="shErr" hidden><p id="shErrT"></p><button class="big" type="button" id="shRetry">Try again</button><button class="big line" type="button" id="shClose">Close</button></div></div></div>
 <script src="../config.js?v=1"></script>
 <script src="../lib/supabase.js"></script>
-<script src="card.js?v=1418"></script>
+<script src="card.js?v=1421"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
@@ -183,7 +223,7 @@ if(WO)$('#ctWrap').hidden=true;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
 
 /* ===== สถานะ ===== */
-const ST={objs:[],paper:'cream',strokes:[],ink:'black',size:10,font:'hand',stamp:'cake',tool:'photo'};
+const ST={objs:[],paper:'cream',strokes:[],ink:'black',size:10,font:'hand',stamp:'cake',pm:'black',nc:'yellow',tool:'photo'};
 const photos=new Map();/* id -> {blob,url} */let pid=0;
 HB.desk($('#desk'));
 $('#buddy').innerHTML=HB.MASCOT+'<div class="hb-say" id="say"></div>';
@@ -304,7 +344,12 @@ $('#papers').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#stamps').innerHTML=HB.STAMPS.map(s=>`<button type="button" data-s="${s[0]}" aria-label="${s[0]} stamp"><div class="hb-stp"><div class="hb-stpi">${HB.stampSVG(s[0])}</div></div></button>`).join('');
 $('#stamps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(ST.stamp===b.dataset.s){dropStamp();return}const pv=(card.querySelector('.hb-stp .hb-stpi')||{}).innerHTML;ST.stamp=b.dataset.s;marks();back();dropStamp(pv);say('Now a stamp')});
 $('#fonts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.font=b.dataset.f;marks();back();HB.sfx.tap()});
-function marks(){$$('#papers button').forEach(b=>b.classList.toggle('on',b.dataset.p===ST.paper));$$('#stamps button').forEach(b=>b.classList.toggle('on',b.dataset.s===ST.stamp));$$('#fonts button').forEach(b=>b.classList.toggle('on',b.dataset.f===ST.font))}
+$('#pms').innerHTML=HB.PMINKS.map(p=>`<button type="button" data-k="${p[0]}" aria-label="${p[0]} postmark"><svg viewBox="0 0 24 24"><path d="${HB.starPath(12,12.6,10,4.6)}" fill="none" stroke="${p[1]}" stroke-width="1.8" stroke-linejoin="round"/></svg></button>`).join('');
+$('#pms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.pm=b.dataset.k;HB.sfx.tap();marks();save()});
+$('#nsw').innerHTML=HB.NOTES.map(n=>`<button type="button" data-k="${n[0]}" style="background:${n[1]}" aria-label="${n[0]} post-it"></button>`).join('');
+$('#nsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.nc=b.dataset.k;HB.sfx.tap();marks();save()});
+$('#note').addEventListener('input',ev=>{keySnd('note',ev);$('#ncnt').textContent=V('note').length+' / 80';save()});
+function marks(){$$('#papers button').forEach(b=>b.classList.toggle('on',b.dataset.p===ST.paper));$$('#stamps button').forEach(b=>b.classList.toggle('on',b.dataset.s===ST.stamp));$$('#fonts button').forEach(b=>b.classList.toggle('on',b.dataset.f===ST.font));$$('#pms button').forEach(b=>b.classList.toggle('on',b.dataset.k===ST.pm));$$('#nsw button').forEach(b=>b.classList.toggle('on',b.dataset.k===ST.nc));$('#pad').style.setProperty('--nc',HB.noteCol(ST.nc));$('#ncnt').textContent=V('note').length+' / 80'}
 
 /* ===== ปากกา ===== */
 const penW=document.createElement('div');penW.className='hb-penw';penW.innerHTML='<div class="ps">'+HB.PEN+'</div>'+HB.PEN;penW.hidden=true;$('#desk').appendChild(penW);
@@ -339,11 +384,11 @@ $('#toWrite').addEventListener('click',()=>{HB.sfx.tap();goWri()});
 /* ===== เขียน ===== */
 const V=id=>($('#'+id).value||'');
 const todayISO=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-function dataNow(){return{to:V('to').trim(),from:V('from').trim(),date:V('date')||todayISO(),msg:V('msg').trim(),font:ST.font,stamp:ST.stamp}}
+function dataNow(){return{to:V('to').trim(),from:V('from').trim(),date:V('date')||todayISO(),msg:V('msg').trim(),font:ST.font,stamp:ST.stamp,pm:ST.pm,note:V('note').trim(),nc:ST.nc}}
 function back(o={}){HB.renderBack(card,dataNow(),o);$('#cnt').textContent=V('msg').length+' / 220'}
 const LEN={};let kT=0;function keySnd(id,ev){const v=V(id),n=v.length,p=LEN[id]??n;LEN[id]=n;const t=performance.now();if(t-kT<28)return;kT=t;
   if(n<p)HB.sfx.key('del');else if(n>p){const c=v.slice(-1),d=ev&&ev.data;HB.sfx.key(/\s/.test(d!=null?d.slice(-1):c)?'sp':'')}}
-['msg','to','from'].forEach(id=>{const el=$('#'+id);el.addEventListener('focus',()=>{LEN[id]=V(id).length;HB.ac()})});
+['msg','to','from','note'].forEach(id=>{const el=$('#'+id);el.addEventListener('focus',()=>{LEN[id]=V(id).length;HB.ac()})});
 ['msg','to','from','date'].forEach(id=>$('#'+id).addEventListener('input',ev=>{back();save();if(id!=='date')keySnd(id,ev);if(id==='msg'&&V('msg').length>6)say('Who is it for?')}));
 $('#to').addEventListener('focus',()=>say('Who is it for?'));$('#from').addEventListener('focus',()=>say('And who is it from?'));
 
@@ -423,14 +468,14 @@ function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).m
 
 /* ===== บันทึกในเครื่อง ===== */
 const KEY='hbpost-draft'+(WO?'-'+WO.o.slice(0,8):'');let svT=0;
-function save(){clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({objs:ST.objs.map(clean),paper:ST.paper,strokes:ST.strokes,font:ST.font,stamp:ST.stamp,to:V('to'),from:V('from'),date:V('date'),msg:V('msg'),contact:V('contact'),trackAt:V('trackAt')}))}catch(e){}},400)}
+function save(){clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({objs:ST.objs.map(clean),paper:ST.paper,strokes:ST.strokes,font:ST.font,stamp:ST.stamp,pm:ST.pm,nc:ST.nc,note:V('note'),to:V('to'),from:V('from'),date:V('date'),msg:V('msg'),contact:V('contact'),trackAt:V('trackAt')}))}catch(e){}},400)}
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 async function savePhotos(){try{const o={};for(const [k,v] of photos)if(ST.objs.some(x=>x.pid===k))o[k]=await b2d(v.blob);localStorage.setItem(KEY+'-ph',JSON.stringify(o))}catch(e){}}
 async function load(){let d=null,ph={};try{d=JSON.parse(localStorage.getItem(KEY)||'null');ph=JSON.parse(localStorage.getItem(KEY+'-ph')||'{}')}catch(e){}
   if(!d){$('#date').value=todayISO();return}
   for(const k in ph){try{const b=await (await fetch(ph[k])).blob();photos.set(k,{blob:b,url:URL.createObjectURL(b)})}catch(e){}}
-  ST.objs=(d.objs||[]).filter(o=>o.t!=='ph'||photos.has(o.pid));ST.paper=d.paper||'cream';ST.strokes=d.strokes||[];ST.font=d.font||'hand';ST.stamp=d.stamp||'cake';
-  ['to','from','msg','contact','trackAt'].forEach(k=>{if(d[k])$('#'+k).value=d[k]});$('#date').value=d.date||todayISO();HB.setPaper(card,ST.paper);redrawInk()}
+  ST.objs=(d.objs||[]).filter(o=>o.t!=='ph'||photos.has(o.pid));ST.paper=d.paper||'cream';ST.strokes=d.strokes||[];ST.font=d.font||'hand';ST.stamp=d.stamp||'cake';ST.pm=d.pm||'black';ST.nc=d.nc||'yellow';
+  ['to','from','msg','note','contact','trackAt'].forEach(k=>{if(d[k])$('#'+k).value=d[k]});$('#date').value=d.date||todayISO();HB.setPaper(card,ST.paper);redrawInk()}
 
 /* ===== รวมข้อมูล ===== */
 const hasInk=()=>ST.strokes.some(s=>s.c!=='eraser');

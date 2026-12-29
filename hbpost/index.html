@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eeb07c">
+<meta name="theme-color" content="#0f1730">
 <title>Birthday Post · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Sriracha&family=Courier+Prime&family=Sarabun:wght@400&family=VT323&family=Chakra+Petch:wght@400&family=Fredoka:wght@500;600;700&family=Mitr:wght@500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=DM+Sans:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="card.css?v=1418">
+<link rel="stylesheet" href="card.css?v=1421">
 <style>
 :root{--ease:cubic-bezier(.22,1,.36,1);--red:#c8312c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -40,6 +40,11 @@ html.sample .sbadge{display:inline-block}
 #scene .hb-env{position:absolute}
 @media (max-width:560px){#buddy .hb-say{font-size:15px}#bar{left:0;right:0;justify-content:center;bottom:calc(env(safe-area-inset-bottom) + 76px)}}
 @media (prefers-reduced-motion:reduce){.hb-masc,.hb-masc .arm,.hb-lights .bulb{animation:none}}
+
+/* ===== โทนกลางคืน น้ำเงิน แสงเทียน ===== */
+html,body{background:#0f1730}body{color:#f3ead9}
+.brand,#mus,#intro h1{color:#f3ead9}
+.btn.ghost{background:rgba(20,30,62,.55);color:#f3ead9;border-color:rgba(243,234,217,.28)}
 </style>
 </head>
 <body>
@@ -54,7 +59,7 @@ html.sample .sbadge{display:inline-block}
 </div>
 <audio id="aud" preload="auto" playsinline></audio>
 <script src="../config.js?v=1"></script>
-<script src="card.js?v=1418"></script>
+<script src="card.js?v=1421"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -65,12 +70,13 @@ function anim(el,k,o){const a=el.animate(k,Object.assign({fill:'forwards',easing
 
 /* ===== ข้อมูล ===== */
 const DATA={to:'ที่รัก',from:'เรา',date:'',msg:'สุขสันต์วันเกิดนะ\nขอให้ปีนี้เป็นปีที่ใจดีกับเธอที่สุด ยิ้มเยอะๆ กินของอร่อยเยอะๆ แล้วก็อยู่กับเราไปนานๆ นะ',
-  font:'hand',stamp:'cake',paper:'cream',ink:null,music:null,musicStart:0,
+  font:'hand',stamp:'cake',paper:'cream',ink:null,music:null,musicStart:0,pm:'navy',note:'คืนนี้ยังมีเซอร์ไพรส์\nรออยู่นะ',nc:'yellow',
   objs:[{t:'ph',src:'sample.jpg',x:.5,y:.5,w:.47,r:0,ar:1.333},{t:'tp',k:'pink',x:.33,y:.19,w:.17,r:-14},{t:'tp',k:'butter',x:.69,y:.82,w:.16,r:-8},
     {t:'st',k:'cake',x:.16,y:.7,w:.19,r:-8},{t:'st',k:'balloons',x:.85,y:.27,w:.18,r:8},{t:'st',k:'hbd',x:.17,y:.24,w:.16,r:-10},{t:'st',k:'heart',x:.83,y:.72,w:.12,r:12},{t:'st',k:'sparkle',x:.73,y:.13,w:.09,r:0}]};
 const SAMPLE=!PREVIEW&&!OCODE;if(SAMPLE)root.classList.add('sample');
 function applyDraft(d){if(!d)return;['to','from','date','msg','font','stamp','paper'].forEach(k=>{if(d[k]!=null&&String(d[k]).trim()!=='')DATA[k]=String(d[k])});
   if(Array.isArray(d.objs))DATA.objs=d.objs.filter(o=>o&&(o.t==='st'||o.t==='tp'||(o.t==='ph'&&o.src)));
+  DATA.note=String(d.note||'').slice(0,80);DATA.nc=String(d.nc||'yellow');DATA.pm=String(d.pm||'black');
   DATA.ink=d.ink||null;if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__hbpostDraft}catch(e){}applyDraft(d)}
@@ -118,7 +124,9 @@ function cardFinal(){const g=G;return{x:g.W/2-g.cw/2,y:g.cy-g.ch/2,w:g.cw}}
 function placeIntro(){const b=envAt('intro');setBox(env,b);env.style.transform='rotate(-2.5deg)';
   $('#intro').style.top=(b.y+b.w/1.5+(G.narrow?44:30))+'px'}
 
-let phase=0,typed=false,typing=0,flipping=false;
+let phase=0,typed=false,typing=0,flipping=false,noted=false,noteT=0;
+/* โพสต์อิท: ลอยมาแปะหลังอ่านจบ (ข้อความพิมพ์ครบ) ถ้าคนส่งเขียนไว้ */
+function noteGo(ms){clearTimeout(noteT);if(noted||!(DATA.note||'').trim())return;noteT=setTimeout(()=>{if(noted||!card.classList.contains('bk')||flipping)return;noted=true;HB.noteIn(card)},ms)}
 function resetScene(){scene.innerHTML='';env.classList.remove('open');env.classList.remove('nowax');env.getAnimations({subtree:true}).forEach(a=>a.cancel());card.getAnimations({subtree:true}).forEach(a=>a.cancel());
   card.classList.remove('bk','tap');card.style.cssText='';card.style.setProperty('--pc',HB.paper(DATA.paper));
   const slot=env.querySelector('.hb-eslot');slot.appendChild(card);card.style.position='absolute';card.style.left='4%';card.style.top='5%';card.style.width='92%';
@@ -127,7 +135,7 @@ function resetScene(){scene.innerHTML='';env.classList.remove('open');env.classL
   scene.appendChild(env);layout();placeIntro();
   /* ลอยเบาๆ รอแตะ */
   if(!RM)env.animate([{translate:'0 0'},{translate:'0 -6px'},{translate:'0 0'}],{duration:3600,iterations:Infinity,easing:'ease-in-out'});
-  $('#intro').classList.remove('gone');$('#bar').classList.remove('on');HB.renderBack(card,DATA,{sealed:true,noMsg:true});typed=false;
+  $('#intro').classList.remove('gone');$('#bar').classList.remove('on');HB.renderBack(card,DATA,{sealed:true,noMsg:true});typed=false;clearTimeout(noteT);noted=false;card.classList.remove('hb-noted');
   say(SAMPLE?'Special delivery! Open it':'Special delivery for you!');phase=0}
 resetScene();
 addEventListener('resize',()=>{layout();if(phase===0)placeIntro();else if(phase>=3){setBox(card,cardFinal())}});
@@ -172,12 +180,12 @@ env.addEventListener('click',()=>{if(phase===0)open()});
 async function flip(){if(phase<3||flipping)return;flipping=true;HB.sfx.flip();const toBack=!card.classList.contains('bk');
   await HB.flipFx(card,toBack,920);
   flipping=false;
-  if(toBack){say('Tap again to see the picture');if(!typed)typeMsg()}else say('Tap the letter to read it')}
+  if(toBack){say('Tap again to see the picture');if(!typed)typeMsg();else noteGo(600)}else say('Tap the letter to read it')}
 card.addEventListener('click',()=>{if(typing){finishType();return}flip()});
-function finishType(){typing=0;card.querySelector('.hb-msg').textContent=DATA.msg;typed=true}
+function finishType(){typing=0;card.querySelector('.hb-msg').textContent=DATA.msg;typed=true;noteGo(900)}
 async function typeMsg(){const m=card.querySelector('.hb-msg'),t=[...DATA.msg];const tok=typing=Date.now();m.innerHTML='<span></span><i class="cur"></i>';const sp=m.firstChild;
   for(let i=0;i<t.length;i++){if(typing!==tok)return;sp.textContent+=t[i];if(i%3===0)HB.sfx.scratch(.6);await wait(t[i]==='\n'?260:/[\s,.]/.test(t[i])?90:46)}
-  typing=0;typed=true;setTimeout(()=>{const c=m.querySelector('.cur');if(c)c.remove()},1400)}
+  typing=0;typed=true;noteGo(1300);setTimeout(()=>{const c=m.querySelector('.cur');if(c)c.remove()},1400)}
 $('#again').addEventListener('click',()=>{HB.sfx.tap();resetScene()});
 
 if(QA)window.__qa={open,flip,phase:()=>phase,finishType,DATA};
