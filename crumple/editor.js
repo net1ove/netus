@@ -34,7 +34,11 @@ new ResizeObserver(layout).observe(card);
 /* ===== สีกระดาษ ===== */
 function paint(){const p=K.PAPER[S.paper]||K.PAPER[''];card.style.background=S.paper?`linear-gradient(165deg,${p.a},${p.b})`:'linear-gradient(165deg,#fffdf9 0%,#f7f1e7 65%,#efe6d8)';card.style.setProperty('--capc',p.ink||'#4a2a22');card.classList.toggle('dark',!!p.ink)}
 /* ===== รูป: เลื่อน/ซูม ===== */
-function photoT(){const t=S.photoT,m=(t.s-1)/2;t.x=Math.max(-m,Math.min(m,t.x));t.y=Math.max(-m,Math.min(m,t.y));img.style.transform=`translate(${t.x*100}%,${t.y*100}%) scale(${t.s})`;const z=$('#ezoom');if(z)z.value=t.s}
+/* รอบ 15: ปรับรูปแบบในคลิป ซูมออกให้เห็นทั้งรูปได้ (s<1) เลื่อนได้ทุกทางที่รูปล้นกรอบ */
+function geom(){const bw=pp.offsetWidth||cw,bh=pp.offsetHeight||ch,iw=img.naturalWidth||bw,ih=img.naturalHeight||bh,c=Math.max(bw/iw,bh/ih);return{bw,bh,iw,ih,c,smin:Math.min(1,Math.min(bw/iw,bh/ih)/c),ok:!!img.naturalWidth}}
+function photoT(){const t=S.photoT,g=geom();if(g.ok){t.s=Math.max(g.smin,Math.min(3,t.s));const mx=Math.abs(g.iw*g.c*t.s-g.bw)/2/g.bw,my=Math.abs(g.ih*g.c*t.s-g.bh)/2/g.bh;t.x=Math.max(-mx,Math.min(mx,t.x));t.y=Math.max(-my,Math.min(my,t.y))}
+  img.style.transform=`translate(${t.x*100}%,${t.y*100}%) scale(${t.s})`;pp.style.background=t.s<.999?'#fbf6ee':'';const z=$('#ezoom');if(z){z.min=g.smin.toFixed(3);z.value=t.s}}
+img.addEventListener('load',()=>{if(hasPhoto)photoT()});
 function photo(src){hasPhoto=!!src;if(src){img.src=src;img.hidden=false;S.photoT={x:0,y:0,s:1};photoT()}else{img.hidden=true;img.removeAttribute('src')}pp.classList.toggle('ok',hasPhoto);if(tool==='photo')fill()}
 /* ===== ของตกแต่ง ===== */
 /* รอบ 11: ปุ่มลบ/หมุน อยู่ชั้นลอยนอกหน้าการ์ด (หน้าการ์ดตัดขอบ overflow:hidden → สติกเกอร์ชิดขอบแล้วปุ่มโดนตัดหาย) */
@@ -75,7 +79,7 @@ ov.addEventListener('pointerdown',e=>{if(sel<0)return;e.preventDefault();e.stopP
     drag={k:'r',i,cx,cy,a0:Math.atan2(e.clientY-cy,e.clientX-cx),d0:Math.hypot(e.clientX-cx,e.clientY-cy)||1,r0:d.r,s0:d.s};try{card.setPointerCapture(e.pointerId)}catch(_){}}});
 document.addEventListener('pointerdown',e=>{if(sel>=0&&!e.target.closest('#ecard')&&!e.target.closest('#etray')&&!e.target.closest('.ek-ov')){sel=-1;render()}});
 const up=()=>{if(drag){const dr=drag;drag=null;if(dr.k==='m'){const el=dk.querySelector(`[data-i="${dr.i}"]`);if(el&&el.classList.contains('lift')){el.classList.remove('lift');place(dr.i);SND.stick()}}changed()}};card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
-card.addEventListener('wheel',e=>{if(tool!=='photo'||!hasPhoto)return;e.preventDefault();S.photoT.s=Math.max(1,Math.min(3,S.photoT.s*(e.deltaY<0?1.08:.93)));photoT();changed()},{passive:false});
+card.addEventListener('wheel',e=>{if(tool!=='photo'||!hasPhoto)return;e.preventDefault();S.photoT.s=Math.max(.05,Math.min(3,S.photoT.s*(e.deltaY<0?1.08:.93)));photoT();changed()},{passive:false});
 /* ===== ปากกา ===== */
 function redraw(){pg.clearRect(0,0,pen.width,pen.height);if(base)pg.drawImage(base,0,0,pen.width,pen.height);pg.lineCap='round';pg.lineJoin='round';
   for(const s of strokes){pg.strokeStyle=s.c;pg.lineWidth=s.w;pg.beginPath();const p=s.p;pg.moveTo(p[0][0],p[0][1]);if(p.length<3)pg.lineTo(p[p.length-1][0]+.01,p[p.length-1][1]);else{for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;pg.quadraticCurveTo(p[i][0],p[i][1],mx,my)}pg.lineTo(p[p.length-1][0],p[p.length-1][1])}pg.stroke()}}
@@ -89,7 +93,7 @@ function drawBlob(){return inked()?new Promise(r=>pen.toBlob(b=>r(b),'image/png'
 const PC=[['#ffffff','White'],['#2b211b','Black'],['#d6403a','Red'],['#f2c14e','Yellow']],PW=[[4,'Thin'],[8,'Medium'],[14,'Thick']];
 let pk='';
 function fill(fx){tray.className='etray t-'+tool;let h='';
-  if(tool==='photo')h=hasPhoto?`<label class="ez"><span>Zoom</span><input type="range" id="ezoom" min="1" max="3" step=".01" value="${S.photoT.s}"></label><div class="erow"><button type="button" class="pill-btn" id="ePick">Change</button><button type="button" class="pill-btn" id="phX">Remove</button></div><p class="eh">Drag the photo to move it</p>`
+  if(tool==='photo')h=hasPhoto?`<label class="ez"><span>Zoom</span><input type="range" id="ezoom" min="${geom().smin.toFixed(3)}" max="3" step=".005" value="${S.photoT.s}"></label><div class="erow"><button type="button" class="pill-btn" id="ePAdj">Adjust</button><button type="button" class="pill-btn" id="ePick">Change</button><button type="button" class="pill-btn" id="phX">Remove</button></div><p class="eh">Drag the photo to move it</p>`
     :`<div class="erow"><button type="button" class="pill-btn hl" id="ePick">Choose photo</button></div><p class="eh">No photo? A heart pattern fills in</p>`;
   else if(tool==='stk'){const PK=K.PACKS||[{id:'all',n:'Stickers',keys:K.ORDER}],P=PK.find(p=>p.id===pk)||PK[0];
     h=(PK.length>1?'<div class="epk">'+PK.map(p=>`<button type="button" class="epkb${p===P?' on':''}" data-p="${p.id}">${p.ne||p.n}</button>`).join('')+'</div>':'')+'<div class="egrid">'+P.keys.map(k=>`<button type="button" class="es${K.WIDE[k]?' w':''}" data-k="${k}" aria-label="${k}">${K.STK[k]}</button>`).join('')+'</div>'}
@@ -103,6 +107,7 @@ function setTool(t){tool=t;card.classList.toggle('penon',t==='pen');card.classLi
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.t)});
 tray.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();
   if(b.id==='ePick'){pin.click();return}
+  if(b.id==='ePAdj'){if(window.openPAdj)openPAdj();return}
   if(b.classList.contains('epkb')){pk=b.dataset.p;fill(1);SFX.tick();return}
   if(b.classList.contains('es')){const k=b.dataset.k,P=(K.PACKS||[]).find(p=>p.keys.includes(k));add({t:'s',k,x:rnd(.3,.7),y:rnd(.35,.9),s:K.WIDE[k]?.24:(P&&P.s)||.14,r:Math.round(rnd(-16,16))});return}
   if(b.classList.contains('et')){add({t:'t',k:b.dataset.k,x:rnd(.4,.6),y:rnd(.04,.14),s:.26,r:Math.round(rnd(-12,12))});return}
@@ -116,10 +121,10 @@ const sr=$('#stpRow');if(sr){sr.innerHTML=[0,1,2,3].map(i=>`<button type="button
   sr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.stamp=+b.dataset.i;sr.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ac();changed()})}
 function stampUI(){if(sr)sr.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.i===S.stamp))}
 /* ===== API ===== */
-window.CEdit={snd:SND,
+window.CEdit={snd:SND,geom,img:()=>img,pt(t){if(t){Object.assign(S.photoT,t);photoT();changed()}return{...S.photoT}},
   get(){return{paper:S.paper,deco:K.clean(S.deco),photoT:{x:+S.photoT.x.toFixed(4),y:+S.photoT.y.toFixed(4),s:+S.photoT.s.toFixed(3)},stamp:S.stamp}},
   drawBlob,drawURL(){return inked()?pen.toDataURL('image/png'):null},
-  set(d){if(!d)return;if(typeof d.paper==='string'&&d.paper in K.PAPER)S.paper=d.paper;if(Array.isArray(d.deco))S.deco=K.clean(d.deco);if(d.photoT&&typeof d.photoT==='object')S.photoT={x:+d.photoT.x||0,y:+d.photoT.y||0,s:Math.max(1,Math.min(3,+d.photoT.s||1))};
+  set(d){if(!d)return;if(typeof d.paper==='string'&&d.paper in K.PAPER)S.paper=d.paper;if(Array.isArray(d.deco))S.deco=K.clean(d.deco);if(d.photoT&&typeof d.photoT==='object')S.photoT={x:+d.photoT.x||0,y:+d.photoT.y||0,s:Math.max(.05,Math.min(3,+d.photoT.s||1))};
     if(d.stamp!=null)S.stamp=Math.max(0,Math.min(3,d.stamp|0));
     if(d.draw){const im=new Image();im.onload=()=>{base=im;redraw()};im.src=d.draw}paint();render();photoT();stampUI();fill()},
   reset(){S.paper='';S.deco=DEF.map(d=>({...d}));S.photoT={x:0,y:0,s:1};S.stamp=0;strokes=[];base=null;sel=-1;redraw();paint();render();photoT();stampUI();setTool('photo')},
