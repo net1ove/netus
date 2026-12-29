@@ -12,21 +12,22 @@ let strokes=[],base=null,sel=-1,tool='photo',hasPhoto=false,cb=null,cw=300,ch=20
 const changed=()=>{cb&&cb()};
 /* ===== เสียงเล็กๆ ===== */
 let AC=null;const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
-function blip(f,d,v,type){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
-function rip(v){const a=ac();if(!a)return;const n=a.sampleRate*.18|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(Math.random()<.3?1:.3)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2600;g.gain.value=v||.12;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
+const OUT=a=>{if(!a.__o){const g=a.createGain(),c=a.createDynamicsCompressor();g.gain.value=3.5;c.threshold.value=-12;c.knee.value=6;c.ratio.value=10;c.attack.value=.002;c.release.value=.2;g.connect(c);c.connect(a.destination);a.__o=g}window.__snd=performance.now();return a.__o};
+function blip(f,d,v,type){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(OUT(a));o.start(t);o.stop(t+d+.05)}
+function rip(v){const a=ac();if(!a)return;const n=a.sampleRate*.18|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(Math.random()<.3?1:.3)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2600;g.gain.value=v||.12;s.connect(f);f.connect(g);g.connect(OUT(a));s.start()}
 /* เสียงแบบในคลิป: คีย์พิมพ์ดีด (ตีแป้น + ปล่อยแป้น) · ปากกาขูดกระดาษ · แสตมป์ตุ้บ · สติกเกอร์ป๊อป */
 let NZ=null;const nz=a=>{if(!NZ){const n=a.sampleRate*.4|0;NZ=a.createBuffer(1,n,a.sampleRate);const c=NZ.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1}return NZ};
 function burst(d,f,q,v,hp,at){const a=ac();if(!a)return;const t=a.currentTime+(at||0),s=a.createBufferSource(),b=a.createBiquadFilter(),h=a.createBiquadFilter(),g=a.createGain();s.buffer=nz(a);s.playbackRate.value=.8+Math.random()*.4;
   b.type='bandpass';b.frequency.value=f;b.Q.value=q;h.type='highpass';h.frequency.value=hp||200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+d);
-  s.connect(h);h.connect(b);b.connect(g);g.connect(a.destination);s.start(t,Math.random()*.3,d+.02)}
-function body(f,d,v,at){const a=ac();if(!a)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}
+  s.connect(h);h.connect(b);b.connect(g);g.connect(OUT(a));s.start(t,Math.random()*.3,d+.02)}
+function body(f,d,v,at){const a=ac();if(!a)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(OUT(a));o.start(t);o.stop(t+d+.03)}
 let lastScr=0;
 const SND={key:big=>{const r=.85+Math.random()*.3;burst(.11,2900*r,.7,big?.34:.26,900);body(190*r,.06,.1);burst(.045,3600*r,1.2,.06,1500,.11)},
   scratch:sp=>{const a=ac();if(!a)return;const n=a.currentTime;if(n-lastScr<.09)return;lastScr=n;const v=Math.min(.09,.025+sp*.012);burst(.07,2200+Math.random()*1800,.6,v,700)},
   thud:()=>{body(92,.22,.42);burst(.12,260,.8,.14,40);burst(.05,1400,1,.05,600)},
   stick:()=>{body(150,.08,.12);burst(.06,1200,.8,.07,300)},
   peel:()=>{burst(.16,1800,.5,.1,500);blip(760,.1,.05,'triangle')}};
-const SFX={pop:()=>{SND.peel();blip(880,.12,.06);blip(1320,.08,.03,'triangle')},tape:()=>rip(.14),del:()=>blip(300,.14,.06,'triangle'),tick:()=>blip(1500,.04,.03)};
+const SFX={pop:()=>{SND.peel();blip(880,.12,.06);blip(1320,.08,.03,'triangle')},tape:()=>rip(.3),del:()=>{blip(300,.14,.1,'triangle');burst(.08,1600,.6,.08,400)},tick:()=>{blip(1500,.04,.07);burst(.03,2800,1.2,.06,900)}};
 /* ===== ขนาดการ์ด ===== */
 function layout(){cw=card.offsetWidth||cw;ch=card.offsetHeight||ch;card.style.setProperty('--cw',cw+'px');if(typeof hand==='function')hand()}
 new ResizeObserver(layout).observe(card);

@@ -136,7 +136,7 @@ html:not(.sample) .sbadge{display:none}
 /* คูปอง = ตั๋วกระดาษครีม + ตรายาง 3D (คงจากรอบ 3) */
 .pad{position:absolute;left:50%;aspect-ratio:1/1.02;z-index:3;opacity:0;filter:drop-shadow(0 20px 24px rgba(60,30,15,.45)) drop-shadow(0 2px 3px rgba(60,30,15,.25));transform:translate(-50%,46vh) rotate(9deg) scale(.5);transition:opacity .45s var(--ease),transform 1.05s cubic-bezier(.3,1.42,.6,1),left 1s var(--ease),top 1s var(--ease)}
 .pad.on{opacity:1;transform:translate(-50%,0) rotate(-2deg)}
-.pad.small{transform:translate(-50%,0) rotate(4deg) scale(.66)}
+.pad.small{transform:translate(-50%,0) rotate(var(--er,4deg)) scale(var(--es,.66))}
 .pad.shake{animation:pshake .32s ease-out}
 @keyframes pshake{30%{translate:0 3px}60%{translate:0 -1px}}
 .pn{position:absolute;inset:0;padding:9% 8% 7%;display:flex;flex-direction:column;align-items:stretch;text-align:left;border-radius:14px;color:#4a2616;
@@ -343,32 +343,33 @@ else $('#pp').insertAdjacentHTML('beforeend','<svg viewBox="0 0 100 100" preserv
   if(DATA.stamp!=null){const st=$('.bk .stp');if(st)st.innerHTML=K.stamp(DATA.stamp)}}}
 
 /* ===== เสียง (สังเคราะห์เอง) ===== */
-let AC=null,MG=null,muted=false;
-const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=1;MG.connect(AC.destination)}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+let SX=null,AC=null,MG=null,muted=false;
+const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=1;MG.connect(AC.destination);/* รอบ 13: เสียงเอฟเฟกต์ดังขึ้น ผ่านตัวคุม */SX=AC.createGain();SX.gain.value=3.2;const CP=AC.createDynamicsCompressor();CP.threshold.value=-12;CP.knee.value=6;CP.ratio.value=10;CP.attack.value=.002;CP.release.value=.2;SX.connect(CP);CP.connect(MG)}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
 let NZ=null;const nz=()=>{if(NZ)return NZ;const a=ac();NZ=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NZ};
 function noise(t0,dur,vol,f,q,type='bandpass',f2){const a=ac();if(!a)return;const s=a.createBufferSource();s.buffer=nz();s.loop=true;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||1;
   const gn=a.createGain(),t=a.currentTime+t0;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+Math.min(.012,dur*.2));gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);s.connect(fl);fl.connect(gn);gn.connect(MG);s.start(t,Math.random());s.stop(t+dur+.05)}
+  if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);s.connect(fl);fl.connect(gn);gn.connect(SX),window.__snd=performance.now();s.start(t,Math.random());s.stop(t+dur+.05)}
 function tone(f,t0,dur,type='sine',vol=.08,f2){const a=ac();if(!a)return;const o=a.createOscillator(),gn=a.createGain(),t=a.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
-  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+.008);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(gn);gn.connect(MG);o.start(t);o.stop(t+dur+.05)}
+  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+.008);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(gn);gn.connect(SX),window.__snd=performance.now();o.start(t);o.stop(t+dur+.05)}
 const SFX={
-  crinkle(n=8,v=1){for(let k=0;k<n;k++){const t=Math.random()*.32;noise(t,.04+Math.random()*.09,(.03+Math.random()*.05)*v,1800+Math.random()*4200,1.4)}},
+  crinkle(n=8,v=1){for(let k=0;k<n;k++){const t=Math.random()*.32;noise(t,.04+Math.random()*.09,(.05+Math.random()*.07)*v,1800+Math.random()*4200,1.4)}},
   key(){noise(0,.03,.1,2600+Math.random()*700,1.3);tone(140,0,.05,'triangle',.04,80)},
   space(){noise(0,.025,.04,1600,1)},
   ding(){tone(2093,0,1.3,'sine',.06);tone(4186,0,.5,'sine',.015);noise(.02,.28,.04,1100,.8,'bandpass',3200)},
-  slide(){noise(0,.42,.05,1500,.7,'bandpass',600);tone(520,.32,.16,'sine',.025)},
+  slide(){noise(0,.42,.14,1500,.7,'bandpass',600);tone(520,.32,.16,'sine',.05);SFX.crinkle(3,.6)},
   yay(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.08,1.5,'sine',.05))},
   stamp(){tone(95,0,.22,'sine',.12,55);noise(0,.08,.08,700,.8)},
-  sparkle(){for(let i=0;i<6;i++)tone(1300+Math.random()*1700,i*.05,.5,'sine',.02)},
+  sparkle(){for(let i=0;i<6;i++)tone(1300+Math.random()*1700,i*.05,.5,'sine',.04)},
   stick(){noise(0,.05,.07,900,.9);tone(170,0,.07,'sine',.06,110);SFX.crinkle(3,.6)},
   crack(){tone(210,0,.09,'triangle',.09,90);for(let k=0;k<7;k++)noise(k*.011,.03,.13,2400+Math.random()*2600,2)},
-  flap(){noise(0,.5,.05,900,.6,'bandpass',3200);SFX.crinkle(4,.5)},
-  flick(){noise(0,.18,.06,2200,.7,'bandpass',900);noise(.12,.12,.05,1400,.8)},
-  whoosh(){noise(0,.5,.05,600,.5,'bandpass',180)},
+  flap(){noise(0,.5,.14,900,.6,'bandpass',3200);SFX.crinkle(5,.9)},
+  flick(){noise(0,.18,.12,2200,.7,'bandpass',900);noise(.12,.12,.1,1400,.8);SFX.crinkle(2,.6)},
+  whoosh(){noise(0,.5,.11,600,.5,'bandpass',180);SFX.crinkle(5,.8)},
+  tap(){noise(0,.035,.07,2700,1.2);tone(820,0,.05,'sine',.03,600)},
   thump(){tone(120,0,.16,'sine',.1,60);noise(0,.06,.07,500,.8);for(let k=0;k<5;k++)noise(.02+k*.02,.04,.03,3000+Math.random()*2000,1.5)}};
 const aud=$('#aud'),ST=DATA.music?DATA.musicStart:0;aud.src=DATA.music?srcOf(DATA.music):'../media/song.mp3';
 aud.addEventListener('ended',()=>{aud.currentTime=ST;aud.play().catch(()=>{})});
-let musicOn=false;function startMusic(){if(musicOn&&!aud.paused)return;musicOn=true;$('#mus').classList.add('on');aud.volume=.8;aud.muted=muted;
+let musicOn=false;function startMusic(){if(musicOn&&!aud.paused)return;musicOn=true;$('#mus').classList.add('on');aud.volume=1;aud.muted=muted;
   const sk=()=>{try{if(ST)aud.currentTime=ST}catch(e){}};if(aud.readyState>=1)sk();else aud.addEventListener('loadedmetadata',sk,{once:true});
   const p=aud.play();if(p&&p.catch)p.catch(()=>{musicOn=false})}
 document.addEventListener('click',()=>{if(S.step>0&&!musicOn&&!muted)startMusic()},true);
@@ -394,7 +395,14 @@ function layout(){W=stage.clientWidth;H=stage.clientHeight;U=Math.min(W,H*.62)/3
 /* ตำแหน่งตั้งต้นของแต่ละขั้น */
 const camHome=()=>({x:0,y:-G.sealY,z:RM?100:210,rx:7,ry:-5,rz:0}),camTilt=()=>({x:0,y:-G.sealY,z:150,rx:30,ry:-9,rz:-4}),camPeek=()=>({x:0,y:-(G.ey-G.eh*.2),z:-60,rx:13,ry:0,rz:0}),camHero=()=>({x:0,y:0,z:0,rx:0,ry:0,rz:0});
 const cardIn=()=>({x:0,y:G.cyIn,z:3,rx:0,ry:0,rz:0,s:1,f:0}),cardHero=()=>({x:0,y:G.hy,z:0,rx:0,ry:0,rz:0,s:G.hs});
-function cardSmall(end){const ss=G.hs*(end?.46:.44),top=Math.max(56,H*.075),cx=WIDE?-G.cw*G.hs*.34:-W*.19;return{x:cx,y:-H/2+top+G.ch*ss/2,z:0,rx:0,ry:0,rz:-8,s:ss}}
+/* รอบ 13: หน้าจบ การ์ด+คูปองใหญ่ อยู่กลางจอ (จอตั้ง = ซ้อนบนล่าง, จอกว้าง = ซ้ายขวา) */
+function endLay(){const sz=pad.offsetWidth||padBox(),e=$('#end'),bh=(e&&e.offsetHeight)||56,top=Math.max(56,H*.07),bm=Math.max(20,H*.03);
+  if(!WIDE){let cw=Math.min(W*.86,560),pw=Math.min(W*.66,420);let ch=cw*2/3,ph=pw*1.02,ov=-Math.max(10,H*.016),tot=ch+ph-ov+18+bh;const av=H-top-bm;if(tot>av){const f=(av-18-bh)/(ch+ph-ov);cw*=f;pw*=f;ch*=f;ph*=f;ov*=f;tot=ch+ph-ov+18+bh}
+    const y0=top+Math.max(0,(av-tot)/2),pcy=y0+ch-ov+ph/2;
+    return{card:{x:-W*.035,y:-H/2+y0+ch/2,z:0,rx:0,ry:0,rz:-4,s:cw/G.cw},px:W/2+W*.05,pt:pcy-sz*1.02/2,k:pw/sz,r:5,et:y0+ch-ov+ph+18}}
+  let cw=Math.min(W*.44,(H-top-bm-bh-30)*1.5*.92,640),ch=cw*2/3,pw=Math.min(ch*1.08,W*.3),ph=pw*1.02,g=W*.035,tw=cw+g+pw,mh=Math.max(ch,ph),x0=(W-tw)/2,y0=top+Math.max(0,(H-top-bm-(mh+26+bh))/2),cy=y0+mh/2;
+  return{card:{x:x0+cw/2-W/2,y:cy-H/2,z:0,rx:0,ry:0,rz:-5,s:cw/G.cw},px:x0+cw+g+pw/2,pt:cy-sz*1.02/2,k:pw/sz,r:6,et:y0+mh+26}}
+function cardSmall(end){if(end)return endLay().card;const ss=G.hs*(end?.46:.44),top=Math.max(56,H*.075),cx=WIDE?-G.cw*G.hs*.34:-W*.19;return{x:cx,y:-H/2+top+G.ch*ss/2,z:0,rx:0,ry:0,rz:-8,s:ss}}
 
 /* ===== tween ===== */
 const TW=[];function tw(o,to,d,e,done){for(let i=TW.length-1;i>=0;i--)if(TW[i].o===o&&Object.keys(to).some(k=>k in TW[i].to))TW.splice(i,1);
@@ -419,7 +427,7 @@ function go(n){S.step=n;S.at=S.t;poke();$('#ttl').classList.toggle('off',n!==0);
 
 /* ===== ขั้น 0 → 1: แตะตราครั่ง ซองเปิด ===== */
 let opening=false;
-function openSeal(){if(S.step!==0||opening)return;opening=true;poke();hint(null);ac();startMusic();if(!AMB&&AC){try{AMB=CandleRoom.ambient(AC,MG);AMB.vol(.4,2.5)}catch(e){}}SFX.crack();vib(18);
+function openSeal(){if(S.step!==0||opening)return;opening=true;poke();hint(null);ac();startMusic();if(!AMB&&AC){try{AMB=CandleRoom.ambient(AC,MG);AMB.vol(.6,2.5)}catch(e){}}SFX.crack();vib(18);
   $('#ttl').classList.add('off');tw(CAM,camTilt(),.95,easeIO);
   /* ครั่งแตกเป็น 2 ซีก กระเด็นร่วง */
   const r=sealE.getBoundingClientRect(),s=stage.getBoundingClientRect();
@@ -505,9 +513,9 @@ function stampIt(){if(torn||S.step!==5)return;torn=true;poke();hint(null);rst.cl
 rst.addEventListener('pointerdown',e=>{e.preventDefault();stampIt()});
 
 /* ===== ขั้น 6: จบ (การ์ด + คูปองเป็นของที่เก็บไว้) ===== */
-function showEnd(){const sz=pad.offsetWidth,cs=cardSmall(true);tw(CARD,cs,1,easeIO);pad.classList.add('small');
-  const top=Math.max(56,H*.075),cardBot=top+G.ch*cs.s,px=WIDE?W/2+G.cw*G.hs*.3:W*.66;pad.style.left=px+'px';pad.style.top=(top+8*U)+'px';const padBot=top+8*U+sz*1.02*.83;
-  /* รอบ 11: ไม่มีข้อความจบ/ชื่อ */const e=$('#end');e.style.top=(Math.max(cardBot,padBot)+16*U)+'px';
+function showEnd(){const L=endLay();tw(CARD,L.card,1.1,easeIO);pad.style.setProperty('--es',L.k.toFixed(3));pad.style.setProperty('--er',L.r+'deg');pad.classList.add('small');
+  pad.style.left=L.px+'px';pad.style.top=L.pt+'px';
+  /* รอบ 11: ไม่มีข้อความจบ/ชื่อ */const e=$('#end');e.style.top=L.et+'px';
   later(600,()=>{if(S.step===6){e.classList.add('on');SFX.sparkle()}})}
 function again(){$('#end').classList.remove('on');pad.classList.remove('on','small');$('#nts').innerHTML='';$('#fly').innerHTML='';sulks=0;noteBusy=false;typed=false;pulled=false;opening=false;firstFlip=true;clearTimeout(typing);
   TW.length=0;FLIP.on=false;Object.assign(CAM,camHome());Object.assign(ENV,{x:0,y:G.ey,z:0,rx:0,rz:0,s:1});Object.assign(CARD,cardIn());FLAP.a=0;sealE.classList.remove('gone');buildLetter();fitLetter();go(0)}
@@ -589,7 +597,7 @@ function resize(){layout();if(S.step<=0){Object.assign(CAM,camHome());Object.ass
 addEventListener('resize',resize);
 buildLetter();layout();fitLetter();resize();go(0);requestAnimationFrame(frame);
 setTimeout(()=>$('#veil').classList.add('off'),150);
-if(QA)window.__qa={S,CAM,ENV,CARD,FLAP,FLIP,G,go,openSeal,pullOut,flip,skipType,sulk,forgive,stampIt,again,tearStub:stampIt,W:()=>W,H:()=>H,HELP,NOTES,TO,FROM,L,FK};
+if(QA)window.__qa={SFX,S,CAM,ENV,CARD,FLAP,FLIP,G,go,openSeal,pullOut,flip,skipType,sulk,forgive,stampIt,again,tearStub:stampIt,W:()=>W,H:()=>H,HELP,NOTES,TO,FROM,L,FK};
 })();
 </script>
 </body>
