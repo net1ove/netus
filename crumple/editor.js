@@ -110,7 +110,7 @@ tray.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   if(b.classList.contains('ew')){S.pw=+b.dataset.w;fill();SFX.tick();return}
   if(b.id==='eUndo'){if(strokes.length){strokes.pop();redraw();changed()}else if(base){base=null;redraw();changed()}return}
   if(b.id==='eClr'){strokes=[];base=null;redraw();changed();return}
-  if(b.classList.contains('epp')){S.paper=b.dataset.k;paint();fill();SFX.pop();changed()}});
+  if(b.classList.contains('epp')){S.paper=b.dataset.k;paint();fill();SFX.pop();changed();if(window.cardLift)window.cardLift()}});
 /* ===== แสตมป์ (ด้านหลัง) ===== */
 const sr=$('#stpRow');if(sr){sr.innerHTML=[0,1,2,3].map(i=>`<button type="button" class="esp${i===S.stamp?' on':''}" data-i="${i}">${K.stamp(i)}</button>`).join('');
   sr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.stamp=+b.dataset.i;sr.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ac();changed()})}
