@@ -397,7 +397,6 @@ HELP[5]=()=>{const f=()=>{if(S.step!==5||ML.rel)return;ML.inf=clamp(ML.inf+.025,
 /* 6: โคมของคนส่ง */
 let seen=0;
 function sendersUp(){go(6);LAN.forEach((l,i)=>{l.t0=S.t+i*.9;l.sx=l.hx+(Math.random()-.5)*60;l.on=true;l.seen=false;setTimeout(()=>SFX.chime(i),i*900+700)});
-  setTimeout(()=>{if(S.step===6)msg('โคมของ '+DATA.from+' ลอยตามมา','ในโคมแต่ละดวง มีคำอธิษฐานถึงเธอ')},1000);
   setTimeout(()=>{if(S.step!==6)return;msg('');hint('แตะโคมแต่ละดวง');cnt()},LAN.length*900+3800)}
 function cnt(){const c=$('#cnt');c.innerHTML=`แตะแล้ว <b>${seen}</b> / ${LAN.length}`;c.classList.add('on');root.classList.add('cntOn')}
 function senderPos(l){const k=ease(clamp((S.t-l.t0)/4.6,0,1));const bob=Math.sin(S.t*1.1+l.hx)*l.hs*.06;
@@ -476,7 +475,7 @@ let TAGC=null;function tagCanvas(){if(TAGC)return TAGC;const w=LS*.34,h=w*.52,d=
   x.globalCompositeOperation='multiply';rnd=77;for(let i=0;i<120;i++){x.fillStyle=`rgba(120,80,40,${R()*.2})`;x.fillRect(R()*w,R()*h,1+R()*3,1)}x.globalCompositeOperation='source-over';
   x.strokeStyle='rgba(90,55,25,.4)';x.lineWidth=1;x.setLineDash([2,2]);x.strokeRect(h*.45,h*.12,w-h*.55,h*.76);x.setLineDash([]);
   x.fillStyle='#2b1a10';x.beginPath();x.arc(h*.22,h*.5,h*.07,0,7);x.fill();
-  x.fillStyle='#3a2414';let fs=h*.36;x.font=`${HFN.w} ${fs}px ${HFN.f},serif`;const t='ถึง '+DATA.to;while(x.measureText(t).width>w-h*.72&&fs>8){fs-=1;x.font=`${HFN.w} ${fs}px ${HFN.f},serif`}x.textAlign='center';x.textBaseline='middle';x.fillText(t,(h*.45+w-h*.1)/2,h*.53);
+  x.fillStyle='#3a2414';let fs=h*.36;x.font=`${HFN.w} ${fs}px ${HFN.f},serif`;const t=DATA.to;while(x.measureText(t).width>w-h*.72&&fs>8){fs-=1;x.font=`${HFN.w} ${fs}px ${HFN.f},serif`}x.textAlign='center';x.textBaseline='middle';x.fillText(t,(h*.45+w-h*.1)/2,h*.53);
   TAGC={c,w,h};return TAGC}
 function drawTag(cx,cy,rot,sy){const T=tagCanvas();g.save();g.translate(cx,cy);g.rotate(rot);g.scale(1,sy);g.drawImage(T.c,-T.w/2,-T.h/2,T.w,T.h);g.restore()}
 function jute(path,lw,a){g.save();g.globalAlpha=a;g.lineCap='round';g.lineJoin='round';path();g.strokeStyle='#4f3820';g.lineWidth=lw*1.5;g.stroke();path();g.strokeStyle='#b8925d';g.lineWidth=lw;g.stroke();path();g.setLineDash([lw*.9,lw*1.3]);g.strokeStyle='rgba(240,215,160,.55)';g.lineWidth=lw*.45;g.stroke();g.restore()}
