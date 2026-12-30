@@ -239,6 +239,8 @@ let musicOn=false;function startMusic(){if(musicOn&&!aud.paused)return;musicOn=t
   const sk=()=>{try{if(ST)aud.currentTime=ST}catch(e){}};if(aud.readyState>=1)sk();else aud.addEventListener('loadedmetadata',sk,{once:true});
   const p=aud.play();if(p&&p.catch)p.catch(()=>{musicOn=false})}
 document.addEventListener('click',()=>{if(S.step>0&&!musicOn&&!muted)startMusic()},true);
+/* ฟอร์มเรียกตอนปิดพรีวิว: ปิดเสียงทั้งหมดของหน้านี้ทันที (iPad จำกัดจำนวน AudioContext — เปิดพรีวิวหลายรอบแล้วเสียงหาย) */
+window.__lanStop=()=>{try{aud.pause();aud.removeAttribute('src');aud.load()}catch(e){}try{AC&&AC.close()}catch(e){}AC=null};addEventListener('pagehide',()=>window.__lanStop());
 $('#mus').addEventListener('click',()=>{muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted;if(MG)MG.gain.value=muted?0:1;if(!muted&&aud.paused)startMusic()});
 
 /* ===== ฉาก: เนินเขาใต้ดาว ===== */

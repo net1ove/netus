@@ -489,9 +489,9 @@ function collect(){return{tpl:'lantern',to:V('to').trim(),from:V('from').trim(),
   lanterns:L.map(l=>{const h=l.mode==='hand';return{photo:l.photo||null,text:h?'':l.text.trim(),ink:h?l.ink:null,pc:l.pc,ic:l.ic}}).filter(l=>l.photo||l.text||l.ink),music:files.music||null,musicStart:secs(V('trackAt'))}}
 $('#go').addEventListener('click',()=>{window.__lanternDraft=collect();save();
   const Lv=document.createElement('div');Lv.className='live';
-  Lv.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">Back to edit</button>';
+  Lv.innerHTML='<iframe src="index.html?preview=1&v=1451" allow="autoplay"></iframe><button type="button" class="live-x">Back to edit</button>';
   /* iPad: ปล่อยลำโพงให้หน้าพรีวิว (ฟอร์มหยุดเสียงตัวเองระหว่างดู) */inPrev=true;root.classList.add('inprev');try{SNOW&&SNOW.pause(true)}catch(e){}try{AC&&AC.state==='running'&&AC.suspend()}catch(e){}try{const m=$('#mprev');m&&m.pause()}catch(e){}
-  document.body.appendChild(Lv);Lv.querySelector('.live-x').addEventListener('click',()=>{Lv.remove();inPrev=false;root.classList.remove('inprev');try{SNOW&&SNOW.pause(false)}catch(e){}ac()})});
+  document.body.appendChild(Lv);Lv.querySelector('.live-x').addEventListener('click',()=>{try{Lv.querySelector('iframe').contentWindow.__lanStop()}catch(e){}Lv.remove();inPrev=false;root.classList.remove('inprev');try{SNOW&&SNOW.pause(false)}catch(e){}ac()})});
 $('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();delete files.music;L.forEach(l=>l.purl&&URL.revokeObjectURL(l.purl));L.length=0;CUR=0;for(let i=0;i<MINL;i++)addLan();FT='sriracha';setFont();
   const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='Choose a song or clip';m.querySelector('small').textContent='MP4, MOV, MP3, M4A · plays when they tap to start';$('#mprev').hidden=true;$('#eCnt').textContent='0 / 90';try{localStorage.removeItem(KEY)}catch(e){}show();page('lan');toast('Cleared')});
 
