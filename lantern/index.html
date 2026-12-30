@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060b22">
 <title>Sky Lantern · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Sriracha&family=Itim&family=Mali:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Caveat:wght@700&family=Sriracha&family=Itim&family=Mali:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f6eedf;--mute:rgba(246,238,223,.66);--gold:#efc27a;--amber:#ffb35c;--ease:cubic-bezier(.22,1,.36,1);--th:"IBM Plex Sans Thai",system-ui,sans-serif;--hand:"Sriracha","IBM Plex Sans Thai",serif;--en:"Cormorant Garamond",serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -77,6 +77,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
 .end.on{opacity:1;transform:none}
 .end .tx{max-width:420px;margin:10px auto 0;font:400 clamp(20px,5.4vw,25px)/1.5 var(--hand);color:#fff3dc;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 22px rgba(255,170,90,.25)}
 .end .row{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+#again{font:700 23px/1 "Caveat","IBM Plex Sans Thai",cursive;padding:0 26px;height:50px}
 .wbox{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 5%);width:min(88vw,380px);transform:translate(-50%,-8px);text-align:center;opacity:0;transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .wbox.on{opacity:1;transform:translate(-50%,0)}
 .wbox .lb{font:400 clamp(22px,6vw,28px)/1.3 var(--hand);color:#fff3dc;text-shadow:0 2px 16px rgba(0,0,0,.6)}
@@ -104,8 +105,8 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
     <div class="hint" id="hint"><i></i><span></span></div>
     <div class="btns" id="btns"></div>
     <button class="help" id="help" type="button">ช่วยหน่อย</button>
-    <div class="end" id="end"><div class="tx" id="endTx"></div>
-      <div class="row"><button class="b pri" id="again" type="button">ปล่อยโคมอีกครั้ง</button></div></div>
+    <div class="end" id="end">
+      <div class="row"><button class="b pri" id="again" type="button">Make another wish</button></div></div>
     <div class="card" id="card"><div><div class="cin"><span class="tg" id="cTg"></span><div class="ph"><img id="cImg" alt=""></div><div class="wish" id="cWish"></div></div>
       <div style="display:grid"><button class="b cls" id="cCls" type="button">ปล่อยโคมกลับขึ้นฟ้า</button></div></div></div>
     <div class="wbox" id="wbox"><div class="lb">พิมพ์คำอธิษฐานของเธอ</div><div class="sm">หมึกจะค่อยๆ ซึมลงบนกระดาษสา ไม่มีใครเห็นนอกจากฟ้า</div><textarea id="wish" maxlength="60" rows="2" enterkeyhint="done" placeholder="ขอให้…"></textarea></div>
@@ -116,7 +117,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
 </div>
 <audio id="aud" preload="auto" playsinline></audio><script src="../lib/vol.js?v=1"></script>
 <script src="../config.js"></script>
-<script src="lan.js?v=1439"></script>
+<script src="lan.js?v=1440"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s);
@@ -151,7 +152,7 @@ const END=DATA.end||'ปีใหม่นี้ ขอให้มีเธอ�
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${String(p).split('/').map(encodeURIComponent).join('/')}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
 /* โคมของคนส่ง: อย่างน้อย 3 ดวง ช่องที่ว่างใช้ตัวอย่าง */
-let LAN=DATA.lanterns.map(x=>({text:x.text?String(x.text).trim():'',ink:x.ink||null,photo:x.photo||null,pc:L.PAPER[x.pc]?x.pc:'cream',ic:L.INKC[x.ic]?x.ic:'brown'}));
+let LAN=DATA.lanterns.map(x=>({text:x.text?String(x.text).trim():'',ink:x.ink||null,photo:x.photo||null,pc:L.PAPER[x.pc]?x.pc:'cream',ic:L.INKC[x.ic]?x.ic:(x.ink?'brown':'white')}));
 const FT=L.FONTS[DATA.ft]?DATA.ft:'sriracha',HFN=L.FONTS[FT];document.documentElement.style.setProperty('--hand',`"${HFN.f}","IBM Plex Sans Thai",serif`);
 if(!LAN.length)LAN=SAMPLE_WISH.map(t=>({text:t,sample:true}));
 for(let i=0;LAN.length<3;i++)LAN.push({text:SAMPLE_WISH[(LAN.length+i)%5],sample:true});
@@ -192,7 +193,7 @@ function textInk(t,ft,ic){const c=off(IW,300),items=graphemes(t.replace(/\s+/g,'
 
 await Promise.all(LAN.map(async(l,i)=>{l.pimg=l.photo?await loadImg(srcOf(l.photo)):null;if(!l.pimg&&(SAMPLE||l.sample))l.pimg=samplePhoto(i);l.iimg=l.ink?await loadImg(srcOf(l.ink)):null;
   l.src=!l.pimg?'':l.pimg instanceof HTMLCanvasElement?l.pimg.toDataURL('image/jpeg',.85):l.pimg.src;
-  l.T=L.compose(null,{noD:true,pc:l.pc,photo:l.pimg?L.photoTone(l.pimg):null,ink:l.iimg||textInk(l.text||'',FT,l.ic)})}));
+  l.T=L.compose(null,{noD:true,pc:l.pc,photo:l.pimg?L.photoTone(l.pimg):null,ink:l.iimg||textInk(l.text||'',FT,l.ic),inkLight:!!(L.INKC[l.ic]||{}).lt})}));
 /* กระดาษสาของการ์ด */
 const SAU={};function cardPaper(k){k=L.PAPER[k]?k:'cream';if(!SAU[k]){try{SAU[k]=`url(${L.saPaper(720,920,{tone:k==='cream'?'#f3e5c7':L.PAPER[k].s,glow:true,seed:9,margin:22}).toDataURL('image/png')})`}catch(e){SAU[k]=''}}$('.cin').style.setProperty('--sa',SAU[k])}
 cardPaper('cream');
@@ -404,7 +405,7 @@ function senderPos(l){const k=ease(clamp((S.t-l.t0)/4.6,0,1));const bob=Math.sin
 let cardI=-1,peekAt=0;
 function tapSender(q){if(cardI>=0)return false;for(let i=LAN.length-1;i>=0;i--){const l=LAN[i];if(!l.on)continue;const p=senderPos(l);if(p.k<.85)continue;if(Math.abs(q.x-p.x)<p.s*.42&&q.y>p.y-p.s*1.05&&q.y<p.y+p.s*.12){openCard(i,p);return true}}return false}
 function openCard(i,p){const l=LAN[i];cardI=i;peekAt=performance.now();hint('');SFX.open();
-  $('#cImg').src=l.src||'';$('#card .ph').style.display=l.src?'':'none';const w=$('#cWish');w.innerHTML='';if(l.iimg){const im=new Image();im.src=l.iimg.src;im.alt='คำอธิษฐาน';w.appendChild(im)}else{const pp=document.createElement('p');pp.textContent=l.text;const C=(L.INKC[l.ic]||L.INKC.brown).c;pp.style.fontWeight=HFN.w;pp.style.color=`rgb(${C})`;pp.style.textShadow=`0 0 1px rgba(${C},.35)`;w.appendChild(pp)}cardPaper(l.pc);
+  $('#cImg').src=l.src||'';$('#card .ph').style.display=l.src?'':'none';const w=$('#cWish');w.innerHTML='';const LT=!!(L.INKC[l.ic]||{}).lt;w.style.filter=LT&&l.iimg?'drop-shadow(0 1px 1.4px rgba(60,32,12,.75)) drop-shadow(0 0 5px rgba(60,32,12,.3))':'';if(l.iimg){const im=new Image();im.src=l.iimg.src;im.alt='คำอธิษฐาน';w.appendChild(im)}else{const pp=document.createElement('p');pp.textContent=l.text;const C=(L.INKC[l.ic]||L.INKC.brown).c;pp.style.fontWeight=HFN.w;pp.style.color=`rgb(${C})`;pp.style.textShadow=LT?'0 1px 2px rgba(60,32,12,.7),0 0 8px rgba(60,32,12,.35)':`0 0 1px rgba(${C},.35)`;w.appendChild(pp)}cardPaper(l.pc);
   $('#cTg').textContent=l.sample?'ตัวอย่าง':'ถึง '+DATA.to;$('#cTg').style.display=SAMPLE||l.sample?'':'none';
   const cin=$('#card .cin'),r=cin.getBoundingClientRect(),ow=cin.offsetWidth,oh=cin.offsetHeight,cx=r.left+r.width/2,cy=r.top+r.height/2;cin.style.transformOrigin=`${p.x-(cx-ow/2)}px ${p.y-p.s*.5-(cy-oh/2)}px`;$('#card').classList.add('on')}
 function closeCard(){if(cardI<0||performance.now()-peekAt<450)return;const l=LAN[cardI];$('#card').classList.remove('on');if(!l.seen){l.seen=true;seen++;cnt();SFX.sparkle();const p=senderPos(l);spark(p.x,p.y-p.s*.5,14,'255,220,150',2)}cardI=-1;
@@ -413,7 +414,7 @@ $('#card').addEventListener('click',closeCard);
 HELP[6]=()=>{const i=LAN.findIndex(l=>!l.seen);if(i>=0)openCard(i,senderPos(LAN[i]))};
 /* 7: ฉากจบ */
 function finale(){SFX.finale();YL=YT.map((p,i)=>({tx:p.x,ty:p.y,x:Math.random()*W,y:H+10+Math.random()*H*.1,t0:S.t+Math.random()*2.6+i*Math.min(.012,3/Math.max(1,YT.length)),d:3.4+Math.random()*1.8,s:Math.max(6,S.yk*6.4)}));
-  LAN.forEach(l=>{l.f0=S.t});setTimeout(()=>{$('#endTx').textContent=END;$('#end').classList.add('on')},5200)}
+  LAN.forEach(l=>{l.f0=S.t});setTimeout(()=>{$('#end').classList.add('on')},5200)}
 let CAMB=null;
 $('#again').addEventListener('click',()=>{$('#end').classList.remove('on');YL=[];LAN.forEach(l=>{l.on=false;l.seen=false;l.f0=null});seen=0;$('#wish').value='';
   S.step=8;CAMB={from:S.cam,t0:S.t};ambN=RM?8:16;setTimeout(()=>{resetAll();go(0)},2600)});

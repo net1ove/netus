@@ -30,14 +30,14 @@ function seams(x,col,w){SEAMS.forEach(s=>{const sx=s*TW,k=Math.cos(Math.asin(cla
 /* ผิวโคมตอนไม่มีไฟ (แสงจันทร์) */
 /* สีกระดาษโคม (ลูกค้าเลือกในฟอร์ม) · d = ตอนไม่มีไฟ (ก่อนย้อมแสงจันทร์) · s = กระดาษในฟอร์ม/การ์ด · l = ไฟติด ไล่จากแกนกลางออกขอบ · e/m/v/sm = สีเงาขอบ/กลาง/บน/รอยต่อ */
 const PAPER={
-  cream:{n:'ครีม',d:'#ece3cf',s:'#f2e4c8',l:['#fffbe6','#ffe7a4','#ffbd63','#f08a3a','#b84d1c'],e:'150,50,15',m:'230,140,70',v:'140,50,20',sm:'150,60,20'},
-  white:{n:'ขาว',d:'#f5f2ec',s:'#f8f5ee',l:['#fffef8','#fff3d2','#ffdca0','#f5b46a','#c98244'],e:'160,90,40',m:'240,190,120'},
-  red:{n:'แดง',d:'#c95a4c',s:'#d4604e',l:['#ffe9cf','#ffab7c','#f0583e','#c42626','#741018'],e:'105,12,18',m:'230,80,60'},
-  gold:{n:'ทอง',d:'#e2bf6e',s:'#ecc97a',l:['#fffbe2','#ffe38c','#f8c040','#dc921c','#8c520e'],e:'130,72,8',m:'240,170,60'},
-  pink:{n:'ชมพู',d:'#efbcc3',s:'#f4c6cc',l:['#fff4ef','#ffd0cc','#fa9fa8','#e0637c','#922e48'],e:'140,36,66',m:'240,140,160'},
-  sky:{n:'ฟ้า',d:'#bfd3e6',s:'#c9dcee',l:['#fffcef','#e2f0ff','#a9cdf2','#6c9ad2','#34548c'],e:'36,56,104',m:'140,180,230'}};
+  cream:{n:'ครีม',en:'Cream',d:'#ece3cf',s:'#f2e4c8',l:['#fffbe6','#ffe7a4','#ffbd63','#f08a3a','#b84d1c'],e:'150,50,15',m:'230,140,70',v:'140,50,20',sm:'150,60,20'},
+  white:{n:'ขาว',en:'White',d:'#f5f2ec',s:'#f8f5ee',l:['#fffef8','#fff3d2','#ffdca0','#f5b46a','#c98244'],e:'160,90,40',m:'240,190,120'},
+  red:{n:'แดง',en:'Red',d:'#c95a4c',s:'#d4604e',l:['#ffe9cf','#ffab7c','#f0583e','#c42626','#741018'],e:'105,12,18',m:'230,80,60'},
+  gold:{n:'ทอง',en:'Gold',d:'#e2bf6e',s:'#ecc97a',l:['#fffbe2','#ffe38c','#f8c040','#dc921c','#8c520e'],e:'130,72,8',m:'240,170,60'},
+  pink:{n:'ชมพู',en:'Pink',d:'#efbcc3',s:'#f4c6cc',l:['#fff4ef','#ffd0cc','#fa9fa8','#e0637c','#922e48'],e:'140,36,66',m:'240,140,160'},
+  sky:{n:'ฟ้า',en:'Sky',d:'#bfd3e6',s:'#c9dcee',l:['#fffcef','#e2f0ff','#a9cdf2','#6c9ad2','#34548c'],e:'36,56,104',m:'140,180,230'}};
 /* สีหมึก + ฟอนต์ลายมือฟีลจดหมาย (ลูกค้าเลือก 1 ฟอนต์ ใช้ทั้งงาน · ค่าเริ่มต้น sriracha) */
-const INKC={brown:{n:'น้ำตาลเข้ม',c:'52,30,18'},black:{n:'ดำ',c:'26,24,30'},red:{n:'แดงชาด',c:'168,34,26'},gold:{n:'ทอง',c:'146,100,26'},indigo:{n:'คราม',c:'34,48,116'}};
+const INKC={white:{n:'ขาว',en:'White',c:'255,250,240',lt:1},brown:{n:'น้ำตาลเข้ม',en:'Dark brown',c:'52,30,18'},black:{n:'ดำ',en:'Black',c:'26,24,30'},red:{n:'แดงชาด',en:'Vermilion',c:'168,34,26'},gold:{n:'ทอง',en:'Gold',c:'146,100,26'},indigo:{n:'คราม',en:'Indigo',c:'34,48,116'}};
 const FONTS={sriracha:{f:'Sriracha',w:400},itim:{f:'Itim',w:400},mali:{f:'Mali',w:500}};
 const pk=k=>PAPER[k]?k:'cream';
 const BDm={},BLm={};function baseD(k){k=pk(k);if(BDm[k])return BDm[k];const P=PAPER[k],c=off(TW,TH),x=c.getContext('2d');
@@ -73,7 +73,7 @@ function compose(T,o){T=T||{d:off(TW,TH),l:off(TW,TH)};o=o||{};
   for(const k of ['d','l']){if(k==='d'&&o.noD)continue;const x=T[k].getContext('2d');x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,TW,TH);x.drawImage(k==='d'?baseD(o.pc):baseL(o.pc),0,0);
     if(o.photo&&k==='l'){x.globalCompositeOperation='multiply';x.globalAlpha=.85;x.drawImage(o.photo,PHO[0],PHO[1],PHO[2],PHO[3]);x.globalAlpha=1}
     if(o.ink){const iw=o.ink.width,ih=o.ink.height,by=o.photo?PHO[1]+PHO[3]+6:INK[1],bh=o.photo?TH*.9-by:INK[3],bw=o.photo?TW*.7:INK[2],k2=Math.min(bw/iw,bh/ih),w=iw*k2,h=ih*k2,dx=(TW-w)/2,dy=by+(bh-h)/2;
-      x.globalCompositeOperation='multiply';x.globalAlpha=k==='l'?.92:.95;x.drawImage(o.ink,dx,dy,w,h);x.globalAlpha=1}
+      if(o.inkLight){x.globalCompositeOperation='source-over';x.globalAlpha=k==='l'?.96:.88}else{x.globalCompositeOperation='multiply';x.globalAlpha=k==='l'?.92:.95}x.drawImage(o.ink,dx,dy,w,h);x.globalAlpha=1}
     x.globalCompositeOperation='source-over'}
   return T}
 

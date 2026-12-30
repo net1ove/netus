@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1330">
+<title>Sky Lantern · เขียนโคมของคุณ · Net1ove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Sriracha&family=Itim&family=Mali:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ease:cubic-bezier(.22,1,.36,1);--ink:#f3ead9;--mute:rgba(243,234,217,.62);--line:rgba(243,234,217,.18);--gold:#efc27a;--red:#c8312c;--th:"IBM Plex Sans Thai",system-ui,sans-serif;--hf:"Sriracha","IBM Plex Sans Thai",serif;--u:3px;--ic:255,250,240;--uc:52,30,18;--en:"Caveat","IBM Plex Sans Thai",cursive}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1330;overscroll-behavior:none}
+body{font:400 15px/1.5 var(--th);color:var(--ink)}
+button{font:inherit;color:inherit}
+#desk{position:fixed;inset:0}
+#wood{position:absolute;inset:0;width:100%;height:100%}
+.cglow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at var(--gx,40%) var(--gy,38%),rgba(255,176,96,.16),transparent 70%);mix-blend-mode:screen;animation:cdl 3.6s ease-in-out infinite}
+@keyframes cdl{0%,100%{opacity:.85}22%{opacity:1}48%{opacity:.72}71%{opacity:.95}}
+#top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 16px) 24px 0;pointer-events:none}
+#top>*{pointer-events:auto}
+.brand{font:500 21px/1 "Playfair Display",serif;font-style:italic;color:var(--ink)}
+.brand i{font-variant-numeric:lining-nums}
+#mtabs{display:flex;gap:22px}
+#mtabs button,.ttabs button{border:0;background:none;padding:6px 0;cursor:pointer;color:var(--mute);position:relative;font-weight:500;transition:color .25s}
+#mtabs button.on,.ttabs button.on{color:var(--ink)}
+#mtabs button::after,.ttabs button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold);border-radius:2px;transform:scaleX(0);transition:transform .35s var(--ease)}
+#mtabs button.on::after,.ttabs button.on::after{transform:scaleX(1)}
+/* ===== เวที: แผ่นกระดาษสาบนโต๊ะ ===== */
+#stage{position:absolute;z-index:5}
+#leaf{position:absolute;touch-action:pan-y;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 calc(var(--u)*2.2) calc(var(--u)*2.4) rgba(10,4,0,.55)) drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.4) rgba(10,4,0,.35))}
+#leafBg{position:absolute;inset:0;width:100%;height:100%}
+#leafPh{position:absolute;left:14%;top:7%;width:72%;height:40%;display:grid;place-items:center;cursor:pointer;border-radius:calc(var(--u)*1.2);overflow:hidden}
+#leafPh input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+#leafPh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:sepia(.18) saturate(.9) contrast(.96);-webkit-mask-image:radial-gradient(120% 120% at 50% 50%,#000 52%,transparent 76%);mask-image:radial-gradient(120% 120% at 50% 50%,#000 52%,transparent 76%);pointer-events:none}
+#leafPh img:not([src]),#leafPh img[src=""]{display:none}
+#leafPh .ph0{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:calc(var(--u)*.6);border:1.5px dashed rgba(var(--uc),.32);border-radius:calc(var(--u)*1.2);color:rgba(var(--uc),.6);font:500 calc(var(--u)*4.4)/1.3 var(--th);pointer-events:none}
+#leafPh .ph0 svg{width:calc(var(--u)*9);height:calc(var(--u)*9);margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+#leafPh .ph0 small{font-size:calc(var(--u)*3.3);opacity:.8}
+#leafPh.ok .ph0{display:none}
+#leafW{position:absolute;left:8%;top:51%;width:84%;height:42%}
+#leafT{position:absolute;inset:0;width:100%;height:100%;border:0;outline:none;resize:none;background:transparent;text-align:center;padding:calc(var(--u)*3) calc(var(--u)*1) 0;font:400 calc(var(--u)*6.6)/1.42 var(--hf);color:rgb(var(--ic));text-shadow:0 0 1px rgba(var(--ic),.35);caret-color:rgb(var(--ic));-webkit-user-select:text;user-select:text}
+#leafT::placeholder{color:rgba(var(--uc),.3)}
+html.wink #leafT{text-shadow:0 1px 2px rgba(70,38,14,.75),0 0 9px rgba(70,38,14,.4);caret-color:rgb(var(--uc))}
+html.wink #leafT::placeholder{text-shadow:none}
+html.wink #leafPad{filter:drop-shadow(0 1px 1.5px rgba(70,38,14,.75)) drop-shadow(0 0 5px rgba(70,38,14,.35))}
+#leafPad{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:none;cursor:crosshair}
+#leafW .wtip{position:absolute;left:0;right:0;top:44%;text-align:center;font:500 calc(var(--u)*3.6)/1 var(--th);color:rgba(var(--uc),.4);pointer-events:none;display:none}
+#leaf.hand #leafT{display:none}
+#leaf.hand #leafPad{display:block}
+#leaf.hand #leafW{background:repeating-linear-gradient(180deg,transparent 0 calc(25% - 1px),rgba(var(--uc),.12) 0 25%);border-radius:2px}
+#leaf.hand.blank .wtip{display:block}
+#leafNo{position:absolute;right:8%;bottom:3.4%;font:italic 600 calc(var(--u)*3.6)/1 "Cormorant Garamond",serif;color:rgba(var(--uc),.45)}
+/* แถวโคม (เลือกดวง) */
+#lrow{position:absolute;display:flex;justify-content:center;align-items:flex-end;gap:6px}
+.lchip{position:relative;width:52px;height:66px;border:0;background:none;padding:0;cursor:pointer;transition:transform .35s var(--ease)}
+.lchip canvas{width:52px;height:66px;display:block}
+.lchip b{position:absolute;left:0;right:0;bottom:-15px;font:500 11px/1 var(--th);color:var(--mute);transition:color .25s}
+.lchip.on{transform:translateY(-6px) scale(1.12)}
+.lchip.on b{color:var(--ink)}
+.lchip.on::before{content:"";position:absolute;left:50%;bottom:-4px;width:30px;height:7px;margin-left:-15px;border-radius:50%;background:radial-gradient(rgba(255,190,110,.45),transparent 70%)}
+.lchip:active{transform:scale(.94)}
+.lchip.add{width:40px;height:40px;margin-bottom:12px;border-radius:50%;border:1.3px dashed rgba(243,234,217,.45);color:var(--ink);font:300 22px/1 var(--th);display:grid;place-items:center}
+.lchip.add b{bottom:-27px;white-space:nowrap;left:-12px;right:-12px}
+.lchip.need::after{content:"";position:absolute;right:4px;top:6px;width:7px;height:7px;border-radius:50%;background:#e06a52;box-shadow:0 0 0 2px rgba(13,19,48,.8)}
+/* ===== แผงควบคุม ===== */
+#panel{position:absolute;z-index:10;transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.pg{display:none}
+.pg.on{display:block;animation:pgIn .45s var(--ease)}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ttabs{display:flex;gap:26px;margin-bottom:18px}
+.tp{display:none}.tp.on{display:block;animation:pgIn .4s var(--ease)}
+.sent{margin:0 0 12px;color:var(--mute);font-size:14px}
+.opt{margin:0 0 16px}
+.opt>span{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:8px}
+.seg{position:relative;display:inline-flex;gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{position:relative;z-index:1;border:0;background:none;border-radius:99px;padding:8px 18px;cursor:pointer;color:var(--mute);transition:color .25s,background .3s var(--ease)}
+.seg button.on{color:#1b1408;background:var(--gold)}
+.fonts{display:flex;gap:8px;flex-wrap:wrap}
+.fonts button{border:0;cursor:pointer;border-radius:14px;padding:8px 14px 9px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);font-size:21px;line-height:1.3;transition:box-shadow .25s,background .25s,transform .15s var(--ease)}
+.fonts button small{display:block;font:400 11px/1 var(--th);color:var(--mute);margin-top:2px}
+.fonts button.on{background:rgba(239,194,122,.14);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.fonts button:active,.sw button:active{transform:scale(.94)}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw button{position:relative;width:34px;height:34px;border:0;padding:0;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 3px 8px -4px rgba(0,0,0,.6);transition:transform .2s var(--ease)}
+.sw button.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ink)}
+.sw.pcs button{width:42px;height:42px}
+.sw.pcs button span{position:absolute;left:-10px;right:-10px;top:48px;font-size:11.5px;line-height:1;color:var(--mute);text-align:center}
+.sw.pcs{gap:16px 14px;padding-bottom:20px}
+.tools{display:flex;gap:20px;margin-top:-4px}
+.lk{border:0;background:none;padding:6px 0;cursor:pointer;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(243,234,217,.3)}
+.lk[hidden],.tools[hidden]{display:none}
+.fl{display:block;margin:0 0 16px}
+.fl>span{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:2px}
+.fl>span small{font-size:12px}
+.fl input,.fl textarea{width:100%;border:0;border-bottom:1px solid rgba(243,234,217,.28);background:transparent;font:400 16px/1.6 var(--th);color:var(--ink);padding:4px 0 6px;outline:none;border-radius:0;color-scheme:dark;-webkit-appearance:none;appearance:none}
+.fl textarea{resize:none;height:4.8em;border:0;background:repeating-linear-gradient(180deg,transparent 0 calc(1.6em - 1px),rgba(243,234,217,.2) 0 1.6em);line-height:1.6em;padding:0;font-family:var(--hf);font-size:18px}
+.fl input:focus{border-bottom-color:var(--ink)}
+.fl input::placeholder,.fl textarea::placeholder{color:rgba(243,234,217,.35)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fileb{position:relative;display:flex;align-items:center;gap:12px;border:1.3px dashed rgba(243,234,217,.4);border-radius:16px;padding:14px 16px;cursor:pointer;background:rgba(255,255,255,.05)}
+.fileb input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fileb svg{width:26px;height:26px;flex:0 0 26px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.fileb b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fileb small{color:var(--mute)}
+.fileb>span{flex:1;min-width:0}
+.fileb.ok{border-style:solid;border-color:rgba(243,234,217,.65)}
+audio{width:100%;margin-top:10px;height:40px}
+.big{display:block;width:100%;margin-top:22px;border:0;border-radius:99px;background:var(--red);color:#fff;font:500 16px/1 var(--th);padding:18px 20px;cursor:pointer;box-shadow:0 12px 26px -12px rgba(150,30,20,.75),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .18s var(--ease),opacity .2s}
+.big:active{transform:scale(.97)}
+.big.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.3px rgba(243,234,217,.55);margin-top:12px}
+.stat{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;margin-bottom:16px}
+.stat i{width:9px;height:9px;border-radius:50%;background:#e06a52;flex:0 0 9px}
+.stat.ok i{background:#7fd39a}
+/* ภาพบอกจุด */
+.see{margin:2px 0 14px}
+.seeT{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+.seeR{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.seeI{flex:0 0 auto;width:74px;border:0;background:none;padding:0;cursor:zoom-in;font:inherit;color:inherit;text-align:center;transition:transform .15s var(--ease)}.seeI:active{transform:scale(.96)}
+.seeI img{display:block;width:74px;height:160px;object-fit:cover;border-radius:12px;border:1.5px solid var(--line)}
+.seeI span{display:block;font-size:11px;line-height:1.3;margin-top:5px;color:var(--mute)}
+.seeV{position:fixed;inset:0;z-index:200;background:rgba(4,6,20,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));opacity:0;transition:opacity .3s var(--ease)}
+.seeV.on{opacity:1}.seeV img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);border-radius:22px;transform:scale(.94);transition:transform .45s var(--ease)}.seeV.on img{transform:none}
+.seeV button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 15px/1 var(--th)}
+/* ผู้ช่วยโคมน้อย */
+#lbud{position:absolute;z-index:15;width:46px;height:58px;cursor:pointer}
+#lbud svg{width:46px;height:58px;overflow:visible;animation:lbb 3.2s ease-in-out infinite}
+@keyframes lbb{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+#lbud .fl0{animation:lbf .9s ease-in-out infinite alternate;transform-origin:23px 50px}
+@keyframes lbf{to{transform:scale(.85,1.12)}}
+.lbub{position:absolute;left:0;bottom:66px;width:max-content;max-width:min(250px,70vw);background:#fff8ea;color:#3a2421;border-radius:14px;padding:8px 13px;font:400 15px/1.35 var(--hf);box-shadow:0 6px 18px -6px rgba(0,0,0,.55);opacity:0;transform:translateY(6px) scale(.96);transform-origin:20px 100%;transition:opacity .25s,transform .35s var(--ease);pointer-events:none}
+.lbub::after{content:"";position:absolute;left:16px;bottom:-6px;border:7px solid transparent;border-bottom:0;border-top-color:#fff8ea}
+.lbub.on{opacity:1;transform:none}
+#snd{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:15;width:36px;height:36px;border:0;background:none;cursor:pointer;opacity:.7;display:grid;place-items:center}
+#snd svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#snd .x{opacity:0}#snd.muted .x{opacity:1}#snd.muted .w{opacity:0}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translate(-50%,-10px);z-index:60;background:#f6efe2;color:#1b2340;border-radius:14px;padding:11px 18px;font-size:14px;max-width:88vw;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* หน้าต่างกำลังส่ง */
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(3,6,18,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.sheet.on{display:flex}
+.sheet .card{width:min(400px,100%);background:#fffaf2;color:#2e2724;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.sheet .eyebrow{font:italic 600 20px/1.2 "Cormorant Garamond",serif;color:#a5742c}
+.sheet h2{margin:2px 0 4px;font:600 20px/1.3 var(--th)}
+.sheet .mute{margin:0 0 12px;color:rgba(46,39,36,.6);font-size:14px}
+.pbar{height:6px;border-radius:9px;background:rgba(46,39,36,.12);overflow:hidden;margin:14px 0}.pbar i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.sheet .code{font:600 30px/1 ui-monospace,monospace;letter-spacing:.12em;margin:8px 0 14px}
+.sheet .err{color:#b3261e;font-size:14px}
+.sheet .btn{display:block;width:100%;margin-top:10px;border:0;border-radius:99px;padding:15px;font:500 15px/1 var(--th);cursor:pointer}
+.sheet .btn.pri{background:var(--red);color:#fff}.sheet .btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.3px rgba(46,39,36,.4)}
+.live{position:fixed;inset:0;z-index:100;background:#070c26}.live iframe{width:100%;height:100%;border:0;display:block}
+.live-x{position:fixed;left:14px;top:calc(14px + env(safe-area-inset-top));z-index:101;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(10,15,44,.85);color:var(--ink);font:600 14px var(--th)}
+/* จอแคบ (มือถือตั้ง): กระดาษบน แผงล่างเลื่อนได้ */
+html.narrow #panel{left:0;right:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:22px 20px calc(env(safe-area-inset-bottom) + 70px);background:linear-gradient(180deg,rgba(13,19,48,0),rgba(13,19,48,.94) 26px,#0f1736 70px)}
+html.narrow #mtabs{gap:16px}
+html:not(.narrow) #panel{overflow:auto;max-height:calc(100% - 120px);padding:4px 6px 8px}
+@media (prefers-reduced-motion:reduce){#lbud svg,#lbud .fl0,.cglow{animation:none}}
+/* อังกฤษลายมือ Caveat (แบบปุ่ม ข.) */
+#mtabs button{font:600 21px/1 var(--en)}
+.ttabs button{font:600 20px/1 var(--en)}
+.seg button{font:600 18px/1.1 var(--en)}
+.opt>span,.fl>span{font:500 17px/1.25 var(--en)}
+.opt>span small,.opt>span b,.fl>span small,.fl>span b{font:500 15px/1.25 var(--en)}
+.fonts button small{font:600 14px/1 var(--en)}
+.sw.pcs button span{font:600 14px/1 var(--en)}
+.lk{font:500 17px/1.2 var(--en)}
+.sent{font:500 17px/1.35 var(--en)}
+.fileb b{font:600 18px/1.25 var(--en)}
+.fileb small{font:500 15px/1.3 var(--en)}
+.big{font:700 21px/1 var(--en);padding:16px 20px}
+.seeT{font:500 15px/1.3 var(--en)}
+.seeI span{font:500 13.5px/1.2 var(--en)}
+.lchip b{font:600 13.5px/1 var(--en)}
+#leafPh .ph0{font:600 calc(var(--u)*5.6)/1.25 var(--en)}
+#leafPh .ph0 small{font-size:calc(var(--u)*4.2)}
+#leafW .wtip{font:600 calc(var(--u)*4.6)/1 var(--en)}
+.lbub{font:600 18px/1.25 var(--en)}
+.stat span{font:500 17px/1.3 var(--en)}
+.live-x{font:600 18px var(--en)}
+#toast{font-family:var(--en);font-size:17px}
+</style>
+</head>
+<body>
+<div id="desk"><canvas id="wood"></canvas><div class="cglow"></div></div>
+<div id="top"><div class="brand">Net<i>1ove</i></div><nav id="mtabs"><button type="button" data-t="lan" class="on">Lantern</button><button type="button" data-t="wor">Words</button><button type="button" data-t="snd">Send</button></nav></div>
+<form id="f" onsubmit="return false">
+<div id="stage">
+  <div id="leaf"><canvas id="leafBg"></canvas>
+    <label id="leafPh"><input type="file" accept="image/*" id="phIn"><img alt=""><span class="ph0"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Add a photo<small>optional</small></span></label>
+    <div id="leafW"><textarea id="leafT" maxlength="80" rows="3" spellcheck="false" aria-label="คำอธิษฐาน"></textarea><canvas id="leafPad" width="1200" height="800"></canvas><span class="wtip">Write with your finger here</span></div>
+    <span id="leafNo">1 / 3</span>
+  </div>
+  <div id="lrow"></div>
+</div>
+<div id="panel">
+  <!-- หน้า 1: แต่งโคมทีละดวง -->
+  <section class="pg on" id="pgLan">
+    <div class="ttabs" id="ttabs"><button type="button" data-k="wi" class="on">Wish</button><button type="button" data-k="ph">Photo</button><button type="button" data-k="pa">Paper</button></div>
+    <div class="tp on" data-k="wi">
+      <div class="opt"><div class="seg" id="mode"><button type="button" data-m="type" class="on">Type</button><button type="button" data-m="hand">Handwrite</button></div></div>
+      <div class="opt" id="ftRow"><span>Font <small>for every lantern + the name tag</small></span><div class="fonts" id="fonts"></div></div>
+      <div class="opt"><span>Ink <b id="icN"></b></span><div class="sw" id="inks"></div></div>
+      <div class="tools" id="hTools" hidden><button type="button" class="lk" id="hUndo">Undo</button><button type="button" class="lk" id="hClear">Clear</button></div>
+      <p class="sent" id="wHint"></p>
+    </div>
+    <div class="tp" data-k="ph">
+      <label class="fileb" id="phBtn"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span><b>Choose a photo for this lantern</b><small>optional · or tap the box on the paper</small></span><input type="file" accept="image/*" id="phIn2"></label>
+      <div class="tools" style="margin-top:8px"><button type="button" class="lk" id="phDel" hidden>Remove photo</button></div>
+    </div>
+    <div class="tp" data-k="pa">
+      <div class="opt"><span>Paper <b id="pcN"></b></span><div class="sw pcs" id="papers"></div></div>
+      <div class="tools"><button type="button" class="lk" id="pcAll">Use this colour on every lantern</button></div>
+    </div>
+    <div class="see"><span class="seeT">How it shows on their screen · tap to enlarge</span><div class="seeR"><button type="button" class="seeI" data-src="guide/sky.jpg?v=1437"><img src="guide/sky.jpg?v=1437" alt="โคมของคุณลอยตามขึ้นมา" loading="lazy"><span>Your lanterns rise</span></button><button type="button" class="seeI" data-src="guide/card.jpg?v=1437"><img src="guide/card.jpg?v=1437" alt="รูป + คำอธิษฐาน" loading="lazy"><span>Tap for photo + wish</span></button></div></div>
+    <button class="big" type="button" id="toWor">Next: names + message →</button>
+    <div class="tools" style="justify-content:center;margin-top:10px"><button type="button" class="lk" id="lanDel">Remove this lantern</button></div>
+  </section>
+  <!-- หน้า 2: ชื่อ + ข้อความตอนจบ -->
+  <section class="pg" id="pgWor">
+    <div class="row2"><label class="fl"><span>Their name</span><input type="text" name="to" maxlength="20" autocomplete="off" placeholder="ที่รัก"></label><label class="fl"><span>Your name</span><input type="text" name="from" maxlength="20" autocomplete="off" placeholder="เรา"></label></div>
+    <label class="fl"><span>Closing message <b id="eCnt">0 / 90</b></span><textarea name="end" maxlength="90" placeholder="ปีใหม่นี้ ขอให้มีเธออยู่ในทุกคำอธิษฐานของเรานะ"></textarea></label>
+    <div class="see"><span class="seeT">How it shows on their screen · tap to enlarge</span><div class="seeR"><button type="button" class="seeI" data-src="guide/to.jpg?v=1437"><img src="guide/to.jpg?v=1437" alt="ชื่อแฟนบนป้ายโคม" loading="lazy"><span>Name on the tag</span></button><button type="button" class="seeI" data-src="guide/end.jpg?v=1437"><img src="guide/end.jpg?v=1437" alt="ข้อความตอนจบ" loading="lazy"><span>Closing message</span></button></div></div>
+    <button class="big" type="button" id="toSnd">Next: music + send →</button>
+  </section>
+  <!-- หน้า 3: เพลง + ส่ง -->
+  <section class="pg" id="pgSnd">
+    <div class="stat" id="stat"><i></i><span></span></div>
+    <label class="fl"><span>Your phone <small>so the shop can reach you</small></span><input type="text" name="contact" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="08x-xxx-xxxx"></label>
+    <label class="fileb" id="mfile"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span><b>Choose a song or clip</b><small>MP4, MOV, MP3, M4A · plays when they tap to start</small></span><input type="file" accept="video/*,audio/*" name="music"></label>
+    <audio id="mprev" controls playsinline hidden></audio>
+    <label class="fl" style="margin-top:14px"><span>Start at <small>e.g. 1:05 for the chorus</small></span><input type="text" name="trackAt" placeholder="0:00" inputmode="numeric" maxlength="6"></label>
+    <button class="big" type="button" id="send">Send to the shop →</button>
+    <button class="big line" type="button" id="go">Preview what they will see</button>
+    <div class="tools" style="justify-content:center;margin-top:10px"><button type="button" class="lk" id="clear">Start over</button></div>
+  </section>
+</div>
+</form>
+<div id="lbud" aria-hidden="true"><div class="lbub" id="lbub"></div><svg viewBox="0 0 46 58"><defs><radialGradient id="lbg" cx="50%" cy="78%" r="70%"><stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#ffc56a"/><stop offset="1" stop-color="#d9702c"/></radialGradient></defs><ellipse cx="23" cy="30" rx="22" ry="24" fill="rgba(255,170,80,.18)"/><path d="M11 10 Q23 3 35 10 L38 44 Q23 50 8 44 Z" fill="url(#lbg)"/><path d="M16 9 L14 45 M30 9 L32 45" stroke="rgba(150,70,20,.28)" stroke-width="1"/><ellipse cx="23" cy="45" rx="11" ry="3" fill="none" stroke="#7a4a22" stroke-width="1.2"/><path class="fl0" d="M23 44 q-2.2 -3 0 -6.5 q2.2 3.5 0 6.5z" fill="#fff6d0"/><circle cx="18" cy="26" r="1.7" fill="#4a2414"/><circle cx="28" cy="26" r="1.7" fill="#4a2414"/><path d="M20.5 30.5 q2.5 2.2 5 0" stroke="#4a2414" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="15" cy="30" rx="2.4" ry="1.4" fill="rgba(230,90,70,.4)"/><ellipse cx="31" cy="30" rx="2.4" ry="1.4" fill="rgba(230,90,70,.4)"/></svg></div>
+<button id="snd" type="button" aria-label="เสียง"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+<div class="sheet" id="sheet"><div class="card">
+  <div class="eyebrow" id="shE">กำลังส่ง</div><h2 id="shT">เตรียมไฟล์</h2><p class="mute" id="shP">อย่าปิดหน้านี้ระหว่างส่ง</p>
+  <div class="pbar"><i id="shB"></i></div>
+  <div id="shDone" hidden><div class="code" id="shCode"></div><p class="mute">ร้านจะตรวจ แล้วส่งลิงก์ให้คุณทางแชต</p><button class="btn pri" id="shOk" type="button">เรียบร้อย</button></div>
+  <div id="shErr" hidden><p class="err" id="shErrT"></p><button class="btn pri" id="shRetry" type="button">ลองส่งอีกครั้ง</button><button class="btn ghost" id="shClose" type="button">ปิด</button></div>
+</div></div>
+<div id="toast"></div>
+<script>const TESTF=true</script>
+<script src="../config.js"></script>
+<script src="../lib/supabase.js"></script>
+<script src="lan.js?v=1440"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LR=window.LANR,root=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PH=['ขอให้ปีหน้า เราได้ไปเที่ยวทะเลด้วยกันอีกนะ','ขอให้เธอยิ้มได้ทุกวัน แม้ในวันที่เหนื่อย','ขอให้เราทะเลาะกันน้อยลง แล้วกอดกันบ่อยขึ้น','ขอให้ทุกความฝันของเธอเป็นจริง','ขอให้ได้ข้ามปีด้วยกันแบบนี้ไปทุกปี'];
+const KEY='lantern-draft',MAXL=5,MINL=3;
+const PCK=Object.keys(LR.PAPER),ICK=Object.keys(LR.INKC),FTK=Object.keys(LR.FONTS);
+const FTN={sriracha:'Marker',itim:'Round',mali:'Cute'};
+const files={};const L=[];/* {photo,purl,bmp,mode,text,pc,ic,strokes,base,ink,inkFull,T,dirty} */
+let CUR=0,FT='sriracha';
+const V=n=>{const e=$(`[name="${n}"]`);return e?e.value:''};
+const WO=(()=>{const q=new URLSearchParams(location.search),o=q.get('order'),t=q.get('t'),R=/^[0-9a-f-]{36}$/i;return o&&t&&R.test(o)&&R.test(t)?{o,t}:null})();
+function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+const icRGB=k=>(LR.INKC[k]||LR.INKC.brown).c,ffam=k=>{const F=LR.FONTS[k]||LR.FONTS.sriracha;return`"${F.f}","IBM Plex Sans Thai",serif`};
+
+/* ===== เสียง (สังเคราะห์เอง) ===== */
+let AC=null,muted=false;const ac=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+function noiseBuf(a,sec){const b=a.createBuffer(1,Math.ceil(a.sampleRate*sec),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+const SFX={
+  tap(){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(520,t+.06);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.1)},
+  paper(){const a=ac();if(!a||muted)return;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=noiseBuf(a,.4);f.type='bandpass';f.frequency.setValueAtTime(2600,t);f.frequency.linearRampToValueAtTime(1400,t+.32);f.Q.value=.7;
+    g.gain.setValueAtTime(0,t);for(let i=0;i<6;i++){const k=t+i*.05;g.gain.linearRampToValueAtTime(.05+Math.random()*.05,k+.015);g.gain.linearRampToValueAtTime(.012,k+.045)}g.gain.linearRampToValueAtTime(0,t+.38);s.connect(f).connect(g).connect(a.destination);s.start(t)},
+  chime(){const a=ac();if(!a||muted)return;const t=a.currentTime;[1318,1760,2093].forEach((fq,i)=>{const o=a.createOscillator(),g=a.createGain(),k=t+i*.07;o.type='sine';o.frequency.value=fq;g.gain.setValueAtTime(0,k);g.gain.linearRampToValueAtTime(.05,k+.01);g.gain.exponentialRampToValueAtTime(.0001,k+.9);o.connect(g).connect(a.destination);o.start(k);o.stop(k+1)})}};
+$('#snd').addEventListener('click',()=>{muted=!muted;$('#snd').classList.toggle('muted',muted);if(!muted)SFX.tap()});
+
+/* ===== พื้นโต๊ะไม้ + แสงเทียน ===== */
+function drawWood(){const c=$('#wood'),W=innerWidth,H=innerHeight,dp=Math.min(2,devicePixelRatio||1);c.width=W*dp;c.height=H*dp;const x=c.getContext('2d');x.scale(dp,dp);
+  let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2a1a10');gr.addColorStop(1,'#1d120b');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  const ph=Math.max(70,Math.min(130,H/7));
+  for(let y=-ph*.3,row=0;y<H;y+=ph,row++){const off=R()*W;
+    for(let px=-off;px<W;px+=W*(.7+R()*.6)){/* แผ่นไม้ */const pw=W*(.7+R()*.6),tone=R();x.fillStyle=`rgba(${70+tone*30|0},${44+tone*18|0},${26+tone*10|0},.55)`;x.fillRect(px,y,pw,ph);
+      /* ลายไม้ */x.lineWidth=1;for(let k=0;k<18;k++){const yy=y+R()*ph,amp=1+R()*3,fr=.004+R()*.01,ph0=R()*9;x.strokeStyle=`rgba(${R()<.5?'20,10,4':'130,90,55'},${.05+R()*.09})`;x.beginPath();for(let xx=px;xx<=px+pw;xx+=8)x.lineTo(xx,yy+Math.sin(xx*fr+ph0)*amp+Math.sin(xx*fr*3.1)*amp*.3);x.stroke()}
+      if(R()<.35){const kx=px+R()*pw,ky=y+ph*(.3+R()*.4),rr=4+R()*7;for(let q=0;q<5;q++){x.strokeStyle=`rgba(25,12,5,${.14-q*.02})`;x.beginPath();x.ellipse(kx,ky,rr*(1+q*.7)*2.2,rr*(1+q*.5),0,0,7);x.stroke()}}
+      x.fillStyle='rgba(8,4,2,.55)';x.fillRect(px+pw-1.5,y,2,ph)}
+    x.fillStyle='rgba(8,4,2,.6)';x.fillRect(0,y+ph-2,W,2.5);x.fillStyle='rgba(255,210,160,.05)';x.fillRect(0,y+ph+.5,W,1)}
+  /* แสงเทียนอุ่นตรงกลางกระดาษ + ขอบมืดน้ำเงินกลางคืน */
+  const sr=$('#stage').getBoundingClientRect(),gx=sr.left+sr.width/2,gy=sr.top+sr.height*.42;root.style.setProperty('--gx',gx/W*100+'%');root.style.setProperty('--gy',gy/H*100+'%');
+  let g2=x.createRadialGradient(gx,gy,0,gx,gy,Math.max(W,H)*.75);g2.addColorStop(0,'rgba(255,170,90,.2)');g2.addColorStop(.35,'rgba(120,70,40,.05)');g2.addColorStop(1,'rgba(0,0,0,0)');x.globalCompositeOperation='screen';x.fillStyle=g2;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='source-over';g2=x.createRadialGradient(gx,gy,Math.min(W,H)*.3,gx,gy,Math.max(W,H)*.85);g2.addColorStop(0,'rgba(10,14,40,0)');g2.addColorStop(1,'rgba(10,14,40,.78)');x.fillStyle=g2;x.fillRect(0,0,W,H)}
+
+/* ===== วางตำแหน่ง ===== */
+let LW=300,LH=400;
+function layout(){const W=innerWidth,H=innerHeight,narrow=W<820||W<H*1.05;root.classList.toggle('narrow',narrow);
+  const P=$('#panel'),S=$('#stage'),lf=$('#leaf'),row=$('#lrow'),bud=$('#lbud');let sx,sy,sw,sh;
+  if(narrow){const top=58;sh=Math.min(H*.55,W*1.42+92);sx=0;sy=top;sw=W;P.style.cssText=`top:${top+sh}px`;
+    bud.style.cssText=`left:10px;top:${top+sh-78}px`}
+  else{const pw=Math.min(360,W*.32);sx=0;sy=0;sw=W-pw-56;sh=H;P.style.cssText=`right:28px;width:${pw}px;top:50%;transform:translateY(-50%)`;bud.style.cssText=`left:${Math.max(18,sw*.08)}px;bottom:calc(env(safe-area-inset-bottom) + 22px)`}
+  Object.assign(S.style,{left:sx+'px',top:sy+'px',width:sw+'px',height:sh+'px'});
+  const rowH=96,avH=sh-rowH-(narrow?10:110);LH=Math.min(avH,sw*(narrow?.78:.62)/.75,760);LW=LH*.75;
+  const ly=narrow?8:Math.max(70,(sh-rowH-LH)/2);
+  Object.assign(lf.style,{left:(sw-LW)/2+'px',top:ly+'px',width:LW+'px',height:LH+'px'});lf.style.setProperty('--u',LW/100+'px');
+  Object.assign(row.style,{left:'0',right:'0',top:ly+LH+16+'px',paddingLeft:narrow?'56px':'0'});
+  paintLeaf(true);drawWood()}
+/* กระดาษสาตามสีที่เลือก (แคชตามสี+ขนาด) */
+const LBC={};function paintLeaf(force){const l=L[CUR];if(!l)return;const dp=Math.min(2,devicePixelRatio||1),w=Math.round(LW*dp),h=Math.round(LH*dp),k=l.pc+'|'+w+'|'+h,c=$('#leafBg');
+  if(!LBC[k])LBC[k]=LR.saPaper(w,h,{tone:LR.PAPER[l.pc].s,seed:11,margin:Math.round(w*.02),fiber:.34});
+  c.width=w;c.height=h;c.getContext('2d').drawImage(LBC[k],0,0)}
+
+/* ===== ตัวหนังสือพิมพ์ → หมึก (เหมือนหน้าแฟน) ===== */
+const SEG=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
+const graphemes=s=>SEG?Array.from(SEG.segment(s),x=>x.segment):(s.match(/[\s\S][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g)||[]);
+function typedInk(t,ft,ic){const c=LR.off(480,300),x=c.getContext('2d'),gs=graphemes(String(t||'').replace(/\s+/g,' ').trim());if(!gs.length)return c;
+  const F=LR.FONTS[ft]||LR.FONTS.sriracha,fam=`${F.w} %spx ${F.f},"IBM Plex Sans Thai",serif`;let fs=70,lines;
+  for(;fs>=26;fs-=4){x.font=fam.replace('%s',fs);lines=[];let cur=[],lastSp=-1;for(const g of gs){cur.push(g);if(g===' ')lastSp=cur.length-1;if(x.measureText(cur.join('')).width>c.width*.92&&cur.length>1){const br=lastSp>0?lastSp:cur.length-1;lines.push(cur.slice(0,br));cur=cur.slice(lastSp>0?br+1:br);lastSp=-1}}
+    if(cur.length)lines.push(cur);if(lines.length<=4&&lines.length*fs*1.3<=c.height*.9)break}
+  const lh=fs*1.3,y0=c.height/2-(lines.length-1)*lh/2,col=icRGB(ic);x.textAlign='center';x.textBaseline='middle';x.fillStyle=`rgb(${col})`;x.shadowColor=`rgba(${col},.5)`;x.shadowBlur=2.2;
+  lines.forEach((ln,i)=>x.fillText(ln.join(''),c.width/2,y0+i*lh));return c}
+
+/* ===== ลายมือบนกระดาษ (เขียนตรงแผ่นบนโต๊ะ) ===== */
+const pad=$('#leafPad'),pg=pad.getContext('2d');
+function drawStroke(s,col){pg.strokeStyle=col;pg.fillStyle=col;pg.lineCap='round';pg.lineJoin='round';pg.lineWidth=s.w;const p=s.p;
+  if(p.length<2){pg.beginPath();pg.arc(p[0][0],p[0][1],s.w/2,0,7);pg.fill();return}
+  pg.beginPath();pg.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;pg.quadraticCurveTo(p[i][0],p[i][1],mx,my)}const q=p[p.length-1];pg.lineTo(q[0],q[1]);pg.stroke()}
+function redrawPad(){const l=L[CUR];pg.globalCompositeOperation='source-over';pg.clearRect(0,0,pad.width,pad.height);if(!l)return;const col=`rgb(${icRGB(l.ic)})`;
+  if(l.base){pg.drawImage(l.base,0,0,pad.width,pad.height);pg.globalCompositeOperation='source-atop';pg.fillStyle=col;pg.fillRect(0,0,pad.width,pad.height);pg.globalCompositeOperation='source-over'}
+  l.strokes.forEach(s=>drawStroke(s,col));$('#leaf').classList.toggle('blank',!l.base&&!l.strokes.length)}
+async function trimInk(blob){try{const bmp=await createImageBitmap(blob),c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const x=c.getContext('2d');x.drawImage(bmp,0,0);
+  const d=x.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=-1,y1=-1;for(let y=0;y<c.height;y+=2)for(let i=0;i<c.width;i+=2)if(d[(y*c.width+i)*4+3]>20){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return null;const pd=24;x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(c.width,x1+pd);y1=Math.min(c.height,y1+pd);
+  const o=document.createElement('canvas');o.width=x1-x0;o.height=y1-y0;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return await new Promise(r=>o.toBlob(r,'image/png'))}catch(e){return blob}}
+let cT=0;function commitInk(l){clearTimeout(cT);cT=setTimeout(()=>{if(L[CUR]!==l)return;if(!l.base&&!l.strokes.length){l.inkFull=null;l.ink=null;l.inkBmp=null;touch(l);save();return}
+  pad.toBlob(async b=>{l.inkFull=b;l.ink=await trimInk(b);try{l.inkBmp=l.ink?await createImageBitmap(l.ink):null}catch(e){l.inkBmp=null}touch(l);save()},'image/png')},260)}
+{let cur=null,pid=null;const pt=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]};
+  pad.addEventListener('pointerdown',e=>{if(pid!==null)return;const l=L[CUR];pid=e.pointerId;e.preventDefault();try{pad.setPointerCapture(pid)}catch(_){}cur={w:3.6*pad.width/Math.max(1,pad.getBoundingClientRect().width),p:[pt(e)]};l.strokes.push(cur);redrawPad();ac()});
+  pad.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];(ev.length?ev:[e]).forEach(v=>cur.p.push(pt(v)));redrawPad()});
+  const up=e=>{if(e.pointerId!==pid)return;pid=null;cur=null;commitInk(L[CUR])};pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up)}
+$('#hUndo').addEventListener('click',()=>{const l=L[CUR];if(l.strokes.length)l.strokes.pop();else if(l.base)l.base=null;else return;SFX.tap();redrawPad();commitInk(l)});
+$('#hClear').addEventListener('click',()=>{const l=L[CUR];if(!l.base&&!l.strokes.length)return;if(!confirm('ลบลายมือของโคมดวงนี้?'))return;l.base=null;l.strokes=[];redrawPad();commitInk(l)});
+
+/* ===== โคมจิ๋วในแถว (ไฟติด สีตามกระดาษ) ===== */
+function texOf(l){if(!l.dirty&&l.T)return l.T;l.dirty=false;let ink=null;
+  if(l.mode==='hand')ink=l.inkBmp||null;else if(l.text.trim())ink=typedInk(l.text,FT,l.ic);
+  l.T=LR.compose(l.T,{pc:l.pc,photo:l.bmp?(l.pt||(l.pt=LR.photoTone(l.bmp))):null,ink,inkLight:!!LR.INKC[l.ic].lt});return l.T}
+function touch(l){l.dirty=true;need()}
+function chips(){const row=$('#lrow');row.innerHTML='';L.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='lchip'+(i===CUR?' on':'');b.innerHTML='<canvas width="120" height="152"></canvas><b>No.'+(i+1)+'</b>';b.addEventListener('click',()=>go(i));l.cv=b.querySelector('canvas');l.ch=b;row.appendChild(b)});
+  if(L.length<MAXL){const a=document.createElement('button');a.type='button';a.className='lchip add';a.innerHTML='+<b>Add</b>';a.addEventListener('click',()=>{addLan({pc:L[CUR].pc,ic:L[CUR].ic,mode:L[CUR].mode});SFX.chime();go(L.length-1,1)});row.appendChild(a)}
+  need();L.forEach(touch)}
+function need(){L.forEach(l=>l.ch&&l.ch.classList.toggle('need',!(l.mode==='hand'?(l.base||l.strokes.length):l.text.trim())))}
+let lastT=0;function tick(t){requestAnimationFrame(tick);if(t-lastT<42)return;lastT=t;const s=t/1000;
+  L.forEach((l,i)=>{if(!l.cv)return;const g=l.cv.getContext('2d');g.clearRect(0,0,120,152);LR.draw(g,60,140,112,{fold:1,inf:1,glow:1,tex:texOf(l),t:s,flick:s*2.6+i*2,under:.3,rows:48,halo:false,rot:Math.sin(s*.9+i)*.03})})}
+
+/* ===== สลับดวง: กระดาษเลื่อนออก แผ่นใหม่เลื่อนเข้า ===== */
+function show(){const l=L[CUR],lf=$('#leaf');root.style.setProperty('--ic',icRGB(l.ic));root.classList.toggle('wink',!!LR.INKC[l.ic].lt);
+  lf.classList.toggle('hand',l.mode==='hand');$('#leafT').value=l.text;$('#leafT').placeholder=PH[CUR%5];
+  const ph=$('#leafPh');ph.querySelector('img').src=l.purl||'';ph.classList.toggle('ok',!!l.purl);
+  $('#leafNo').textContent=(CUR+1)+' / '+L.length;paintLeaf();redrawPad();syncPanel();
+  L.forEach((x,i)=>x.ch&&x.ch.classList.toggle('on',i===CUR))}
+let sliding=false;function go(i,dir){if(i===CUR||i<0||i>=L.length||sliding)return;const lf=$('#leaf'),d=dir||(i>CUR?1:-1);SFX.paper();
+  if(RM){CUR=i;show();return}sliding=true;
+  lf.animate([{transform:'none',opacity:1},{transform:`translateX(${-d*46}%) rotate(${-d*5}deg)`,opacity:0}],{duration:230,easing:'cubic-bezier(.55,0,.8,.4)'}).onfinish=()=>{CUR=i;show();
+    lf.animate([{transform:`translateX(${d*46}%) rotate(${d*4}deg)`,opacity:0},{transform:'rotate(-.6deg)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>{sliding=false}}}
+/* ปัดกระดาษซ้าย-ขวา = เปลี่ยนดวง */
+{let sx=0,sy=0,sid=null,moved=false;const lf=$('#leaf');
+  lf.addEventListener('pointerdown',e=>{if(e.target===pad||e.target===$('#leafT')&&document.activeElement===$('#leafT'))return;sid=e.pointerId;sx=e.clientX;sy=e.clientY;moved=false});
+  lf.addEventListener('pointerup',e=>{if(e.pointerId!==sid)return;sid=null;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){moved=true;go(CUR+(dx<0?1:-1),dx<0?1:-1)}});
+  lf.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)}
+
+/* ===== ข้อมูลโคม ===== */
+function addLan(st){if(L.length>=MAXL)return;st=st||{};const l={photo:null,purl:'',bmp:null,mode:st.mode==='hand'?'hand':'type',text:st.text||'',pc:LR.PAPER[st.pc]?st.pc:'cream',ic:LR.INKC[st.ic]?st.ic:'white',strokes:[],base:null,ink:null,inkFull:null,inkBmp:null,T:null,dirty:true};L.push(l);
+  if(st.ink){fetch(st.ink).then(r=>r.blob()).then(async b=>{l.base=await createImageBitmap(b);l.inkFull=b;l.ink=await trimInk(b);try{l.inkBmp=l.ink?await createImageBitmap(l.ink):null}catch(e){}if(L[CUR]===l)redrawPad();touch(l)}).catch(()=>{})}
+  chips();return l}
+async function setPhoto(f){const l=L[CUR];if(!f)return;l.photo=f;if(l.purl)URL.revokeObjectURL(l.purl);l.purl=URL.createObjectURL(f);l.pt=null;try{l.bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){l.bmp=null}touch(l);show();SFX.paper();hint('ph2')}
+$('#phIn').addEventListener('change',e=>{setPhoto(e.target.files[0]);e.target.value=''});
+$('#phIn2').addEventListener('change',e=>{setPhoto(e.target.files[0]);e.target.value=''});
+$('#phDel').addEventListener('click',()=>{const l=L[CUR];if(l.purl)URL.revokeObjectURL(l.purl);l.photo=null;l.purl='';l.bmp=null;l.pt=null;touch(l);show()});
+$('#leafT').addEventListener('input',e=>{const l=L[CUR];l.text=e.target.value;touch(l);save()});
+$('#lanDel').addEventListener('click',()=>{if(L.length<=MINL)return;if(!confirm('เอาโคมดวงที่ '+(CUR+1)+' ออก?'))return;L.splice(CUR,1);CUR=Math.min(CUR,L.length-1);chips();show();save()});
+
+/* ===== แผง ===== */
+function seg(el,val){$$(el+' button').forEach(b=>b.classList.toggle('on',(b.dataset.m||b.dataset.k)===val))}
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=L[CUR];l.mode=b.dataset.m;SFX.tap();touch(l);show();save();hint(l.mode==='hand'?'hand':'type')});
+FTK.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.style.fontFamily=ffam(k);b.style.fontWeight=LR.FONTS[k].w;b.innerHTML='ปีใหม่นี้<small>'+FTN[k]+'</small>';b.addEventListener('click',()=>{FT=k;SFX.tap();setFont();L.forEach(touch);save()});$('#fonts').appendChild(b)});
+function setFont(){root.style.setProperty('--hf',ffam(FT));seg('#fonts',FT)}
+ICK.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.title=LR.INKC[k].en;b.style.background=`rgb(${LR.INKC[k].c})`;b.addEventListener('click',()=>{const l=L[CUR];l.ic=k;SFX.tap();touch(l);show();save()});$('#inks').appendChild(b)});
+PCK.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.style.background=LR.PAPER[k].s;b.innerHTML='<span>'+LR.PAPER[k].en+'</span>';b.addEventListener('click',()=>{const l=L[CUR];l.pc=k;SFX.paper();touch(l);show();save();hint('pa2')});$('#papers').appendChild(b)});
+$('#pcAll').addEventListener('click',()=>{const k=L[CUR].pc;L.forEach(l=>{l.pc=k;touch(l)});SFX.chime();toast(LR.PAPER[k].en+' paper on every lantern');save()});
+function syncPanel(){const l=L[CUR];if(!l)return;seg('#mode',l.mode);seg('#inks',l.ic);seg('#papers',l.pc);$('#icN').textContent=LR.INKC[l.ic].en;$('#pcN').textContent=LR.PAPER[l.pc].en;
+  const h=l.mode==='hand';$('#ftRow').hidden=h;$('#hTools').hidden=!h;$('#wHint').textContent=h?'Write with your finger, in the ink you picked':'Tap the paper and type your wish · up to 80 characters';
+  $('#phDel').hidden=!l.purl;$('#phBtn b').textContent=l.purl?'Change this photo':'Choose a photo for this lantern';$('#lanDel').hidden=L.length<=MINL;stat()}
+$('#ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();seg('#ttabs',b.dataset.k);$$('#pgLan .tp').forEach(t=>t.classList.toggle('on',t.dataset.k===b.dataset.k));hint(b.dataset.k==='wi'?(L[CUR].mode==='hand'?'hand':'type'):b.dataset.k)});
+function page(t){$$('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.pg').forEach(p=>p.classList.toggle('on',p.id==='pg'+t[0].toUpperCase()+t.slice(1)));$('#panel').scrollTop=0;stat();hint(t)}
+$('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();page(b.dataset.t)});
+$('#toWor').addEventListener('click',()=>{SFX.tap();page('wor')});$('#toSnd').addEventListener('click',()=>{SFX.tap();page('snd')});
+function nWish(){return L.filter(l=>l.mode==='hand'?(l.base||l.strokes.length):l.text.trim()).length}
+function stat(){const n=nWish(),ok=n>=MINL;$('#stat').classList.toggle('ok',ok);$('#stat span').textContent=ok?`${n} wishes written · ready to send`:`${n} of ${MINL} wishes written · write at least ${MINL}`}
+$('[name="end"]').addEventListener('input',e=>{$('#eCnt').textContent=e.target.value.length+' / 90'});
+
+/* ===== โคมน้อยคอยบอก ===== */
+const HINT={type:'Tap the paper and write your wish',hand:'Write on the paper with your finger',ph:'Tap the box to add a photo of you two',ph2:'Your photo goes on the lantern like this',pa:'Pick a paper colour, the lantern below changes too',pa2:'Look below, this is your lantern lit',lan:'Swipe the paper to switch lanterns',wor:'Their name, and a few last words',snd:'Add a song, then send it'};
+let hT=0;function hint(k){const t=HINT[k];if(!t)return;const b=$('#lbub');b.textContent=t;b.classList.add('on');clearTimeout(hT);hT=setTimeout(()=>b.classList.remove('on'),4200)}
+$('#lbud').addEventListener('click',()=>{SFX.chime();const k=$('#pgLan').classList.contains('on')?($('#ttabs .on').dataset.k==='wi'?(L[CUR].mode==='hand'?'hand':'type'):$('#ttabs .on').dataset.k):$('#pgWor').classList.contains('on')?'wor':'snd';hint(k)});
+
+/* ===== บันทึกในเครื่อง (ข้อความ + ลายมือ ไม่เก็บรูป/เพลง) ===== */
+const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
+let svT=0;function save(){stat();clearTimeout(svT);svT=setTimeout(async()=>{const d={ft:FT};['to','from','contact','end','trackAt'].forEach(n=>{d[n]=V(n)});
+  d.lans=await Promise.all(L.map(async l=>({text:l.text,mode:l.mode,pc:l.pc,ic:l.ic,ink:l.inkFull?await b2d(l.inkFull):null})));
+  try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){d.lans.forEach(l=>l.ink=null);try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}}},300)}
+let D={};try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+['to','from','contact','end','trackAt'].forEach(n=>{const e=$(`[name="${n}"]`);if(e&&typeof D[n]==='string')e.value=D[n]});$('#eCnt').textContent=V('end').length+' / 90';
+if(LR.FONTS[D.ft])FT=D.ft;
+(Array.isArray(D.lans)&&D.lans.length>=MINL?D.lans:[0,0,0]).slice(0,MAXL).forEach(s=>addLan(s||null));
+$('#f').addEventListener('input',e=>{if(e.target.name)save()});
+document.addEventListener('change',e=>{const i=e.target;if(i.name!=='music')return;const f=i.files[0];if(!f)return;files.music=f;const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='tap to choose another';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false});
+function collect(){return{tpl:'lantern',to:V('to').trim(),from:V('from').trim(),end:V('end').trim(),ft:FT,
+  lanterns:L.map(l=>{const h=l.mode==='hand';return{photo:l.photo||null,text:h?'':l.text.trim(),ink:h?l.ink:null,pc:l.pc,ic:l.ic}}).filter(l=>l.photo||l.text||l.ink),music:files.music||null,musicStart:secs(V('trackAt'))}}
+$('#go').addEventListener('click',()=>{window.__lanternDraft=collect();save();
+  const Lv=document.createElement('div');Lv.className='live';
+  Lv.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">Back to edit</button>';
+  document.body.appendChild(Lv);Lv.querySelector('.live-x').addEventListener('click',()=>Lv.remove())});
+$('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();delete files.music;L.forEach(l=>l.purl&&URL.revokeObjectURL(l.purl));L.length=0;CUR=0;for(let i=0;i<MINL;i++)addLan();FT='sriracha';setFont();
+  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='Choose a song or clip';m.querySelector('small').textContent='MP4, MOV, MP3, M4A · plays when they tap to start';$('#mprev').hidden=true;$('#eCnt').textContent='0 / 90';try{localStorage.removeItem(KEY)}catch(e){}show();page('lan');toast('Cleared')});
+
+/* ===== เริ่ม ===== */
+setFont();layout();show();addEventListener('resize',layout);requestAnimationFrame(tick);
+if(document.fonts)Promise.all(FTK.map(k=>document.fonts.load(`${LR.FONTS[k].w} 40px ${LR.FONTS[k].f}`,'ขอให้ปีใหม่นี้'))).then(()=>L.forEach(touch)).catch(()=>{});
+setTimeout(()=>hint('lan'),900);setTimeout(()=>hint('type'),6000);
+document.addEventListener('pointerdown',()=>ac(),{once:true});
+/* ===== ส่งให้ร้าน ===== */
+let MB=null;const mb=async()=>MB||(MB=await import('../lib/mediabunny.min.js'));
+async function toAudio(file,start){
+  if(!('AudioEncoder' in window))return {blob:file,cut:false};
+  try{const M=await mb();
+    const input=new M.Input({source:new M.BlobSource(file),formats:M.ALL_FORMATS});
+    const at=await input.getPrimaryAudioTrack();if(!at)throw new Error('ไฟล์นี้ไม่มีเสียง');
+    const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:'in-memory'}),target:new M.BufferTarget()});
+    const opt={input,output,video:{discard:true},audio:{codec:'aac',bitrate:160e3}};if(start>0)opt.trim={start};
+    const conv=await M.Conversion.init(opt);if(!conv.isValid)return {blob:file,cut:false};
+    await conv.execute();const b=new Blob([output.target.buffer],{type:'audio/mp4'});
+    return b.size?{blob:b,cut:true}:{blob:file,cut:false};
+  }catch(e){if(/ไม่มีเสียง/.test(e.message))throw e;console.warn('audio',e);return {blob:file,cut:false}}}
+async function shrinkImage(file){
+  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+    const k=Math.min(1,2048/Math.max(bmp.width,bmp.height));if(k===1&&file.size<1.5e6)return file;
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));return b&&b.size<file.size?b:file}catch(e){return file}}
+const sh=(t,p,pct)=>{if(t!=null)$('#shT').textContent=t;if(p!=null)$('#shP').textContent=p;if(pct!=null)$('#shB').style.width=Math.round(pct*100)+'%'};
+let sending=false;
+async function send(){if(TESTF){toast('ลิงก์ทดลอง ยังส่งให้ร้านจริงไม่ได้ · กด Preview ดูได้');return}
+  if(sending)return;
+  const d=collect(),miss=[];if(!d.to)miss.push('ชื่อแฟน');if(!d.from)miss.push('ชื่อคุณ');{const ph=V('contact').replace(/\D/g,'');if(!ph)miss.push('เบอร์โทรของคุณ');else if(!/^0\d{8,9}$/.test(ph))miss.push('เบอร์โทรให้ถูก (ตัวเลข 9–10 หลัก ขึ้นต้นด้วย 0)')}
+  const nW=d.lanterns.filter(l=>l.text||l.ink).length;if(nW<MINL)miss.push(`คำอธิษฐานอย่างน้อย ${MINL} ดวง (ตอนนี้ ${nW})`);
+  if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
+  sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
+  const id=WO?WO.o:(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+  const jobs=[];d.lanterns.forEach((l,i)=>{if(l.photo)jobs.push({f:l.photo,k:'i',name:'p'+i,set:x=>{l.photo=x}});if(l.ink)jobs.push({f:l.ink,k:'p',name:'w'+i,set:x=>{l.ink=x}})});
+  if(d.music)jobs.push({f:d.music,k:'a',name:'song',set:x=>{d.music=x}});
+  try{
+    const sb=window.supabase.createClient(NETUS.url,NETUS.key,{auth:{persistSession:false}});let n=0;
+    for(const j of jobs){n++;let blob=j.f,ext;
+      if(j.k==='a'){sh('เตรียมเพลง','กำลังดึงเสียงจากคลิป',(n-1)/jobs.length);const r=await toAudio(j.f,d.musicStart);blob=r.blob;if(r.cut)d.musicStart=0;
+        ext=blob.type==='audio/mp4'?'m4a':(((j.f.name||'').split('.').pop()||'mp4').toLowerCase())}
+      else if(j.k==='p'){ext='png'}
+      else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':(((j.f.name||'').split('.').pop()||'jpg').toLowerCase())}
+      sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+      const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
+      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type||'application/octet-stream',cacheControl:'31536000',upsert:false});
+      if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name||''} ใหญ่เกินที่ระบบรับได้`:error.message);
+      j.set(path)}
+    sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+    const data=JSON.parse(JSON.stringify(d,(k,v)=>v instanceof Blob?null:v));
+    const {data:no,error}=await (WO?sb.rpc('submit_paid',{p_id:id,p_token:WO.t,p_data:data,p_contact:V('contact').replace(/\D/g,'')}):sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact').replace(/\D/g,'')}));
+    if(error)throw new Error(error.message);
+    $('#shE').textContent='ส่งแล้ว';sh('ร้านได้รับแล้ว','เลขออเดอร์ของคุณ',1);$('#shCode').textContent=String(no).toUpperCase();if(WO){$('#shDone .mute').textContent='ร้านจะตรวจงาน แล้วลิงก์จะขึ้นในหน้าออเดอร์ของคุณ';$('#shOk').textContent='กลับไปหน้าออเดอร์';$('#shOk').onclick=()=>{location.href='../order.html?o='+WO.o+'&t='+WO.t}}$('#shDone').hidden=false;
+  }catch(e){$('#shE').textContent='ส่งไม่สำเร็จ';sh('ลองอีกครั้งได้','',null);$('#shErrT').textContent=String(e.message||e);$('#shErr').hidden=false}
+  finally{sending=false}}
+$('#send').addEventListener('click',send);$('#shRetry').addEventListener('click',send);
+$('#shClose').addEventListener('click',()=>$('#sheet').classList.remove('on'));$('#shOk').addEventListener('click',()=>$('#sheet').classList.remove('on'));
+document.addEventListener('click',e=>{const b=e.target.closest('.seeI');if(!b)return;const Vw=document.createElement('div');Vw.className='seeV';Vw.innerHTML='<img alt="" src="'+b.dataset.src+'"><button type="button">ปิด</button>';document.body.appendChild(Vw);requestAnimationFrame(()=>Vw.classList.add('on'));Vw.addEventListener('click',()=>{Vw.classList.remove('on');setTimeout(()=>Vw.remove(),300)})});
+</script>
+</body>
+</html>
