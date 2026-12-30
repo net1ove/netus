@@ -280,6 +280,10 @@ const SFX={
   paper(){const a=ac();if(!a||muted)return;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=noiseBuf(a,.4);f.type='bandpass';f.frequency.setValueAtTime(2600,t);f.frequency.linearRampToValueAtTime(1400,t+.32);f.Q.value=.7;
     g.gain.setValueAtTime(0,t);for(let i=0;i<6;i++){const k=t+i*.05;g.gain.linearRampToValueAtTime(.05+Math.random()*.05,k+.015);g.gain.linearRampToValueAtTime(.012,k+.045)}g.gain.linearRampToValueAtTime(0,t+.38);s.connect(f).connect(g).connect(a.destination);s.start(t)},
   chime(){const a=ac();if(!a||muted)return;const t=a.currentTime;[1318,1760,2093].forEach((fq,i)=>{const o=a.createOscillator(),g=a.createGain(),k=t+i*.07;o.type='sine';o.frequency.value=fq;g.gain.setValueAtTime(0,k);g.gain.linearRampToValueAtTime(.05,k+.01);g.gain.exponentialRampToValueAtTime(.0001,k+.9);o.connect(g).connect(a.destination);o.start(k);o.stop(k+1)})}};
+SFX.slide=()=>{const a=ac();if(!a||muted)return;const t=a.currentTime,s=a.createBufferSource(),f=a.createBiquadFilter(),lp=a.createBiquadFilter(),g=a.createGain();s.buffer=noiseBuf(a,1.15);
+  f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(650,t);f.frequency.exponentialRampToValueAtTime(2200,t+.36);f.frequency.exponentialRampToValueAtTime(800,t+1);lp.type='lowpass';lp.frequency.value=3000;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.032,t+.24);g.gain.linearRampToValueAtTime(.02,t+.58);g.gain.exponentialRampToValueAtTime(.0001,t+1.05);s.connect(f).connect(lp).connect(g).connect(a.destination);s.start(t);s.stop(t+1.15);
+  const o=a.createOscillator(),og=a.createGain(),k=t+.8;o.type='sine';o.frequency.setValueAtTime(220,k);o.frequency.exponentialRampToValueAtTime(120,k+.12);og.gain.setValueAtTime(.0001,k);og.gain.exponentialRampToValueAtTime(.045,k+.012);og.gain.exponentialRampToValueAtTime(.0001,k+.18);o.connect(og).connect(a.destination);o.start(k);o.stop(k+.22)};
 /* เสียงพิมพ์ + ปากกาขีด (แบบจดหมาย Birthday Post) */
 function nz(d,f0,f1,v,q){const a=ac();if(!a||muted)return;const n=Math.max(1,a.sampleRate*d|0),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++){const t=i/n;c[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.min(1,t*3)),.5)*(1-t)}
   const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=b;fl.type="bandpass";fl.Q.value=q||1;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+d);g.gain.value=v;s.connect(fl).connect(g).connect(a.destination);s.start(t)}
@@ -378,10 +382,16 @@ function show(){const l=L[CUR],lf=$('#leaf');root.style.setProperty('--ic',icRGB
   const ph=$('#leafPh');ph.querySelector('img').src=l.purl||'';ph.classList.toggle('ok',!!l.purl);
   $('#leafNo').textContent=(CUR+1)+' / '+L.length;paintLeaf();redrawPad();syncPanel();
   L.forEach((x,i)=>x.ch&&x.ch.classList.toggle('on',i===CUR));penVis()}
-let sliding=false;function go(i,dir){if(i===CUR||i<0||i>=L.length||sliding)return;const lf=$('#leaf'),d=dir||(i>CUR?1:-1);SFX.paper();
+let sliding=false;function go(i,dir){if(i===CUR||i<0||i>=L.length||sliding)return;const lf=$('#leaf'),d=dir||(i>CUR?1:-1);SFX.slide();
   if(RM){CUR=i;show();return}sliding=true;
-  lf.animate([{transform:'none',opacity:1},{transform:`translateX(${-d*46}%) rotate(${-d*5}deg)`,opacity:0}],{duration:230,easing:'cubic-bezier(.55,0,.8,.4)'}).onfinish=()=>{CUR=i;show();
-    lf.animate([{transform:`translateX(${d*46}%) rotate(${d*4}deg)`,opacity:0},{transform:'rotate(-.6deg)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>{sliding=false}}}
+  /* แผ่นเดิม = สำเนาวางทับ แล้วค่อยๆ ยกปลิวออก เผยแผ่นใหม่ที่ซ้อนอยู่ข้างใต้ (ไม่มีจังหวะจอว่าง) */
+  const g=lf.cloneNode(true);g.classList.remove('lift');g.style.pointerEvents='none';g.style.zIndex='2';g.setAttribute('aria-hidden','true');
+  const oc=lf.querySelectorAll('canvas'),gc=g.querySelectorAll('canvas');oc.forEach((c,k)=>{try{gc[k].getContext('2d').drawImage(c,0,0)}catch(e){}});
+  const ot=lf.querySelector('textarea'),gt=g.querySelector('textarea');if(gt){gt.value=ot.value;gt.tabIndex=-1}
+  lf.after(g);CUR=i;show();
+  const T=(x,y,r,ry,sc)=>`perspective(1400px) translate(${x}%,${y}%) rotate(${r}deg) rotateY(${ry}deg) scale(${sc})`;
+  g.animate([{transform:T(0,0,0,0,1),opacity:1},{transform:T(-d*3,-3,-d*1.2,0,1.025),opacity:1,offset:.2},{transform:T(-d*58,-6,-d*6,d*12,1.02),opacity:1,offset:.62},{transform:T(-d*122,-3,-d*11,d*20,1),opacity:0}],{duration:980,easing:'cubic-bezier(.42,.04,.3,1)',fill:'forwards'}).onfinish=()=>{g.remove();sliding=false};
+  lf.animate([{transform:T(d*2.4,1.8,d*1.6,0,.975)},{transform:T(d*2.4,1.8,d*1.6,0,.975),offset:.25},{transform:T(0,0,0,0,1)}],{duration:1050,easing:'cubic-bezier(.22,1,.36,1)'})}
 /* ปัดกระดาษซ้าย-ขวา = เปลี่ยนดวง */
 {let sx=0,sy=0,sid=null,moved=false;const lf=$('#leaf');
   lf.addEventListener('pointerdown',e=>{if(e.target===pad||e.target===$('#leafT')&&document.activeElement===$('#leafT'))return;sid=e.pointerId;sx=e.clientX;sy=e.clientY;moved=false});
