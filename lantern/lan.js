@@ -144,5 +144,19 @@ function saPaper(w,h,o){o=o||{};seed=o.seed||5;const c=off(w,h),x=c.getContext('
   x.strokeStyle=o.tone||'#f2e4c8';x.lineCap='round';for(let i=0;i<pts.length;i+=2){const p=pts[i],cx=w/2,cy=h/2,a=Math.atan2(p[1]-cy,p[0]-cx)+(R()-.5)*1.2,l=2+R()*m*.8;x.globalAlpha=.25+R()*.4;x.lineWidth=.5+R()*.8;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+Math.cos(a)*l,p[1]+Math.sin(a)*l);x.stroke()}x.globalAlpha=1;
   return c}
 
-window.LANR={PAPER,INKC,FONTS,saPaper,TW,TH,INK,PHO,compose,photoTone,draw,flame,prof,height,sprite,off,std};
+/* หิมะโปรยเบาๆ (ใช้ทั้งฟอร์มและหน้าแฟน) */
+function snow(cv,o){o=o||{};const x=cv.getContext('2d');let W=0,H=0,dp=1,P=[],run=true,last=0;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,col=o.color||'255,255,255';
+  const sp=document.createElement('canvas');sp.width=sp.height=32;{const g=sp.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);
+    gr.addColorStop(0,`rgba(${col},1)`);gr.addColorStop(.3,`rgba(${col},.85)`);gr.addColorStop(.6,`rgba(${col},.25)`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(0,0,32,32)}
+  const mk=any=>{const z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-10,r:.8+z*z*2.8,v:12+z*30,a:.3+z*.6,ph:Math.random()*6.28,sw:5+Math.random()*14,f:.35+Math.random()*.7}};
+  function size(){dp=Math.min(2,devicePixelRatio||1);const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);
+    const n=Math.round(Math.min(o.max||120,W*H/(o.per||9000))*(rm?.4:1));while(P.length<n)P.push(mk(true));P.length=n}
+  function fr(t){if(!run)return;requestAnimationFrame(fr);const dt=Math.min(.05,(t-(last||t))/1000);last=t;if(document.hidden)return;
+    x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);const tt=t/1000,k=rm?.5:1,dr=o.drift||6;
+    for(const p of P){p.y+=p.v*dt*k;p.x+=dr*dt*k;if(p.y>H+10)Object.assign(p,mk(false));if(p.x>W+20)p.x-=W+40;
+      const sx=p.x+Math.sin(tt*p.f+p.ph)*p.sw,s=p.r*4;x.globalAlpha=p.a*(o.alpha||1);x.drawImage(sp,sx-s/2,p.y-s/2,s,s)}
+    x.globalAlpha=1}
+  addEventListener('resize',size);size();requestAnimationFrame(fr);return{size,stop(){run=false}}}
+window.LANR={PAPER,INKC,FONTS,snow,saPaper,TW,TH,INK,PHO,compose,photoTone,draw,flame,prof,height,sprite,off,std};
 })();

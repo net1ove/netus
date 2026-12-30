@@ -30,6 +30,17 @@ button{font:inherit;color:inherit}
 #stage{position:absolute;z-index:5}
 #leaf{position:absolute;touch-action:pan-y;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 calc(var(--u)*2.2) calc(var(--u)*2.4) rgba(10,4,0,.55)) drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.4) rgba(10,4,0,.35))}
 #leafBg{position:absolute;inset:0;width:100%;height:100%}
+#leaf{transition:filter .35s var(--ease),translate .35s var(--ease)}
+#leaf.lift{translate:0 calc(var(--u)*-.8);filter:drop-shadow(0 calc(var(--u)*4.2) calc(var(--u)*4.6) rgba(10,4,0,.5)) drop-shadow(0 calc(var(--u)*.8) calc(var(--u)*1) rgba(10,4,0,.3))}
+#phX{position:absolute;left:calc(86% - 15px);top:calc(7% - 13px);width:30px;height:30px;border-radius:50%;border:0;background:#fff8ea;color:#5a3418;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 8px -2px rgba(30,12,2,.55);z-index:3;transition:transform .15s var(--ease)}
+#phX:active{transform:scale(.9)}#phX[hidden]{display:none}
+#phX svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+.lpenw{position:fixed;left:0;top:0;pointer-events:none;z-index:8;will-change:transform;transition:opacity .3s}
+.lpenw[hidden]{display:block;opacity:0}
+.lpen{position:absolute;left:0;top:0;height:auto;pointer-events:none;transform-origin:0 50%}
+.lpenw .ps{position:absolute;left:0;top:0;filter:blur(3px);opacity:.3;transition:transform .25s var(--ease)}
+.lpenw .ps path,.lpenw .ps rect{fill:#2a1206!important;stroke:none}
 #leafPh{position:absolute;left:14%;top:7%;width:72%;height:40%;display:grid;place-items:center;cursor:pointer;border-radius:calc(var(--u)*1.2);overflow:hidden}
 #leafPh input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 #leafPh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:sepia(.18) saturate(.9) contrast(.96);-webkit-mask-image:radial-gradient(120% 120% at 50% 50%,#000 52%,transparent 76%);mask-image:radial-gradient(120% 120% at 50% 50%,#000 52%,transparent 76%);pointer-events:none}
@@ -161,7 +172,7 @@ html:not(.narrow) #panel{overflow:auto;max-height:calc(100% - 120px);padding:4px
 .seg button{font:600 18px/1.1 var(--en)}
 .opt>span,.fl>span{font:500 17px/1.25 var(--en)}
 .opt>span small,.opt>span b,.fl>span small,.fl>span b{font:500 15px/1.25 var(--en)}
-.fonts button small{font:600 14px/1 var(--en)}
+.fonts button{min-width:92px;font-size:22px;padding:10px 16px}
 .sw.pcs button span{font:600 14px/1 var(--en)}
 .lk{font:500 17px/1.2 var(--en)}
 .sent{font:500 17px/1.35 var(--en)}
@@ -182,11 +193,13 @@ html:not(.narrow) #panel{overflow:auto;max-height:calc(100% - 120px);padding:4px
 </head>
 <body>
 <div id="desk"><canvas id="wood"></canvas><div class="cglow"></div></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 <div id="top"><div class="brand">Net<i>1ove</i></div><nav id="mtabs"><button type="button" data-t="lan" class="on">Lantern</button><button type="button" data-t="wor">Words</button><button type="button" data-t="snd">Send</button></nav></div>
 <form id="f" onsubmit="return false">
 <div id="stage">
   <div id="leaf"><canvas id="leafBg"></canvas>
     <label id="leafPh"><input type="file" accept="image/*" id="phIn"><img alt=""><span class="ph0"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Add a photo<small>optional</small></span></label>
+    <button type="button" id="phX" aria-label="Remove photo" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
     <div id="leafW"><textarea id="leafT" maxlength="80" rows="3" spellcheck="false" aria-label="คำอธิษฐาน"></textarea><canvas id="leafPad" width="1200" height="800"></canvas><span class="wtip">Write with your finger here</span></div>
     <span id="leafNo">1 / 3</span>
   </div>
@@ -195,17 +208,13 @@ html:not(.narrow) #panel{overflow:auto;max-height:calc(100% - 120px);padding:4px
 <div id="panel">
   <!-- หน้า 1: แต่งโคมทีละดวง -->
   <section class="pg on" id="pgLan">
-    <div class="ttabs" id="ttabs"><button type="button" data-k="wi" class="on">Wish</button><button type="button" data-k="ph">Photo</button><button type="button" data-k="pa">Paper</button></div>
+    <div class="ttabs" id="ttabs"><button type="button" data-k="wi" class="on">Wish</button><button type="button" data-k="pa">Paper</button></div>
     <div class="tp on" data-k="wi">
       <div class="opt"><div class="seg" id="mode"><button type="button" data-m="type" class="on">Type</button><button type="button" data-m="hand">Handwrite</button></div></div>
       <div class="opt" id="ftRow"><span>Font <small>for every lantern + the name tag</small></span><div class="fonts" id="fonts"></div></div>
       <div class="opt"><span>Ink <b id="icN"></b></span><div class="sw" id="inks"></div></div>
       <div class="tools" id="hTools" hidden><button type="button" class="lk" id="hUndo">Undo</button><button type="button" class="lk" id="hClear">Clear</button></div>
       <p class="sent" id="wHint"></p>
-    </div>
-    <div class="tp" data-k="ph">
-      <label class="fileb" id="phBtn"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span><b>Choose a photo for this lantern</b><small>optional · or tap the box on the paper</small></span><input type="file" accept="image/*" id="phIn2"></label>
-      <div class="tools" style="margin-top:8px"><button type="button" class="lk" id="phDel" hidden>Remove photo</button></div>
     </div>
     <div class="tp" data-k="pa">
       <div class="opt"><span>Paper <b id="pcN"></b></span><div class="sw pcs" id="papers"></div></div>
@@ -247,7 +256,7 @@ html:not(.narrow) #panel{overflow:auto;max-height:calc(100% - 120px);padding:4px
 <script>const TESTF=true</script>
 <script src="../config.js"></script>
 <script src="../lib/supabase.js"></script>
-<script src="lan.js?v=1440"></script>
+<script src="lan.js?v=1441"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LR=window.LANR,root=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -271,6 +280,17 @@ const SFX={
   paper(){const a=ac();if(!a||muted)return;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=noiseBuf(a,.4);f.type='bandpass';f.frequency.setValueAtTime(2600,t);f.frequency.linearRampToValueAtTime(1400,t+.32);f.Q.value=.7;
     g.gain.setValueAtTime(0,t);for(let i=0;i<6;i++){const k=t+i*.05;g.gain.linearRampToValueAtTime(.05+Math.random()*.05,k+.015);g.gain.linearRampToValueAtTime(.012,k+.045)}g.gain.linearRampToValueAtTime(0,t+.38);s.connect(f).connect(g).connect(a.destination);s.start(t)},
   chime(){const a=ac();if(!a||muted)return;const t=a.currentTime;[1318,1760,2093].forEach((fq,i)=>{const o=a.createOscillator(),g=a.createGain(),k=t+i*.07;o.type='sine';o.frequency.value=fq;g.gain.setValueAtTime(0,k);g.gain.linearRampToValueAtTime(.05,k+.01);g.gain.exponentialRampToValueAtTime(.0001,k+.9);o.connect(g).connect(a.destination);o.start(k);o.stop(k+1)})}};
+/* เสียงพิมพ์ + ปากกาขีด (แบบจดหมาย Birthday Post) */
+function nz(d,f0,f1,v,q){const a=ac();if(!a||muted)return;const n=Math.max(1,a.sampleRate*d|0),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++){const t=i/n;c[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.min(1,t*3)),.5)*(1-t)}
+  const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=b;fl.type="bandpass";fl.Q.value=q||1;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+d);g.gain.value=v;s.connect(fl).connect(g).connect(a.destination);s.start(t)}
+function tn(f,d,v,type){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+SFX.key=k=>{const r=.9+Math.random()*.2;if(k==="del"){nz(.025,1500*r,1100,.09,2)}else if(k==="sp"){nz(.045,1100*r,650,.2,1.2);tn(130*r,.05,.06)}else{nz(.03,2700*r,1800,.15,1.8);tn(340*r,.035,.03,"triangle")}};
+SFX.scratch=v=>nz(.05,3800,3000,.05*(v||1),3);
+const LEN=new WeakMap();let kT=0;function keySnd(el,ev){const n=el.value.length,p=LEN.has(el)?LEN.get(el):n;LEN.set(el,n);const t=performance.now();if(t-kT<28)return;kT=t;
+  if(n<p)SFX.key("del");else if(n>p){const d=ev&&ev.data;SFX.key(/\s/.test(d!=null?d.slice(-1):el.value.slice(-1))?"sp":"")}}
+const KSEL="#leafT,.fl input[type=text],.fl textarea";
+document.addEventListener("focusin",e=>{const el=e.target;if(el.matches&&el.matches(KSEL)){LEN.set(el,el.value.length);ac()}});
+document.addEventListener("input",e=>{const el=e.target;if(el.matches&&el.matches(KSEL))keySnd(el,e)});
 $('#snd').addEventListener('click',()=>{muted=!muted;$('#snd').classList.toggle('muted',muted);if(!muted)SFX.tap()});
 
 /* ===== พื้นโต๊ะไม้ + แสงเทียน ===== */
@@ -301,10 +321,12 @@ function layout(){const W=innerWidth,H=innerHeight,narrow=W<820||W<H*1.05;root.c
   const ly=narrow?8:Math.max(70,(sh-rowH-LH)/2);
   Object.assign(lf.style,{left:(sw-LW)/2+'px',top:ly+'px',width:LW+'px',height:LH+'px'});lf.style.setProperty('--u',LW/100+'px');
   Object.assign(row.style,{left:'0',right:'0',top:ly+LH+16+'px',paddingLeft:narrow?'56px':'0'});
-  paintLeaf(true);drawWood()}
+  paintLeaf(true);drawWood();penVis()}
 /* กระดาษสาตามสีที่เลือก (แคชตามสี+ขนาด) */
 const LBC={};function paintLeaf(force){const l=L[CUR];if(!l)return;const dp=Math.min(2,devicePixelRatio||1),w=Math.round(LW*dp),h=Math.round(LH*dp),k=l.pc+'|'+w+'|'+h,c=$('#leafBg');
-  if(!LBC[k])LBC[k]=LR.saPaper(w,h,{tone:LR.PAPER[l.pc].s,seed:11,margin:Math.round(w*.02),fiber:.34});
+  if(!LBC[k]){const c0=LR.saPaper(w,h,{tone:LR.PAPER[l.pc].s,seed:11,margin:Math.round(w*.02),fiber:.34}),x0=c0.getContext('2d');x0.globalCompositeOperation='source-atop';
+    let g=x0.createRadialGradient(w*.3,h*.2,0,w*.3,h*.2,Math.max(w,h)*.95);g.addColorStop(0,'rgba(255,214,150,.13)');g.addColorStop(.55,'rgba(255,190,120,0)');g.addColorStop(1,'rgba(40,18,4,.16)');x0.fillStyle=g;x0.fillRect(0,0,w,h);
+    g=x0.createLinearGradient(0,h*.9,0,h);g.addColorStop(0,'rgba(40,18,4,0)');g.addColorStop(1,'rgba(40,18,4,.12)');x0.fillStyle=g;x0.fillRect(0,0,w,h);x0.globalCompositeOperation='source-over';LBC[k]=c0}
   c.width=w;c.height=h;c.getContext('2d').drawImage(LBC[k],0,0)}
 
 /* ===== ตัวหนังสือพิมพ์ → หมึก (เหมือนหน้าแฟน) ===== */
@@ -332,9 +354,9 @@ async function trimInk(blob){try{const bmp=await createImageBitmap(blob),c=docum
 let cT=0;function commitInk(l){clearTimeout(cT);cT=setTimeout(()=>{if(L[CUR]!==l)return;if(!l.base&&!l.strokes.length){l.inkFull=null;l.ink=null;l.inkBmp=null;touch(l);save();return}
   pad.toBlob(async b=>{l.inkFull=b;l.ink=await trimInk(b);try{l.inkBmp=l.ink?await createImageBitmap(l.ink):null}catch(e){l.inkBmp=null}touch(l);save()},'image/png')},260)}
 {let cur=null,pid=null;const pt=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]};
-  pad.addEventListener('pointerdown',e=>{if(pid!==null)return;const l=L[CUR];pid=e.pointerId;e.preventDefault();try{pad.setPointerCapture(pid)}catch(_){}cur={w:3.6*pad.width/Math.max(1,pad.getBoundingClientRect().width),p:[pt(e)]};l.strokes.push(cur);redrawPad();ac()});
-  pad.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];(ev.length?ev:[e]).forEach(v=>cur.p.push(pt(v)));redrawPad()});
-  const up=e=>{if(e.pointerId!==pid)return;pid=null;cur=null;commitInk(L[CUR])};pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up)}
+  pad.addEventListener('pointerdown',e=>{if(pid!==null)return;const l=L[CUR];pid=e.pointerId;e.preventDefault();try{pad.setPointerCapture(pid)}catch(_){}cur={w:3.6*pad.width/Math.max(1,pad.getBoundingClientRect().width),p:[pt(e)]};l.strokes.push(cur);redrawPad();ac();penAt(e.clientX,e.clientY,0);clearTimeout(pRT);$('#leaf').classList.add('lift')});
+  pad.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];(ev.length?ev:[e]).forEach(v=>cur.p.push(pt(v)));redrawPad();penAt(e.clientX,e.clientY,0);if(Math.random()<.35)SFX.scratch(.7)});
+  const up=e=>{if(e.pointerId!==pid)return;pid=null;cur=null;commitInk(L[CUR]);$('#leaf').classList.remove('lift');clearTimeout(pRT);pRT=setTimeout(penRest,500)};pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up)}
 $('#hUndo').addEventListener('click',()=>{const l=L[CUR];if(l.strokes.length)l.strokes.pop();else if(l.base)l.base=null;else return;SFX.tap();redrawPad();commitInk(l)});
 $('#hClear').addEventListener('click',()=>{const l=L[CUR];if(!l.base&&!l.strokes.length)return;if(!confirm('ลบลายมือของโคมดวงนี้?'))return;l.base=null;l.strokes=[];redrawPad();commitInk(l)});
 
@@ -355,7 +377,7 @@ function show(){const l=L[CUR],lf=$('#leaf');root.style.setProperty('--ic',icRGB
   lf.classList.toggle('hand',l.mode==='hand');$('#leafT').value=l.text;$('#leafT').placeholder=PH[CUR%5];
   const ph=$('#leafPh');ph.querySelector('img').src=l.purl||'';ph.classList.toggle('ok',!!l.purl);
   $('#leafNo').textContent=(CUR+1)+' / '+L.length;paintLeaf();redrawPad();syncPanel();
-  L.forEach((x,i)=>x.ch&&x.ch.classList.toggle('on',i===CUR))}
+  L.forEach((x,i)=>x.ch&&x.ch.classList.toggle('on',i===CUR));penVis()}
 let sliding=false;function go(i,dir){if(i===CUR||i<0||i>=L.length||sliding)return;const lf=$('#leaf'),d=dir||(i>CUR?1:-1);SFX.paper();
   if(RM){CUR=i;show();return}sliding=true;
   lf.animate([{transform:'none',opacity:1},{transform:`translateX(${-d*46}%) rotate(${-d*5}deg)`,opacity:0}],{duration:230,easing:'cubic-bezier(.55,0,.8,.4)'}).onfinish=()=>{CUR=i;show();
@@ -372,24 +394,23 @@ function addLan(st){if(L.length>=MAXL)return;st=st||{};const l={photo:null,purl:
   chips();return l}
 async function setPhoto(f){const l=L[CUR];if(!f)return;l.photo=f;if(l.purl)URL.revokeObjectURL(l.purl);l.purl=URL.createObjectURL(f);l.pt=null;try{l.bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){l.bmp=null}touch(l);show();SFX.paper();hint('ph2')}
 $('#phIn').addEventListener('change',e=>{setPhoto(e.target.files[0]);e.target.value=''});
-$('#phIn2').addEventListener('change',e=>{setPhoto(e.target.files[0]);e.target.value=''});
-$('#phDel').addEventListener('click',()=>{const l=L[CUR];if(l.purl)URL.revokeObjectURL(l.purl);l.photo=null;l.purl='';l.bmp=null;l.pt=null;touch(l);show()});
+$('#phX').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const l=L[CUR];if(l.purl)URL.revokeObjectURL(l.purl);l.photo=null;l.purl='';l.bmp=null;l.pt=null;SFX.paper();touch(l);show();save()});
 $('#leafT').addEventListener('input',e=>{const l=L[CUR];l.text=e.target.value;touch(l);save()});
 $('#lanDel').addEventListener('click',()=>{if(L.length<=MINL)return;if(!confirm('เอาโคมดวงที่ '+(CUR+1)+' ออก?'))return;L.splice(CUR,1);CUR=Math.min(CUR,L.length-1);chips();show();save()});
 
 /* ===== แผง ===== */
 function seg(el,val){$$(el+' button').forEach(b=>b.classList.toggle('on',(b.dataset.m||b.dataset.k)===val))}
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=L[CUR];l.mode=b.dataset.m;SFX.tap();touch(l);show();save();hint(l.mode==='hand'?'hand':'type')});
-FTK.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.style.fontFamily=ffam(k);b.style.fontWeight=LR.FONTS[k].w;b.innerHTML='ปีใหม่นี้<small>'+FTN[k]+'</small>';b.addEventListener('click',()=>{FT=k;SFX.tap();setFont();L.forEach(touch);save()});$('#fonts').appendChild(b)});
+FTK.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.style.fontFamily=ffam(k);b.style.fontWeight=LR.FONTS[k].w;b.textContent=FTN[k];b.addEventListener('click',()=>{FT=k;SFX.tap();setFont();L.forEach(touch);save()});$('#fonts').appendChild(b)});
 function setFont(){root.style.setProperty('--hf',ffam(FT));seg('#fonts',FT)}
 ICK.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.title=LR.INKC[k].en;b.style.background=`rgb(${LR.INKC[k].c})`;b.addEventListener('click',()=>{const l=L[CUR];l.ic=k;SFX.tap();touch(l);show();save()});$('#inks').appendChild(b)});
 PCK.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.style.background=LR.PAPER[k].s;b.innerHTML='<span>'+LR.PAPER[k].en+'</span>';b.addEventListener('click',()=>{const l=L[CUR];l.pc=k;SFX.paper();touch(l);show();save();hint('pa2')});$('#papers').appendChild(b)});
 $('#pcAll').addEventListener('click',()=>{const k=L[CUR].pc;L.forEach(l=>{l.pc=k;touch(l)});SFX.chime();toast(LR.PAPER[k].en+' paper on every lantern');save()});
 function syncPanel(){const l=L[CUR];if(!l)return;seg('#mode',l.mode);seg('#inks',l.ic);seg('#papers',l.pc);$('#icN').textContent=LR.INKC[l.ic].en;$('#pcN').textContent=LR.PAPER[l.pc].en;
   const h=l.mode==='hand';$('#ftRow').hidden=h;$('#hTools').hidden=!h;$('#wHint').textContent=h?'Write with your finger, in the ink you picked':'Tap the paper and type your wish · up to 80 characters';
-  $('#phDel').hidden=!l.purl;$('#phBtn b').textContent=l.purl?'Change this photo':'Choose a photo for this lantern';$('#lanDel').hidden=L.length<=MINL;stat()}
+  $('#phX').hidden=!l.purl;$('#lanDel').hidden=L.length<=MINL;stat()}
 $('#ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();seg('#ttabs',b.dataset.k);$$('#pgLan .tp').forEach(t=>t.classList.toggle('on',t.dataset.k===b.dataset.k));hint(b.dataset.k==='wi'?(L[CUR].mode==='hand'?'hand':'type'):b.dataset.k)});
-function page(t){$$('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.pg').forEach(p=>p.classList.toggle('on',p.id==='pg'+t[0].toUpperCase()+t.slice(1)));$('#panel').scrollTop=0;stat();hint(t)}
+function page(t){setTimeout(penVis,0);$$('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.pg').forEach(p=>p.classList.toggle('on',p.id==='pg'+t[0].toUpperCase()+t.slice(1)));$('#panel').scrollTop=0;stat();hint(t)}
 $('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();page(b.dataset.t)});
 $('#toWor').addEventListener('click',()=>{SFX.tap();page('wor')});$('#toSnd').addEventListener('click',()=>{SFX.tap();page('snd')});
 function nWish(){return L.filter(l=>l.mode==='hand'?(l.base||l.strokes.length):l.text.trim()).length}
@@ -421,6 +442,24 @@ $('#go').addEventListener('click',()=>{window.__lanternDraft=collect();save();
 $('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();delete files.music;L.forEach(l=>l.purl&&URL.revokeObjectURL(l.purl));L.length=0;CUR=0;for(let i=0;i<MINL;i++)addLan();FT='sriracha';setFont();
   const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='Choose a song or clip';m.querySelector('small').textContent='MP4, MOV, MP3, M4A · plays when they tap to start';$('#mprev').hidden=true;$('#eCnt').textContent='0 / 90';try{localStorage.removeItem(KEY)}catch(e){}show();page('lan');toast('Cleared')});
 
+
+/* ===== ปากกาบนโต๊ะ (โหมดลายมือ) ===== */
+var PEN=`<svg viewBox="0 0 420 60" class="lpen"><defs><linearGradient id="pnB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e655c"/><stop offset=".35" stop-color="#3c3632"/><stop offset=".7" stop-color="#1f1b19"/><stop offset="1" stop-color="#4a423c"/></linearGradient>
+ <linearGradient id="pnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a8"/><stop offset=".5" stop-color="#c9973a"/><stop offset="1" stop-color="#7e5a1c"/></linearGradient>
+ <linearGradient id="pnN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2efe9"/><stop offset=".5" stop-color="#a9a49c"/><stop offset="1" stop-color="#5f5a54"/></linearGradient></defs>
+ <path d="M2 30L38 22q8 8 0 16z" fill="url(#pnN)"/><path d="M4 30L30 29" stroke="#3a3530" stroke-width="1"/>
+ <path d="M36 21h40q6 9 0 18H36q-5-9 0-18z" fill="url(#pnB)"/><rect x="74" y="19" width="12" height="22" rx="2" fill="url(#pnG)"/>
+ <path d="M86 17h300q30 0 32 13q-2 13-32 13H86z" fill="url(#pnB)"/><rect x="250" y="16" width="9" height="28" rx="2" fill="url(#pnG)"/>
+ <path d="M96 22h260" stroke="#fff" stroke-width="2.5" opacity=".22" stroke-linecap="round"/></svg>`,pRT=0;
+var penW=document.createElement("div");penW.className="lpenw";penW.innerHTML='<div class="ps">'+PEN+'</div>'+PEN;penW.hidden=true;document.body.appendChild(penW);
+const PL=()=>matchMedia("(pointer:coarse)").matches?170:230;
+function penAt(x,y,lift){lift=lift||0;const w=PL(),sc=w/420;penW.querySelectorAll("svg").forEach(s=>s.style.width=w+"px");
+  penW.style.transform=`translate(${x}px,${y}px) rotate(34deg) translate(${-2*sc}px,${-30*sc}px)`;penW.querySelector(".ps").style.transform=`translate(${8+lift*14}px,${12+lift*18}px)`}
+function penRest(){const r=$("#leaf").getBoundingClientRect();penAt(r.right-r.width*.16,r.bottom-r.height*.09,1)}
+function penVis(){if(!penW)return;const l=L[CUR],on=!!l&&l.mode==="hand"&&$("#pgLan").classList.contains("on");penW.hidden=!on;if(on)penRest()}
+$("#leaf").addEventListener("pointerdown",e=>{if(e.target.closest("#leafPad,#phX"))return;$("#leaf").classList.add("lift")});
+addEventListener("pointerup",()=>$("#leaf").classList.remove("lift"));
+try{LR.snow($("#snow"),{color:"255,247,234",max:90,per:10000,alpha:.85})}catch(e){}
 /* ===== เริ่ม ===== */
 setFont();layout();show();addEventListener('resize',layout);requestAnimationFrame(tick);
 if(document.fonts)Promise.all(FTK.map(k=>document.fonts.load(`${LR.FONTS[k].w} 40px ${LR.FONTS[k].f}`,'ขอให้ปีใหม่นี้'))).then(()=>L.forEach(touch)).catch(()=>{});
