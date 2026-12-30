@@ -214,6 +214,8 @@ html,body{background:#efe2cb}
 .lbub{box-shadow:0 6px 18px -6px rgba(80,40,10,.45)}
 html.narrow #panel{background:linear-gradient(180deg,rgba(246,236,218,0),rgba(246,236,218,.95) 26px,#f5ead6 70px)}
 .live-x{background:rgba(10,15,44,.85);color:#f3ead9;border-color:rgba(243,234,217,.2)}
+/* ระหว่างพรีวิว: ฟอร์มข้างหลังหยุดวาด ให้เครื่องเหลือแรงให้หน้าโคมลอย */
+html.inprev body>*:not(.live){visibility:hidden!important;animation-play-state:paused!important}html.inprev .cglow,html.inprev .cglow *{animation:none!important}
 </style>
 </head>
 <body>
@@ -281,7 +283,7 @@ html.narrow #panel{background:linear-gradient(180deg,rgba(246,236,218,0),rgba(24
 <script>const TESTF=true</script>
 <script src="../config.js"></script>
 <script src="../lib/supabase.js"></script>
-<script src="lan.js?v=1441"></script>
+<script src="lan.js?v=1450"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LR=window.LANR,root=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -406,7 +408,7 @@ function chips(){const row=$('#lrow');row.innerHTML='';L.forEach((l,i)=>{const b
   if(L.length<MAXL){const a=document.createElement('button');a.type='button';a.className='lchip add';a.innerHTML='+<b>Add</b>';a.addEventListener('click',()=>{addLan({pc:L[CUR].pc,ic:L[CUR].ic,mode:L[CUR].mode});SFX.chime();go(L.length-1,1)});row.appendChild(a)}
   need();L.forEach(touch)}
 function need(){L.forEach(l=>l.ch&&l.ch.classList.toggle('need',!(l.mode==='hand'?(l.base||l.strokes.length):l.text.trim())))}
-let lastT=0;function tick(t){requestAnimationFrame(tick);if(t-lastT<42)return;lastT=t;const s=t/1000;
+let lastT=0;function tick(t){requestAnimationFrame(tick);if(inPrev||t-lastT<42)return;lastT=t;const s=t/1000;
   L.forEach((l,i)=>{if(!l.cv)return;const g=l.cv.getContext('2d');g.clearRect(0,0,120,152);LR.draw(g,60,140,112,{fold:1,inf:1,glow:1,tex:texOf(l),t:s,flick:s*2.6+i*2,under:.3,rows:48,halo:false,rot:Math.sin(s*.9+i)*.03})})}
 
 /* ===== สลับดวง: กระดาษเลื่อนออก แผ่นใหม่เลื่อนเข้า ===== */
@@ -488,8 +490,8 @@ function collect(){return{tpl:'lantern',to:V('to').trim(),from:V('from').trim(),
 $('#go').addEventListener('click',()=>{window.__lanternDraft=collect();save();
   const Lv=document.createElement('div');Lv.className='live';
   Lv.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">Back to edit</button>';
-  /* iPad: ปล่อยลำโพงให้หน้าพรีวิว (ฟอร์มหยุดเสียงตัวเองระหว่างดู) */inPrev=true;try{AC&&AC.state==='running'&&AC.suspend()}catch(e){}try{const m=$('#mprev');m&&m.pause()}catch(e){}
-  document.body.appendChild(Lv);Lv.querySelector('.live-x').addEventListener('click',()=>{Lv.remove();inPrev=false;ac()})});
+  /* iPad: ปล่อยลำโพงให้หน้าพรีวิว (ฟอร์มหยุดเสียงตัวเองระหว่างดู) */inPrev=true;root.classList.add('inprev');try{SNOW&&SNOW.pause(true)}catch(e){}try{AC&&AC.state==='running'&&AC.suspend()}catch(e){}try{const m=$('#mprev');m&&m.pause()}catch(e){}
+  document.body.appendChild(Lv);Lv.querySelector('.live-x').addEventListener('click',()=>{Lv.remove();inPrev=false;root.classList.remove('inprev');try{SNOW&&SNOW.pause(false)}catch(e){}ac()})});
 $('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();delete files.music;L.forEach(l=>l.purl&&URL.revokeObjectURL(l.purl));L.length=0;CUR=0;for(let i=0;i<MINL;i++)addLan();FT='sriracha';setFont();
   const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='Choose a song or clip';m.querySelector('small').textContent='MP4, MOV, MP3, M4A · plays when they tap to start';$('#mprev').hidden=true;$('#eCnt').textContent='0 / 90';try{localStorage.removeItem(KEY)}catch(e){}show();page('lan');toast('Cleared')});
 
@@ -510,7 +512,7 @@ function penRest(){const r=$("#leaf").getBoundingClientRect();penAt(r.right-r.wi
 function penVis(){if(!penW)return;const l=L[CUR],on=!!l&&l.mode==="hand"&&$("#pgLan").classList.contains("on");penW.hidden=!on;if(on)penRest()}
 $("#leaf").addEventListener("pointerdown",e=>{if(e.target.closest("#leafPad,#phX"))return;$("#leaf").classList.add("lift")});
 addEventListener("pointerup",()=>$("#leaf").classList.remove("lift"));
-try{LR.snow($("#snow"),{color:"214,158,72",max:80,per:11000,alpha:.75})}catch(e){}
+var SNOW=null;try{SNOW=LR.snow($("#snow"),{color:"214,158,72",max:80,per:11000,alpha:.75})}catch(e){}
 /* ===== เริ่ม ===== */
 setFont();layout();show();addEventListener('resize',layout);requestAnimationFrame(tick);
 /* เปิดฟอร์ม: แผ่นกระดาษลอยพลิ้วลงมาวางบนโต๊ะ เงาค่อยๆ ชัดตอนแตะโต๊ะ */
