@@ -244,17 +244,17 @@ footer{flex-wrap:wrap;gap:6px 12px}footer .help{flex-basis:100%;margin:6px 0 0;f
   .shadow{width:270px}
   footer{margin:0 80px}
 }
-/* จอตัวอย่างเปลี่ยนตามปุ่มล่าง: มือถือ = โทรศัพท์ · คอม = โน้ตบุ๊ก (ไอแพดเอาออกแล้ว) (ซินสั่ง 28 ธ.ค.) */
+/* จอตัวอย่างเปลี่ยนตามปุ่มล่าง: มือถือ = โทรศัพท์ · คอม = ไอแพดแนวนอน (ซินสั่ง 30 ธ.ค. แทนโน้ตบุ๊ก) */
 .phone .base{display:none}
 @container (min-width:900px){
   html[data-view="desktop"] .wrap{grid-template-columns:1fr 600px;column-gap:70px}
-  html[data-view="desktop"] .phone{--w:600px;border-radius:18px 18px 4px 4px;padding:14px 14px 20px}
-  html[data-view="desktop"] .shadow{width:700px;margin-top:30px}
+  html[data-view="desktop"] .phone{--w:600px;border-radius:34px;padding:18px}
+  html[data-view="desktop"] .shadow{width:520px;margin-top:26px}
 }
-html[data-view="desktop"] .phone .scr{aspect-ratio:1440/900;border-radius:4px}
-html[data-view="desktop"] .phone iframe{width:1440px;height:900px}
-html[data-view="desktop"] .phone .isl{top:5px;width:6px;height:6px}
-html[data-view="desktop"] .phone .base{display:block;position:absolute;left:-9%;right:-9%;bottom:-15px;height:15px;border-radius:2px 2px 22px 22px/2px 2px 12px 12px;
+html[data-view="desktop"] .phone .scr{aspect-ratio:1180/820;border-radius:16px}
+html[data-view="desktop"] .phone iframe{width:1180px;height:820px}
+html[data-view="desktop"] .phone .isl{top:7px;width:6px;height:6px}
+html[data-view="desktop"] .phone .base{display:none;position:absolute;left:-9%;right:-9%;bottom:-15px;height:15px;border-radius:2px 2px 22px 22px/2px 2px 12px 12px;
   background:linear-gradient(180deg,#5a4a36,#2a221a 45%,#120f0c);box-shadow:inset 0 1px 0 rgba(255,230,180,.35),0 0 0 1px rgba(231,196,128,.3),0 26px 40px -18px rgba(40,30,20,.55)}
 html[data-view="desktop"] .phone .base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:5px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:rgba(0,0,0,.45)}
 
@@ -843,14 +843,16 @@ const SRC={gacha:'../gacha/index.html?s=1376',ocean:'../ocean/index.html?embed=1
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
 function fit(){const SW=root.dataset.view==='desktop'?1440:0;if(SW&&innerWidth<SW){const s=innerWidth/SW;stage.style.transform=`scale(${s})`;vp.style.height=stage.offsetHeight*s+'px'}else{stage.style.transform='';vp.style.height=''}fitPhone();centerShow();moveInd()}
 /* คอม: เครื่องตัวอย่างอยู่กลางจอแนวตั้งตอนเปิดหน้า ไม่เลื่อนตาม (ซินสั่ง 28 ธ.ค.) */
-function centerShow(){const sh=document.querySelector('.show'),wr=document.querySelector('.wrap');if(!sh||!wr)return;sh.style.top='';sh.style.marginTop='';if(root.dataset.view==='mobile'||stage.offsetWidth<900||!sh.offsetHeight)return;const s=stage.getBoundingClientRect().width/stage.offsetWidth||1,t=Math.max(20,(innerHeight/s-sh.offsetHeight)/2),n=(wr.getBoundingClientRect().top-stage.getBoundingClientRect().top)/s+parseFloat(getComputedStyle(wr).paddingTop);sh.style.marginTop=Math.max(0,t-n)+'px'}
+function centerShow(){const sh=document.querySelector('.show');if(!sh)return;sh.style.top='';sh.style.marginTop='';if(root.dataset.view==='mobile'||stage.offsetWidth<900||!sh.offsetHeight)return;
+  /* ไอแพดอยู่ระดับกลางของขั้นตอนฝั่งซ้าย (ซินสั่ง 30 ธ.ค.) */
+  const ol=document.querySelector('.pane.on .steps');if(!ol||!ol.offsetHeight)return;const s=stage.getBoundingClientRect().width/stage.offsetWidth||1,a=ol.getBoundingClientRect(),b=document.getElementById('phone').getBoundingClientRect();sh.style.marginTop=Math.max(0,((a.top+a.bottom)-(b.top+b.bottom))/2/s)+'px'}
 function setView(v){root.dataset.view=v;root.dataset.fx=v==='desktop'?'pointer':'touch';$$('.device-toggle button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===v)));try{localStorage.setItem('shop-view',v)}catch(e){}fit()}
 $$('.device-toggle button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.set)));
 addEventListener('resize',fit);new ResizeObserver(fit).observe(stage);
 
 /* จอโทรศัพท์: ย่อหน้าเว็บขนาดมือถือ 390x844 ให้พอดีจอ */
 const fr=$('#fr'),scr=$('#scr'),phone=$('#phone');
-function fitPhone(){const v=root.dataset.view,k=scr.clientWidth/(v==='desktop'?1440:390);fr.style.transform=`scale(${k})`}
+function fitPhone(){const v=root.dataset.view,k=scr.clientWidth/(v==='desktop'?1180:390);fr.style.transform=`scale(${k})`}
 
 /* แท็บ */
 const ind=$('#ind');let curT='gacha';
