@@ -280,6 +280,14 @@ const SFX={
   paper(){const a=ac();if(!a||muted)return;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=noiseBuf(a,.4);f.type='bandpass';f.frequency.setValueAtTime(2600,t);f.frequency.linearRampToValueAtTime(1400,t+.32);f.Q.value=.7;
     g.gain.setValueAtTime(0,t);for(let i=0;i<6;i++){const k=t+i*.05;g.gain.linearRampToValueAtTime(.05+Math.random()*.05,k+.015);g.gain.linearRampToValueAtTime(.012,k+.045)}g.gain.linearRampToValueAtTime(0,t+.38);s.connect(f).connect(g).connect(a.destination);s.start(t)},
   chime(){const a=ac();if(!a||muted)return;const t=a.currentTime;[1318,1760,2093].forEach((fq,i)=>{const o=a.createOscillator(),g=a.createGain(),k=t+i*.07;o.type='sine';o.frequency.value=fq;g.gain.setValueAtTime(0,k);g.gain.linearRampToValueAtTime(.05,k+.01);g.gain.exponentialRampToValueAtTime(.0001,k+.9);o.connect(g).connect(a.destination);o.start(k);o.stop(k+1)})}};
+SFX.stick=()=>{const a=ac();if(!a||muted)return;const t=a.currentTime;
+  /* วางรูปแปะลงกระดาษ: ตุบนุ่ม + นิ้วกดเบาๆ 2 ที + ลูบให้ติด */
+  const hit=(k,v,fc,d)=>{const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=noiseBuf(a,d+.02);f.type='lowpass';f.frequency.setValueAtTime(fc,k);f.frequency.exponentialRampToValueAtTime(fc*.35,k+d);
+    g.gain.setValueAtTime(.0001,k);g.gain.exponentialRampToValueAtTime(v,k+.004);g.gain.exponentialRampToValueAtTime(.0001,k+d);s.connect(f).connect(g).connect(a.destination);s.start(k);s.stop(k+d+.02)};
+  const thud=(k,v,f0)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f0,k);o.frequency.exponentialRampToValueAtTime(f0*.55,k+.09);g.gain.setValueAtTime(.0001,k);g.gain.exponentialRampToValueAtTime(v,k+.006);g.gain.exponentialRampToValueAtTime(.0001,k+.11);o.connect(g).connect(a.destination);o.start(k);o.stop(k+.13)};
+  hit(t,.22,1400,.07);thud(t,.09,150);hit(t+.17,.08,1100,.045);thud(t+.17,.035,170);hit(t+.29,.06,1100,.04);
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),k=t+.38;s.buffer=noiseBuf(a,.3);f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(1700,k);f.frequency.linearRampToValueAtTime(2300,k+.22);
+  g.gain.setValueAtTime(0,k);g.gain.linearRampToValueAtTime(.022,k+.06);g.gain.linearRampToValueAtTime(0,k+.26);s.connect(f).connect(g).connect(a.destination);s.start(k);s.stop(k+.3)};
 SFX.slide=()=>{const a=ac();if(!a||muted)return;const t=a.currentTime,s=a.createBufferSource(),f=a.createBiquadFilter(),lp=a.createBiquadFilter(),g=a.createGain();s.buffer=noiseBuf(a,1.15);
   f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(650,t);f.frequency.exponentialRampToValueAtTime(2200,t+.36);f.frequency.exponentialRampToValueAtTime(800,t+1);lp.type='lowpass';lp.frequency.value=3000;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.032,t+.24);g.gain.linearRampToValueAtTime(.02,t+.58);g.gain.exponentialRampToValueAtTime(.0001,t+1.05);s.connect(f).connect(lp).connect(g).connect(a.destination);s.start(t);s.stop(t+1.15);
@@ -402,7 +410,7 @@ let sliding=false;function go(i,dir){if(i===CUR||i<0||i>=L.length||sliding)retur
 function addLan(st){if(L.length>=MAXL)return;st=st||{};const l={photo:null,purl:'',bmp:null,mode:st.mode==='hand'?'hand':'type',text:st.text||'',pc:LR.PAPER[st.pc]?st.pc:'cream',ic:LR.INKC[st.ic]?st.ic:'white',strokes:[],base:null,ink:null,inkFull:null,inkBmp:null,T:null,dirty:true};L.push(l);
   if(st.ink){fetch(st.ink).then(r=>r.blob()).then(async b=>{l.base=await createImageBitmap(b);l.inkFull=b;l.ink=await trimInk(b);try{l.inkBmp=l.ink?await createImageBitmap(l.ink):null}catch(e){}if(L[CUR]===l)redrawPad();touch(l)}).catch(()=>{})}
   chips();return l}
-async function setPhoto(f){const l=L[CUR];if(!f)return;l.photo=f;if(l.purl)URL.revokeObjectURL(l.purl);l.purl=URL.createObjectURL(f);l.pt=null;try{l.bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){l.bmp=null}touch(l);show();SFX.paper();hint('ph2')}
+async function setPhoto(f){const l=L[CUR];if(!f)return;l.photo=f;if(l.purl)URL.revokeObjectURL(l.purl);l.purl=URL.createObjectURL(f);l.pt=null;try{l.bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){l.bmp=null}touch(l);show();SFX.stick();hint('ph2')}
 $('#phIn').addEventListener('change',e=>{setPhoto(e.target.files[0]);e.target.value=''});
 $('#phX').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const l=L[CUR];if(l.purl)URL.revokeObjectURL(l.purl);l.photo=null;l.purl='';l.bmp=null;l.pt=null;SFX.paper();touch(l);show();save()});
 $('#leafT').addEventListener('input',e=>{const l=L[CUR];l.text=e.target.value;touch(l);save()});
