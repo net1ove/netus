@@ -480,6 +480,18 @@ addEventListener("pointerup",()=>$("#leaf").classList.remove("lift"));
 try{LR.snow($("#snow"),{color:"255,247,234",max:90,per:10000,alpha:.85})}catch(e){}
 /* ===== เริ่ม ===== */
 setFont();layout();show();addEventListener('resize',layout);requestAnimationFrame(tick);
+/* เปิดฟอร์ม: แผ่นกระดาษลอยพลิ้วลงมาวางบนโต๊ะ เงาค่อยๆ ชัดตอนแตะโต๊ะ */
+(function intro(){if(RM)return;const lf=$('#leaf'),u=LW/100,T=(x,y,r,ry,sc)=>`perspective(1400px) translate(${x}%,${y}%) rotate(${r}deg) rotateY(${ry}deg) scale(${sc})`,
+  F=(y1,b1,a1,y2,b2,a2)=>`drop-shadow(0 ${y1*u}px ${b1*u}px rgba(10,4,0,${a1})) drop-shadow(0 ${y2*u}px ${b2*u}px rgba(10,4,0,${a2}))`;
+  lf.style.opacity='0';sliding=true;
+  setTimeout(()=>{lf.style.opacity='';const an=lf.animate([
+    {transform:T(-5,-34,-8,12,1.08),filter:F(16,14,.18,6,6,.08),opacity:0},
+    {transform:T(4,-16,5,-8,1.05),filter:F(11,11,.3,4,4,.14),opacity:1,offset:.32},
+    {transform:T(-2,-5,-2,4,1.02),filter:F(6,6,.42,1.5,1.5,.24),offset:.62},
+    {transform:T(.5,.4,.4,0,.997),filter:F(2,2.2,.56,.4,.4,.36),offset:.86},
+    {transform:T(0,0,0,0,1),filter:F(2.2,2.4,.55,.4,.4,.35)}],{duration:1700,easing:'cubic-bezier(.3,.55,.35,1)'});
+    an.onfinish=()=>{sliding=false};
+    setTimeout(()=>{try{const a=ac();if(a&&a.state==='running')SFX.slide()}catch(e){}},0)},260)})();
 if(document.fonts)Promise.all(FTK.map(k=>document.fonts.load(`${LR.FONTS[k].w} 40px ${LR.FONTS[k].f}`,'ขอให้ปีใหม่นี้'))).then(()=>L.forEach(touch)).catch(()=>{});
 setTimeout(()=>hint('lan'),900);setTimeout(()=>hint('type'),6000);
 document.addEventListener('pointerdown',()=>ac(),{once:true});
