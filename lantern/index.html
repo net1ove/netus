@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#060b22">
 <title>Sky Lantern · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Charm:wght@400;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Sriracha&family=Itim&family=Mali:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#f6eedf;--mute:rgba(246,238,223,.66);--gold:#efc27a;--amber:#ffb35c;--ease:cubic-bezier(.22,1,.36,1);--th:"IBM Plex Sans Thai",system-ui,sans-serif;--hand:"Charm","IBM Plex Sans Thai",serif;--en:"Cormorant Garamond",serif}
+:root{--ink:#f6eedf;--mute:rgba(246,238,223,.66);--gold:#efc27a;--amber:#ffb35c;--ease:cubic-bezier(.22,1,.36,1);--th:"IBM Plex Sans Thai",system-ui,sans-serif;--hand:"Sriracha","IBM Plex Sans Thai",serif;--en:"Cormorant Garamond",serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#060b22;color:var(--ink);overflow:hidden;overscroll-behavior:none}
 body{font:500 15px/1.55 var(--th);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -96,7 +96,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
   <canvas id="cv"></canvas>
   <div class="grain"></div><div class="vig"></div>
   <div id="ui">
-    <div class="ttl" id="ttl"><div class="en">Sky Lantern</div><div class="th">โคมลอยขอพร</div><div class="to" id="ttlTo"></div></div>
+    <div class="ttl" id="ttl"><div class="en">Sky Lantern</div></div>
     <div class="sbadge">หน้าตัวอย่าง</div>
     <div class="msg" id="msg"></div>
     <div class="cnt" id="cnt"></div>
@@ -106,7 +106,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
     <button class="help" id="help" type="button">ช่วยหน่อย</button>
     <div class="end" id="end"><div class="tx" id="endTx"></div>
       <div class="row"><button class="b pri" id="again" type="button">ปล่อยโคมอีกครั้ง</button></div></div>
-    <div class="card" id="card"><div><div class="cin"><span class="tg" id="cTg"></span><div class="ph"><img id="cImg" alt=""></div><div class="wish" id="cWish"></div><div class="no" id="cNo"></div></div>
+    <div class="card" id="card"><div><div class="cin"><span class="tg" id="cTg"></span><div class="ph"><img id="cImg" alt=""></div><div class="wish" id="cWish"></div></div>
       <div style="display:grid"><button class="b cls" id="cCls" type="button">ปล่อยโคมกลับขึ้นฟ้า</button></div></div></div>
     <div class="wbox" id="wbox"><div class="lb">พิมพ์คำอธิษฐานของเธอ</div><div class="sm">หมึกจะค่อยๆ ซึมลงบนกระดาษสา ไม่มีใครเห็นนอกจากฟ้า</div><textarea id="wish" maxlength="60" rows="2" enterkeyhint="done" placeholder="ขอให้…"></textarea></div>
     <div class="toast" id="toast"></div>
@@ -116,7 +116,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
 </div>
 <audio id="aud" preload="auto" playsinline></audio><script src="../lib/vol.js?v=1"></script>
 <script src="../config.js"></script>
-<script src="lan.js?v=1437"></script>
+<script src="lan.js?v=1439"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s);
@@ -136,7 +136,7 @@ let rnd=1;const R=()=>{rnd=(rnd*16807)%2147483647;return(rnd-1)/2147483646};
 const SAMPLE_WISH=['ขอให้ปีหน้า เราได้ไปเที่ยวทะเลด้วยกันอีกนะ','ขอให้เธอยิ้มได้ทุกวัน แม้ในวันที่เหนื่อย','ขอให้เราทะเลาะกันน้อยลง แล้วกอดกันบ่อยขึ้น','ขอให้ทุกความฝันของเธอเป็นจริง','ขอให้ได้ข้ามปีด้วยกันแบบนี้ไปทุกปี'];
 const DATA={to:'ที่รัก',from:'เรา',lanterns:[],end:'',music:null,musicStart:0};
 const SAMPLE=!PREVIEW&&!OCODE;if(SAMPLE)root.classList.add('sample');
-function applyDraft(d){if(!d)return;['to','from','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=String(d[k]).trim()});
+function applyDraft(d){if(!d)return;if(typeof d.ft==='string')DATA.ft=d.ft;['to','from','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=String(d[k]).trim()});
   if(Array.isArray(d.lanterns))DATA.lanterns=d.lanterns.filter(x=>x&&(x.photo||x.ink||(x.text&&String(x.text).trim()))).slice(0,5);
   if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
@@ -151,7 +151,8 @@ const END=DATA.end||'ปีใหม่นี้ ขอให้มีเธอ�
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${String(p).split('/').map(encodeURIComponent).join('/')}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
 /* โคมของคนส่ง: อย่างน้อย 3 ดวง ช่องที่ว่างใช้ตัวอย่าง */
-let LAN=DATA.lanterns.map(x=>({text:x.text?String(x.text).trim():'',ink:x.ink||null,photo:x.photo||null}));
+let LAN=DATA.lanterns.map(x=>({text:x.text?String(x.text).trim():'',ink:x.ink||null,photo:x.photo||null,pc:L.PAPER[x.pc]?x.pc:'cream',ic:L.INKC[x.ic]?x.ic:'brown'}));
+const FT=L.FONTS[DATA.ft]?DATA.ft:'sriracha',HFN=L.FONTS[FT];document.documentElement.style.setProperty('--hand',`"${HFN.f}","IBM Plex Sans Thai",serif`);
 if(!LAN.length)LAN=SAMPLE_WISH.map(t=>({text:t,sample:true}));
 for(let i=0;LAN.length<3;i++)LAN.push({text:SAMPLE_WISH[(LAN.length+i)%5],sample:true});
 LAN.forEach(l=>{if(!l.text&&!l.ink)l.text=SAMPLE_WISH[0]});
@@ -162,7 +163,7 @@ function samplePhoto(i){const c=off(640,540),x=c.getContext('2d');
   rnd=40+i;x.fillStyle='rgba(255,255,255,.35)';for(let k=0;k<26;k++){x.beginPath();x.arc(R()*640,R()*540,3+R()*9,0,7);x.fill()}
   x.fillStyle='rgba(255,250,240,.9)';x.beginPath();x.moveTo(320,350);x.bezierCurveTo(180,260,210,140,320,200);x.bezierCurveTo(430,140,460,260,320,350);x.fill();
   x.fillStyle='rgba(60,30,20,.75)';x.font='600 36px "IBM Plex Sans Thai",sans-serif';x.textAlign='center';x.fillText('รูปของคุณ',320,428);x.font='500 22px "IBM Plex Sans Thai",sans-serif';x.fillText('ตัวอย่าง · ดวงที่ '+(i+1),320,466);return c}
-const fontsP=document.fonts?Promise.race([Promise.all([document.fonts.load('400 40px Charm','ขอให้เธอ'),document.fonts.load('700 40px "IBM Plex Sans Thai"','Happy')]).catch(()=>{}),new Promise(r=>setTimeout(r,2600))]):Promise.resolve();
+const fontsP=document.fonts?Promise.race([Promise.all([document.fonts.load(`${HFN.w} 40px ${HFN.f}`,'ขอให้เธอ ลอยขึ้นไปแล้ว'),document.fonts.load('700 40px "IBM Plex Sans Thai"','Happy')]).catch(()=>{}),new Promise(r=>setTimeout(r,2600))]):Promise.resolve();
 await fontsP;
 
 /* ===== หมึกบนกระดาษสา: แบ่งตัวอักษรไทยเป็นกลุ่ม (สระ/วรรณยุกต์ติดพยัญชนะ) ===== */
@@ -170,14 +171,15 @@ const SEG=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('th',{gra
 const graphemes=s=>SEG?Array.from(SEG.segment(s),x=>x.segment):(s.match(/[\s\S][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g)||[]);
 const IW=480,IH=480;
 /* จัดบรรทัดให้พอดีช่อง: คืน [{gs:[...], w}] + ขนาดฟอนต์ */
-function layoutInk(gs,x,maxW,maxH,maxL){let fs=70,lines;
-  for(;fs>=26;fs-=4){x.font=`400 ${fs}px Charm,"IBM Plex Sans Thai",serif`;lines=[];let cur=[],lastSp=-1;
+const fam=k=>{const F=L.FONTS[k]||HFN;return[F.w,`${F.f},"IBM Plex Sans Thai",serif`]};
+function layoutInk(gs,x,maxW,maxH,maxL,ft){let fs=70,lines;const[fw,ff]=fam(ft);
+  for(;fs>=26;fs-=4){x.font=`${fw} ${fs}px ${ff}`;lines=[];let cur=[],lastSp=-1;
     for(const gg of gs){cur.push(gg);if(gg===' ')lastSp=cur.length-1;
       if(x.measureText(cur.join('')).width>maxW&&cur.length>1){let br=lastSp>0?lastSp:cur.length-1;const keep=cur.slice(0,br),rest=cur.slice(lastSp>0?br+1:br);lines.push(keep);cur=rest;lastSp=-1}}
     if(cur.length)lines.push(cur);if(lines.length<=maxL&&lines.length*fs*1.3<=maxH)break}
   return{fs,lines}}
-function drawInk(c,items,now,col){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);if(!items.length)return 0;
-  const gs=items.map(i=>i.g),lay=layoutInk(gs,x,c.width*.92,c.height*.9,4),lh=lay.fs*1.3;x.font=`400 ${lay.fs}px Charm,"IBM Plex Sans Thai",serif`;x.textBaseline='middle';
+function drawInk(c,items,now,col,ft){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);if(!items.length)return 0;
+  const gs=items.map(i=>i.g),lay=layoutInk(gs,x,c.width*.92,c.height*.9,4,ft),lh=lay.fs*1.3,[fw,ff]=fam(ft);x.font=`${fw} ${lay.fs}px ${ff}`;x.textBaseline='middle';
   let k=0,busy=0;const y0=c.height/2-(lay.lines.length-1)*lh/2;
   lay.lines.forEach((ln,li)=>{const s=ln.join(''),w=x.measureText(s).width;let px=(c.width-w)/2,acc='';
     for(const gg of ln){while(k<items.length&&items[k].g!==gg)k++;const it=items[k++]||{born:-9},age=now-it.born,a=ease(clamp(age/1.1,0,1));if(age<1.6)busy=1;
@@ -186,14 +188,14 @@ function drawInk(c,items,now,col){const x=c.getContext('2d');x.clearRect(0,0,c.w
       /* ขอบหมึกซึมจางๆ ค้างไว้ */
       x.globalAlpha=a*.16;x.shadowBlur=0;x.fillText(gg,xx+.8,y0+li*lh+.6)}});
   x.globalAlpha=1;x.shadowBlur=0;return busy}
-function textInk(t){const c=off(IW,300),items=graphemes(t.replace(/\s+/g,' ').trim()).map(g=>({g,born:-9}));drawInk(c,items,0,'52,30,18');return c}
+function textInk(t,ft,ic){const c=off(IW,300),items=graphemes(t.replace(/\s+/g,' ').trim()).map(g=>({g,born:-9}));drawInk(c,items,0,(L.INKC[ic]||L.INKC.brown).c,ft);return c}
 
 await Promise.all(LAN.map(async(l,i)=>{l.pimg=l.photo?await loadImg(srcOf(l.photo)):null;if(!l.pimg&&(SAMPLE||l.sample))l.pimg=samplePhoto(i);l.iimg=l.ink?await loadImg(srcOf(l.ink)):null;
   l.src=!l.pimg?'':l.pimg instanceof HTMLCanvasElement?l.pimg.toDataURL('image/jpeg',.85):l.pimg.src;
-  l.T=L.compose(null,{noD:true,photo:l.pimg?L.photoTone(l.pimg):null,ink:l.iimg||textInk(l.text||'')})}));
-$('#ttlTo').textContent='ถึง '+DATA.to;
+  l.T=L.compose(null,{noD:true,pc:l.pc,photo:l.pimg?L.photoTone(l.pimg):null,ink:l.iimg||textInk(l.text||'',FT,l.ic)})}));
 /* กระดาษสาของการ์ด */
-try{$('.cin').style.setProperty('--sa',`url(${L.saPaper(720,920,{tone:'#f3e5c7',glow:true,seed:9,margin:22}).toDataURL('image/png')})`)}catch(e){}
+const SAU={};function cardPaper(k){k=L.PAPER[k]?k:'cream';if(!SAU[k]){try{SAU[k]=`url(${L.saPaper(720,920,{tone:k==='cream'?'#f3e5c7':L.PAPER[k].s,glow:true,seed:9,margin:22}).toDataURL('image/png')})`}catch(e){SAU[k]=''}}$('.cin').style.setProperty('--sa',SAU[k])}
+cardPaper('cream');
 
 /* ===== เสียง (สังเคราะห์เอง เบาๆ) ===== */
 let AC=null,MG=null,muted=false;
@@ -402,8 +404,8 @@ function senderPos(l){const k=ease(clamp((S.t-l.t0)/4.6,0,1));const bob=Math.sin
 let cardI=-1,peekAt=0;
 function tapSender(q){if(cardI>=0)return false;for(let i=LAN.length-1;i>=0;i--){const l=LAN[i];if(!l.on)continue;const p=senderPos(l);if(p.k<.85)continue;if(Math.abs(q.x-p.x)<p.s*.42&&q.y>p.y-p.s*1.05&&q.y<p.y+p.s*.12){openCard(i,p);return true}}return false}
 function openCard(i,p){const l=LAN[i];cardI=i;peekAt=performance.now();hint('');SFX.open();
-  $('#cImg').src=l.src||'';$('#card .ph').style.display=l.src?'':'none';const w=$('#cWish');w.innerHTML='';if(l.iimg){const im=new Image();im.src=l.iimg.src;im.alt='คำอธิษฐาน';w.appendChild(im)}else{const pp=document.createElement('p');pp.textContent=l.text;w.appendChild(pp)}
-  $('#cNo').textContent='โคมดวงที่ '+(i+1)+' จาก '+DATA.from;$('#cTg').textContent=l.sample?'ตัวอย่าง':'ถึง '+DATA.to;$('#cTg').style.display=SAMPLE||l.sample?'':'none';
+  $('#cImg').src=l.src||'';$('#card .ph').style.display=l.src?'':'none';const w=$('#cWish');w.innerHTML='';if(l.iimg){const im=new Image();im.src=l.iimg.src;im.alt='คำอธิษฐาน';w.appendChild(im)}else{const pp=document.createElement('p');pp.textContent=l.text;const C=(L.INKC[l.ic]||L.INKC.brown).c;pp.style.fontWeight=HFN.w;pp.style.color=`rgb(${C})`;pp.style.textShadow=`0 0 1px rgba(${C},.35)`;w.appendChild(pp)}cardPaper(l.pc);
+  $('#cTg').textContent=l.sample?'ตัวอย่าง':'ถึง '+DATA.to;$('#cTg').style.display=SAMPLE||l.sample?'':'none';
   const cin=$('#card .cin'),r=cin.getBoundingClientRect(),ow=cin.offsetWidth,oh=cin.offsetHeight,cx=r.left+r.width/2,cy=r.top+r.height/2;cin.style.transformOrigin=`${p.x-(cx-ow/2)}px ${p.y-p.s*.5-(cy-oh/2)}px`;$('#card').classList.add('on')}
 function closeCard(){if(cardI<0||performance.now()-peekAt<450)return;const l=LAN[cardI];$('#card').classList.remove('on');if(!l.seen){l.seen=true;seen++;cnt();SFX.sparkle();const p=senderPos(l);spark(p.x,p.y-p.s*.5,14,'255,220,150',2)}cardI=-1;
   if(seen>=LAN.length){hint('');setTimeout(()=>{$('#cnt').classList.remove('on');root.classList.remove('cntOn');go(7)},900)}else hint('แตะโคมดวงที่เหลือ')}
@@ -472,7 +474,7 @@ let TAGC=null;function tagCanvas(){if(TAGC)return TAGC;const w=LS*.34,h=w*.52,d=
   x.globalCompositeOperation='multiply';rnd=77;for(let i=0;i<120;i++){x.fillStyle=`rgba(120,80,40,${R()*.2})`;x.fillRect(R()*w,R()*h,1+R()*3,1)}x.globalCompositeOperation='source-over';
   x.strokeStyle='rgba(90,55,25,.4)';x.lineWidth=1;x.setLineDash([2,2]);x.strokeRect(h*.45,h*.12,w-h*.55,h*.76);x.setLineDash([]);
   x.fillStyle='#2b1a10';x.beginPath();x.arc(h*.22,h*.5,h*.07,0,7);x.fill();
-  x.fillStyle='#3a2414';let fs=h*.36;x.font=`400 ${fs}px Charm,serif`;const t='ถึง '+DATA.to;while(x.measureText(t).width>w-h*.72&&fs>8){fs-=1;x.font=`400 ${fs}px Charm,serif`}x.textAlign='center';x.textBaseline='middle';x.fillText(t,(h*.45+w-h*.1)/2,h*.53);
+  x.fillStyle='#3a2414';let fs=h*.36;x.font=`${HFN.w} ${fs}px ${HFN.f},serif`;const t='ถึง '+DATA.to;while(x.measureText(t).width>w-h*.72&&fs>8){fs-=1;x.font=`${HFN.w} ${fs}px ${HFN.f},serif`}x.textAlign='center';x.textBaseline='middle';x.fillText(t,(h*.45+w-h*.1)/2,h*.53);
   TAGC={c,w,h};return TAGC}
 function drawTag(cx,cy,rot,sy){const T=tagCanvas();g.save();g.translate(cx,cy);g.rotate(rot);g.scale(1,sy);g.drawImage(T.c,-T.w/2,-T.h/2,T.w,T.h);g.restore()}
 function jute(path,lw,a){g.save();g.globalAlpha=a;g.lineCap='round';g.lineJoin='round';path();g.strokeStyle='#4f3820';g.lineWidth=lw*1.5;g.stroke();path();g.strokeStyle='#b8925d';g.lineWidth=lw;g.stroke();path();g.setLineDash([lw*.9,lw*1.3]);g.strokeStyle='rgba(240,215,160,.55)';g.lineWidth=lw*.45;g.stroke();g.restore()}

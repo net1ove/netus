@@ -28,8 +28,20 @@ let WRK=null;function wrk(){if(WRK)return WRK;seed=19;const c=off(TW,TH),x=c.get
 function seams(x,col,w){SEAMS.forEach(s=>{const sx=s*TW,k=Math.cos(Math.asin(clamp(s*2-1,-1,1)))*.8+.2;x.fillStyle=col;x.fillRect(sx-w*k/2,TH*.06,w*k,TH);x.fillStyle='rgba(255,255,255,.07)';x.fillRect(sx+w*k/2,TH*.06,1,TH)});
   x.fillStyle=col;x.fillRect(0,TH*.06,TW,w*.7)}
 /* ผิวโคมตอนไม่มีไฟ (แสงจันทร์) */
-let BD=null;function baseD(){if(BD)return BD;const c=off(TW,TH),x=c.getContext('2d');
-  x.fillStyle='#ece3cf';x.fillRect(0,0,TW,TH);
+/* สีกระดาษโคม (ลูกค้าเลือกในฟอร์ม) · d = ตอนไม่มีไฟ (ก่อนย้อมแสงจันทร์) · s = กระดาษในฟอร์ม/การ์ด · l = ไฟติด ไล่จากแกนกลางออกขอบ · e/m/v/sm = สีเงาขอบ/กลาง/บน/รอยต่อ */
+const PAPER={
+  cream:{n:'ครีม',d:'#ece3cf',s:'#f2e4c8',l:['#fffbe6','#ffe7a4','#ffbd63','#f08a3a','#b84d1c'],e:'150,50,15',m:'230,140,70',v:'140,50,20',sm:'150,60,20'},
+  white:{n:'ขาว',d:'#f5f2ec',s:'#f8f5ee',l:['#fffef8','#fff3d2','#ffdca0','#f5b46a','#c98244'],e:'160,90,40',m:'240,190,120'},
+  red:{n:'แดง',d:'#c95a4c',s:'#d4604e',l:['#ffe9cf','#ffab7c','#f0583e','#c42626','#741018'],e:'105,12,18',m:'230,80,60'},
+  gold:{n:'ทอง',d:'#e2bf6e',s:'#ecc97a',l:['#fffbe2','#ffe38c','#f8c040','#dc921c','#8c520e'],e:'130,72,8',m:'240,170,60'},
+  pink:{n:'ชมพู',d:'#efbcc3',s:'#f4c6cc',l:['#fff4ef','#ffd0cc','#fa9fa8','#e0637c','#922e48'],e:'140,36,66',m:'240,140,160'},
+  sky:{n:'ฟ้า',d:'#bfd3e6',s:'#c9dcee',l:['#fffcef','#e2f0ff','#a9cdf2','#6c9ad2','#34548c'],e:'36,56,104',m:'140,180,230'}};
+/* สีหมึก + ฟอนต์ลายมือฟีลจดหมาย (ลูกค้าเลือก 1 ฟอนต์ ใช้ทั้งงาน · ค่าเริ่มต้น sriracha) */
+const INKC={brown:{n:'น้ำตาลเข้ม',c:'52,30,18'},black:{n:'ดำ',c:'26,24,30'},red:{n:'แดงชาด',c:'168,34,26'},gold:{n:'ทอง',c:'146,100,26'},indigo:{n:'คราม',c:'34,48,116'}};
+const FONTS={sriracha:{f:'Sriracha',w:400},itim:{f:'Itim',w:400},mali:{f:'Mali',w:500}};
+const pk=k=>PAPER[k]?k:'cream';
+const BDm={},BLm={};function baseD(k){k=pk(k);if(BDm[k])return BDm[k];const P=PAPER[k],c=off(TW,TH),x=c.getContext('2d');
+  x.fillStyle=P.d;x.fillRect(0,0,TW,TH);
   x.globalCompositeOperation='multiply';x.globalAlpha=.42;x.drawImage(fib(),0,0);x.globalAlpha=1;
   let gr=x.createLinearGradient(0,0,TW,0);gr.addColorStop(0,'rgba(40,46,86,.62)');gr.addColorStop(.18,'rgba(90,96,130,.2)');gr.addColorStop(.55,'rgba(255,255,255,0)');gr.addColorStop(.86,'rgba(110,116,150,.18)');gr.addColorStop(1,'rgba(40,46,86,.6)');x.fillStyle=gr;x.fillRect(0,0,TW,TH);
   gr=x.createLinearGradient(0,0,0,TH);gr.addColorStop(0,'rgba(60,60,90,.3)');gr.addColorStop(.25,'rgba(255,255,255,0)');gr.addColorStop(.85,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(50,46,70,.35)');x.fillStyle=gr;x.fillRect(0,0,TW,TH);
@@ -38,16 +50,16 @@ let BD=null;function baseD(){if(BD)return BD;const c=off(TW,TH),x=c.getContext('
   x.globalCompositeOperation='screen';gr=x.createLinearGradient(0,0,TW,0);gr.addColorStop(.6,'rgba(170,185,235,0)');gr.addColorStop(.78,'rgba(170,185,235,.22)');gr.addColorStop(.9,'rgba(170,185,235,0)');x.fillStyle=gr;x.fillRect(0,0,TW,TH);
   /* กลางคืน: กระดาษหม่นลงโทนเย็น */
   x.globalCompositeOperation='multiply';x.fillStyle='#8f98bd';x.fillRect(0,0,TW,TH);
-  x.globalCompositeOperation='source-over';return BD=c}
+  x.globalCompositeOperation='source-over';return BDm[k]=c}
 /* ผิวโคมตอนไฟติด (ไฟส่องจากข้างใน: ตรงไหนกระดาษหนาจะเข้มกว่า) */
-let BL=null;function baseL(){if(BL)return BL;const c=off(TW,TH),x=c.getContext('2d');
-  let gr=x.createRadialGradient(TW*.5,TH*1.02,0,TW*.5,TH*.75,TH*.95);gr.addColorStop(0,'#fffbe6');gr.addColorStop(.2,'#ffe7a4');gr.addColorStop(.45,'#ffbd63');gr.addColorStop(.72,'#f08a3a');gr.addColorStop(1,'#b84d1c');x.fillStyle=gr;x.fillRect(0,0,TW,TH);
+function baseL(k){k=pk(k);if(BLm[k])return BLm[k];const P=PAPER[k],E=P.e,M=P.m,Vv=P.v||E,SM=P.sm||E,c=off(TW,TH),x=c.getContext('2d');
+  let gr=x.createRadialGradient(TW*.5,TH*1.02,0,TW*.5,TH*.75,TH*.95);[0,.2,.45,.72,1].forEach((o,i)=>gr.addColorStop(o,P.l[i]));x.fillStyle=gr;x.fillRect(0,0,TW,TH);
   x.globalCompositeOperation='multiply';x.globalAlpha=.9;x.drawImage(fib(),0,0);x.globalAlpha=1;
-  gr=x.createLinearGradient(0,0,TW,0);gr.addColorStop(0,'rgba(150,50,15,.75)');gr.addColorStop(.2,'rgba(230,140,70,.15)');gr.addColorStop(.5,'rgba(255,255,255,0)');gr.addColorStop(.8,'rgba(230,140,70,.15)');gr.addColorStop(1,'rgba(150,50,15,.75)');x.fillStyle=gr;x.fillRect(0,0,TW,TH);
-  gr=x.createLinearGradient(0,0,0,TH);gr.addColorStop(0,'rgba(140,50,20,.6)');gr.addColorStop(.3,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,TW,TH);
-  seams(x,'rgba(150,60,20,.38)',8);
+  gr=x.createLinearGradient(0,0,TW,0);gr.addColorStop(0,`rgba(${E},.75)`);gr.addColorStop(.2,`rgba(${M},.15)`);gr.addColorStop(.5,'rgba(255,255,255,0)');gr.addColorStop(.8,`rgba(${M},.15)`);gr.addColorStop(1,`rgba(${E},.75)`);x.fillStyle=gr;x.fillRect(0,0,TW,TH);
+  gr=x.createLinearGradient(0,0,0,TH);gr.addColorStop(0,`rgba(${Vv},.6)`);gr.addColorStop(.3,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,TW,TH);
+  seams(x,`rgba(${SM},.38)`,8);
   x.globalCompositeOperation='screen';gr=x.createRadialGradient(TW*.5,TH*.98,0,TW*.5,TH*.98,TH*.42);gr.addColorStop(0,'rgba(255,240,200,.55)');gr.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=gr;x.fillRect(0,0,TW,TH);
-  x.globalCompositeOperation='source-over';return BL=c}
+  x.globalCompositeOperation='source-over';return BLm[k]=c}
 
 /* รูปบนโคม: ทำเป็นสีโทนเดียวกับกระดาษ ขอบจางกลืนกับเยื่อกระดาษ */
 function photoTone(img){const w=PHO[2]|0,h=PHO[3]|0,c=off(w,h),x=c.getContext('2d');const iw=img.width||img.naturalWidth||1,ih=img.height||img.naturalHeight||1,k=Math.max(w/iw,h/ih);
@@ -58,7 +70,7 @@ function photoTone(img){const w=PHO[2]|0,h=PHO[3]|0,c=off(w,h),x=c.getContext('2
 
 /* ประกอบผิวโคม: d = ไม่มีไฟ, l = ไฟติด · ink = canvas คำอธิษฐาน (พื้นใส) · photo = รูปที่ทำโทนแล้ว */
 function compose(T,o){T=T||{d:off(TW,TH),l:off(TW,TH)};o=o||{};
-  for(const k of ['d','l']){if(k==='d'&&o.noD)continue;const x=T[k].getContext('2d');x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,TW,TH);x.drawImage(k==='d'?baseD():baseL(),0,0);
+  for(const k of ['d','l']){if(k==='d'&&o.noD)continue;const x=T[k].getContext('2d');x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,TW,TH);x.drawImage(k==='d'?baseD(o.pc):baseL(o.pc),0,0);
     if(o.photo&&k==='l'){x.globalCompositeOperation='multiply';x.globalAlpha=.85;x.drawImage(o.photo,PHO[0],PHO[1],PHO[2],PHO[3]);x.globalAlpha=1}
     if(o.ink){const iw=o.ink.width,ih=o.ink.height,by=o.photo?PHO[1]+PHO[3]+6:INK[1],bh=o.photo?TH*.9-by:INK[3],bw=o.photo?TW*.7:INK[2],k2=Math.min(bw/iw,bh/ih),w=iw*k2,h=ih*k2,dx=(TW-w)/2,dy=by+(bh-h)/2;
       x.globalCompositeOperation='multiply';x.globalAlpha=k==='l'?.92:.95;x.drawImage(o.ink,dx,dy,w,h);x.globalAlpha=1}
@@ -132,5 +144,5 @@ function saPaper(w,h,o){o=o||{};seed=o.seed||5;const c=off(w,h),x=c.getContext('
   x.strokeStyle=o.tone||'#f2e4c8';x.lineCap='round';for(let i=0;i<pts.length;i+=2){const p=pts[i],cx=w/2,cy=h/2,a=Math.atan2(p[1]-cy,p[0]-cx)+(R()-.5)*1.2,l=2+R()*m*.8;x.globalAlpha=.25+R()*.4;x.lineWidth=.5+R()*.8;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+Math.cos(a)*l,p[1]+Math.sin(a)*l);x.stroke()}x.globalAlpha=1;
   return c}
 
-window.LANR={saPaper,TW,TH,INK,PHO,compose,photoTone,draw,flame,prof,height,sprite,off,std};
+window.LANR={PAPER,INKC,FONTS,saPaper,TW,TH,INK,PHO,compose,photoTone,draw,flame,prof,height,sprite,off,std};
 })();
