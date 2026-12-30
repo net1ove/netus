@@ -76,7 +76,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
 /* ฉากจบ */
 .end{position:absolute;left:0;right:0;top:57%;padding:0 22px;text-align:center;opacity:0;transform:translateY(14px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .end.on{opacity:1;transform:none}
-.end .tx{max-width:420px;margin:10px auto 0;font:400 clamp(20px,5.4vw,25px)/1.5 var(--hand);color:#fff3dc;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 22px rgba(255,170,90,.25)}
+.end .tx{max-width:420px;margin:10px auto 0;font:400 clamp(20px,5.4vw,25px)/1.5 var(--hand);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 22px rgba(255,170,90,.25)}
 .end .row{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
 #again{font:700 23px/1 "Caveat","IBM Plex Sans Thai",cursive;padding:0 26px;height:50px}
 .wbox{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 5%);width:min(88vw,380px);transform:translate(-50%,-8px);text-align:center;opacity:0;transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -106,11 +106,11 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
     <div class="hint" id="hint"><i></i><span></span></div>
     <div class="btns" id="btns"></div>
     <button class="help" id="help" type="button">ช่วยหน่อย</button>
-    <div class="end" id="end">
+    <div class="end" id="end"><div class="tx" id="endTx"></div>
       <div class="row"><button class="b pri" id="again" type="button">Make another wish</button></div></div>
     <div class="card" id="card"><div><div class="cin"><span class="tg" id="cTg"></span><div class="ph"><img id="cImg" alt=""></div><div class="wish" id="cWish"></div></div>
       <div style="display:grid"><button class="b cls" id="cCls" type="button">ปล่อยโคมกลับขึ้นฟ้า</button></div></div></div>
-    <div class="wbox" id="wbox"><div class="lb">พิมพ์คำอธิษฐานของเธอ</div><div class="sm">หมึกจะค่อยๆ ซึมลงบนกระดาษสา ไม่มีใครเห็นนอกจากฟ้า</div><textarea id="wish" maxlength="60" rows="2" enterkeyhint="done" placeholder="ขอให้…"></textarea></div>
+    <div class="wbox" id="wbox"><div class="lb">พิมพ์คำอธิษฐานของเธอ</div><textarea id="wish" maxlength="60" rows="2" enterkeyhint="done" placeholder="ขอให้…"></textarea></div>
     <div class="toast" id="toast"></div>
   </div>
   <button class="mus" id="mus" type="button" aria-label="เปิด/ปิดเสียง"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
@@ -312,7 +312,7 @@ function resize(){W=stage.clientWidth;H=stage.clientHeight;DPR=Math.min(devicePi
 /* ===== โคมของคนรับ ===== */
 const myInk=off(IW,IH);let INKG=[],inkBusy=0;
 const ML={T:L.compose(null,{}),fold:0,tf:0,inf:0,glow:0,tg:0,flut:0,fv:0,rel:false,rel0:0,full:false,x:0,y:0,s:0};
-function recompose(){L.compose(ML.T,{ink:myInk})}
+function recompose(){L.compose(ML.T,{ink:myInk,inkLight:true})}
 function resetML(){Object.assign(ML,{fold:0,tf:0,inf:0,glow:0,tg:0,flut:0,fv:0,rel:false,full:false});INKG=[];drawInk(myInk,[],0,'');recompose()}
 /* เชือกปอ + ป้าย */
 const TIE={u:0,ub:0,done:false,d0:0,ex:0,ey:0,drag:false,tag0:0,tagDone:false};
@@ -415,7 +415,7 @@ $('#card').addEventListener('click',closeCard);
 HELP[6]=()=>{const i=LAN.findIndex(l=>!l.seen);if(i>=0)openCard(i,senderPos(LAN[i]))};
 /* 7: ฉากจบ */
 function finale(){SFX.finale();YL=YT.map((p,i)=>({tx:p.x,ty:p.y,x:Math.random()*W,y:H+10+Math.random()*H*.1,t0:S.t+Math.random()*2.6+i*Math.min(.012,3/Math.max(1,YT.length)),d:3.4+Math.random()*1.8,s:Math.max(6,S.yk*6.4)}));
-  LAN.forEach(l=>{l.f0=S.t});setTimeout(()=>{$('#end').classList.add('on')},5200)}
+  LAN.forEach(l=>{l.f0=S.t});setTimeout(()=>{$('#endTx').textContent=END;$('#end').classList.add('on')},5200)}
 let CAMB=null;
 $('#again').addEventListener('click',()=>{$('#end').classList.remove('on');YL=[];LAN.forEach(l=>{l.on=false;l.seen=false;l.f0=null});seen=0;$('#wish').value='';
   S.step=8;CAMB={from:S.cam,t0:S.t};ambN=RM?8:16;setTimeout(()=>{resetAll();go(0)},2600)});
@@ -543,7 +543,7 @@ function frame(ts){const t=ts/1000,dt=Math.min(.05,t-(S.last||t));S.last=t;S.t+=
   ML.fold+=(ML.tf-ML.fold)*Math.min(1,dt*10);ML.glow+=(ML.tg-ML.glow)*Math.min(1,dt*2.4);ML.fv*=Math.exp(-dt*2.2);
   if(S.step===5&&!ML.rel){if(HOLD){ML.inf=Math.min(1,ML.inf+dt/2.4);ring(HOLD.q,ML.inf);roar(.25+.75*ML.inf);if(ML.inf>=1&&!ML.full){ML.full=true;hint('ปล่อยนิ้วได้เลย');SFX.chime(3);vib(12)}}else if(!ML.full)ML.inf=Math.max(0,ML.inf-dt*.12)}
   const flut=S.step===2?.18+ML.fv*.9:S.step===5&&!ML.full?(HOLD?.75:.2)*(1-ML.inf):S.step<=1?0:.08;
-  if(S.step===3||inkBusy){inkBusy=drawInk(myInk,INKG,T,'40,24,14');recompose()}
+  if(S.step===3||inkBusy){inkBusy=drawInk(myInk,INKG,T,'255,250,240');recompose()}
   MB.open+=(MB.to-MB.open)*Math.min(1,dt*5);
   /* ไม้ขีดดับเอง */
   if(MATCH.lit&&MATCH.st!=='none'&&ML.tg===0&&T-MATCH.litAt>16){smoke(MATCH.x,MATCH.y-4,10);SFX.puff();dropMatch(true);hint('ไม้ขีดดับแล้ว หยิบก้านใหม่นะ')}
