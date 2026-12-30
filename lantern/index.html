@@ -156,7 +156,7 @@ const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
 let LAN=DATA.lanterns.map(x=>({text:x.text?String(x.text).trim():'',ink:x.ink||null,photo:x.photo||null,pc:L.PAPER[x.pc]?x.pc:'cream',ic:L.INKC[x.ic]?x.ic:(x.ink?'brown':'white')}));
 const FT=L.FONTS[DATA.ft]?DATA.ft:'sriracha',HFN=L.FONTS[FT];document.documentElement.style.setProperty('--hand',`"${HFN.f}","IBM Plex Sans Thai",serif`);
 if(!LAN.length)LAN=SAMPLE_WISH.map(t=>({text:t,sample:true}));
-for(let i=0;LAN.length<3;i++)LAN.push({text:SAMPLE_WISH[(LAN.length+i)%5],sample:true});
+for(let i=0;LAN.length<3&&LAN.every(l=>l.sample);i++)LAN.push({text:SAMPLE_WISH[(LAN.length+i)%5],sample:true});
 LAN.forEach(l=>{if(!l.text&&!l.ink)l.text=SAMPLE_WISH[0]});
 const loadImg=src=>new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
 function samplePhoto(i){const c=off(640,540),x=c.getContext('2d');
