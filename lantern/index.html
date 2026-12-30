@@ -118,7 +118,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
 </div>
 <audio id="aud" preload="auto" playsinline></audio><script src="../lib/vol.js?v=1"></script>
 <script src="../config.js"></script>
-<script src="lan.js?v=1450"></script>
+<script src="lan.js?v=1454"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s);
@@ -309,7 +309,7 @@ function buildTable(){const d=DPR,th=H-TB+2,tw0=Math.min(W*.66,H*.66),tw1=tw0*1.
   BG.tD=mk('#5a6286','rgba(6,9,24,.38)');BG.tL=mk('#ffd7a2',null);BG.th=th;
   /* ขอบหลังโต๊ะรับแสงจันทร์ */
   BG.tmp=off(W*d,th*d);BG.mask=off(Math.ceil(W/4),Math.ceil(th/4))}
-function resize(){W=stage.clientWidth;H=stage.clientHeight;DPR=Math.min(devicePixelRatio||1,2);cv.width=W*DPR;cv.height=H*DPR;
+function resize(){W=stage.clientWidth;H=stage.clientHeight;DPR=EMBED?1:Math.max(1,Math.min(devicePixelRatio||1,2,Math.sqrt(2.4e6/Math.max(1,W*H))));cv.width=W*DPR;cv.height=H*DPR;
   CAMMAX=H*.92;LS=Math.min(W*.56,H*.34,340);HILL=H*.664;TB=H*.742;BY=TB+(H-TB)*.42;
   buildBg();layoutSenders();buildYear();FF.forEach(f=>{f.x=Math.random()*W});}
 
@@ -614,7 +614,7 @@ function frame(ts){const t=ts/1000,dt=Math.min(.05,t-(S.last||t));S.last=t;S.t+=
 /* ===== เริ่ม ===== */
 resize();for(let i=0;i<ambN;i++)AMB.push(spawnAmb(true));resetML();
 let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{resize();TAGC=null},120)});
-try{L.snow($('#snow'),{max:120,per:8500,alpha:.9})}catch(e){}
+try{L.snow($('#snow'),{max:120,per:8500,alpha:.9,dpr:1})}catch(e){}
 go(0);requestAnimationFrame(frame);setTimeout(()=>$('#veil').classList.add('off'),150);
 if(QA)window.__qa={ac:()=>AC&&AC.state,S,ML,TIE,MATCH,MB,LAN,go,HELP,untie,release,lightLantern,ignite,autoLight,openCard:i=>openCard(i,senderPos(LAN[i])),closeCard:()=>{peekAt=0;closeCard()},senderPos,knot,tailRest,striker,wick,W:()=>W,H:()=>H,LS:()=>LS,BY:()=>BY,hold:v=>{HOLD=v?{q:{x:W/2,y:H/2}}:null}};
 })();

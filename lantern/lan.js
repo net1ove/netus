@@ -150,7 +150,7 @@ function snow(cv,o){o=o||{};const x=cv.getContext('2d');let W=0,H=0,dp=1,P=[],ru
   const sp=document.createElement('canvas');sp.width=sp.height=32;{const g=sp.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);
     gr.addColorStop(0,`rgba(${col},1)`);gr.addColorStop(.3,`rgba(${col},.85)`);gr.addColorStop(.6,`rgba(${col},.25)`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(0,0,32,32)}
   const mk=any=>{const z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-10,r:.8+z*z*2.8,v:12+z*30,a:.3+z*.6,ph:Math.random()*6.28,sw:5+Math.random()*14,f:.35+Math.random()*.7}};
-  function size(){dp=Math.min(2,devicePixelRatio||1);const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);
+  function size(){dp=o.dpr||Math.min(2,devicePixelRatio||1);const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);
     const n=Math.round(Math.min(o.max||120,W*H/(o.per||9000))*(rm?.4:1));while(P.length<n)P.push(mk(true));P.length=n}
   function fr(t){if(!run)return;requestAnimationFrame(fr);const dt=Math.min(.05,(t-(last||t))/1000);last=t;if(document.hidden||o.paused)return;
     x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);const tt=t/1000,k=rm?.5:1,dr=o.drift||6;
