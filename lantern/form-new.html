@@ -298,7 +298,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 const icRGB=k=>(LR.INKC[k]||LR.INKC.brown).c,ffam=k=>{const F=LR.FONTS[k]||LR.FONTS.sriracha;return`"${F.f}","IBM Plex Sans Thai",serif`};
 
 /* ===== เสียง (สังเคราะห์เอง) ===== */
-let AC=null,muted=false;const ac=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+let AC=null,muted=false,inPrev=false;const ac=()=>{if(inPrev)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state!=='running'&&AC.state!=='closed')AC.resume();return AC};
 function noiseBuf(a,sec){const b=a.createBuffer(1,Math.ceil(a.sampleRate*sec),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
 const SFX={
   tap(){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(520,t+.06);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.1)},
@@ -488,7 +488,8 @@ function collect(){return{tpl:'lantern',to:V('to').trim(),from:V('from').trim(),
 $('#go').addEventListener('click',()=>{window.__lanternDraft=collect();save();
   const Lv=document.createElement('div');Lv.className='live';
   Lv.innerHTML='<iframe src="index.html?preview=1" allow="autoplay"></iframe><button type="button" class="live-x">Back to edit</button>';
-  document.body.appendChild(Lv);Lv.querySelector('.live-x').addEventListener('click',()=>Lv.remove())});
+  /* iPad: ปล่อยลำโพงให้หน้าพรีวิว (ฟอร์มหยุดเสียงตัวเองระหว่างดู) */inPrev=true;try{AC&&AC.state==='running'&&AC.suspend()}catch(e){}try{const m=$('#mprev');m&&m.pause()}catch(e){}
+  document.body.appendChild(Lv);Lv.querySelector('.live-x').addEventListener('click',()=>{Lv.remove();inPrev=false;ac()})});
 $('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();delete files.music;L.forEach(l=>l.purl&&URL.revokeObjectURL(l.purl));L.length=0;CUR=0;for(let i=0;i<MINL;i++)addLan();FT='sriracha';setFont();
   const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='Choose a song or clip';m.querySelector('small').textContent='MP4, MOV, MP3, M4A · plays when they tap to start';$('#mprev').hidden=true;$('#eCnt').textContent='0 / 90';try{localStorage.removeItem(KEY)}catch(e){}show();page('lan');toast('Cleared')});
 

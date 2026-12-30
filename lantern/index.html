@@ -201,7 +201,9 @@ cardPaper('cream');
 
 /* ===== เสียง (สังเคราะห์เอง เบาๆ) ===== */
 let AC=null,MG=null,muted=false;
-const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=1;MG.connect(AC.destination)}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=1;MG.connect(AC.destination)}catch(e){}}if(AC&&AC.state!=='running'&&AC.state!=='closed')AC.resume();return AC};
+/* iOS: ปลดล็อกเสียงตั้งแต่แตะแรก (เล่นบัฟเฟอร์เงียบในจังหวะนิ้วแตะ) — สำคัญตอนเปิดในกรอบพรีวิวของฟอร์ม */
+(function(){let ok=false;const un=()=>{const a=ac();if(!a)return;if(!ok){try{const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0);ok=true}catch(e){}}if(a.state==='running'&&ok)['touchend','pointerup','click','keydown'].forEach(t=>removeEventListener(t,un,true))};['touchend','pointerup','click','keydown'].forEach(t=>addEventListener(t,un,true))})();
 let NZ=null;const nz=()=>{if(NZ)return NZ;const a=ac();NZ=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NZ};
 function noise(t0,dur,vol,f,q,type='bandpass',f2){const a=ac();if(!a)return;const s=a.createBufferSource();s.buffer=nz();s.loop=true;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||1;
   const gn=a.createGain(),t=a.currentTime+t0;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+Math.min(.03,dur*.2));gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
@@ -612,7 +614,7 @@ resize();for(let i=0;i<ambN;i++)AMB.push(spawnAmb(true));resetML();
 let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{resize();TAGC=null},120)});
 try{L.snow($('#snow'),{max:120,per:8500,alpha:.9})}catch(e){}
 go(0);requestAnimationFrame(frame);setTimeout(()=>$('#veil').classList.add('off'),150);
-if(QA)window.__qa={S,ML,TIE,MATCH,MB,LAN,go,HELP,untie,release,lightLantern,ignite,autoLight,openCard:i=>openCard(i,senderPos(LAN[i])),closeCard:()=>{peekAt=0;closeCard()},senderPos,knot,tailRest,striker,wick,W:()=>W,H:()=>H,LS:()=>LS,BY:()=>BY,hold:v=>{HOLD=v?{q:{x:W/2,y:H/2}}:null}};
+if(QA)window.__qa={ac:()=>AC&&AC.state,S,ML,TIE,MATCH,MB,LAN,go,HELP,untie,release,lightLantern,ignite,autoLight,openCard:i=>openCard(i,senderPos(LAN[i])),closeCard:()=>{peekAt=0;closeCard()},senderPos,knot,tailRest,striker,wick,W:()=>W,H:()=>H,LS:()=>LS,BY:()=>BY,hold:v=>{HOLD=v?{q:{x:W/2,y:H/2}}:null}};
 })();
 </script>
 </body>
