@@ -589,12 +589,12 @@ function frame(ts){if(EMBED&&ts-(S.lf||0)<28){requestAnimationFrame(frame);retur
     for(const m of MATCH.used){blob(m.x+LM()*.3,m.y+3,LM()*.5,LS*.012,.3);drawMatchAt(m.x,m.y,m.ang,m.b,false,0)}
     const tp=tagPose();if(TIE.done){blob(tp.x+3,tp.y+tagCanvas().h*.25,tagCanvas().w*.55,tagCanvas().h*.25,.32*clamp((S.t-TIE.d0-.6)/.4,0,1))}
     if(TIE.done&&S.t-TIE.d0>.9)drawTag(tp.x,tp.y,tp.r,tp.s);
-    drawBox(LT);
     if(!ML.rel){const lb=BY,inf=ML.inf,lift=ML.full?Math.sin(T*3)*1.5+2:0;shadowFor(W/2,lb+1,LS*lerp(.3,.26,ML.fold),LS*.045,ML.glow>.1?LT.filter(l=>Math.abs(l.y-(BY-LS*.12))>2):LT);
       if(ML.glow>.05){g.save();g.globalCompositeOperation='lighter';glowDot(W/2,lb+2,LS*.42,'255,190,110',.22*ML.glow);g.restore()}
       L.draw(g,W/2,lb-lift,LS,{fold:ML.fold,inf,glow:ML.glow,tex:ML.T,t:T,flut,flick:T*3});
       if(S.step<=1||TIE.done&&S.t-TIE.d0<1.2)drawTie(LT);
       if(!TIE.done||S.t-TIE.d0<=.9)drawTag(tp.x,tp.y,tp.r,tp.s)}
+    drawBox(LT);/* กล่องไม้ขีดอยู่หน้าโคม (ซินสั่ง) */
     if(MATCH.st!=='none'){const age=S.t-MATCH.litAt;if(MATCH.st==='free')blob(MATCH.x+LM()*.35,MATCH.y+LS*.02,LM()*.5,LS*.014,.3);drawMatchAt(MATCH.x,MATCH.y,MATCH.ang,MATCH.lit?clamp(age/16,0,.8):0,MATCH.lit,age)}
     g.restore()}
   airGlow(LT.map(l=>({x:l.x,y:l.y+(ML.rel?0:cam),i:l.i})));
