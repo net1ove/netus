@@ -32,12 +32,12 @@ html:not(.sample) .sbadge{display:none}
 .msg{position:absolute;left:6%;right:6%;top:calc(env(safe-area-inset-top) + 8%);text-align:center;font:400 clamp(22px,6.2vw,30px)/1.35 var(--hand);color:#fff3dc;text-shadow:0 2px 18px rgba(0,0,0,.6),0 0 24px rgba(255,180,100,.3);opacity:0;transform:translateY(8px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .msg.on{opacity:1;transform:none}
 .msg small{display:block;margin-top:6px;font:500 13px/1.4 var(--th);letter-spacing:.06em;color:var(--mute)}
-.hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 3.2%);transform:translate(-50%,8px);display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;background:rgba(8,12,34,.5);border:1px solid rgba(246,238,223,.13);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 14px/1.3 var(--th);white-space:nowrap;opacity:0;transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.hint.on{opacity:1;transform:translate(-50%,0)}
+.hint{position:absolute;left:12px;bottom:calc(env(safe-area-inset-bottom) + 2.4%);display:flex;align-items:flex-end;gap:4px;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease);z-index:6}.hint .lmasc{width:44px;height:52px;flex:0 0 44px;overflow:visible;animation:lmBob 2.6s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 0 10px rgba(255,170,80,.45))}.hint .lmasc .fl{animation:lmFl .9s ease-in-out infinite alternate;transform-origin:30px 58px}.hint .lmasc .ey{animation:lmBl 4.2s infinite;transform-origin:center;transform-box:fill-box}.hint span{position:relative;background:#fffaf1;color:#3a2421;border-radius:14px;padding:7px 13px;margin-bottom:14px;font:400 15px/1.35 'Sriracha',var(--th);max-width:min(60vw,250px);box-shadow:0 4px 14px -6px rgba(0,0,0,.5)}.hint span::before{content:'';position:absolute;left:-6px;bottom:10px;border:7px solid transparent;border-right-color:#fffaf1;border-left:0}@keyframes lmBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}@keyframes lmFl{from{transform:scale(.85,.9)}to{transform:scale(1.1,1.15)}}@keyframes lmBl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.hint.on{opacity:1;transform:translateY(0)}
 .hint i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);animation:blink 1.6s ease-in-out infinite}
 .hint.nudge{animation:nudge 1.4s var(--ease) 2}
 @keyframes blink{50%{opacity:.25}}
-@keyframes nudge{30%{transform:translate(-50%,-6px)}60%{transform:translate(-50%,0)}}
+@keyframes nudge{30%{transform:translateY(-6px)}60%{transform:translateY(0)}}
 .cnt{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;padding:6px 12px;border-radius:999px;background:rgba(8,12,34,.5);border:1px solid rgba(246,238,223,.13);font:500 13px/1.2 var(--th);opacity:0;transition:opacity .5s}
 .cnt.on{opacity:1}.cnt b{color:var(--gold);font-weight:600}
 .btns{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 3%);display:flex;justify-content:center;gap:10px;padding:0 16px;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
@@ -62,7 +62,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
 /* การ์ดโคม = กระดาษสาขอบหยัก */
 .card{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:radial-gradient(80% 60% at 50% 50%,rgba(40,22,10,.35),rgba(3,5,18,.68));opacity:0;transition:opacity .5s var(--ease)}
 .card.on{opacity:1}
-.cin{position:relative;width:min(84vw,360px);padding:26px 24px 22px;color:#3b2214;transform:scale(.55) rotate(-3deg);opacity:.4;transition:transform .7s var(--ease),opacity .5s var(--ease);background:var(--sa,#f2e4c8) center/100% 100% no-repeat;filter:drop-shadow(0 26px 40px rgba(0,0,0,.55)) drop-shadow(0 0 60px rgba(255,160,80,.35))}
+.cin{position:relative;width:min(84vw,360px);padding:26px 24px 22px;color:#3b2214;transform:scale(.55) rotate(-3deg);opacity:.4;transition:transform .7s var(--ease),opacity .5s var(--ease);background:var(--sa,#f2e4c8) center/100% 100% no-repeat}
 .card.on .cin{transform:rotate(-1deg);opacity:1}
 .cin .ph{position:relative;aspect-ratio:4/3.3;overflow:hidden;background:#d9c39b;border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.5),0 6px 14px -6px rgba(60,30,10,.5)}
 .cin .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.14) saturate(1.04) contrast(1.02)}
@@ -72,7 +72,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
 .cin .wish p{margin:0;font:400 21px/1.5 var(--hand);text-wrap:balance;white-space:pre-wrap;word-break:break-word;color:#3a2114;text-shadow:0 0 1px rgba(60,30,10,.35)}
 .cin .no{margin-top:10px;text-align:center;font:500 11.5px/1 var(--th);letter-spacing:.18em;color:rgba(59,34,20,.5)}
 .cin .tg{position:absolute;left:4px;top:-8px;padding:4px 12px;background:#b8402f;color:#fff3e0;font:600 12px/1.2 var(--th);border-radius:2px;transform:rotate(-6deg);box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.card .cls{margin-top:18px;justify-self:center}
+.card .cls{margin-top:18px;justify-self:center}.card>div{position:relative}.card>div::before{content:'';position:absolute;left:-6%;right:-6%;top:2%;bottom:52px;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.28) 55%,rgba(255,150,70,.1) 80%,transparent);transform:translateY(22px);opacity:0;transition:opacity .6s var(--ease) .15s;pointer-events:none}.card.on>div::before{opacity:1}.card .b{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,12,34,.8)}
 /* ฉากจบ */
 .end{position:absolute;left:0;right:0;top:57%;padding:0 22px;text-align:center;opacity:0;transform:translateY(14px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .end.on{opacity:1;transform:none}
@@ -90,7 +90,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .veil{position:absolute;inset:0;background:#060b22;display:grid;place-items:center;font:500 13px var(--th);color:var(--mute);transition:opacity .9s;z-index:9}
 .veil.off{opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.hint i,.grain{animation:none}}
+@media (prefers-reduced-motion:reduce){.hint i,.grain,.hint .lmasc,.hint .lmasc *{animation:none}}
 </style>
 </head>
 <body>
@@ -103,7 +103,7 @@ html.cntOn .mus{top:calc(env(safe-area-inset-top) + 58px)}
     <div class="msg" id="msg"></div>
     <div class="cnt" id="cnt"></div>
     <div class="ring" id="ring"><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" cx="42" cy="42" r="36"/></svg></div>
-    <div class="hint" id="hint"><i></i><span></span></div>
+    <div class="hint" id="hint"><svg class="lmasc" viewBox="0 0 60 70" aria-hidden="true"><defs><linearGradient id="lmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd99a"/><stop offset="1" stop-color="#f29143"/></linearGradient><radialGradient id="lmG"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient></defs><path d="M17 9Q30 3 43 9Q51 27 46 48Q30 54 14 48Q9 27 17 9Z" fill="url(#lmB)" stroke="#8a4b22" stroke-width="2" stroke-linejoin="round"/><path d="M24 6.5Q20 28 22 51M36 6.5Q40 28 38 51" fill="none" stroke="#c9692d" stroke-width="1.2" opacity=".55"/><path d="M16 48Q30 55 44 48" fill="none" stroke="#6b3a1a" stroke-width="2.4" stroke-linecap="round"/><circle class="fl" cx="30" cy="58" r="7" fill="url(#lmG)"/><path class="fl" d="M30 53Q33 57 30 61Q27 57 30 53Z" fill="#fff6d8"/><g fill="#3a2421"><ellipse class="ey" cx="24.5" cy="27" rx="2.1" ry="2.6"/><ellipse class="ey" cx="35.5" cy="27" rx="2.1" ry="2.6"/></g><circle cx="25.2" cy="26" r=".7" fill="#fff"/><circle cx="36.2" cy="26" r=".7" fill="#fff"/><ellipse cx="20" cy="32.5" rx="3" ry="1.8" fill="#ff7a7a" opacity=".55"/><ellipse cx="40" cy="32.5" rx="3" ry="1.8" fill="#ff7a7a" opacity=".55"/><path d="M27 32Q30 35.5 33 32" fill="none" stroke="#3a2421" stroke-width="1.6" stroke-linecap="round"/></svg><span></span></div>
     <div class="btns" id="btns"></div>
     <button class="help" id="help" type="button">ช่วยหน่อย</button>
     <div class="end" id="end"><div class="tx" id="endTx"></div>
@@ -254,7 +254,7 @@ const BG={};
 /* เส้นสัน (ภูเขา/เนิน) */
 function ridgeY(x,base,amp,f,seed){return base-amp*(.55*Math.sin(x*f+seed)+.3*Math.sin(x*f*2.3+seed*1.7)+.15*Math.sin(x*f*5.1+seed*.3))}
 function hillY(x){return HILL+Math.pow((x-W/2)/W,2)*H*.09+Math.sin(x*.013)*H*.004}
-function buildBg(){const d=DPR;
+function buildBg(){const d=DPR;BG.skyK=null;
   /* ดาว + ทางช้างเผือก (เผื่อความสูงตอนเงยกล้อง) */
   const sh=H+CAMMAX*.16+40,st=off(W*d,sh*d),x=st.getContext('2d');x.scale(d,d);rnd=3;
   const ang=-.52,cx0=W*.42,cy0=sh*.42,ca=Math.cos(ang),sa=Math.sin(ang);
@@ -471,8 +471,8 @@ cv.addEventListener('pointerup',upH);cv.addEventListener('pointercancel',upH);
 const lc=(a,b,t)=>{const p=s=>[parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16)],A=p(a),B=p(b);return`rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')})`};
 function drawSky(cf){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,lc('#070c27','#03061a',cf));gr.addColorStop(.45,lc('#0e1a44','#060c26',cf));gr.addColorStop(.7,lc('#1f2c5c','#0b1538',cf));gr.addColorStop(1,lc('#2b3868','#101c46',cf));g.fillStyle=gr;g.fillRect(0,0,W,H)}
 let SPRC=null;function spr(x,by,h,a){if(!SPRC)SPRC=L.sprite(24);const k=h/26.4;g.globalAlpha=a==null?1:a;g.drawImage(SPRC,x-24*k,by-44.4*k,48*k,57.6*k);g.globalAlpha=1}
-const GLW={};function glowDot(x,y,r,col,a){if(a<=.004||r<=0)return;let c=GLW[col];if(!c){c=GLW[col]=off(64,64);const x2=c.getContext('2d'),gr=x2.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${col},1)`);gr.addColorStop(.4,`rgba(${col},.45)`);gr.addColorStop(1,`rgba(${col},0)`);x2.fillStyle=gr;x2.fillRect(0,0,64,64)}
-  const ga=g.globalAlpha;g.globalAlpha=ga*Math.min(1,a);g.drawImage(c,x-r,y-r,r*2,r*2);g.globalAlpha=ga}
+const GLW={};function glowDot(x,y,r,col,a,X){X=X||g;if(a<=.004||r<=0)return;let c=GLW[col];if(!c){c=GLW[col]=off(64,64);const x2=c.getContext('2d'),gr=x2.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${col},1)`);gr.addColorStop(.4,`rgba(${col},.45)`);gr.addColorStop(1,`rgba(${col},0)`);x2.fillStyle=gr;x2.fillRect(0,0,64,64)}
+  const ga=X.globalAlpha;X.globalAlpha=ga*Math.min(1,a);X.drawImage(c,x-r,y-r,r*2,r*2);X.globalAlpha=ga}
 /* เงานุ่ม (วงรี) */
 function blob(x,y,rx,ry,a){if(a<=.01||rx<=0||ry<=0)return;g.save();g.translate(x,y);g.scale(1,ry/rx);const gr=g.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,`rgba(4,3,8,${a})`);gr.addColorStop(.55,`rgba(4,3,8,${a*.6})`);gr.addColorStop(1,'rgba(4,3,8,0)');g.fillStyle=gr;g.fillRect(-rx,-rx,rx*2,rx*2);g.restore()}
 function shadowFor(cx,cy,rw,rh,LT){blob(cx-rw*.18,cy+rh*.3,rw*1.05,rh,.34);
@@ -539,6 +539,18 @@ function warmTable(LT){if(!LT.length)return;const M=BG.mask,mx=M.getContext('2d'
 function airGlow(LT){g.save();g.globalCompositeOperation='lighter';for(const l of LT){glowDot(l.x,l.y,LS*1.25,'255,150,70',.1*l.i);glowDot(l.x,l.y+LS*.1,LS*.5,'255,190,120',.08*l.i)}g.restore()}
 function relPos(){const tr=S.t-ML.rel0,k=eio(clamp(tr/5.8,0,1));return{tr,x:W/2+Math.sin(tr*.55)*LS*.07*Math.min(1,tr/3),y:lerp(BY,H*.34,k)-Math.max(0,tr-5.8)*H*.022,s:LS*lerp(1,.5,eio(clamp(tr/7,0,1)))/(1+Math.max(0,tr-7)*.05),rot:Math.sin(tr*.8)*.035*Math.min(1,tr/2),under:.55*ease(clamp(tr/4,0,1))}}
 
+/* ท้องฟ้าชั้นไกล รวมเป็น 2 ภาพ วาดใหม่เฉพาะตอนกล้องขยับ (ซินสั่ง 31 ธ.ค. ลดภาระ · เมฆหยุดนิ่ง) */
+function skyLayers(cam,cf){const key=Math.round(cam*2)+'|'+Math.round(cf*400)+'|'+W+'|'+H+'|'+DPR;if(BG.skyK===key&&BG.skyA)return;BG.skyK=key;
+  const w=Math.round(W*DPR),h=Math.round(H*DPR);for(const k of['skyA','skyB']){if(!BG[k]||BG[k].width!==w||BG[k].height!==h)BG[k]=off(w,h)}
+  let X=BG.skyA.getContext('2d');X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,W,H);
+  const gr=X.createLinearGradient(0,0,0,H);gr.addColorStop(0,lc('#070c27','#03061a',cf));gr.addColorStop(.45,lc('#0e1a44','#060c26',cf));gr.addColorStop(.7,lc('#1f2c5c','#0b1538',cf));gr.addColorStop(1,lc('#2b3868','#101c46',cf));X.fillStyle=gr;X.fillRect(0,0,W,H);
+  X.drawImage(BG.stars,0,-CAMMAX*.16-20+cam*.16,W,BG.sh);
+  X=BG.skyB.getContext('2d');X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,W,H);
+  const mr=BG.mr;X.drawImage(BG.moon,W*.84-mr*6,H*.26+cam*.16-mr*6,mr*12,mr*12);
+  const cy0=H*.12+cam*.22,cx0=-BG.cw*.3;X.drawImage(BG.cloud,cx0,cy0,BG.cw,BG.ch);X.drawImage(BG.cloud,cx0+BG.cw,cy0,BG.cw,BG.ch);
+  const RD=BG.rid;X.drawImage(RD[0].c,0,RD[0].top+cam*RD[0].p,W,H-RD[0].top+6);
+  X.save();X.globalCompositeOperation='lighter';glowDot(W*.5,H*.64+cam*.55,W*.6,'255,150,80',.05,X);X.restore();
+  X.drawImage(RD[1].c,0,RD[1].top+cam*RD[1].p,W,H-RD[1].top+6)}
 function frame(ts){if(EMBED&&ts-(S.lf||0)<28){requestAnimationFrame(frame);return}S.lf=ts;const t=ts/1000,dt=Math.min(.05,t-(S.last||t));S.last=t;S.t+=dt;const T=S.t;
   if(W<60||H<60){requestAnimationFrame(frame);return}
   /* กล้อง */
@@ -557,19 +569,15 @@ function frame(ts){if(EMBED&&ts-(S.lf||0)<28){requestAnimationFrame(frame);retur
   const LT=lights();
 
   g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);g.save();g.translate(0,-S.kb);
-  drawSky(cf);
-  const sy0=-CAMMAX*.16-20+cam*.16;g.drawImage(BG.stars,0,sy0,W,BG.sh);
+  skyLayers(cam,cf);const sy0=-CAMMAX*.16-20+cam*.16;
+  g.save();g.setTransform(1,0,0,1,0,0);g.translate(0,-S.kb*DPR);g.drawImage(BG.skyA,0,0);g.restore();
   g.save();g.globalCompositeOperation='lighter';for(const s of BG.tw){const a=.5+.5*Math.sin(T*s.v+s.p);glowDot(s.x,s.y+sy0,s.s*3.2,'230,236,255',.5*a*a)}g.restore();
-  const mr=BG.mr;g.drawImage(BG.moon,W*.84-mr*6,H*.26+cam*.16-mr*6,mr*12,mr*12);
   /* ดาวตก */
   SHOOT.next-=dt;if(!SHOOT.on&&SHOOT.next<0&&!RM){SHOOT.on=true;SHOOT.t=0;SHOOT.x=W*(.15+Math.random()*.6);SHOOT.y=H*(.05+Math.random()*.2);const a=.45+Math.random()*.35,v=Math.max(W,H)*.55;SHOOT.vx=Math.cos(a)*v;SHOOT.vy=Math.sin(a)*v;SHOOT.next=13+Math.random()*12}
   if(SHOOT.on){SHOOT.t+=dt;SHOOT.x+=SHOOT.vx*dt;SHOOT.y+=SHOOT.vy*dt;const a=Math.sin(Math.PI*clamp(SHOOT.t/1.1,0,1));const gr=g.createLinearGradient(SHOOT.x,SHOOT.y,SHOOT.x-SHOOT.vx*.18,SHOOT.y-SHOOT.vy*.18);gr.addColorStop(0,`rgba(255,255,255,${.9*a})`);gr.addColorStop(1,'rgba(200,215,255,0)');g.strokeStyle=gr;g.lineWidth=1.6;g.lineCap='round';g.beginPath();g.moveTo(SHOOT.x,SHOOT.y);g.lineTo(SHOOT.x-SHOOT.vx*.18,SHOOT.y-SHOOT.vy*.18);g.stroke();if(SHOOT.t>1.1)SHOOT.on=false}
   /* เมฆ */
-  const cx0=-((T*5)%BG.cw),cy0=H*.12+cam*.22;g.drawImage(BG.cloud,cx0,cy0,BG.cw,BG.ch);g.drawImage(BG.cloud,cx0+BG.cw,cy0,BG.cw,BG.ch);
   /* ภูเขา + หุบ */
-  const RD=BG.rid;g.drawImage(RD[0].c,0,RD[0].top+cam*RD[0].p,W,H-RD[0].top+6);
-  g.save();g.globalCompositeOperation='lighter';glowDot(W*.5,H*.64+cam*.55,W*.6,'255,150,80',.05);g.restore();
-  g.drawImage(RD[1].c,0,RD[1].top+cam*RD[1].p,W,H-RD[1].top+6);
+  const RD=BG.rid;g.save();g.setTransform(1,0,0,1,0,0);g.translate(0,-S.kb*DPR);g.drawImage(BG.skyB,0,0);g.restore();
   g.save();g.globalCompositeOperation='lighter';for(const v of BG.vil){const a=.55+.45*Math.sin(T*1.7+v.p);g.fillStyle=v.w?`rgba(255,196,120,${.75*a})`:`rgba(255,240,200,${.6*a})`;const vy=v.y+cam*.55;g.fillRect(v.x,vy,v.s,v.s);glowDot(v.x,vy,v.s*4,'255,170,90',.12*a)}g.restore();
   /* โคมไกลๆ */
   while(AMB.length<ambN)AMB.push(spawnAmb(false));
