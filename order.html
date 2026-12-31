@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e8e6e2">
+<meta name="theme-color" content="#f2e9dc">
 <meta name="robots" content="noindex,nofollow">
 <title>Net1ove · สั่งซื้อ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@500;600;700&family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Great+Vibes&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@500;600;700&family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Great+Vibes&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Mali:wght@500;600;700&family=Pattaya&family=Itim&display=swap" rel="stylesheet">
 <style>
 /* หน้าสั่งซื้อ + หน้าออเดอร์ของลูกค้า (ซินสั่ง 15 ธ.ค.) — ธีมเดียวกับหน้าร้าน: เทาอ่อนมุก ทอง แดง */
 :root{--bg:#e8e6e2;--ink:#25211e;--mute:rgba(37,33,30,.62);--line:rgba(37,33,30,.13);--gold:#a87d36;--red:#c22b3d;--ok:#2f8a5b;--ease:cubic-bezier(.22,1,.36,1);--f:"IBM Plex Sans Thai",system-ui,sans-serif}
@@ -133,15 +133,87 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
 .amt.bad input{border-color:var(--red)}
 .amt input::placeholder{font:500 16px var(--f);color:rgba(37,33,30,.38)}
 [hidden]{display:none!important}
+
+/* ===== ธีมลายเส้นน่ารัก ให้เข้ากับหน้าร้านใหม่ (ซินสั่ง 1 ม.ค. 2027) ===== */
+:root{--bg:#f2e9dc;--ink:#5b2614;--ink2:#7a3b22;--mute:rgba(91,38,20,.7);--line:rgba(91,38,20,.2);--gold:#c0412c;--red:#c0412c;--ok:#4c7a46;--yel:#f6cf5b;--cream:#fffaf2;
+  --f:"Itim",system-ui,sans-serif;--hd:"Pattaya","Itim",sans-serif;--wb:22px 17px 24px 15px/17px 24px 15px 22px;--sh:4px 5px 0 rgba(91,38,20,.14)}
+body{color:var(--ink);font-family:var(--f);background:linear-gradient(180deg,#f6eee2 0%,#f2e9dc 55%,#ede2d2 100%);background-attachment:fixed;font-synthesis:none}
+.top{height:72px}
+.brand{display:block;line-height:0}.brand .nlogo{display:block;width:118px;height:auto;overflow:visible}
+.nlogo .crayon{fill:none;stroke:var(--ink);stroke-width:22;stroke-linecap:round;stroke-linejoin:round}
+.back{background:var(--cream);border:2px solid var(--ink);font:400 15px var(--f);box-shadow:2px 3px 0 rgba(91,38,20,.14);transition:transform .15s var(--ease)}
+.back:active{transform:scale(.95)}.back svg{stroke-width:2.2}
+.hh{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+h1{font:400 clamp(30px,8vw,38px)/1.35 var(--hd);color:var(--ink);margin:10px 0 2px}
+.mute{color:var(--mute)}
+.mas{flex:none;width:76px;height:auto;margin:0 4px -26px 0;position:relative;z-index:2;transform-origin:50% 100%;animation:masB 3.2s ease-in-out infinite}
+.mas .ln{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.mas .wv{transform-origin:104px 70px;animation:masW 1.6s ease-in-out infinite}
+@keyframes masB{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes masW{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+.card{background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--wb);box-shadow:var(--sh)}
+.card h2{font:400 20px/1.4 var(--hd);color:var(--ink)}
+.num{background:var(--yel);color:var(--ink);border:2px solid var(--ink);font:400 14px var(--f);border-radius:50% 46% 52% 48%}
+.tpl b{font:400 22px/1.35 var(--hd)}
+.price,.plans .pp{font:400 22px var(--f);color:var(--red)}
+input[type=text],textarea,.pin{background:#fff;border:2px solid rgba(91,38,20,.45);border-radius:15px 12px 16px 11px;color:var(--ink);font-family:var(--f)}
+input[type=text]:focus,textarea:focus,.pin:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(246,207,91,.5)}
+input::placeholder,textarea::placeholder{color:rgba(91,38,20,.38)}
+#tNo{font:400 22px var(--f)!important;letter-spacing:.1em!important}
+.pin{font:400 28px/1 var(--f)}
+label.f span{color:var(--mute);font-size:15px}
+.btn{font:400 17px/1 var(--f)}
+.pri{background:var(--ink);color:#fff6ea;box-shadow:3px 4px 0 rgba(91,38,20,.22)}
+.pri:active{box-shadow:1px 1px 0 rgba(91,38,20,.22)}
+.gold{background:var(--yel);color:var(--ink);border:2.5px solid var(--ink);box-shadow:3px 4px 0 rgba(91,38,20,.18)}
+.gh{background:var(--cream);color:var(--ink);border:2px solid var(--ink)}
+.hours{background:#eef3e4;border:2px dashed #7e9b62;color:#3c5a2b;border-radius:var(--wb)}
+.hours b{font:400 17px/1.4 var(--f);color:#3c5a2b}.hours svg{stroke:#5f8248;stroke-width:2}
+.plans label{border:2px solid var(--line);border-radius:17px 14px 18px 13px;background:#fff;transition:border-color .2s,box-shadow .2s,background .2s,transform .15s var(--ease)}
+.plans label:active{transform:scale(.98)}
+.plans b{font:400 19px/1.3 var(--hd)}.plans small{color:var(--mute)}
+.plans input{accent-color:var(--ink)}
+.plans label:has(input:checked){border-color:var(--ink);background:#fff4d2;box-shadow:3px 4px 0 rgba(91,38,20,.18)}
+.qr{border:2.5px solid var(--ink);box-shadow:var(--sh)}
+.noqr{border:2px dashed rgba(91,38,20,.35)}
+.file{border:2.5px dashed rgba(91,38,20,.5);color:var(--ink);border-radius:var(--wb);background:#fff}
+.file.ok{border-color:var(--ok);border-style:solid}.file svg{stroke-width:1.8}
+label.f .amt span.b,.amt input{font:400 22px var(--f)}
+.ono{font:400 36px/1.1 var(--f);letter-spacing:.06em}
+.ocard .olab{font-size:14px}
+.cpy{border:2px solid var(--ink);font:400 14px var(--f);background:var(--cream)}.cpy svg{stroke-width:2}
+.steps li i{border:2px solid rgba(91,38,20,.35)}
+.steps li.now i{border-color:var(--ink);box-shadow:0 0 0 4px rgba(246,207,91,.55)}
+.steps li.done i{background:var(--ok);border-color:var(--ok)}
+.steps li.now{font-weight:400}
+.note{background:#fff4d2;border:2px dashed #d9a83a;border-radius:var(--wb)}
+.note.bad{background:#fbe3dc;border-color:#d98a73;color:#8d2a18}
+.warn{background:#fff4d2;border:2px solid #d9a83a;border-radius:var(--wb);color:#5a3a10}.warn b,.warn .dl{font-family:var(--f);font-weight:400}
+.msg.c{background:var(--ink);color:#fff6ea}
+.msg.s{background:#fff;border:2px solid var(--line)}
+.list a{color:var(--ink)}
+.list a b,.list a strong{font:400 19px var(--f);letter-spacing:.04em}
+.list .li{border-bottom:2px dashed var(--line)}
+.list .del{border:2px solid rgba(91,38,20,.35);color:var(--ink)}
+.sheet{background:rgba(60,28,12,.5)}
+.sheet .in{background:var(--cream);border:2.5px solid var(--ink);border-radius:26px 22px 28px 20px}
+.sheet h3{font:400 24px/1.3 var(--hd)}.sheet .no{font:400 32px/1.1 var(--f)}
+.sheet .it i{background:var(--yel);color:var(--ink);border:2px solid var(--ink);font:400 14px var(--f)}
+.sheet .it b{font:400 17px/1.4 var(--f)}
+.toast{background:var(--ink);color:#fff6ea;font-family:var(--f)}
+.busy{background:rgba(242,233,220,.88);color:var(--ink);font-weight:400}
+.thx{font-family:var(--f);font-weight:400;color:var(--ink2);border-top:2px dashed var(--line)}
+section>h2{font:400 20px var(--hd)!important;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.mas,.mas .wv{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="brand" href="shop/">Net<i style="font-variant-numeric:lining-nums">1ove</i></a><a class="back" href="shop/" id="toShop"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>หน้าร้าน</a></div>
+  <div class="top"><a class="brand" href="shop/" aria-label="Net1ove"><svg class="nlogo" viewBox="18 46 878 222" aria-label="Net1ove" role="img"><ellipse cx="610" cy="190" rx="56" ry="60" fill="#e8b23f" opacity=".9"/><g class="crayon"><path d="M40 250V70l110 180V60"/><path d="M200 190h100q0-60-50-60t-52 62q2 58 56 58q30 0 44-20"/><path d="M370 70v150q0 30 30 30M335 135h80"/><path d="M470 110l40-40v180"/><ellipse cx="610" cy="190" rx="58" ry="62"/><path d="M694 130l40 120l40-120"/><path d="M814 190h56q0-60-30-60t-30 62q2 58 34 58q20 0 26-14"/></g></svg></a><a class="back" href="shop/" id="toShop"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>หน้าร้าน</a></div>
 
   <!-- 1) สั่งซื้อใหม่ ?tpl= -->
   <section id="buy" hidden>
-    <h1>สั่งซื้อ</h1><p class="mute">จ่ายเงิน ส่งสลิป แล้วกรอกข้อมูลได้เลย</p>
+    <div class="hh"><h1>สั่งซื้อ</h1><svg class="mas" viewBox="0 6 124 140" aria-hidden="true"><g class="ln" stroke-width="3.4"><path d="M44 118q-2 14-6 20q-6 2-10 0"/><path d="M76 118q2 14 6 20q6 2 10 0"/><path d="M14 46q-1-7 6-7l80 2q7 0 6 7l-3 62q0 7-7 7l-72-1q-7 0-7-7z" fill="#fff9ef"/><path d="M16 44l44 34l44-34"/><path d="M36 92q3 6 8 0M72 92q3 6 8 0" stroke-width="3"/><circle cx="40" cy="80" r="3.4" fill="#5b2614" stroke="none"/><circle cx="76" cy="80" r="3.4" fill="#5b2614" stroke="none"/><path d="M52 92q6 6 12 0"/><ellipse cx="30" cy="92" rx="6" ry="3.6" fill="#e9a08c" stroke="none" opacity=".7"/><ellipse cx="86" cy="92" rx="6" ry="3.6" fill="#e9a08c" stroke="none" opacity=".7"/><path d="M16 70q-14 6-12 18"/><g class="wv"><path d="M104 70q14-8 12-22"/><path d="M108 40c-6-6-2-13 4-9c4-6 11-1 6 6c-3 4-6 5-10 3z" fill="#c0412c" stroke-width="2.6"/></g><path d="M56 26q4-12 12-10q-2 8-12 10zM56 26q-10-6-6-14q8 4 6 14z" stroke-width="2.8"/></g></g></g><g id="niO"><ellipse class="nio nio2" cx="610" cy="190" rx="57" ry="61" fill="#e9b74d"/><g class="crayon cw"><ellipse class="wr" style="--k:4" pathLength="1" cx="610" cy="190" rx="58" ry="62"/></g></svg></div><p class="mute">จ่ายเงิน ส่งสลิป แล้วกรอกข้อมูลได้เลย</p>
     <div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>ร้านเปิด 09:00 – 21:00 น. ทุกวัน</b>ในเวลาทำการ ร้านจะอนุมัติออเดอร์ภายใน 1 ชั่วโมง หากเกิน 1 ชั่วโมง ทักแชทร้านหน้าออเดอร์หรือทัก <span class="nw">IG: <a href="https://www.instagram.com/net1ove/" target="_blank" rel="noopener">net1ove</a></span> ได้เลยนะคะ</div></div>
     <div class="card"><div class="tpl"><div><div class="mute">แบบที่เลือก</div><b id="bName"></b><span class="sw" id="bSw"></span></div></div></div>
     <div class="card"><h2><span class="num">1</span>เลือกแพ็กเกจ</h2>
@@ -190,7 +262,7 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
 
   <!-- 3) ไม่มีพารามิเตอร์: ออเดอร์ในเครื่องนี้ -->
   <section id="list" hidden>
-    <h1>ติดตามออเดอร์</h1><p class="mute">ใส่เลขออเดอร์ และรหัส 4 หลักที่ตั้งไว้ตอนสั่งซื้อ</p>
+    <div class="hh"><h1>ติดตามออเดอร์</h1><svg class="mas" viewBox="0 6 124 140" aria-hidden="true"><g class="ln" stroke-width="3.4"><path d="M44 118q-2 14-6 20q-6 2-10 0"/><path d="M76 118q2 14 6 20q6 2 10 0"/><path d="M14 46q-1-7 6-7l80 2q7 0 6 7l-3 62q0 7-7 7l-72-1q-7 0-7-7z" fill="#fff9ef"/><path d="M16 44l44 34l44-34"/><path d="M36 92q3 6 8 0M72 92q3 6 8 0" stroke-width="3"/><circle cx="40" cy="80" r="3.4" fill="#5b2614" stroke="none"/><circle cx="76" cy="80" r="3.4" fill="#5b2614" stroke="none"/><path d="M52 92q6 6 12 0"/><ellipse cx="30" cy="92" rx="6" ry="3.6" fill="#e9a08c" stroke="none" opacity=".7"/><ellipse cx="86" cy="92" rx="6" ry="3.6" fill="#e9a08c" stroke="none" opacity=".7"/><path d="M16 70q-14 6-12 18"/><g class="wv"><path d="M104 70q14-8 12-22"/><path d="M108 40c-6-6-2-13 4-9c4-6 11-1 6 6c-3 4-6 5-10 3z" fill="#c0412c" stroke-width="2.6"/></g><path d="M56 26q4-12 12-10q-2 8-12 10zM56 26q-10-6-6-14q8 4 6 14z" stroke-width="2.8"/></g></g></g><g id="niO"><ellipse class="nio nio2" cx="610" cy="190" rx="57" ry="61" fill="#e9b74d"/><g class="crayon cw"><ellipse class="wr" style="--k:4" pathLength="1" cx="610" cy="190" rx="58" ry="62"/></g></svg></div><p class="mute">ใส่เลขออเดอร์ และรหัส 4 หลักที่ตั้งไว้ตอนสั่งซื้อ</p>
     <div class="card"><label class="f" style="display:block"><span>เลขออเดอร์ (8 ตัว)</span><input type="text" id="tNo" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="เช่น 1A2B3C4D" style="font:700 20px var(--f);letter-spacing:.08em;text-transform:uppercase"></label>
       <label class="f" style="display:block;margin-top:12px"><span>รหัส 4 หลัก</span><input class="pin" type="tel" inputmode="numeric" id="tPin" maxlength="4" autocomplete="off" placeholder="••••"></label>
       <button class="btn pri full" type="button" id="tGo">ดูออเดอร์</button>
