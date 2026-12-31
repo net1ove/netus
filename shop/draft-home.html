@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Net1ove · แบบร่างหน้าแรก</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Gochi+Hand&family=Itim&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Gochi+Hand&family=Itim&family=Sriracha&family=Mitr:wght@400;600&family=Kanit:wght@400;700&family=Kodchasan:wght@500;700&family=Pattaya&display=swap" rel="stylesheet">
 <style>
 /* แบบร่างหน้าแรกลายเส้น (ซินสั่ง 31 ธ.ค.) — ยังไม่ใช้ในเว็บจริง */
 :root{--ink:#5b2614;--ink2:#7a3b22;--cream:#f2e9dc;--cream2:#ebe0d0;--soft:#d9c6ad;--hand:'Gochi Hand','Mali',cursive;--th:'Mali','Itim',sans-serif}
@@ -66,18 +66,29 @@ svg{overflow:visible}
 #B .cloud{position:absolute;animation:drift 26s linear infinite}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(120vw)}}
 
-/* ===== แบบ C: ตัวอักษรสีเทียน ===== */
-#C{background:linear-gradient(180deg,#f3d9b0 0%,#f4e5cc 55%,var(--cream) 100%)}
-#C .big{position:absolute;left:50%;top:13%;transform:translateX(-50%);width:min(90vw,860px)}
-#C .big svg{width:100%;display:block}
-#C .crayon{fill:none;stroke:#2c1810;stroke-width:22;stroke-linecap:round;stroke-linejoin:round}
-#C .conf{position:absolute;width:6px;height:6px;border-radius:2px;animation:cf var(--d) linear infinite;animation-delay:var(--dl);opacity:.85}
+/* ===== แบบ C: ตัวอักษรสีเทียน (หลายแบบ C1–C6) ===== */
+.vc{background:linear-gradient(180deg,#f3d9b0 0%,#f4e5cc 55%,var(--cream) 100%);--hf:'Sriracha';--bf:'Sriracha'}
+.vc.on{display:flex;flex-direction:column;justify-content:center;padding:64px 0 40px}
+.vc .big{position:relative;flex:none;margin:0 auto clamp(96px,28vw,150px);width:min(90vw,860px)}
+.vc .big>svg{width:100%;display:block}
+.vc .crayon{fill:none;stroke:var(--cc,#1f0e07);stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+.vc .conf{position:absolute;width:6px;height:6px;border-radius:2px;animation:cf var(--d) linear infinite;animation-delay:var(--dl);opacity:.85}
+.vc .conf.r{border-radius:50%}
 @keyframes cf{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
-#C .txt{position:absolute;left:7%;right:7%;bottom:calc(env(safe-area-inset-bottom) + 50px)}
-#C .txt h2{margin:0;font:400 clamp(34px,9vw,54px)/1.05 var(--hand)}
-#C .txt p{margin:8px 0 18px;font:500 15px/1.6 var(--th);color:var(--ink2);max-width:420px}
-#C .hang{position:absolute;width:min(24vw,130px);transform-origin:50% 0;animation:swing 2.6s ease-in-out infinite}
-@keyframes swing{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg)}}
+.vc .txt{position:relative;padding:0 7%}
+.vc .txt h2{margin:0;font:400 clamp(34px,9vw,54px)/1.15 var(--hf),sans-serif;color:var(--ink)}
+.vc .txt p{margin:10px 0 18px;font:400 16px/1.6 var(--bf),sans-serif;color:var(--ink2);max-width:430px}
+.vc .cta{font-family:var(--bf),sans-serif}
+.vc.ctr .txt{text-align:center}.vc.ctr .txt p{margin-left:auto;margin-right:auto}
+.vc .hl{background:linear-gradient(transparent 52%,#f6cf5b 52%,#f6cf5b 90%,transparent 90%);padding:0 .1em}
+.vc .hang{position:absolute;width:clamp(64px,16vw,104px);margin-left:calc(clamp(64px,16vw,104px) / -2);transform-origin:50% 0;animation:swing 2.8s ease-in-out infinite}
+.vc .hang svg{display:block;width:100%}
+.vc .peg{transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+#C2{background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1.3' fill='%23d3c1aa'/%3E%3C/svg%3E")}
+#C3{background:linear-gradient(180deg,#f7eddd,#f1e2cc)}
+#C5{background:linear-gradient(180deg,#f9e0d9 0%,#f6e8dc 60%,#f4ecdf 100%)}
+#C6{background:#e9d4b3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke='%23c9ac83' stroke-width='.8' opacity='.55' fill='none'%3E%3Cpath d='M8 20q14 3 26-2M60 70q12 4 24 0M90 18q8 6 20 4M20 96q10-4 22 1M70 108q8 2 16-3'/%3E%3C/g%3E%3C/svg%3E")}
 
 /* ===== แบบ D: กระดานเมนูของขวัญ ===== */
 #D{background:#f7eee6}
@@ -100,8 +111,9 @@ svg{overflow:visible}
 @media (min-width:900px) and (min-aspect-ratio:1/1){
   #A .mid{width:520px}
   #B .stage{height:66%}
-  #C .big{top:9%;width:min(70vw,860px)}
-  #C .txt{left:8%;bottom:9%}
+  .vc .big{width:min(70vw,860px)}
+  .vc .txt{padding:0 8%}
+  .vc.ctr .txt{padding:0 20%}
   #D .board{left:30%;top:50%;transform:translate(-50%,-50%);width:min(46vw,520px)}
   #D .open{left:74%;bottom:auto;top:44%;width:min(30vw,340px)}
 }
@@ -116,20 +128,25 @@ svg{overflow:visible}
     <filter id="w1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter>
     <filter id="w2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter>
     <!-- เนื้อสีเทียน -->
-    <filter id="cr0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="2" result="t"/><feDisplacementMap in="g" in2="t" scale="5"/></filter>
-    <filter id="cr1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="t"/><feDisplacementMap in="g" in2="t" scale="5"/></filter>
+    <filter id="cr0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.45" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="2" result="t"/><feDisplacementMap in="g" in2="t" scale="5"/></filter>
+    <filter id="cr1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.45" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="t"/><feDisplacementMap in="g" in2="t" scale="5"/></filter>
   </defs>
 </svg>
 
-<nav id="pick"><button data-v="A" class="on">A</button><button data-v="B">B</button><button data-v="C">C</button><button data-v="D">D</button></nav>
+<nav id="pick"><button data-v="C1" class="on">C1</button><button data-v="C2">C2</button><button data-v="C3">C3</button><button data-v="C4">C4</button><button data-v="C5">C5</button><button data-v="C6">C6</button></nav>
 <div id="tag"></div>
 
 <!-- A -->
-<section class="v on" id="A" data-name="แบบ A · สติกเกอร์ลายเส้นรอบชื่อร้าน · แตะของได้"></section>
+<section class="v" id="A" data-name="แบบ A · สติกเกอร์ลายเส้นรอบชื่อร้าน · แตะของได้"></section>
 <!-- B -->
 <section class="v" id="B" data-name="แบบ B · น้องซองตัวการ์ตูนของร้าน เดินส่งจดหมาย"></section>
 <!-- C -->
-<section class="v" id="C" data-name="แบบ C · ชื่อร้านสีเทียนตัวใหญ่ + น้องซองห้อยตัวอักษร"></section>
+<section class="v vc" id="C1" data-name="C1 · แบบเดิมที่แก้แล้ว · ฟอนต์ Sriracha" style="--hf:'Sriracha';--bf:'Sriracha'"></section>
+<section class="v vc ctr" id="C2" data-name="C2 · จัดกลาง กระดาษจุด · ฟอนต์ Itim" style="--hf:'Itim';--bf:'Itim'"></section>
+<section class="v vc" id="C3" data-name="C3 · ราวเชือกหนีบของ · ฟอนต์ Mitr" style="--hf:'Mitr';--bf:'Mitr'"></section>
+<section class="v vc" id="C4" data-name="C4 · ปากกาเน้นสีเหลือง · ฟอนต์ Kanit" style="--hf:'Kanit';--bf:'Kanit'"></section>
+<section class="v vc" id="C5" data-name="C5 · ตัวอักษรสติกเกอร์ชมพู · ฟอนต์ Kodchasan" style="--hf:'Kodchasan';--bf:'Kodchasan'"></section>
+<section class="v vc" id="C6" data-name="C6 · กระดาษคราฟต์ หัวใจแดง · ฟอนต์ Pattaya + Itim" style="--hf:'Pattaya';--bf:'Itim';--cc:#4a1a0c"></section>
 <!-- D -->
 <section class="v" id="D" data-name="แบบ D · กระดานเมนูของขวัญแบบร้านคาเฟ่"></section>
 
@@ -197,22 +214,42 @@ const edge='<svg class="edge boil" viewBox="0 0 200 56" preserveAspectRatio="non
 })();
 
 /* ===== C ===== */
-(()=>{const C=$('#C');const cols=['#c0412c','#4c7a46','#e2a93b','#5b2614','#e9a08c'];let h='';
- for(let i=0;i<26;i++)h+=`<i class="conf" style="left:${Math.random()*100}%;background:${cols[i%5]};--d:${7+Math.random()*7}s;--dl:-${Math.random()*14}s"></i>`;
- /* ตัวอักษร N e t 1 o v e แบบสีเทียน */
- h+=`<div class="big"><svg viewBox="0 0 860 300"><g class="crayon" filter="url(#cr0)" id="cw">
-  <path d="M40 250V70l110 180V60"/>
+/* ===== C1–C6: ชื่อร้านสีเทียน + น้องซองห้อย ===== */
+const LET=`<path d="M40 250V70l110 180V60"/>
   <path d="M200 190h100q0-60-50-60t-52 62q2 58 56 58q30 0 44-20"/>
   <path d="M370 70v150q0 30 30 30M335 135h80"/>
   <path d="M470 110l40-40v180"/>
-  <ellipse cx="610" cy="190" rx="56" ry="60" fill="#e8b23f" stroke="none" opacity=".9"/><ellipse cx="610" cy="190" rx="58" ry="62"/>
+  <ellipse cx="610" cy="190" rx="58" ry="62"/>
   <path d="M700 130l40 120l40-120"/>
-  <path d="M800 190h56q0-60-30-60t-30 62q2 58 34 58q20 0 26-14" />
- </g></svg>
- <div class="hang" style="left:calc(58.6% - min(15vw,75px));top:83%;width:min(30vw,150px)"><svg viewBox="0 0 120 190"><path class="ln" d="M60 0v30"/><g transform="translate(0,34)">${mascot().replace('<svg viewBox="0 0 120 150" class="boil">','<g>').replace(/<\/svg>$/,'</g>')}</g></svg></div></div>`;
- h+=`<div class="txt"><h2>ส่งของขวัญ<br>เป็นลิงก์</h2><p>ใส่รูป ข้อความ และเพลงของคุณ แฟนเปิดแล้วได้แกะ ได้เป่า ได้เล่นเอง</p><button class="cta" type="button">${edge}เลือกของขวัญ →</button> <button class="cta line" type="button">${edge}ดูตัวอย่าง</button></div>`;
- C.innerHTML=h;
-})();
+  <path d="M800 190h56q0-60-30-60t-30 62q2 58 34 58q20 0 26-14"/>`;
+const STR='#6b3a22';
+const knotWrap=(x,y)=>`<g fill="none" stroke="${STR}" stroke-width="3.2" stroke-linecap="round"><ellipse cx="${x}" cy="${y}" rx="17" ry="6"/><path d="M${x-4} ${y+4}q-6 6-3 11M${x+4} ${y+4}q7 5 4 11"/></g>`;
+const knotLoop=(x,y)=>`<g fill="none" stroke="${STR}" stroke-width="3.2" stroke-linecap="round"><circle cx="${x}" cy="${y-4}" r="7"/><path d="M${x-3} ${y+2}q-5 6-2 10"/></g>`;
+const masInner=()=>mascot().replace('<svg viewBox="0 0 120 150" class="boil">','<g>').replace(/<\/svg>$/,'</g>');
+const hangEl=(x,y,vh,len=70,dl=0)=>`<div class="hang" style="left:${(x/860*100).toFixed(2)}%;top:${(y/vh*100).toFixed(2)}%;animation-delay:${dl}s"><svg viewBox="0 0 120 ${len+150}"><path fill="none" stroke="${STR}" stroke-width="2.6" stroke-linecap="round" d="M60 0q4 ${len/2} -2 ${len}"/><g transform="translate(0,${len-12})">${masInner()}</g></svg></div>`;
+const confetti=(round)=>{const cols=['#c0412c','#4c7a46','#e2a93b','#5b2614','#e9a08c'];let h='';for(let i=0;i<24;i++)h+=`<i class="conf${round?' r':''}" style="left:${Math.random()*100}%;background:${cols[i%5]};--d:${7+Math.random()*7}s;--dl:-${Math.random()*14}s"></i>`;return h};
+const TXT=(h2,btn2=true)=>`<div class="txt"><h2>${h2}</h2><p>ใส่รูป ข้อความ และเพลงของคุณ แฟนเปิดแล้วได้แกะ ได้เป่า ได้เล่นเอง</p><button class="cta" type="button">${edge}เลือกของขวัญ →</button>${btn2?` <button class="cta line" type="button">${edge}ดูตัวอย่าง</button>`:''}</div>`;
+function buildC(id,{vh=300,under='',over='',ofill='#e8b23f',hang,after='',h2='ส่งของขวัญ<br>เป็นลิงก์',round=false}){
+ const C=document.getElementById(id);
+ C.innerHTML=confetti(round)+`<div class="big"><svg viewBox="0 0 860 ${vh}">${under}<ellipse cx="610" cy="190" rx="56" ry="60" fill="${ofill}" opacity=".9"/><g class="crayon cw" filter="url(#cr0)">${LET}</g>${over}</svg>${hang}${after}</div>`+TXT(h2);
+}
+/* C1 เดิม (แก้แล้ว): ผูกที่เลข 1 */
+buildC('C1',{over:knotWrap(510,232),hang:hangEl(510,232,300)});
+/* C2 จัดกลาง: ห้อยจากปลายตัว t */
+buildC('C2',{round:true,over:knotLoop(402,250),hang:hangEl(402,250,300,60)});
+/* C3 ราวเชือก: เชือกโค้งใต้ชื่อร้าน หนีบของเล็กๆ */
+(()=>{const vh=400,y=t=>(1-t)*(1-t)*262+2*t*(1-t)*362+t*t*262,x=t=>40+812*t;
+ let over=`<path d="M40 262Q446 362 852 262" fill="none" stroke="${STR}" stroke-width="3"/><g fill="${STR}"><circle cx="40" cy="262" r="6"/><circle cx="852" cy="262" r="6"/></g>`;
+ const items=[['photo',.14],['heart',.3],['env',.7],['star',.86]];
+ let after='';items.forEach(([k,t],i)=>{const X=x(t),Y=y(t);after+=`<div class="peg" style="position:absolute;left:${(X/860*100).toFixed(2)}%;top:${(Y/vh*100).toFixed(2)}%;width:clamp(30px,8vw,58px);margin-left:calc(clamp(30px,8vw,58px) / -2);animation-delay:-${i*.7}s"><svg viewBox="0 0 100 130" style="display:block;width:100%"><rect x="44" y="-6" width="12" height="26" rx="3" fill="#c98b5b" stroke="${STR}" stroke-width="3"/><g transform="translate(0,22)">${ico(k).replace(/^<svg[^>]*>/,'<g class="ln">').replace(/<\/svg>$/,'</g>')}</g></svg></div>`});
+ buildC('C3',{vh,over,hang:hangEl(446,312,vh,40),after});})();
+/* C4 ปากกาเน้น: แถบเหลืองหลัง 1ove + เส้นแดงใต้ชื่อ ห้อยจากปลาย e */
+buildC('C4',{ofill:'none',under:`<path d="M455 160l60-18l-40 40l90-40l-70 70l110-70l-80 90l120-80l-70 80l110-70l-40 60l70-40" fill="none" stroke="#f3c94a" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity=".85" filter="url(#cr1)"/>`,
+ over:`<path d="M40 286q200-22 420-6t380-8" fill="none" stroke="#c0412c" stroke-width="10" stroke-linecap="round" filter="url(#cr1)"/>`+knotLoop(826,246),hang:hangEl(826,246,300,64),h2:'ส่งของขวัญ<br><span class="hl">เป็นลิงก์</span>'});
+/* C5 สติกเกอร์: ขอบขาวรอบตัวอักษร o ชมพู ห้อยจากปลาย v */
+buildC('C5',{ofill:'#f2a7b5',under:`<g fill="none" stroke="#fffaf3" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 6px 8px rgba(120,60,40,.18))">${LET}<ellipse cx="610" cy="190" rx="58" ry="62" fill="#fffaf3"/></g>`,over:knotLoop(740,252),hang:hangEl(740,252,300,66)});
+/* C6 กระดาษคราฟต์: o เป็นหัวใจแดง ห้อยจากขาตัว N */
+buildC('C6',{ofill:'none',under:`<path d="M610 246C566 214 548 186 554 162C560 140 592 134 610 160C628 134 660 140 666 162C672 186 654 214 610 246Z" fill="#c0412c" opacity=".9" filter="url(#cr1)"/>`,over:knotLoop(150,250),hang:hangEl(150,250,300,70)});
 
 /* ===== D ===== */
 (()=>{const D=$('#D');const rows=[['cake','จดหมายวันเกิด','ซองผนึกครั่ง เค้กเป่าเทียน','Birthday'],['lantern','โคมลอยขอพร','ปล่อยโคมพร้อมคำอธิษฐาน','New Year'],['gift','กล่องความทรงจำ','ไขรหัส เปิดกล่องของเรา','Anniv.'],['env','จดหมายยับ','รีดจดหมายให้เรียบ','Sorry'],['heart','แวะบ้านเพื่อน','สมุดภาพของเพื่อนซี้','Friend']];
@@ -226,7 +263,7 @@ const edge='<svg class="edge boil" viewBox="0 0 200 56" preserveAspectRatio="non
 
 /* ===== เส้นสั่น: สลับฟิลเตอร์ ~8 ครั้งต่อวินาที ===== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let fi=0;
-function boil(){const v=document.querySelector('.v.on');v.querySelectorAll('svg.boil').forEach(s=>s.setAttribute('filter',`url(#w${fi})`));const cw=document.getElementById('cw');if(cw&&v.id==='C')cw.setAttribute('filter',`url(#cr${fi%2})`);fi=(fi+1)%3}
+function boil(){const v=document.querySelector('.v.on');if(!v)return;v.querySelectorAll('svg.boil').forEach(s=>s.setAttribute('filter',`url(#w${fi})`));v.querySelectorAll('.cw').forEach(c=>c.setAttribute('filter',`url(#cr${fi%2})`));fi=(fi+1)%3}
 boil();if(!RM)setInterval(boil,125);
 
 /* เสียงแตะเบาๆ */
@@ -235,7 +272,7 @@ let AC;function tick(){try{AC=AC||new (window.AudioContext||window.webkitAudioCo
 /* สลับแบบ */
 function show(id){document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('#pick button').forEach(b=>b.classList.toggle('on',b.dataset.v===id));$('#tag').textContent=$('#'+id).dataset.name;document.body.classList.toggle('bar-dark',false);boil();try{history.replaceState(null,'','#'+id)}catch(e){}}
 document.querySelectorAll('#pick button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
-show(/^#[ABCD]$/.test(location.hash)?location.hash.slice(1):'A');
+show(/^#(A|B|D|C[1-6])$/.test(location.hash)?location.hash.slice(1):'C1');
 </script>
 </body>
 </html>
