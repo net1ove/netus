@@ -396,8 +396,8 @@ svg.boil{overflow:visible}
 
 /* หัวเว็บ */
 header{align-items:center}
-.brand{font:0/0 a;color:transparent}.brand .nlogo{display:block;width:128px;height:auto}
-.brand .nlogo .crayon{stroke-width:30}
+.brand{font:0/0 a;color:transparent}.brand .nlogo{display:block;width:150px;height:auto;overflow:visible}
+.brand .nlogo .crayon{stroke-width:21}
 header small{font:400 13px/1.4 var(--sa);color:var(--mute)}
 .track{background:var(--ink)!important;color:#fff6ea!important;font:400 14px/1 var(--sa)!important;box-shadow:3px 4px 0 rgba(91,38,20,.18)!important;border-radius:999px}
 
@@ -497,13 +497,8 @@ html.intro .songs{opacity:0;pointer-events:none}
 @keyframes niWr{0%{opacity:0;stroke-dashoffset:1}2%{opacity:1}to{opacity:1;stroke-dashoffset:0}}
 #intro .nio{opacity:0;transform-box:fill-box;transform-origin:center;animation:niPop .5s cubic-bezier(.34,1.56,.64,1) 1.65s forwards}
 @keyframes niPop{from{opacity:0;transform:scale(.4)}to{opacity:.9;transform:none}}
-#intro .nik{opacity:0;animation:niFade .3s ease 2.2s forwards}
-#intro .nih{position:absolute;left:59.3%;top:77.3%;width:clamp(64px,16vw,104px);margin-left:calc(clamp(64px,16vw,104px) / -2);opacity:0;transform-origin:50% 0;animation:niDrop .8s cubic-bezier(.34,1.56,.64,1) 2.3s forwards}
-@keyframes niDrop{from{opacity:0;transform:scaleY(.2)}40%{opacity:1}to{opacity:1;transform:none}}
-#intro .hang{width:100%;transform-origin:50% 0;animation:niSw 2.8s ease-in-out 3.1s infinite}
-#intro .hang svg{display:block;width:100%}
-@keyframes niSw{0%,100%{transform:rotate(0)}25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
-#intro .nit{position:relative;padding:0 7%;opacity:0;transform:translateY(14px);animation:niUp .7s var(--ease) 2.6s forwards}
+#intro .nik{opacity:0;transform-box:fill-box;transform-origin:center}
+#intro .nit{position:relative;padding:0 7%;opacity:0;transform:translateY(14px);animation:niUp .8s var(--ease) 3.4s forwards}
 @keyframes niUp{to{opacity:1;transform:none}}
 @keyframes niFade{to{opacity:1}}
 #intro .nit h2{margin:0;font:400 clamp(34px,9vw,54px)/1.15 var(--hd);color:var(--ink)}
@@ -514,16 +509,15 @@ html.intro .songs{opacity:0;pointer-events:none}
 #intro .cta .edge{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);pointer-events:none}
 #intro .conf{position:absolute;top:0;width:6px;height:6px;border-radius:2px;animation:niCf var(--d) linear infinite;animation-delay:var(--dl);opacity:.85;pointer-events:none}
 @keyframes niCf{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
-#intro.go .nih{animation:none;opacity:1}
-#intro.go .hang{animation:niJump .6s cubic-bezier(.3,.7,.3,1) forwards}
-@keyframes niJump{30%{transform:translateY(8px) scale(1.06,.9)}to{transform:translateY(-40px) scale(.9);opacity:0}}
 #intro.bye{opacity:0;transform:translateY(-3%);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 @media (min-width:900px) and (min-aspect-ratio:1/1){
   #intro .nib{width:min(70vw,860px,calc((100vh - 360px) * 2.866));margin-bottom:22px}
   #intro .nit{padding:0 48% 0 8%}
 }
-@media (prefers-reduced-motion:reduce){#intro .wr{stroke-dashoffset:0;opacity:1}#intro .nio,#intro .nik,#intro .nih,#intro .nit{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#intro .wr{stroke-dashoffset:0;opacity:1}#intro .nio,#intro .nit{opacity:1;transform:none}}
 .ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#intro .nis{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;pointer-events:none}
+#intro.go .nis{opacity:0;transform:translateY(-16px);transition:opacity .4s var(--ease),transform .5s var(--ease)}
 </style>
 </head>
 <body>
@@ -539,7 +533,7 @@ html.intro .songs{opacity:0;pointer-events:none}
 </defs></svg>
 <div id="intro" aria-label="หน้าแรก Net1ove">
   <div class="nib"><svg viewBox="0 0 860 300" aria-label="Net1ove" role="img"><ellipse class="nio" cx="610" cy="190" rx="56" ry="60" fill="#e8b23f"/><g class="crayon cw" filter="url(#dcr0)"><path class="wr" style="--k:0" pathLength="1" d="M40 250V70l110 180V60"/><path class="wr" style="--k:1" pathLength="1" d="M200 190h100q0-60-50-60t-52 62q2 58 56 58q30 0 44-20"/><path class="wr" style="--k:2" pathLength="1" d="M370 70v150q0 30 30 30M335 135h80"/><path class="wr" style="--k:3" pathLength="1" d="M470 110l40-40v180"/><ellipse class="wr" style="--k:4" pathLength="1" cx="610" cy="190" rx="58" ry="62"/><path class="wr" style="--k:5" pathLength="1" d="M700 130l40 120l40-120"/><path class="wr" style="--k:6" pathLength="1" d="M800 190h56q0-60-30-60t-30 62q2 58 34 58q20 0 26-14"/></g><g class="nik" fill="none" stroke="#6b3a22" stroke-width="3.2" stroke-linecap="round"><ellipse cx="510" cy="232" rx="17" ry="6"/><path d="M506 236q-6 6-3 11M514 236q7 5 4 11"/></g></svg>
-    <div class="nih"><div class="hang"><svg class="boil" viewBox="0 0 120 220" aria-hidden="true"><path fill="none" stroke="#6b3a22" stroke-width="2.6" stroke-linecap="round" d="M60 0q4 35 -2 70"/><g transform="translate(0,58)"><g class="ln" stroke-width="3.4"><g><path d="M44 118q-2 14-6 20q-6 2-10 0"/><path d="M76 118q2 14 6 20q6 2 10 0"/><path d="M14 46q-1-7 6-7l80 2q7 0 6 7l-3 62q0 7-7 7l-72-1q-7 0-7-7z" fill="#fff9ef"/><path d="M16 44l44 34l44-34"/><path d="M36 92q3 6 8 0M72 92q3 6 8 0" stroke-width="3"/><circle cx="40" cy="80" r="3.4" fill="#5b2614" stroke="none"/><circle cx="76" cy="80" r="3.4" fill="#5b2614" stroke="none"/><path d="M52 92q6 6 12 0"/><ellipse cx="30" cy="92" rx="6" ry="3.6" fill="#e9a08c" stroke="none" opacity=".7"/><ellipse cx="86" cy="92" rx="6" ry="3.6" fill="#e9a08c" stroke="none" opacity=".7"/><path d="M16 70q-14 6-12 18"/><path d="M104 70q14-8 12-22"/><path d="M108 40c-6-6-2-13 4-9c4-6 11-1 6 6c-3 4-6 5-10 3z" fill="#c0412c" stroke-width="2.6"/><path d="M56 26q4-12 12-10q-2 8-12 10zM56 26q-10-6-6-14q8 4 6 14z" stroke-width="2.8"/></g></g></g></svg></div></div></div>
+    <svg class="nis boil" id="niS" viewBox="0 0 860 560" aria-hidden="true"><path id="niR" fill="none" stroke="#6b3a22" stroke-width="2.8" stroke-linecap="round" d=""/><ellipse id="niL" fill="none" stroke="#6b3a22" stroke-width="2.8" rx="0" ry="0"/><g id="niM" opacity="0"><g class="ln" stroke-width="3.4"><path d="M44 118q-2 14-6 20q-6 2-10 0"/><path d="M76 118q2 14 6 20q6 2 10 0"/><path d="M14 46q-1-7 6-7l80 2q7 0 6 7l-3 62q0 7-7 7l-72-1q-7 0-7-7z" fill="#fff9ef"/><path d="M16 44l44 34l44-34"/><path d="M36 92q3 6 8 0M72 92q3 6 8 0" stroke-width="3"/><circle cx="40" cy="80" r="3.4" fill="#5b2614" stroke="none"/><circle cx="76" cy="80" r="3.4" fill="#5b2614" stroke="none"/><path d="M52 92q6 6 12 0"/><ellipse cx="30" cy="92" rx="6" ry="3.6" fill="#e9a08c" stroke="none" opacity=".7"/><ellipse cx="86" cy="92" rx="6" ry="3.6" fill="#e9a08c" stroke="none" opacity=".7"/><path id="niA" d="M16 70q-14 6-12 18"/><path d="M104 70q14-8 12-22"/><path d="M108 40c-6-6-2-13 4-9c4-6 11-1 6 6c-3 4-6 5-10 3z" fill="#c0412c" stroke-width="2.6"/><path d="M56 26q4-12 12-10q-2 8-12 10zM56 26q-10-6-6-14q8 4 6 14z" stroke-width="2.8"/></g></g></svg></div>
   <div class="nit"><h2>ส่งของขวัญ<br>เป็นลิงก์</h2><p>ใส่รูป ข้อความ และเพลงของคุณ แฟนเปิดแล้วได้แกะ ได้เป่า ได้เล่นเอง</p><button class="cta" type="button" id="niGo"><svg class="edge boil" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="dl" stroke-width="2.4" d="M28 4Q4 4 4 28T28 52L172 53Q196 52 196 28T172 4Z"/></svg>เลือกของขวัญ →</button> <a class="cta line" href="../order.html"><svg class="edge boil" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="dl" stroke-width="2.4" d="M28 4Q4 4 4 28T28 52L172 53Q196 52 196 28T172 4Z"/></svg>ติดตามออเดอร์</a></div>
 </div>
 
@@ -549,7 +543,7 @@ html.intro .songs{opacity:0;pointer-events:none}
     <linearGradient id="gIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe9f2" stop-opacity=".6"/></linearGradient>
     <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef5a6c"/><stop offset=".55" stop-color="#b72437"/><stop offset="1" stop-color="#e04a5c"/></linearGradient></defs></svg>
   <svg class="garland" id="garland" aria-hidden="true"></svg>
-  <header><div class="brand"><svg class="nlogo" viewBox="0 -10 860 300" aria-label="Net1ove" role="img"><ellipse cx="610" cy="190" rx="56" ry="60" fill="#e8b23f" opacity=".9"/><g class="crayon boilg"><path d="M40 250V70l110 180V60"/><path d="M200 190h100q0-60-50-60t-52 62q2 58 56 58q30 0 44-20"/><path d="M370 70v150q0 30 30 30M335 135h80"/><path d="M470 110l40-40v180"/><ellipse cx="610" cy="190" rx="58" ry="62"/><path d="M700 130l40 120l40-120"/><path d="M800 190h56q0-60-30-60t-30 62q2 58 34 58q20 0 26-14"/></g></svg></div><div class="hdr"><small>เว็บของขวัญ<br>สำหรับคนที่คุณรัก</small><a class="track" href="../order.html">ติดตามออเดอร์</a></div></header>
+  <header><div class="brand"><svg class="nlogo" viewBox="18 46 860 222" aria-label="Net1ove" role="img"><ellipse cx="610" cy="190" rx="56" ry="60" fill="#e8b23f" opacity=".9"/><g class="crayon boilg"><path d="M40 250V70l110 180V60"/><path d="M200 190h100q0-60-50-60t-52 62q2 58 56 58q30 0 44-20"/><path d="M370 70v150q0 30 30 30M335 135h80"/><path d="M470 110l40-40v180"/><ellipse cx="610" cy="190" rx="58" ry="62"/><path d="M700 130l40 120l40-120"/><path d="M800 190h56q0-60-30-60t-30 62q2 58 34 58q20 0 26-14"/></g></svg></div><div class="hdr"><small>เว็บของขวัญ<br>สำหรับคนที่คุณรัก</small><a class="track" href="../order.html">ติดตามออเดอร์</a></div></header>
   <!-- หน้าเลือกหมวด (ซินสั่ง 15 ธ.ค.) · ธีมคริสต์มาส กล่องของขวัญ (ซินสั่ง 15 ธ.ค.) -->
   <main class="cats view on" id="cats">
     <div class="eyebrow">เลือกโอกาส</div>
@@ -1164,27 +1158,79 @@ function enter(){if(entered)return;entered=true;play('chime');buzz(15);intro.cla
   setTimeout(()=>{root.classList.remove('intro');intro.classList.add('bye')},RM?0:420);setTimeout(done,RM?300:1050)}
 function done(){root.classList.remove('intro');intro.remove();fit();if(window.SNOW)SNOW.start()}
 $('#niGo').addEventListener('click',enter);
+/* น้องซอง (ซินสั่ง 31 ธ.ค.): เขียนชื่อเสร็จ → โผล่บนตัว o → เหวี่ยงเชือกไปเกาะเลข 1 → กระโดดลงมาห้อย แกว่ง */
+(()=>{const nib=$('#intro .nib'),M=$('#niM'),R=$('#niR'),LP=$('#niL'),ARM=$('#niA'),KN=$('#intro .nik');if(!M)return;
+  const K=[510,232],OT=118,T={pop:2.5,spin:3.0,thr:3.8,cat:4.4,jmp:4.9,land:5.6};
+  let k=1;const fitK=()=>{const u=nib.offsetWidth/860||1,hp=Math.min(104,Math.max(64,innerWidth*.16));k=hp/120/u;R.setAttribute('stroke-width',(2.6*k).toFixed(2));LP.setAttribute('stroke-width',(2.6*k).toFixed(2))};fitK();addEventListener('resize',fitK);
+  const cl=x=>x<0?0:x>1?1:x,L=(a,b,t)=>a+(b-a)*t,eo=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+    back=t=>{const c=1.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+  let hx=0,hy=0,rot=0,sx=1,sy=1;
+  const W=(lx,ly)=>{const a=rot*Math.PI/180,dx=(lx-60)*k*sx,dy=(ly-14)*k*sy;return[hx+dx*Math.cos(a)-dy*Math.sin(a),hy+dx*Math.sin(a)+dy*Math.cos(a)]};
+  const f=n=>n.toFixed(1);
+  function rope(a,b,sag){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2+sag;R.setAttribute('d',`M${f(a[0])} ${f(a[1])}Q${f(mx)} ${f(my)} ${f(b[0])} ${f(b[1])}`)}
+  function arm(px,py){const cx=(16+px)/2-6,cy=(70+py)/2-4;ARM.setAttribute('d',`M16 70Q${f(cx)} ${f(cy)} ${f(px)} ${f(py)}`)}
+  const LR=()=>70*k,standHead=()=>[610,OT-124*k];
+  let t0=null;
+  function frame(now){if(t0===null)t0=now;const t=RM?99:(now-t0)/1000;
+    let hand=[4,88],ropeOn=false,loop=null,knot=0,att=null;
+    if(t<T.pop){M.setAttribute('opacity',0);R.setAttribute('d','');requestAnimationFrame(frame);return}
+    M.setAttribute('opacity',1);
+    if(t<T.jmp){ /* ยืนบนตัว o */
+      const s=t<T.pop+.5?Math.max(.01,back(cl((t-T.pop)/.5))):1;sx=sy=s;rot=0;
+      [hx,hy]=standHead();hy=OT-124*k*sy;
+      if(t>=T.spin&&t<T.thr){ /* หมุนบ่วงเหนือหัว */
+        const p=(t-T.spin),up=eo(cl(p/.25));hand=[L(4,-4,up),L(88,22,up)];rot=-4*Math.sin(p*14);
+        const hw=W(hand[0],hand[1]),ph=p*15;loop={c:[hw[0]-4*k,hw[1]-20*k],rx:30*k,ry:10*k,ph}}
+      else if(t>=T.thr&&t<T.cat){ /* เหวี่ยง */
+        const p=cl((t-T.thr)/(T.cat-T.thr)),e=eio(p);hand=[L(-4,-14,eo(cl(p*3))),L(22,56,eo(cl(p*3)))];rot=L(-6,10,eo(cl(p*2)));
+        const hw=W(hand[0],hand[1]),st=[hw[0]-4*k,hw[1]-20*k];
+        loop={c:[L(st[0],K[0],e),L(st[1],K[1],e)-Math.sin(p*Math.PI)*120],rx:L(30*k,17,e),ry:L(10*k,6,e),ph:12+p*8}}
+      else if(t>=T.cat){ /* เกาะแล้ว ดึงเชือกตึง */
+        const p=t-T.cat;hand=[-14+3*Math.exp(-p*4),56];rot=L(10,0,eo(cl(p/.35)));knot=1;ropeOn=true;
+        if(t>T.jmp-.18){const c=cl((t-(T.jmp-.18))/.18);sy=1-.14*Math.sin(c*Math.PI/2);sx=1+.06*Math.sin(c*Math.PI/2);hy=OT-124*k*sy}}
+      if(loop){LP.setAttribute('cx',f(loop.c[0]));LP.setAttribute('cy',f(loop.c[1]));LP.setAttribute('rx',f(loop.rx));LP.setAttribute('ry',f(loop.ry));
+        const pt=[loop.c[0]+loop.rx*Math.cos(loop.ph),loop.c[1]+loop.ry*Math.sin(loop.ph)];rope(W(hand[0],hand[1]),pt,10*k)}
+      else LP.setAttribute('rx',0);
+      arm(hand[0],hand[1]);
+      if(ropeOn){const a=K,b=W(hand[0],hand[1]);rope(a,b,Math.max(0,24-(t-T.cat)*60))}
+      else if(!loop)R.setAttribute('d','');
+    }else{ /* กระโดดลงมาห้อย แล้วแกว่ง */
+      LP.setAttribute('rx',0);knot=1;
+      const sh=standHead(),hang=[K[0],K[1]+LR()];
+      if(t<T.land){const p=cl((t-T.jmp)/(T.land-T.jmp)),e=eio(p);
+        hx=L(sh[0],hang[0],e);hy=L(sh[1],hang[1],e)-Math.sin(p*Math.PI)*46;rot=-18*Math.sin(p*Math.PI)+L(0,-6,p);sx=sy=1;
+        const hd=[L(-14,4,eo(p)),L(56,88,eo(p))];arm(hd[0],hd[1]);
+        att=[L(hd[0],60,eo(cl(p*1.4))),L(hd[1],14,eo(cl(p*1.4)))]}
+      else{const p=t-T.land,amp=L(9,7,cl(p/2)),sw=amp*Math.sin(p*2*Math.PI/2.8-.6),bo=1+.1*Math.exp(-p*5)*Math.sin(p*22);
+        rot=sw;const a=rot*Math.PI/180,len=LR()*bo;hx=K[0]-Math.sin(a)*len;hy=K[1]+Math.cos(a)*len;
+        sx=1;sy=1;arm(4,88);att=[60,14]}
+      rope(K,W(att[0],att[1]),2)}
+    if(KN){const kp=knot?(t<T.cat+.3?back(cl((t-T.cat)/.3)):1):0;KN.style.opacity=kp?1:0;KN.style.transform=`scale(${Math.max(.01,kp)})`}
+    M.setAttribute('transform',`translate(${f(hx)} ${f(hy)}) rotate(${f(rot)}) scale(${(k*sx).toFixed(3)} ${(k*sy).toFixed(3)}) translate(-60 -14)`);
+    if(intro.isConnected)requestAnimationFrame(frame)}
+  requestAnimationFrame(frame)})();
 
 /* ===== ลายเส้นสั่น: สลับฟิลเตอร์ 3 ชุด ~8 ครั้ง/วิ เฉพาะที่เห็นอยู่ ===== */
 let dwI=0;
 function dBoil(){const scope=root.classList.contains('intro')?[$('#intro')]:[$('header'),$('.view.on')];
-  scope.forEach(s=>{if(!s)return;s.querySelectorAll('svg.boil').forEach(e=>e.setAttribute('filter',`url(#dw${dwI})`));s.querySelectorAll('.boilg').forEach(e=>e.setAttribute('filter',`url(#dw${dwI})`));s.querySelectorAll('.cw').forEach(e=>e.setAttribute('filter',`url(#dcr${dwI%2})`))});dwI=(dwI+1)%3}
+  scope.forEach(s=>{if(!s)return;s.querySelectorAll('svg.boil').forEach(e=>e.setAttribute('filter',`url(#dw${dwI})`));s.querySelectorAll('.boilg').forEach(e=>e.setAttribute('filter',`url(#dw${dwI})`));s.querySelectorAll('.cw').forEach(e=>e.setAttribute('filter',`url(#dcr${dwI%2})`));s.querySelectorAll('.cat').forEach(a=>{if(a._dv){const p=a.querySelector('.dbx path');if(p)p.setAttribute('d',a._dv[dwI])}})});dwI=(dwI+1)%3}
 dBoil();if(!RM)setInterval(()=>{if(!document.hidden)dBoil()},125);
 
 /* ===== กล่องของขวัญลายเส้น (ซินเลือก 31 ธ.ค.) ===== */
 const jit=(s)=>{let v=s;return()=>{v=(v*16807)%2147483647;return v/2147483647-.5}};
 function wob(x0,y0,x1,y1,r,J){/* สี่เหลี่ยมมุมมน เส้นเบี้ยวนิดๆ เหมือนวาดมือ */const j=()=>J()*2.4;
   return `M${x0+r+j()} ${y0+j()}L${x1-r+j()} ${y0+j()}Q${x1+j()} ${y0+j()} ${x1+j()} ${y0+r+j()}L${x1+j()} ${y1-r+j()}Q${x1+j()} ${y1+j()} ${x1-r+j()} ${y1+j()}L${x0+r+j()} ${y1+j()}Q${x0+j()} ${y1+j()} ${x0+j()} ${y1-r+j()}L${x0+j()} ${y0+r+j()}Q${x0+j()} ${y0+j()} ${x0+r+j()} ${y0+j()}Z`}
+function boxPath(a,w,h,lh,J){let d=wob(-4,0,w+4,lh,9,J)+wob(0,lh-1,w,h,12,J);const rb=a.querySelector('.rb');
+  if(rb){const x0=rb.offsetLeft,x1=x0+rb.offsetWidth;d+=`M${x0+J()} ${lh}L${x0+J()*2} ${h}M${x1+J()} ${lh}L${x1+J()*2} ${h}M${x0+J()} 1L${x0+J()} ${lh}M${x1+J()} 1L${x1+J()} ${lh}`}return d}
+/* เส้นสั่นของกล่อง = สลับเส้น 3 ชุดที่คำนวณไว้ ไม่ใช้ฟิลเตอร์ (iPad ค้างตอนกดกล่อง ซินแจ้ง 31 ธ.ค.) */
 function drawBox(a,i){const w=a.offsetWidth,h=a.offsetHeight;if(!w||!h)return;if(a._dw===w&&a._dh===h)return;a._dw=w;a._dh=h;
-  const lh=parseFloat(getComputedStyle(a).getPropertyValue('--lh'))||34,J=jit(i*97+11),soon=a.classList.contains('soon');
-  let d=wob(-4,0,w+4,lh,9,J)+wob(0,lh-1,w,h,12,J);const rb=a.querySelector('.rb');
-  if(rb){const x0=rb.offsetLeft,x1=x0+rb.offsetWidth;d+=`M${x0+J()} ${lh}L${x0+J()*2} ${h}M${x1+J()} ${lh}L${x1+J()*2} ${h}M${x0+J()} 1L${x0+J()} ${lh}M${x1+J()} 1L${x1+J()} ${lh}`}
-  let s=a.querySelector('.dbx');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','dbx boil');s.setAttribute('aria-hidden','true');a.appendChild(s)}
+  const lh=parseFloat(getComputedStyle(a).getPropertyValue('--lh'))||34,soon=a.classList.contains('soon');
+  a._dv=[0,1,2].map(v=>boxPath(a,w,h,lh,jit(i*97+11+v*7919)));
+  let s=a.querySelector('.dbx');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','dbx');s.setAttribute('aria-hidden','true');a.appendChild(s)}
   s.setAttribute('width',w);s.setAttribute('height',h);s.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  s.innerHTML=`<path class="dl" d="${d}"${soon?' stroke-dasharray="7 6"':''}/>`}
+  s.innerHTML=`<path class="dl" d="${a._dv[dwI%3]}"${soon?' stroke-dasharray="7 6"':''}/>`}
 const BOW='<g class="dl" stroke-width="2.4"><path d="M27 21C17 6 4 6 5 16C6 24 18 24 27 21Z" fill="var(--rbc)"/><path d="M27 21C37 6 50 6 49 16C48 24 36 24 27 21Z" fill="var(--rbc)"/><path d="M24 23q-6 9-11 15M30 23q6 9 11 15"/><ellipse cx="27" cy="21" rx="4.5" ry="4" fill="var(--rbc)"/><path d="M12 13q3-3 6-2M42 11q3 0 5 3" stroke-width="1.6"/></g>';
-$$('.cat').forEach((a,i)=>{const b=a.querySelector('.bow');if(b){b.setAttribute('viewBox','0 0 54 40');b.classList.add('boil');b.innerHTML=BOW}
-  a.querySelectorAll('svg.ic,svg.lock').forEach(e=>e.classList.add('boil'));drawBox(a,i)});
+$$('.cat').forEach((a,i)=>{const b=a.querySelector('.bow');if(b){b.setAttribute('viewBox','0 0 54 40');b.innerHTML=BOW}drawBox(a,i)});
 $$('.cat').forEach(a=>{const ro=new ResizeObserver(()=>drawBox(a,$$('.cat').indexOf(a)));ro.observe(a)});
 
 /* ปุ่มเลือกเพลง 1 2 3 (ชั่วคราว ให้ซินเลือก) */
