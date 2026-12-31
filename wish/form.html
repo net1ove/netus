@@ -158,13 +158,34 @@ button,input,textarea{font-family:inherit;color:inherit}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 #mprev[hidden]{display:none}
 .cake{width:min(100%,250px)}.balloon{width:58px}.pola{width:min(64%,214px);padding:11px 11px 8px}
+/* กิมมิกเสียง (ซินสั่ง): ปุ่มเสียง · เทียนเด้ง/เป่า · แฟลชรูป · ปุ่มเทป */
+.hd .hr{display:flex;align-items:center;gap:6px}
+.snd{width:38px;height:38px;border-radius:50%;border:2px solid var(--k);background:var(--cream);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:2px 2px 0 rgba(91,38,20,.18);transition:transform .15s var(--ease)}
+.snd:active{transform:scale(.92)}
+.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.snd .x{display:none}.snd.off .w{display:none}.snd.off .x{display:block}
+.cake .cd{cursor:pointer}
+.cake .cn.pop{animation:cnPop .55s var(--ease) backwards}
+@keyframes cnPop{from{transform:translateY(26px) scale(.6);opacity:0}60%{transform:translateY(-5px) scale(1.04);opacity:1}}
+.cake .cn{transform-box:view-box}
+.cake .fw{transition:opacity .25s,transform .3s var(--ease);transform-box:fill-box;transform-origin:50% 100%}
+.cake.out .fw{opacity:0;transform:scale(.2)}
+.cake .smk{opacity:0;fill:none;stroke:rgba(140,120,110,.55);stroke-width:2.4;stroke-linecap:round}
+.cake.out .smk{animation:smk 1.8s ease-out forwards}
+.cake.out .smk.b{animation-delay:.15s}
+@keyframes smk{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}
+.file::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
+.file.flash::after{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
+.tape.clk{animation:tclk .35s var(--ease)}
+@keyframes tclk{40%{transform:translateY(4px) scale(.985)}}
 @media (min-width:700px){.hd{padding-top:26px}.stp h2{font-size:28px}.cake{width:380px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="hd"><span class="eb">Birthday Cake</span><button class="lk" id="clear" type="button">ล้างทั้งหมด</button></header>
+<header class="hd"><span class="eb">Birthday Cake</span><span class="hr"><button class="snd" id="snd" type="button" aria-label="เปิด/ปิดเสียง"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9q1.6 3 0 6M18 7q3 5 0 10"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="lk" id="clear" type="button">ล้างทั้งหมด</button></span></header>
 <nav class="tabs" id="tabs" aria-label="ขั้นตอน"></nav>
 <div class="bdy" id="bdy"><svg viewBox="0 0 100 110" aria-hidden="true"><defs><radialGradient id="nlSt" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".6" stop-color="#f6cf5b"/><stop offset="1" stop-color="#e2a93b"/></radialGradient></defs>
 <path class="dc" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
@@ -178,7 +199,7 @@ button,input,textarea{font-family:inherit;color:inherit}
 <path class="tw b" d="M14 30l1.5 3.5l3.5 1.5l-3.5 1.5l-1.5 3.5l-1.5-3.5l-3.5-1.5l3.5-1.5z" fill="#fff" stroke="#5b2614" stroke-width="1.4" stroke-linejoin="round"/>
 <circle class="tw c" cx="88" cy="70" r="2.6" fill="#e8637d"/></svg><div class="bsay" id="say"></div></div>
 <form id="f" onsubmit="return false">
-  <section class="stp" data-t="เค้กของใคร" data-say="ใส่ชื่อคนเกิดบนป้ายเลย อายุใส่ก็ได้ ไม่ใส่ก็ได้ เทียนจะเปลี่ยนตาม">
+  <section class="stp" data-t="เค้กของใคร" data-say="ใส่ชื่อคนเกิดบนป้ายเลย อายุใส่ก็ได้ ไม่ใส่ก็ได้ เทียนจะเปลี่ยนตาม แตะเทียนเป่าเล่นได้นะ">
     <h2>เค้กก้อนนี้ของใคร</h2>
     <div class="obj"><svg class="cake" id="cake" viewBox="0 0 240 200" aria-hidden="true"></svg>
       <div class="tag"><div class="hb">Happy Birthday</div><input class="inl" type="text" name="to" maxlength="20" placeholder="ชื่อคนเกิด" autocomplete="off"></div>
@@ -314,6 +335,22 @@ $('#shClose').addEventListener('click',()=>$('#sheet').classList.remove('on'));$
 </script>
 <script>
 /* ฟอร์มทีละขั้น + น้องดาวพูด (ซินสั่ง: กรอกเหมือนเทมเพลตจดหมาย) */
+/* เสียงสังเคราะห์ (WebAudio) */
+const SND=(()=>{let ac=null,on=localStorage.getItem('wish-form-snd')!=='0',nz=null;
+  const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state!=='running')ac.resume().catch(()=>{});return ac};
+  const noise=()=>{if(!nz){nz=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return nz};
+  const tone=(f,t0,dur,g,type='sine',f2)=>{const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.004);v.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(v).connect(ac.destination);o.start(t0);o.stop(t0+dur+.02)};
+  const hiss=(t0,dur,g,type,f,f2,q=1)=>{const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),v=ac.createGain();s.buffer=noise();fl.type=type;fl.frequency.setValueAtTime(f,t0);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t0+dur);fl.Q.value=q;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.01);v.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(fl).connect(v).connect(ac.destination);s.start(t0,Math.random()*.5);s.stop(t0+dur+.02)};
+  const go=fn=>{if(!on)return;const a=ctx();if(!a)return;try{fn(a.currentTime+.005)}catch(e){}};
+  const P=[1047,1175,1319,1568,1760,2093];let lt=0;
+  return{wake:ctx,get on(){return on},set on(v){on=v;localStorage.setItem('wish-form-snd',v?'1':'0')},
+    tick:del=>go(t=>{const n=performance.now();if(n-lt<28)return;lt=n;const f=del?660:P[Math.random()*P.length|0];tone(f,t,.07,.05,'triangle');tone(f*2,t,.03,.012)}),
+    soft:del=>go(t=>{const n=performance.now();if(n-lt<28)return;lt=n;const f=del?330:[523,587,659,784,880][Math.random()*5|0];tone(f,t,.11,.06,'sine');hiss(t,.03,.02,'highpass',3000)}),
+    pop:()=>go(t=>{tone(520,t,.12,.08,'sine',1100)}),
+    fwip:()=>go(t=>{hiss(t,.28,.12,'bandpass',600,3200,1.4);tone(180,t+.02,.18,.04,'sine',90)}),
+    blow:()=>go(t=>{hiss(t,.55,.14,'lowpass',1800,300,.7)}),
+    shutter:()=>go(t=>{hiss(t,.03,.25,'highpass',2500);tone(1800,t,.02,.06,'square');hiss(t+.07,.05,.18,'bandpass',1500,800,2);tone(900,t+.07,.03,.05,'square')}),
+    clunk:()=>go(t=>{tone(140,t,.16,.16,'sine',70);hiss(t,.04,.12,'bandpass',1200,600,3);tone(2400,t+.005,.015,.04,'square')})}})();
 (()=>{
 const S=[...document.querySelectorAll('.stp')],tabs=$('#tabs'),say=$('#say');let cur=-1,sayT=0;
 S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<i>${i+1}</i>${s.dataset.t}`;b.addEventListener('click',()=>go(i));tabs.appendChild(b)});
@@ -330,18 +367,21 @@ function go(i){i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;cur=i;
 $('#nx').addEventListener('click',()=>go(cur+1));$('#back').addEventListener('click',()=>go(cur-1));
 /* ผูกชื่อ/อายุเข้ากับของ */
 function bind(){const t=val('to');document.querySelectorAll('[data-b="to"]').forEach(e=>e.textContent=t||'ที่รัก');cake()}
-function cake(){const a=val('age').replace(/\D/g,'').slice(0,3);let c='';
-  const fl=(x,y)=>`<g transform="translate(${x} ${y})"><path class="fl" d="M0 -20c7 7 8 13 0 20c-8-7-7-13 0-20z" fill="#f6cf5b" stroke="#5b2614" stroke-width="1.8"/><path class="fl" d="M0 -12c3 4 3 7 0 10c-3-3-3-6 0-10z" fill="#fff"/></g>`;
+let lastA=null;
+function cake(){const a=val('age').replace(/\D/g,'').slice(0,3);if(a===lastA)return;const first=lastA===null;lastA=a;let c='';
+  const pc=first?'':' pop';
+  const fl=(x,y)=>`<path class="smk" d="M${x} ${y-24}q-4 -6 0 -12t0 -12"/><path class="smk b" d="M${x+3} ${y-22}q4 -6 0 -11"/><g transform="translate(${x} ${y})"><g class="fw"><path class="fl" d="M0 -20c7 7 8 13 0 20c-8-7-7-13 0-20z" fill="#f6cf5b" stroke="#5b2614" stroke-width="1.8"/><path class="fl" d="M0 -12c3 4 3 7 0 10c-3-3-3-6 0-10z" fill="#fff"/></g></g>`;
   if(a){const n=a.length,w=34,x0=120-(n-1)*w/2;[...a].forEach((d,k)=>{const x=x0+k*w;
-      c+=`<path d="M${x} 30v-8" stroke="#5b2614" stroke-width="2.2" stroke-linecap="round"/>${fl(x,22)}<text x="${x}" y="76" text-anchor="middle" font-family="Itim" font-size="54" fill="${k%2?'#bfe5d2':'#f6b3c3'}" stroke="#5b2614" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${d}</text>`})}
-  else[94,120,146].forEach((x,k)=>{c+=`<rect x="${x-5}" y="36" width="10" height="38" rx="3" fill="${['#f6b3c3','#bfe5d2','#ffe3a3'][k]}" stroke="#5b2614" stroke-width="2.2"/><path d="M${x-5} 46l10-5M${x-5} 58l10-5" stroke="#fff" stroke-width="2.4"/><path d="M${x} 36v-6" stroke="#5b2614" stroke-width="2"/>${fl(x,30)}`});
+      c+=`<g class="cn${pc}" style="animation-delay:${k*.09}s"><path d="M${x} 30v-8" stroke="#5b2614" stroke-width="2.2" stroke-linecap="round"/>${fl(x,22)}<text x="${x}" y="76" text-anchor="middle" font-family="Itim" font-size="54" fill="${k%2?'#bfe5d2':'#f6b3c3'}" stroke="#5b2614" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${d}</text></g>`})}
+  else[94,120,146].forEach((x,k)=>{c+=`<g class="cn${pc}" style="animation-delay:${k*.09}s"><rect x="${x-5}" y="36" width="10" height="38" rx="3" fill="${['#f6b3c3','#bfe5d2','#ffe3a3'][k]}" stroke="#5b2614" stroke-width="2.2"/><path d="M${x-5} 46l10-5M${x-5} 58l10-5" stroke="#fff" stroke-width="2.4"/><path d="M${x} 36v-6" stroke="#5b2614" stroke-width="2"/>${fl(x,30)}</g>`});
   $('#cake').innerHTML=`<ellipse cx="120" cy="182" rx="106" ry="14" fill="#fff" stroke="#5b2614" stroke-width="3"/>
   <path d="M38 118v52q0 12 82 12t82-12v-52z" fill="#f6b3c3" stroke="#5b2614" stroke-width="3" stroke-linejoin="round"/>
   <path d="M38 118q0-12 82-12t82 12q0 6-8 10q-2 14-8 2q-6 8-14 4q-4 12-10 0q-10 6-20 2q-4 10-10-1q-12 5-24 1q-4 12-10 0q-8 4-14-3q-6 10-9-2q-7-3-7-13z" fill="#fffaf2" stroke="#5b2614" stroke-width="2.6" stroke-linejoin="round"/>
   <path d="M68 78v34q0 8 52 8t52-8v-34z" fill="#ffe3a3" stroke="#5b2614" stroke-width="3" stroke-linejoin="round"/>
   <ellipse cx="120" cy="78" rx="52" ry="8" fill="#fffaf2" stroke="#5b2614" stroke-width="2.6"/>
   <g fill="#e2607a"><circle cx="62" cy="150" r="3"/><circle cx="96" cy="160" r="3"/><circle cx="150" cy="156" r="3"/><circle cx="182" cy="146" r="3"/><circle cx="88" cy="98" r="2.6"/><circle cx="150" cy="102" r="2.6"/></g>
-  <g fill="#bfe5d2"><circle cx="78" cy="142" r="3"/><circle cx="128" cy="164" r="3"/><circle cx="166" cy="164" r="3"/><circle cx="118" cy="104" r="2.6"/></g>${c}`}
+  <g fill="#bfe5d2"><circle cx="78" cy="142" r="3"/><circle cx="128" cy="164" r="3"/><circle cx="166" cy="164" r="3"/><circle cx="118" cy="104" r="2.6"/></g>${c}<rect class="cd" x="60" y="0" width="120" height="86" fill="transparent"/>`;
+  $('#cake').classList.remove('out');if(!first)SND.fwip()}
 /* คอนเฟตติในฉากจบ */
 {let c='';const C=['#f6b3c3','#bfe5d2','#ffe3a3','#e2607a','#c9c3f0'];for(let i=0;i<34;i++){const x=(i*73)%300,y=(i*41)%240,r=(i*37)%360;c+=`<rect x="${x}" y="${y}" width="${4+i%4}" height="${7+i%5}" rx="1.5" fill="${C[i%5]}" transform="rotate(${r} ${x} ${y})" opacity=".75"/>`}$('#cf').innerHTML=c}
 function tape(){$('#tape').classList.toggle('on',!!files.music)}
@@ -350,6 +390,12 @@ function checklist(){const L=[['ชื่อคนเกิด',val('to'),0,1],[
   $$('#chk li').forEach(li=>li.addEventListener('click',()=>go(+li.dataset.s)))}
 $('#f').addEventListener('input',()=>{bind();marks()});document.addEventListener('change',()=>setTimeout(()=>{tape();marks();if(cur===S.length-1)checklist()},0));
 $('#clear').addEventListener('click',()=>setTimeout(()=>{bind();tape();marks();if(cur===S.length-1)checklist()},0));
+/* กิมมิก: เสียงพิมพ์ · เป่าเทียน · แฟลชรูป · ปุ่มเทป · ปุ่มเสียง */
+['pointerdown','touchend','keydown'].forEach(e=>document.addEventListener(e,()=>SND.wake(),{passive:true,capture:true}));
+$('#f').addEventListener('input',e=>{const t=e.target;if(!t.matches('input[type=text],input[type=tel],input:not([type]),textarea'))return;const del=/^delete/.test(e.inputType||'');t.name==='letter'||t.name==='cap'?SND.soft(del):SND.tick(del)});
+$('#f').addEventListener('change',e=>{const t=e.target;if(t.name==='rel')SND.pop();if(t.name==='photo'&&t.files&&t.files[0]){SND.shutter();const pf=$('#pfile');pf.classList.remove('flash');void pf.offsetWidth;pf.classList.add('flash')}if(t.name==='music'&&t.files&&t.files[0]){SND.clunk();const tp=$('#tape');tp.classList.remove('clk');void tp.offsetWidth;tp.classList.add('clk')}});
+$('#cake').addEventListener('click',e=>{if(!e.target.closest('.cd,.cn'))return;const ck=$('#cake');if(ck.classList.toggle('out'))SND.blow();else SND.fwip()});
+{const b=$('#snd');const u=()=>b.classList.toggle('off',!SND.on);u();b.addEventListener('click',()=>{SND.on=!SND.on;u();SND.pop()})}
 bind();tape();go(0);
 })();
 </script>
