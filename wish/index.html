@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fff4e8">
 <title>Birthday Cake · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Mali:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Mali:wght@400;500;600&family=Pattaya&family=Itim&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff4e8;--ink:#5b3a2e;--mute:rgba(91,58,46,.62);--rose:#e8637d;--pink:#f6b3c3;--mint:#bfe5d2;--butter:#ffe3a3;--line:rgba(91,58,46,.14);
   --ease:cubic-bezier(.22,1,.36,1);--th:"Mali",system-ui,sans-serif;--la:"Fredoka","Mali",sans-serif}
@@ -186,8 +186,159 @@ html[data-view="desktop"] .device-toggle{display:flex}
 html:not(.preview) .bottom{bottom:calc(max(5cqh,24px) + 60px)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+<style>
+/* ===== Make a Wish ลุคใหม่ (ซินเลือก 1 ม.ค. 2027): การ์ดจดหมาย ลายเส้น + มีมิติ · ฟอนต์ Pattaya/Itim แบบหน้าร้าน ===== */
+:root{--bg:#f6eee2;--ink:#5b2614;--k:#5b2614;--mute:rgba(91,38,20,.66);--rose:#e2607a;--pink:#f6b3c3;--mint:#bfe5d2;--butter:#ffe3a3;--line:rgba(91,38,20,.2);--yel:#f6cf5b;--cream:#fffaf2;
+  --th:"Itim",system-ui,sans-serif;--la:"Pattaya","Itim",sans-serif;--hand:"Caveat","Itim",cursive;--wb:22px 17px 24px 15px/17px 24px 15px 22px;--sh:3px 4px 0 rgba(91,38,20,.16)}
+body{font:400 16px/1.55 var(--th);color:var(--ink);font-synthesis:none}
+html,body{background:#e9dccb}
+/* กระดาษจริง: เยื่อกระดาษ + แสงอุ่นจากบนซ้าย + ขอบมืดนิดๆ */
+#stage{background:
+  radial-gradient(120% 70% at 22% 8%,rgba(255,250,240,.9),rgba(255,250,240,0) 60%),
+  radial-gradient(140% 100% at 50% 50%,transparent 58%,rgba(120,72,40,.16) 100%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .27  0 0 0 0 .16  0 0 0 .09 0'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>"),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><g fill='none' stroke='%23a9764f' stroke-opacity='.16' stroke-width='.7' stroke-linecap='round'><path d='M20 40q14 6 30 2'/><path d='M300 70q10 9 24 8'/><path d='M140 210q12-5 26 1'/><path d='M60 330q9 8 22 6'/><path d='M350 300q13 4 25-3'/><path d='M230 380q8-7 20-6'/><path d='M210 120q6 9 18 10'/></g></svg>"),
+  linear-gradient(180deg,#fbf4ea,#f5eadb 60%,#f0e1cd)}
+/* ของตกแต่งลายเส้นรอบขอบ (วาดตัวเองตอนเข้าฉาก) */
+#doods{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity .8s var(--ease)}
+#doods svg{position:absolute;overflow:visible}
+#doods .dl{fill:none;stroke:var(--k);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dw 1.4s var(--ease) forwards}
+#doods .df{stroke:none;opacity:0;animation:dfi .5s var(--ease) forwards}
+@keyframes dw{to{stroke-dashoffset:0}}@keyframes dfi{to{opacity:1}}
+.dim #doods,[data-s="wish"] #doods{opacity:0}
+/* ตัวหนังสือ */
+.eyebrow{font:400 15px/1.3 var(--th);color:var(--rose);letter-spacing:.02em}
+.big{font:400 clamp(38px,11.5cqw,66px)/1.3 var(--la);color:var(--ink);letter-spacing:0;text-shadow:2px 3px 0 rgba(226,96,122,.28)}
+.ttl{font:400 clamp(23px,6.4cqw,33px)/1.35 var(--la);color:var(--ink)}
+.sub{color:var(--mute);font-size:15px}
+h1.big{position:relative;display:inline-block;padding:0 .12em;background:linear-gradient(transparent 62%,rgba(246,207,91,.75) 62%,rgba(246,207,91,.75) 90%,transparent 90%)}
+/* ปุ่ม / ป้าย = ลายเส้น */
+.pill{height:44px;background:var(--cream);border:2.2px solid var(--k);border-radius:var(--wb);font:400 15px var(--th);color:var(--ink);box-shadow:var(--sh)}
+.pill i{background:var(--rose)}
+.btn{height:52px;border:2.5px solid var(--k);border-radius:24px 20px 26px 18px/20px 26px 18px 24px;background:var(--rose);color:#fff;font:400 18px var(--th);box-shadow:3px 4px 0 var(--k);transition:transform .15s var(--ease),box-shadow .15s var(--ease),opacity .3s}
+.btn:active{transform:translate(2px,3px) scale(.98);box-shadow:1px 1px 0 var(--k)}
+.btn.soft{background:var(--cream);color:var(--ink);border:2.5px solid var(--k);box-shadow:3px 4px 0 rgba(91,38,20,.25)}
+.badge{background:var(--cream);color:var(--rose);border:2px solid var(--k);font:400 12px var(--th);box-shadow:2px 2px 0 rgba(91,38,20,.2)}
+#mus{background:var(--cream);border:2px solid var(--k);box-shadow:2px 3px 0 rgba(91,38,20,.18)}
+#mus svg{stroke:var(--k);stroke-width:1.8}
+/* ตัวเลือกแต่งเค้ก */
+.opt{border:2.4px solid var(--k);box-shadow:2px 3px 0 rgba(91,38,20,.22),inset 0 -4px 0 rgba(0,0,0,.07)}
+.opt[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 5.5px var(--rose),2px 3px 0 rgba(91,38,20,.22);transform:translateY(-2px)}
+.opt span{font:400 12.5px var(--th);color:var(--ink)}
+.opt.auto{border-style:dashed;border-color:var(--k)}
+.steps i{height:7px;border:1.8px solid var(--k);background:var(--cream)}
+.steps i.on{background:var(--yel)}
+/* ภาพประกอบ: เส้นขอบหมึก */
+#shopWrap svg :is(path,rect,circle,ellipse)[fill]:not([fill="none"]):not([fill^="url"]):not([fill^="rgba"]):not([stroke]):not([opacity]),
+#boxWrap svg :is(path,rect,circle)[fill]:not([fill="none"]):not([fill^="url"]):not([fill^="rgba"]):not([opacity]),
+#boxWrap svg [stroke="rgba(91,58,46,.15)"],#boxWrap svg [stroke="rgba(91,58,46,.14)"]{stroke:var(--k);stroke-width:2;stroke-linejoin:round}
+#shopWrap svg [stroke="#e8637d"]{stroke:var(--k)}
+#shopWrap svg .bulb{stroke:var(--k);stroke-width:1.2}
+#shopWrap svg text,#boxWrap svg text{font-family:"Pattaya","Itim",sans-serif;font-weight:400}
+#shopWrap svg{filter:drop-shadow(5px 8px 0 rgba(91,38,20,.12)) drop-shadow(0 24px 22px rgba(91,38,20,.18))}
+#boxWrap svg{filter:drop-shadow(4px 6px 0 rgba(91,38,20,.12))}
+#boxWrap svg #rib{stroke:var(--k);stroke-width:2}
+#boxWrap svg path[stroke="#fff3dc"]{stroke:#fff3dc}
+.ball svg path[fill]:not([fill="none"]){stroke:var(--k);stroke-width:1.9;stroke-linejoin:round}
+.ball svg path[fill="none"]{stroke:var(--k);stroke-opacity:.8;stroke-width:1.5}
+.ball svg{filter:drop-shadow(3px 5px 0 rgba(91,38,20,.12))}
+.bunting path[fill]:not([fill="none"]){stroke:var(--k);stroke-width:1.6;stroke-linejoin:round}
+.bunting path[fill="none"]{stroke:var(--k);stroke-width:1.6}
+#cake .ink{fill:none;stroke:var(--k);stroke-width:2.2;stroke-linejoin:round;pointer-events:none}
+#cake #topG path[fill]:not([fill="none"]),#cake #topG circle[r="7"],#cake #topG ellipse:not([opacity]){stroke:var(--k);stroke-width:1.1}
+#cake>ellipse:nth-of-type(2){stroke:var(--k);stroke-width:2}
+#cakeBox svg{filter:drop-shadow(4px 6px 0 rgba(91,38,20,.1))}
+/* ฉากมืด เป่าเทียน */
+#dark{background:radial-gradient(130% 90% at 50% 30%,#3a2218,#140b07)}
+.wrow input{border:2px solid rgba(255,227,163,.55);background:rgba(255,244,232,.08);font:400 17px var(--th);border-radius:22px 18px 24px 16px/18px 24px 16px 22px}
+#s-wish .btn{box-shadow:3px 4px 0 rgba(0,0,0,.45);border-color:#2a1209}
+.hold{border:2px dashed rgba(255,227,163,.5)}
+.hold b{font:400 14px/1.25 var(--th)}
+#hb .ttl{color:var(--ink)}
+/* โพลารอยด์ในลูกโป่ง = รูปจริงติดเทป มีเงา */
+.pola{border:2px solid var(--k);border-radius:4px;background:#fffdf8;box-shadow:4px 6px 0 rgba(91,38,20,.18),0 30px 50px -20px rgba(91,38,20,.55)}
+.pola p{font:400 17px/1.5 var(--th);color:var(--ink)}
+.pola .tape{background:repeating-linear-gradient(45deg,rgba(246,207,91,.78) 0 6px,rgba(255,233,160,.78) 6px 12px);border-left:1.5px dashed rgba(91,38,20,.35);border-right:1.5px dashed rgba(91,38,20,.35)}
+/* จดหมาย = กระดาษจริง มีเส้นบรรทัด เงาหลายชั้น */
+#letter{background:rgba(60,32,18,.4)}
+.paper{border-radius:6px;padding:40px 28px 28px;-webkit-mask:none;mask:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .07 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"),
+  linear-gradient(170deg,#fffdf7,#fbf2e4);
+  border:2px solid var(--k);box-shadow:4px 6px 0 rgba(91,38,20,.2),0 40px 60px -24px rgba(29,17,12,.6)}
+.paper::before{content:"";position:absolute;left:50%;top:-13px;width:96px;height:26px;transform:translateX(-50%) rotate(-2deg);background:rgba(246,179,195,.82);border-left:1.5px dashed rgba(91,38,20,.3);border-right:1.5px dashed rgba(91,38,20,.3)}
+.paper h3{font:400 34px/1.3 var(--la);color:var(--rose)}
+#ltext{font:400 18px/32px var(--th);color:var(--ink);background:linear-gradient(transparent 31px,rgba(91,38,20,.14) 31px,rgba(91,38,20,.14) 32px) 0 0/100% 32px;padding-bottom:1px}
+.sign{font:400 20px var(--la);color:var(--rose)}
+/* ฉากจบ */
+.endIn .big{font-size:clamp(46px,14cqw,86px)}
+.endIn p{font-size:18px}
+.device-toggle{background:rgba(91,38,20,.6)}
+/* หน้าโหลด น้องดาวขอพร (ซินเลือก ง) */
+.nlload{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:14px;background:radial-gradient(circle at 50% 44%,#fff8ee 0%,#f8e8d6 62%,#f0d8c2 100%);transition:opacity .55s cubic-bezier(.22,1,.36,1),visibility .55s}
+.nlload.off{opacity:0;visibility:hidden;pointer-events:none}
+.nlb{position:relative;width:110px;height:132px;display:flex;justify-content:center}
+.nlm{width:100px;height:110px;animation:nlJ .95s cubic-bezier(.45,0,.55,1) infinite;transform-origin:50% 100%}
+.nlm svg{width:100%;height:100%;overflow:visible;display:block}
+.nls{position:absolute;bottom:4px;left:50%;width:60px;height:11px;margin-left:-30px;border-radius:50%;background:rgba(91,38,20,.2);animation:nlS .95s cubic-bezier(.45,0,.55,1) infinite}
+.nlload p{margin:0;font:600 23px/1 "Caveat",cursive;color:#5b2614;letter-spacing:.03em}
+.nlload .ln{fill:none;stroke:#5b2614;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.nlload .dc{fill:#fff;stroke:#fff;stroke-width:11;stroke-linejoin:round}
+.nlload .blk{transform-box:fill-box;transform-origin:center;animation:nlBk 3.6s infinite}
+.nlload .tw{transform-box:fill-box;transform-origin:center;animation:nlTw 1.4s ease-in-out infinite}.nlload .tw.b{animation-delay:.5s}.nlload .tw.c{animation-delay:.9s}
+@keyframes nlJ{0%,100%{transform:translateY(0) scale(1.1,.88)}14%{transform:translateY(-4px) scale(.94,1.07)}50%{transform:translateY(-30px) scale(1,1)}86%{transform:translateY(-4px) scale(.96,1.05)}}
+@keyframes nlS{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.5);opacity:.4}}
+@keyframes nlBk{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+@keyframes nlTw{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.nlm,.nls,.nlload *{animation:none}#doods .dl{animation:none;stroke-dashoffset:0}#doods .df{animation:none;opacity:1}}
+/* เค้กตอนแต่งต้องไม่ทับปุ่มตัวเลือก (iPhone มีแถบเบราว์เซอร์ จอเตี้ย ~664px: เดิมจานเค้กทับปุ่มทรงเค้ก กดไม่ได้) */
+[data-s="deco"] #cakeBox{width:min(90cqw,46cqh,480px,calc((81cqh - 270px)/1.125))}
+html.preview [data-s="deco"] #cakeBox{width:min(90cqw,46cqh,480px,calc((81cqh - 210px)/1.125))}
+/* ฉากอธิษฐาน: ช่องพิมพ์ / ปุ่มเป่า / ต่อไป ขึ้นทีละอย่าง → ซ้อนที่เดียวกัน (เดิมเรียงต่อกันจนดันช่องพิมพ์ขึ้นไปใต้จานเค้กบน iPhone) */
+#s-wish .bottom{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:end}
+#s-wish .bottom>*{grid-area:1/1}
+#s-wish .ttl{color:#fff4e8}
+/* น้องดาวพูดบอกวิธีเล่น (ซินสั่ง แทนป้ายแตะประตู แบบเทมเพลตจดหมาย) */
+.bdy{display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+.bdy svg{width:62px;height:68px;flex:none;overflow:visible;animation:bdB 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.bdy .ln{fill:none;stroke:#5b2614;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bdy .dc{fill:#fff;stroke:#fff;stroke-width:11;stroke-linejoin:round}
+.bdy .blk{transform-box:fill-box;transform-origin:center;animation:nlBk 3.6s infinite}
+.bdy .tw{transform-box:fill-box;transform-origin:center;animation:nlTw 1.4s ease-in-out infinite}.bdy .tw.b{animation-delay:.5s}
+.bsay{position:relative;margin-bottom:24px;padding:9px 15px;background:var(--cream);border:2.2px solid var(--k);border-radius:18px 16px 19px 14px/15px 19px 14px 18px;box-shadow:2px 3px 0 rgba(91,38,20,.16);font:400 15.5px/1.35 var(--th);color:var(--ink);max-width:16em;animation:bsIn .6s 1.1s var(--ease) backwards}
+.bsay::before{content:"";position:absolute;left:-11px;bottom:12px;width:14px;height:14px;background:var(--cream);border-left:2.2px solid var(--k);border-bottom:2.2px solid var(--k);transform:skewY(-30deg) rotate(45deg);border-radius:0 0 0 3px}
+@keyframes bdB{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes bsIn{from{opacity:0;transform:translateY(6px) scale(.92)}}
+/* หลังเป่าเทียน: ไม่มีชื่อใต้ Happy Birthday + เค้กใหญ่ขึ้น (ซินสั่ง) */
+#hbName{display:none}
+.hbon[data-s="wish"] #cakeBox{top:23cqh;width:min(86cqw,48cqh,520px)}
+/* ฉากจบไม่มีชื่อ (ซินสั่ง) */
+#endName{display:none}
+.bdy svg{width:52px;height:57px}
+.bsay{margin-bottom:16px}
+#shopWrap{top:50cqh;width:min(84cqw,36cqh,460px)}
+/* น้องดาวพูดทุกฉาก (ซินสั่ง) */
+.bdy.tp{justify-content:center;align-items:center;margin:8px auto 0;gap:6px}
+.bdy.tp svg{width:38px;height:42px}
+.bdy.tp .bsay{margin:0;animation:none;font-size:14px;padding:7px 13px;max-width:19em;text-align:left;min-height:0}
+.bdy.tp .bsay::before{bottom:auto;top:50%;margin-top:-8px}
+.bsay:empty{display:none}.bdy:has(.bsay:empty) svg{display:none}
+.bsay i{display:none}
+#decoS{min-height:0;margin:0;max-width:19em;font-size:14px}
+#s-wish .bsay{color:var(--ink)}
+</style>
 </head>
 <body>
+<div class="nlload" id="nlload"><div class="nlb"><div class="nlm"><svg viewBox="0 0 100 110" aria-hidden="true"><defs><radialGradient id="nlSt" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".6" stop-color="#f6cf5b"/><stop offset="1" stop-color="#e2a93b"/></radialGradient></defs>
+<path class="dc" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<path d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z" fill="url(#nlSt)"/>
+<path d="M44 30l3-6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>
+<path class="ln" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<g class="blk"><circle cx="43" cy="50" r="2.8" fill="#5b2614"/><circle cx="57" cy="50" r="2.8" fill="#5b2614"/></g>
+<ellipse cx="38" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/><ellipse cx="62" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/>
+<path class="ln" d="M46 56q4 4 8 0" stroke-width="2.4"/>
+<path class="tw" d="M86 18l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#f6cf5b" stroke="#5b2614" stroke-width="1.6" stroke-linejoin="round"/>
+<path class="tw b" d="M14 30l1.5 3.5l3.5 1.5l-3.5 1.5l-1.5 3.5l-1.5-3.5l-3.5-1.5l3.5-1.5z" fill="#fff" stroke="#5b2614" stroke-width="1.4" stroke-linejoin="round"/>
+<circle class="tw c" cx="88" cy="70" r="2.6" fill="#e8637d"/></svg></div><span class="nls"></span></div><p>Loading...</p></div>
 <div id="stage" data-s="shop">
   <div class="badge">ตัวอย่าง</div>
   <button id="mus" type="button" aria-label="ปิด/เปิดเสียง"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
@@ -197,18 +348,48 @@ html:not(.preview) .bottom{bottom:calc(max(5cqh,24px) + 60px)}
   <section class="sc on" id="s-shop">
     <div class="top"><div class="eyebrow" id="shopTo"></div><h1 class="big">Birthday Cake</h1><p class="sub" id="shopSub"></p></div>
     <div id="shopWrap"></div>
-    <div class="bottom"><div class="pill"><i></i>แตะประตูเพื่อเข้าร้าน (เปิดเสียงด้วยนะ)</div></div>
+    <div class="bottom"><div class="bdy"><svg viewBox="0 0 100 110" aria-hidden="true"><defs><radialGradient id="bdSt" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".6" stop-color="#f6cf5b"/><stop offset="1" stop-color="#e2a93b"/></radialGradient></defs>
+<path class="dc" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<path d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z" fill="url(#bdSt)"/>
+<path d="M44 30l3-6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>
+<path class="ln" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<g class="blk"><circle cx="43" cy="50" r="2.8" fill="#5b2614"/><circle cx="57" cy="50" r="2.8" fill="#5b2614"/></g>
+<ellipse cx="38" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/><ellipse cx="62" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/>
+<path class="ln" d="M46 56q4 4 8 0" stroke-width="2.4"/>
+<path class="tw" d="M86 18l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#f6cf5b" stroke="#5b2614" stroke-width="1.6" stroke-linejoin="round"/>
+<path class="tw b" d="M14 30l1.5 3.5l3.5 1.5l-3.5 1.5l-1.5 3.5l-1.5-3.5l-3.5-1.5l3.5-1.5z" fill="#fff" stroke="#5b2614" stroke-width="1.4" stroke-linejoin="round"/>
+<circle class="tw c" cx="88" cy="70" r="2.6" fill="#e8637d"/></svg><div class="bsay">แตะประตูเพื่อเข้าร้านได้เลย<br>เปิดเสียงด้วยนะ</div></div></div>
   </section>
 
   <!-- ② แต่งเค้ก -->
   <section class="sc" id="s-deco">
-    <div class="top"><div class="eyebrow" id="decoE"></div><h2 class="ttl" id="decoT"></h2><div class="steps"><i></i><i></i><i></i><i></i></div><p class="sub" id="decoS"></p></div>
+    <div class="top"><div class="eyebrow" id="decoE"></div><h2 class="ttl" id="decoT"></h2><div class="steps"><i></i><i></i><i></i><i></i></div><div class="bdy tp"><svg viewBox="0 0 100 110" aria-hidden="true">
+<path class="dc" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<path d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z" fill="url(#bdSt)"/>
+<path d="M44 30l3-6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>
+<path class="ln" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<g class="blk"><circle cx="43" cy="50" r="2.8" fill="#5b2614"/><circle cx="57" cy="50" r="2.8" fill="#5b2614"/></g>
+<ellipse cx="38" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/><ellipse cx="62" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/>
+<path class="ln" d="M46 56q4 4 8 0" stroke-width="2.4"/>
+<path class="tw" d="M86 18l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#f6cf5b" stroke="#5b2614" stroke-width="1.6" stroke-linejoin="round"/>
+<path class="tw b" d="M14 30l1.5 3.5l3.5 1.5l-3.5 1.5l-1.5 3.5l-1.5-3.5l-3.5-1.5l3.5-1.5z" fill="#fff" stroke="#5b2614" stroke-width="1.4" stroke-linejoin="round"/>
+<circle class="tw c" cx="88" cy="70" r="2.6" fill="#e8637d"/></svg><p class="bsay" id="decoS"></p></div></div>
     <div class="bottom"><div class="optWrap"><div class="opts" id="opts"></div></div><div class="drow"><button class="btn soft" id="decoUndo" type="button" hidden>ย้อน</button><button class="btn" id="decoNext" type="button" disabled>ต่อไป</button></div></div>
   </section>
 
   <!-- ③ อธิษฐาน + เป่าเทียน -->
   <section class="sc" id="s-wish">
-    <div class="top" id="wishTop"><div class="eyebrow">ปิดไฟแล้วนะ</div><h2 class="ttl" id="wishT">อธิษฐานก่อนเป่าเทียน</h2><p class="sub" id="wishS">พิมพ์คำอธิษฐานในใจ ไม่มีใครเห็นนะ</p></div>
+    <div class="top" id="wishTop"><div class="eyebrow">ปิดไฟแล้วนะ</div><h2 class="ttl" id="wishT">อธิษฐานก่อนเป่าเทียน</h2><div class="bdy tp"><svg viewBox="0 0 100 110" aria-hidden="true">
+<path class="dc" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<path d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z" fill="url(#bdSt)"/>
+<path d="M44 30l3-6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>
+<path class="ln" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<g class="blk"><circle cx="43" cy="50" r="2.8" fill="#5b2614"/><circle cx="57" cy="50" r="2.8" fill="#5b2614"/></g>
+<ellipse cx="38" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/><ellipse cx="62" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/>
+<path class="ln" d="M46 56q4 4 8 0" stroke-width="2.4"/>
+<path class="tw" d="M86 18l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#f6cf5b" stroke="#5b2614" stroke-width="1.6" stroke-linejoin="round"/>
+<path class="tw b" d="M14 30l1.5 3.5l3.5 1.5l-3.5 1.5l-1.5 3.5l-1.5-3.5l-3.5-1.5l3.5-1.5z" fill="#fff" stroke="#5b2614" stroke-width="1.4" stroke-linejoin="round"/>
+<circle class="tw c" cx="88" cy="70" r="2.6" fill="#e8637d"/></svg><p class="bsay" id="wishS">พิมพ์คำอธิษฐานในใจ ไม่มีใครเห็นนะ</p></div></div>
     <div class="bottom">
       <div class="wrow fade" id="wishForm"><input id="wishIn" type="text" maxlength="80" placeholder="ขอให้…" enterkeyhint="done"><button class="btn" id="wishOk" type="button">อธิษฐาน</button></div>
       <div class="fade" id="blowUI" style="display:flex;flex-direction:column;align-items:center;gap:12px">
@@ -223,7 +404,17 @@ html:not(.preview) .bottom{bottom:calc(max(5cqh,24px) + 60px)}
   <!-- ④ ลูกโป่ง -->
   <section class="sc" id="s-ball">
     <svg class="bunting" viewBox="0 0 400 60" preserveAspectRatio="none" id="bunt"></svg>
-    <div class="top" style="top:max(9cqh,56px)"><h2 class="ttl">จิ้มลูกโป่งให้แตก</h2><p class="sub" id="ballS"></p></div>
+    <div class="top" style="top:max(9cqh,56px)"><h2 class="ttl">จิ้มลูกโป่งให้แตก</h2><div class="bdy tp"><svg viewBox="0 0 100 110" aria-hidden="true">
+<path class="dc" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<path d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z" fill="url(#bdSt)"/>
+<path d="M44 30l3-6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>
+<path class="ln" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<g class="blk"><circle cx="43" cy="50" r="2.8" fill="#5b2614"/><circle cx="57" cy="50" r="2.8" fill="#5b2614"/></g>
+<ellipse cx="38" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/><ellipse cx="62" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/>
+<path class="ln" d="M46 56q4 4 8 0" stroke-width="2.4"/>
+<path class="tw" d="M86 18l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#f6cf5b" stroke="#5b2614" stroke-width="1.6" stroke-linejoin="round"/>
+<path class="tw b" d="M14 30l1.5 3.5l3.5 1.5l-3.5 1.5l-1.5 3.5l-1.5-3.5l-3.5-1.5l3.5-1.5z" fill="#fff" stroke="#5b2614" stroke-width="1.4" stroke-linejoin="round"/>
+<circle class="tw c" cx="88" cy="70" r="2.6" fill="#e8637d"/></svg><p class="bsay" id="ballS"></p></div></div>
     <div id="balls"></div>
     <div class="bottom"><button class="btn fade" id="ballNext" type="button">ต่อไป</button></div>
   </section>
@@ -232,14 +423,34 @@ html:not(.preview) .bottom{bottom:calc(max(5cqh,24px) + 60px)}
   <section class="sc" id="s-box">
     <div class="top"><div class="eyebrow">ยังไม่หมดนะ</div><h2 class="ttl">มีการ์ดแนบมากับกล่องเค้ก</h2></div>
     <div id="boxWrap"></div>
-    <div class="bottom"><div class="pill" id="boxPill"><i></i>แตะที่โบว์เพื่อเปิดกล่อง</div></div>
+    <div class="bottom"><div class="bdy"><svg viewBox="0 0 100 110" aria-hidden="true">
+<path class="dc" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<path d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z" fill="url(#bdSt)"/>
+<path d="M44 30l3-6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>
+<path class="ln" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<g class="blk"><circle cx="43" cy="50" r="2.8" fill="#5b2614"/><circle cx="57" cy="50" r="2.8" fill="#5b2614"/></g>
+<ellipse cx="38" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/><ellipse cx="62" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/>
+<path class="ln" d="M46 56q4 4 8 0" stroke-width="2.4"/>
+<path class="tw" d="M86 18l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#f6cf5b" stroke="#5b2614" stroke-width="1.6" stroke-linejoin="round"/>
+<path class="tw b" d="M14 30l1.5 3.5l3.5 1.5l-3.5 1.5l-1.5 3.5l-1.5-3.5l-3.5-1.5l3.5-1.5z" fill="#fff" stroke="#5b2614" stroke-width="1.4" stroke-linejoin="round"/>
+<circle class="tw c" cx="88" cy="70" r="2.6" fill="#e8637d"/></svg><div class="bsay" id="boxPill">แตะที่โบว์เพื่อเปิดกล่อง</div></div></div>
     <div id="letter"><div class="paper"><h3>Happy Birthday</h3><div class="to" id="lTo"></div><div id="ltext"></div><div class="sign" id="lSign"></div><button class="btn fade" id="letterNext" type="button">ต่อไป</button></div></div>
   </section>
 
   <!-- ⑥ จบ -->
   <section class="sc" id="s-end">
     <div id="riseBox"></div>
-    <div class="endIn"><div class="big">Happy Birthday</div><div class="ttl" id="endName"></div><p id="endMsg"></p><button class="btn" id="again" type="button">เล่นอีกครั้ง</button></div>
+    <div class="endIn"><div class="big">Happy Birthday</div><div class="ttl" id="endName"></div><p id="endMsg"></p><div class="bdy tp"><svg viewBox="0 0 100 110" aria-hidden="true">
+<path class="dc" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<path d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z" fill="url(#bdSt)"/>
+<path d="M44 30l3-6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>
+<path class="ln" d="M50 18q4 0 6 5l7 14l15 2q6 1 6 6q0 3-3 5l-11 11l3 15q1 6-4 7q-2 1-5-1l-14-7l-14 7q-6 3-8-2q-1-2 0-5l3-15l-11-11q-4-4-2-8q2-3 5-3l15-2l7-14q2-5 5-5z"/>
+<g class="blk"><circle cx="43" cy="50" r="2.8" fill="#5b2614"/><circle cx="57" cy="50" r="2.8" fill="#5b2614"/></g>
+<ellipse cx="38" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/><ellipse cx="62" cy="57" rx="4" ry="2.4" fill="#e8637d" opacity=".45"/>
+<path class="ln" d="M46 56q4 4 8 0" stroke-width="2.4"/>
+<path class="tw" d="M86 18l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#f6cf5b" stroke="#5b2614" stroke-width="1.6" stroke-linejoin="round"/>
+<path class="tw b" d="M14 30l1.5 3.5l3.5 1.5l-3.5 1.5l-1.5 3.5l-1.5-3.5l-3.5-1.5l3.5-1.5z" fill="#fff" stroke="#5b2614" stroke-width="1.4" stroke-linejoin="round"/>
+<circle class="tw c" cx="88" cy="70" r="2.6" fill="#e8637d"/></svg><p class="bsay" id="endBdy">อยากเล่นอีกรอบ กดปุ่มนี้ได้เลยนะ</p></div><button class="btn" id="again" type="button">เล่นอีกครั้ง</button></div>
   </section>
 
   <div id="cakeBox"></div>
@@ -249,6 +460,33 @@ html:not(.preview) .bottom{bottom:calc(max(5cqh,24px) + 60px)}
   <button type="button" data-set="desktop" aria-label="มุมมองคอม" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="10" rx="1.2"/><path d="M2.5 18.5h19"/><path d="M10.5 18.5l.5-1h2l.5 1"/></svg></button>
   <button type="button" data-set="mobile" aria-label="มุมมองมือถือ" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.75 5.25h2.5"/><path d="M11.4 18.5h1.2"/></svg></button>
 </nav>
+<script>{const nl=document.getElementById('nlload');let d=0;const off=()=>{if(d++)return;setTimeout(()=>{nl.classList.add('off');window.__dood&&__dood(document.getElementById('stage').dataset.s)},150)};Promise.all([new Promise(r=>addEventListener('load',r,{once:true})),document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):0]).then(off);setTimeout(off,4500)}</script>
+<script>/* ลายเส้นตกแต่งรอบขอบ: เส้นหมึก + สีพาสเทลเหลื่อมแบบงานพิมพ์ (มีมิติ) วาดตัวเองทุกครั้งที่เปลี่ยนฉาก */
+window.__dood=(function(){
+  const P={star:'M30 6 L37 22 L54 24 L41 35 L45 52 L30 43 L15 52 L19 35 L6 24 L23 22Z',
+    heart:'M30 50 C10 36 6 22 16 14 C24 8 30 16 30 20 C30 16 36 8 44 14 C54 22 50 36 30 50Z',
+    spark:'M30 6 Q32 28 54 30 Q32 32 30 54 Q28 32 6 30 Q28 28 30 6Z',
+    swirl:'M8 42 C6 18 44 14 44 34 C44 46 26 46 26 36 C26 29 35 29 35 35',
+    wave:'M2 30 Q12 16 22 30 T42 30 T62 30',
+    cake:'M14 50 V32 H46 V50Z M14 40 Q22 46 30 40 T46 40 M30 32 V22 M30 14 Q34 18 30 22 Q26 18 30 14Z',
+    gift:'M10 26 H50 V52 H10Z M8 18 H52 V26 H8Z M30 18 V52 M30 18 C22 4 12 12 22 18 M30 18 C38 4 48 12 38 18',
+    ball:'M30 6 C44 6 48 18 48 26 C48 38 38 46 30 48 C22 46 12 38 12 26 C12 18 16 6 30 6Z M30 48 C27 54 33 58 30 62'};
+  const FILL={star:'#f6cf5b',heart:'#f6b3c3',spark:'#ffe3a3',cake:'#fbd0da',gift:'#bfe5d2',ball:'#c3cdf3'};
+  /* [ชนิด, x%, y%, ขนาด(cqmin), หมุน] */
+  const L={
+    shop:[['star',6,15,9,-12],['spark',88,13,7,8],['heart',90,30,6,14],['swirl',3,40,8,0],['wave',82,84,10,-6],['spark',7,80,6,0],['ball',91,58,8,10]],
+    deco:[['spark',6,12,6,0],['star',90,10,7,14],['heart',5,46,6,-10],['spark',92,44,5,0]],
+    ball:[['star',5,90,7,-8],['heart',91,90,6,12],['swirl',4,14,7,0]],
+    box:[['gift',6,14,8,-8],['star',90,16,7,12],['heart',8,80,6,-12],['spark',90,78,7,0],['wave',70,92,10,4]],
+    end:[['star',8,10,9,-10],['heart',88,12,8,12],['spark',6,52,6,0],['spark',92,48,7,0],['cake',10,84,9,-6],['gift',86,84,9,8]]};
+  let host=null,tok=0;
+  function draw(id){if(!host){host=document.createElement('div');host.id='doods';document.getElementById('stage').prepend(host)}
+    const my=++tok;host.innerHTML='';const list=L[id];if(!list)return;
+    list.forEach(([k,x,y,s,r],i)=>{const f=FILL[k],d=.15+i*.12;
+      host.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 60 64" style="left:${x}%;top:${y}%;width:${s}cqmin;height:${s}cqmin;transform:translate(-50%,-50%) rotate(${r}deg)">${f?`<path class="df" d="${P[k]}" fill="${f}" transform="translate(3 3)" style="animation-delay:${(d+.5).toFixed(2)}s"/>`:''}<path class="dl" pathLength="1" d="${P[k]}" style="animation-delay:${d.toFixed(2)}s"/></svg>`)});
+    return my}
+  return draw})();
+</script>
 <audio id="aud" preload="auto" playsinline></audio><script src="../lib/vol.js?v=1"></script>
 <script src="../config.js"></script>
 <script>
@@ -346,7 +584,7 @@ function burst(x,y,n=60,sp=9,cols=COL){if(RM)n=Math.min(n,12);addP(Array.from({l
 function rain(n=120){const w=stage.offsetWidth;if(RM)n=20;addP(Array.from({length:n},()=>({x:Math.random()*w,y:-20-Math.random()*300,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.04,r:Math.random()*6,vr:(Math.random()-.5)*.2,w:6+Math.random()*6,h:8+Math.random()*7,c:COL[Math.random()*COL.length|0],l:260+Math.random()*120,s:Math.random()<.2})))}
 
 /* ===== สลับฉาก ===== */
-function show(id){$$('.sc').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));stage.dataset.s=id}
+function show(id){$$('.sc').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));stage.dataset.s=id;window.__dood&&__dood(id)}
 
 /* ===== ① หน้าร้าน ===== */
 $('#shopTo').textContent='สำหรับ '+DATA.to;$('#shopSub').textContent=W.cover;
@@ -421,7 +659,7 @@ const rng=(t,x)=>{const c=Math.round(x);return c in t.lo?[t.lo[c],t.hi[c]]:null}
 /* ชั้นที่มองเห็นที่จุดนี้ (ชั้นบนบังชั้นล่าง) */
 function hit(x,y){for(let i=SH.T.length-1;i>=0;i--){const t=SH.T[i],r=rng(t,x);if(r&&y>=r[0]&&y<=r[1]+t.h)return{i,t,face:y<=r[1],r}}return null}
 function cakeBody(){let s='';SH.T.forEach((t,i)=>{s+=`<path d="${t.sil}" fill="#f2cf98"/><path d="${t.face}" fill="#f6dcaa"/>
-  <g clip-path="url(#fc)"><path d="${t.sil}" style="fill:var(--cr,#fff)"/><path d="${t.sil}" fill="url(#shade)"/><path d="${t.face}" style="fill:var(--cr2,#fff)"/><path d="${t.face}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/></g>`});
+  <g clip-path="url(#fc)"><path d="${t.sil}" style="fill:var(--cr,#fff)"/><path d="${t.sil}" fill="url(#shade)"/><path d="${t.face}" style="fill:var(--cr2,#fff)"/><path d="${t.face}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/></g><path class="ink" d="${t.sil}"/><path class="ink" d="${t.face}" stroke-width="1.6"/>`});
   $('#body').innerHTML=s;$('#cclip').innerHTML=SH.T.map(t=>`<path d="${t.sil}"/>`).join('');
   const nm=$('#nameGuide'),b=SH.T[0];if(SH.name==='top'){nm.setAttribute('y',(b.cy+16).toFixed(0))}else{nm.setAttribute('y',(b.cy+(b.hi[120]-b.cy)+b.h*.58).toFixed(0))}
   $('#nameT').setAttribute('y',nm.getAttribute('y'));buildCandles()}
@@ -580,9 +818,9 @@ async function blowOut(){if(blown)return;blown=true;stopMic();SFX.blow();vib([20
     p.animate([{transform:'translateY(0)',opacity:.9},{transform:'translateY(-40px)',opacity:0}],{duration:2200,delay:i*120,easing:'ease-out',fill:'forwards'})});
   $('#wishTop').style.opacity=0;await wait(RM?50:1100);stage.classList.remove('dim','lit');aud.volume=.85;
   await wait(400);SFX.party();const r=rel($('#cakeBox'));burst(r.x,r.y-r.h*.2,90,11);rain(140);
-  $('#hbName').textContent=DATA.to+(AGE?` · ${AGE} ขวบปี`:'');$('#hb').classList.add('on');
+  $('#hbName').textContent=DATA.to+(AGE?` · ${AGE} ขวบปี`:'');$('#hb').classList.add('on');stage.classList.add('hbon');
   await wait(RM?200:2600);$('#wishNext').classList.add('on')}
-$('#wishNext').addEventListener('click',()=>{SFX.tap();$('#hb').classList.remove('on');startBalls()});
+$('#wishNext').addEventListener('click',()=>{SFX.tap();$('#hb').classList.remove('on');stage.classList.remove('hbon');startBalls()});
 
 /* ===== ④ ลูกโป่ง ===== */
 const BC=['#f6b3c3','#ffe3a3','#bfe5d2','#c3cdf3','#e8637d','#fbd0da','#ffd2a6','#d9c3f0'];
