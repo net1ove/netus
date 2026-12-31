@@ -189,9 +189,14 @@ html.narrow #panel{background:linear-gradient(180deg,rgba(15,23,48,0),rgba(15,23
 .waxl button{aspect-ratio:1;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:var(--ink);font:600 14px/1 "Playfair Display",serif;cursor:pointer;padding:0;transition:background .2s,transform .15s var(--ease)}
 .waxl button.on{background:var(--red);color:#fff}
 .envsw button:active,.waxc button:active,.waxl button:active{transform:scale(.9)}
-</style>
+/* หน้าโหลดน่ารัก (ซินสั่ง 31 ธ.ค.) */.nlload{position:fixed;inset:0;z-index:99;display:grid;place-items:center;align-content:center;gap:16px;background:radial-gradient(circle at 50% 46%,#34437e 0%,#1a2352 55%,#0e1534 100%);transition:opacity .55s cubic-bezier(.22,1,.36,1),visibility .55s}.nlload.off{opacity:0;visibility:hidden;pointer-events:none}.nlb{position:relative;width:86px;height:108px;display:flex;justify-content:center}.nlm{width:74px;height:80px;margin-top:6px;animation:nlJ .95s cubic-bezier(.45,0,.55,1) infinite;transform-origin:50% 100%}.nlm svg{width:100%;height:100%;overflow:visible;display:block}.nls{position:absolute;bottom:2px;left:50%;width:56px;height:10px;margin-left:-28px;border-radius:50%;background:rgba(0,0,0,.3);animation:nlS .95s cubic-bezier(.45,0,.55,1) infinite}.nlload p{margin:0;font:500 17px/1 'IBM Plex Sans Thai',system-ui,sans-serif;color:#fff;letter-spacing:.03em}@keyframes nlJ{0%,100%{transform:translateY(0) scale(1.1,.88)}14%{transform:translateY(-4px) scale(.94,1.07)}50%{transform:translateY(-30px) scale(1,1)}86%{transform:translateY(-4px) scale(.96,1.05)}}@keyframes nlS{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.5);opacity:.4}}@media (prefers-reduced-motion:reduce){.nlm,.nls{animation:none}}.nlsend{position:relative;width:64px;height:78px;margin:0 auto 6px;display:flex;justify-content:center}.nlsend .nlm{width:54px;height:58px;margin-top:4px}.nlsend .nls{width:40px;height:7px;margin-left:-20px;background:rgba(60,30,10,.18)}:has(>#shDone:not([hidden]))>.nlsend,:has(>#shErr:not([hidden]))>.nlsend{display:none}</style>
 </head>
 <body>
+<div class="nlload" id="nlload"><div class="nlb"><div class="nlm"><svg viewBox="0 0 80 84"><g stroke="#3a2421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M18 46h44l-6 30H24z" fill="#fff"/><path d="M28 48l2 26M40 48v27M52 48l-2 26" stroke-width="1.4" opacity=".5"/>
+ <path d="M12 48q-4-12 10-14q2-12 18-12t18 12q14 2 10 14z" fill="#fff"/><path d="M40 22v-9" /><path d="M40 2q6 6 0 10q-6-4 0-10z" fill="#e2463e"/>
+ <path class="arm" d="M62 52q10-4 12-14" fill="none"/><path d="M18 54q-9 2-10 10" fill="none"/><path d="M30 86l2-10M50 86l-2-10" /></g>
+ <circle cx="32" cy="58" r="2.4" fill="#3a2421"/><circle cx="48" cy="58" r="2.4" fill="#3a2421"/><path d="M36 63q4 3 8 0" fill="none" stroke="#3a2421" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="63" r="3" fill="#f2949f" opacity=".75"/><circle cx="54" cy="63" r="3" fill="#f2949f" opacity=".75"/></svg></div><i class="nls"></i></div><p>Loading...</p></div>
+<script>{const nl=document.getElementById('nlload');let d=0;const off=()=>{if(d++)return;setTimeout(()=>nl.classList.add('off'),150)};Promise.all([new Promise(r=>addEventListener('load',r,{once:true})),document.fonts?document.fonts.ready:0]).then(off);setTimeout(off,4000)}</script>
 <div id="desk">
   <div id="top"><div class="brand">Net<i>1ove</i></div><nav id="mtabs"><button type="button" data-t="pic" class="on">Picture</button><button type="button" data-t="wri">Writing</button><button type="button" data-t="ext">Extras</button><button type="button" data-t="cake">Cake</button></nav></div>
   <div id="stage"></div>
@@ -262,7 +267,10 @@ html.narrow #panel{background:linear-gradient(180deg,rgba(15,23,48,0),rgba(15,23
   <div id="rst"><div class="rsh"></div><div class="rsm"></div></div>
 </div>
 <div id="toast"></div>
-<div id="sheet"><div class="in"><h3 id="shT">Sending…</h3><p id="shP">Please keep this page open</p><div class="bar"><i id="shB"></i></div>
+<div id="sheet"><div class="in"><div class="nlsend"><div class="nlm"><svg viewBox="0 0 80 84"><g stroke="#3a2421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M18 46h44l-6 30H24z" fill="#fff"/><path d="M28 48l2 26M40 48v27M52 48l-2 26" stroke-width="1.4" opacity=".5"/>
+ <path d="M12 48q-4-12 10-14q2-12 18-12t18 12q14 2 10 14z" fill="#fff"/><path d="M40 22v-9" /><path d="M40 2q6 6 0 10q-6-4 0-10z" fill="#e2463e"/>
+ <path class="arm" d="M62 52q10-4 12-14" fill="none"/><path d="M18 54q-9 2-10 10" fill="none"/><path d="M30 86l2-10M50 86l-2-10" /></g>
+ <circle cx="32" cy="58" r="2.4" fill="#3a2421"/><circle cx="48" cy="58" r="2.4" fill="#3a2421"/><path d="M36 63q4 3 8 0" fill="none" stroke="#3a2421" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="63" r="3" fill="#f2949f" opacity=".75"/><circle cx="54" cy="63" r="3" fill="#f2949f" opacity=".75"/></svg></div><i class="nls"></i></div><h3 id="shT">Sending…</h3><p id="shP">Please keep this page open</p><div class="bar"><i id="shB"></i></div>
   <div id="shDone" hidden><p>Your order number</p><div id="shCode"></div><p class="mute" id="shDoneP">The shop will check it and send your link soon.</p><button class="big" type="button" id="shOk">Done</button></div>
   <div id="shErr" hidden><p id="shErrT"></p><button class="big" type="button" id="shRetry">Try again</button><button class="big line" type="button" id="shClose">Close</button></div></div></div>
 <script src="../config.js?v=1"></script>
