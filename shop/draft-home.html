@@ -111,8 +111,10 @@ svg{overflow:visible}
 @media (min-width:900px) and (min-aspect-ratio:1/1){
   #A .mid{width:520px}
   #B .stage{height:66%}
-  .vc .big{width:min(70vw,860px)}
+  .vc .big{width:min(70vw,860px,calc((100vh - 360px) * 2.866))}
   .vc .txt{padding:0 8%}
+  .vc:not(.ctr) .big{margin-bottom:22px}
+  .vc:not(.ctr) .txt{padding-right:48%}
   .vc.ctr .txt{padding:0 20%}
   #D .board{left:30%;top:50%;transform:translate(-50%,-50%);width:min(46vw,520px)}
   #D .open{left:74%;bottom:auto;top:44%;width:min(30vw,340px)}
@@ -141,7 +143,7 @@ svg{overflow:visible}
 <!-- B -->
 <section class="v" id="B" data-name="แบบ B · น้องซองตัวการ์ตูนของร้าน เดินส่งจดหมาย"></section>
 <!-- C -->
-<section class="v vc" id="C1" data-name="C1 · แบบเดิมที่แก้แล้ว · ฟอนต์ Sriracha" style="--hf:'Sriracha';--bf:'Sriracha'"></section>
+<section class="v vc" id="C1" data-name="C1 · ฟอนต์ Pattaya + Itim (แบบ C6)" style="--hf:'Pattaya';--bf:'Itim'"></section>
 <section class="v vc ctr" id="C2" data-name="C2 · จัดกลาง กระดาษจุด · ฟอนต์ Itim" style="--hf:'Itim';--bf:'Itim'"></section>
 <section class="v vc" id="C3" data-name="C3 · ราวเชือกหนีบของ · ฟอนต์ Mitr" style="--hf:'Mitr';--bf:'Mitr'"></section>
 <section class="v vc" id="C4" data-name="C4 · ปากกาเน้นสีเหลือง · ฟอนต์ Kanit" style="--hf:'Kanit';--bf:'Kanit'"></section>
