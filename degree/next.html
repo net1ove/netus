@@ -81,8 +81,10 @@ html.sample .sbadge{display:inline-block}
 .slw>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .slw .slr{animation:slSpin 9s linear infinite;transform-origin:50% 50%}
 @keyframes slSpin{to{transform:rotate(360deg)}}
-.slst{position:absolute;left:50%;bottom:50%;width:46%;transform:translate(-50%,-34%);pointer-events:none;filter:drop-shadow(0 8px 10px rgba(80,45,15,.35))}
-.slst svg{display:block;width:100%;height:auto}
+.slst,.slsh{position:absolute;left:50%;bottom:44%;width:92%;transform:translate(-50%,-30%);pointer-events:none;will-change:transform}
+.slst svg,.slsh svg{display:block;width:100%;height:auto}
+.slsh{filter:blur(7px);opacity:.3}
+.slsh svg *{fill:#4a2410!important;stroke:none!important}
 #endLay{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
 #endLay.on{display:flex}
 #endLay .bqbg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,var(--bgw),var(--bgd))}
@@ -326,15 +328,30 @@ function closeFlap(env,fl,PF){const fo=fl.querySelector('.hb-fo'),fi=fl.querySel
   const sw=(e,v0)=>e.animate([{opacity:v0},{opacity:v0,offset:tm},{opacity:1-v0,offset:Math.min(1,tm+.001)},{opacity:1-v0}],o);
   sw(fo,0);sw(fi,1);so.animate(O,o);si.animate(I,o);cs.animate(C,o);setTimeout(()=>env.classList.remove('open'),T*tm);
   return fl.animate(K,o).finished.then(()=>{env.classList.remove('hb-fmv','open');[fo,fi,so,si,cs].forEach(e=>e.getAnimations().forEach(a=>a.cancel()))},()=>{})}
-const STAMPER=`<svg viewBox="0 0 60 112"><ellipse cx="30" cy="14" rx="15" ry="12" fill="#8a5a3a" stroke="#3a2421" stroke-width="2.4"/><path d="M24 24c-2 20-6 40-8 56h28c-2-16-6-36-8-56z" fill="#a86f45" stroke="#3a2421" stroke-width="2.4" stroke-linejoin="round"/><path d="M27 30c-1 14-3 30-5 46" stroke="#d9a574" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="11" y="78" width="38" height="12" rx="3" fill="#d6b26a" stroke="#3a2421" stroke-width="2.4"/><path d="M13 90h34l-3 18H16z" fill="#c9a24a" stroke="#3a2421" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 82h24" stroke="#f3dfa0" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="11" r="3" fill="#fff" opacity=".5"/></svg>`;
+const STAMPER=`<svg viewBox="0 0 120 232"><defs>
+<radialGradient id="wsK" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#d9a06c"/><stop offset=".5" stop-color="#9a5b34"/><stop offset="1" stop-color="#4f2714"/></radialGradient>
+<linearGradient id="wsW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a2e17"/><stop offset=".3" stop-color="#b57645"/><stop offset=".45" stop-color="#d49a66"/><stop offset=".75" stop-color="#8d5130"/><stop offset="1" stop-color="#4a2412"/></linearGradient>
+<linearGradient id="wsG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5a1e"/><stop offset=".28" stop-color="#e9cf7e"/><stop offset=".42" stop-color="#fff1bf"/><stop offset=".7" stop-color="#b8912f"/><stop offset="1" stop-color="#6b4c15"/></linearGradient>
+<linearGradient id="wsB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5e4512"/><stop offset=".3" stop-color="#c9a449"/><stop offset=".45" stop-color="#ecd58e"/><stop offset=".75" stop-color="#9c7a26"/><stop offset="1" stop-color="#4f390e"/></linearGradient></defs>
+<path d="M48 56Q42 64 49 73Q37 118 33 160H87Q83 118 71 73Q78 64 72 56Z" fill="url(#wsW)"/>
+<path d="M45 100Q42 130 40 156M77 96Q80 126 81 156M60 80V156" stroke="#3a1a0c" stroke-width="1.2" opacity=".18" fill="none"/>
+<path d="M52 82Q47 118 45 154" stroke="#fff" stroke-width="3" opacity=".16" fill="none" stroke-linecap="round"/>
+<circle cx="60" cy="33" r="27" fill="url(#wsK)"/><ellipse cx="51" cy="22" rx="9" ry="6" fill="#fff" opacity=".28" transform="rotate(-25 51 22)"/>
+<rect x="29" y="156" width="62" height="16" rx="3" fill="url(#wsG)"/><path d="M30 160h60M30 168h60" stroke="#6b4c15" stroke-width="1" opacity=".45"/>
+<path d="M27 172H93L97 212H23Z" fill="url(#wsB)"/>
+<rect x="20" y="210" width="80" height="16" rx="4" fill="url(#wsG)"/><path d="M22 224h76" stroke="#4f390e" stroke-width="2" opacity=".55"/>
+<path d="M38 176L35 208" stroke="#fff8d8" stroke-width="3" opacity=".45" stroke-linecap="round"/></svg>`;
 function slEnvTap(){const e=slEnv;if(!e||slStep!==3)return;slStep=4;e.classList.remove('sl-nudge');HB.sfx.flip();
   closeFlap(e,e.querySelector('.hb-flap'),slPF).then(()=>{if(slEnv!==e)return;HB.sfx.paper();slWaxUI(e)})}
 function slWaxUI(e){slStep=5;const w=document.createElement('div');w.className='slw';
-  w.innerHTML=`<svg viewBox="0 0 100 100"><circle class="slr" cx="50" cy="50" r="40" fill="rgba(255,250,241,.35)" stroke="#c2384b" stroke-width="2.2" stroke-dasharray="6 7"/><circle id="slP" cx="50" cy="50" r="40" fill="none" stroke="#c2384b" stroke-width="5" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/></svg><div class="slst">${STAMPER}</div>`;
+  w.innerHTML=`<svg viewBox="0 0 100 100"><circle class="slr" cx="50" cy="50" r="40" fill="rgba(255,250,241,.35)" stroke="#c2384b" stroke-width="2.2" stroke-dasharray="6 7"/><circle id="slP" cx="50" cy="50" r="40" fill="none" stroke="#c2384b" stroke-width="5" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/></svg><div class="slsh">${STAMPER}</div><div class="slst">${STAMPER}</div>`;
   e.appendChild(w);slSet('Seal it with wax','กดค้างที่วงกลมเพื่อปั๊มตราครั่ง');say('กดค้างไว้นะ');
-  const st=w.querySelector('.slst'),pc=w.querySelector('#slP');let t=0,hold=false,raf=0,last=0;
-  anim(st,[{transform:'translate(-50%,-140%)',opacity:0},{transform:'translate(-50%,-34%)',opacity:1}],{duration:600}).then(()=>{st.getAnimations().forEach(a=>a.cancel())});
-  const draw=()=>{pc.setAttribute('stroke-dashoffset',(251.3*(1-t)).toFixed(1));st.style.transform=`translate(-50%,${(-34+30*t).toFixed(1)}%)`};
+  const st=w.querySelector('.slst'),sh=w.querySelector('.slsh'),pc=w.querySelector('#slP');let t=0,hold=false,raf=0,last=0;
+  const P=t=>`translate(-50%,${(-30+34*t).toFixed(1)}%) scale(${(1.12-.12*t).toFixed(3)}) rotate(${(-6+6*t).toFixed(2)}deg)`,S=t=>`translate(calc(-50% + ${(44-38*t).toFixed(1)}px),${(-30+34*t+(34-28*t)).toFixed(1)}%) scale(${(1.2-.2*t).toFixed(3)})`;
+  st.style.transform=P(0);sh.style.transform=S(0);sh.style.opacity=.16;
+  anim(st,[{transform:'translate(-50%,-260%) scale(1.5) rotate(-14deg)',opacity:0},{transform:'translate(-50%,-60%) scale(1.2) rotate(-8deg)',opacity:1,offset:.6},{transform:P(0),opacity:1}],{duration:RM?10:900,easing:'cubic-bezier(.3,.7,.3,1)'}).then(()=>{st.getAnimations().forEach(a=>a.cancel())});
+  anim(sh,[{transform:'translate(calc(-50% + 110px),60%) scale(1.5)',opacity:0},{transform:S(0),opacity:.16}],{duration:RM?10:900}).then(()=>{sh.getAnimations().forEach(a=>a.cancel())});
+  const draw=()=>{pc.setAttribute('stroke-dashoffset',(251.3*(1-t)).toFixed(1));st.style.transform=P(t);sh.style.transform=S(t);sh.style.opacity=(.16+.3*t).toFixed(3);sh.style.filter=`blur(${(8-5*t).toFixed(1)}px)`};
   const loop=n=>{const dt=Math.min(50,n-last);last=n;t=Math.max(0,Math.min(1,t+(hold?dt/(RM?200:1100):-dt/400)));draw();
     if(hold&&Math.random()<.08)HB.sfx.tap();if(t>=1){done();return}if(t>0||hold)raf=requestAnimationFrame(loop);else raf=0};
   const go=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
@@ -345,7 +362,9 @@ function slWaxUI(e){slStep=5;const w=document.createElement('div');w.className='
     e.classList.remove('nowax');w.querySelector('svg').style.opacity=0;
     anim(wx,[{transform:'translate(-50%,-50%) scale(.4,.34)'},{transform:'translate(-50%,-50%) scale(1.12,1.05)',offset:.4},{transform:'translate(-50%,-50%) scale(.97)',offset:.72},{transform:'translate(-50%,-50%) scale(1)'}],{duration:560,easing:'cubic-bezier(.25,.8,.3,1)'});
     anim(e,[{transform:'none'},{transform:'scale(.985) translateY(3px)',offset:.3},{transform:'none'}],{duration:380});
-    await wait(360);await anim(st,[{transform:st.style.transform,opacity:1},{transform:'translate(-50%,-170%) rotate(10deg)',opacity:0}],{duration:650,easing:'cubic-bezier(.4,0,.2,1)'});w.remove();
+    anim(st,[{transform:P(1)},{transform:`translate(-50%,6%) scale(1.01,.97)`,offset:.4},{transform:P(1)}],{duration:260});await wait(420);
+    anim(sh,[{transform:S(1),opacity:.46},{transform:'translate(calc(-50% + 120px),70%) scale(1.4)',opacity:0}],{duration:RM?10:520,easing:'cubic-bezier(.3,0,.2,1)'});
+    await anim(st,[{transform:P(1),opacity:1},{transform:'translate(calc(-50% + 14vw),-300%) scale(1.5) rotate(10deg)',opacity:0}],{duration:RM?10:800,easing:'cubic-bezier(.5,0,.2,1)'});w.remove();
     if(slEnv!==e)return;slSet('Sealed with love','');say('เก็บไว้อย่างดีแล้ว');const r=e.getBoundingClientRect();HB.sfx.confetti();HB.confetti(cf,r.left+r.width/2,r.top+r.height*.5,{n:140});
     await wait(1700);if(slEnv!==e)return;$('#slHd').classList.remove('on');showEnd()}}
 /* ย้อนกลับไปอ่านจดหมาย: เอาการ์ดออกจากซองกลับมากลางจอ */
