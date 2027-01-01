@@ -62,6 +62,27 @@ html.sample .sbadge{display:inline-block}
 .ckfade{transition:opacity .5s var(--ease),transform .6s var(--ease)}
 .ckfade.hid{opacity:0;transform:translateY(8px);pointer-events:none}
 .btn.red.sm{padding:12px 24px;font-size:15px}
+#popLay{position:absolute;inset:0;z-index:11;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:calc(env(safe-area-inset-top) + 56px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+#popLay.on{display:flex}
+#popLay .bqbg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,var(--bgw),var(--bgd));opacity:.97}
+.popw{position:relative;flex:0 0 auto;margin:10px 0 8px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.popw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.popw.idle #popRingI{animation:popNudge 1.4s var(--ease) infinite}
+@keyframes popNudge{0%,55%,100%{transform:none}25%{transform:translateY(9px)}}
+#popRingI{transform-box:fill-box;transform-origin:50% 0}
+.pstr{position:absolute;left:0;top:0;width:54px;height:20px;z-index:12;pointer-events:none;overflow:visible}
+#slHd{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 58px);z-index:9;text-align:center;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+#slHd.on{opacity:1;transform:none}
+#slHd .cks{transition:opacity .3s}
+.hb-card.sl-drag{touch-action:none;cursor:grab}
+.hb-env.sl-nudge{animation:slNudge 2.2s var(--ease) infinite}
+@keyframes slNudge{0%,60%,100%{translate:0 0}30%{translate:0 -5px}}
+.slw{position:absolute;left:50%;top:53%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:9;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.slw>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.slw .slr{animation:slSpin 9s linear infinite;transform-origin:50% 50%}
+@keyframes slSpin{to{transform:rotate(360deg)}}
+.slst{position:absolute;left:50%;bottom:50%;width:46%;transform:translate(-50%,-34%);pointer-events:none;filter:drop-shadow(0 8px 10px rgba(80,45,15,.35))}
+.slst svg{display:block;width:100%;height:auto}
 #endLay{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
 #endLay.on{display:flex}
 #endLay .bqbg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,var(--bgw),var(--bgd))}
@@ -81,13 +102,31 @@ html.sample .sbadge{display:inline-block}
     <button id="mus" type="button" aria-label="เปิด/ปิดเสียง"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="x" d="M16 10l4 4M20 10l-4 4"/></svg></button></div>
   <div id="scene"></div>
   <canvas id="cf"></canvas>
-  <div id="intro"><h1><b id="iFrom">เรา</b> sent you a letter</h1><button class="btn red" id="open" type="button">Open it</button></div>
+  <div id="intro"><h1>You've got a letter</h1><button class="btn red" id="open" type="button">Open it</button></div>
   <div id="buddy" class="hb-buddy"></div>
   <div id="bqLay"><div class="bqbg"></div>
     <p class="ckt ckfade" id="bqT">A bouquet for you</p><p class="cks ckfade" id="bqS">แตะดอกไม้เพื่ออ่านคำอวยพร</p>
     <div class="bqw" id="bqW"><div id="bqv"></div><div class="wish" id="wish"><small></small><span></span></div></div>
     <div class="ckbt"><div class="ckdn ckfade" id="bqD"><button class="btn ghost" id="bqBack" type="button">Back to the letter</button><button class="btn red sm" id="bqNext" type="button">One more thing →</button></div></div>
   </div>
+  <div id="popLay"><div class="bqbg"></div>
+    <p class="ckt ckfade" id="popT">One more thing…</p><p class="cks ckfade" id="popS">ดึงเชือกลงมาแรงๆ เลย</p>
+    <div class="popw" id="popW"><svg id="popv" viewBox="0 0 200 330" aria-hidden="true">
+      <defs><clipPath id="popClip"><path d="M42 72L100 244L158 72Z"/></clipPath></defs>
+      <path id="popStr" d="M100 244Q104 267 100 290" fill="none" stroke="#8d7550" stroke-width="2.4" stroke-linecap="round"/>
+      <g id="popRing" transform="translate(100 300)"><g id="popRingI"><circle r="26" fill="transparent"/><circle r="11" fill="none" stroke="#3a2421" stroke-width="5"/><circle r="11" fill="none" stroke="#e8b14a" stroke-width="2.6"/><path d="M-3 11l-2 12M3 11l2 12M0 11v13" stroke="#c2384b" stroke-width="2" stroke-linecap="round"/></g></g>
+      <g id="popC">
+        <g clip-path="url(#popClip)"><rect x="0" y="0" width="200" height="260" fill="#fff6e6"/><path d="M-78 30l22 0l-70 230l-22 0z" fill="#f6d27a"/><path d="M-52 30l22 0l-70 230l-22 0z" fill="#a8d5b5"/><path d="M-26 30l22 0l-70 230l-22 0z" fill="#c9b6e6"/><path d="M0 30l22 0l-70 230l-22 0z" fill="#f2a7b5"/><path d="M26 30l22 0l-70 230l-22 0z" fill="#f6d27a"/><path d="M52 30l22 0l-70 230l-22 0z" fill="#a8d5b5"/><path d="M78 30l22 0l-70 230l-22 0z" fill="#c9b6e6"/><path d="M104 30l22 0l-70 230l-22 0z" fill="#f2a7b5"/><path d="M130 30l22 0l-70 230l-22 0z" fill="#f6d27a"/><path d="M156 30l22 0l-70 230l-22 0z" fill="#a8d5b5"/><path d="M182 30l22 0l-70 230l-22 0z" fill="#c9b6e6"/><path d="M208 30l22 0l-70 230l-22 0z" fill="#f2a7b5"/></g>
+        <path d="M42 72L100 244L158 72" fill="none" stroke="#3a2421" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M60 96L100 226" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        <g id="popIn"><rect x="70" y="50" width="9" height="6" rx="1.5" fill="#d9432f" transform="rotate(-20 74 53)"/><rect x="96" y="44" width="9" height="6" rx="1.5" fill="#6fa84e" transform="rotate(15 100 47)"/><rect x="118" y="52" width="9" height="6" rx="1.5" fill="#e8b14a" transform="rotate(35 122 55)"/><circle cx="86" cy="58" r="3.5" fill="#f29cab"/><circle cx="112" cy="60" r="3" fill="#7fb6e8"/><path d="M104 60q-6-10 2-18" stroke="#c9b6e6" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <ellipse cx="100" cy="72" rx="58" ry="15" fill="#fffaf0" stroke="#3a2421" stroke-width="3"/>
+        <ellipse cx="100" cy="73" rx="46" ry="9" fill="#ecd9bd"/>
+        <path d="M92 240h16l-3 9h-10z" fill="#c2384b" stroke="#3a2421" stroke-width="2.4" stroke-linejoin="round"/>
+      </g></svg></div>
+    <div class="ckbt"><div class="ckdn ckfade hid" id="popD"><button class="btn ghost" id="popAgain" type="button">Pop again</button><button class="btn red sm" id="popNext" type="button">Keep the letter →</button></div></div>
+  </div>
+  <div id="slHd"><p class="ckt" id="slT">Keep it safe</p><p class="cks" id="slS"></p></div>
   <div id="endLay"><div class="bqbg"></div>
     <svg class="ecap" viewBox="0 0 100 100" aria-hidden="true"></svg>
     <p class="et">Congratulations</p><p class="em" id="endM"></p>
@@ -99,7 +138,7 @@ html.sample .sbadge{display:inline-block}
 <script src="../config.js?v=1"></script>
 <script src="../hbpost/card.js?v=1431"></script>
 <script src="letter.js?v=1482"></script>
-<script src="bq-hand.js?v=1482"></script>
+<script src="bq-hand.js?v=1484"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
@@ -149,7 +188,6 @@ $('#mus').addEventListener('click',e=>{e.stopPropagation();muted=!muted;HB.muted
 /* ===== ฉาก ===== */
 $('#desk').classList.add('dg-bg');HB.dots($('#desk'));
 const scene=$('#scene'),cf=$('#cf');
-$('#iFrom').textContent=DATA.from;
 $('#buddy').innerHTML=HB.MASCOT+'<div class="hb-say" id="say"></div>';
 let sayT=0;function say(t){if(!$('#say'))return;const s=$('#say');clearTimeout(sayT);s.classList.add('hide');sayT=setTimeout(()=>{s.textContent=t;s.classList.toggle('hide',!t)},220)}
 
@@ -207,16 +245,124 @@ $('#bqv').addEventListener('click',e=>{e.stopPropagation();const f=e.target.clos
 $('#bqLay').addEventListener('click',e=>{if(!e.target.closest('#bqv'))$('#wish').classList.remove('on')});
 function bqHide(){clearTimeout(bqT);$('#bqLay').classList.remove('on');$('#wish').classList.remove('on');$('#bar').classList.add('on')}
 $('#bqBack').addEventListener('click',e=>{e.stopPropagation();HB.sfx.tap();bqHide();say('แตะจดหมายเพื่อพลิก')});
+/* ===== ดึงป๊อปเปอร์ ===== */
+let pull=0,popFired=false,pdr=null,popIdle=0;
+function popSize(){const W=innerWidth,H=innerHeight,w=Math.min(W*.56,(H-330)*200/330,250);const e=$('#popW');e.style.width=w+'px';e.style.height=w*330/200+'px'}
+function setPull(p){pull=p;const y=290+p;$('#popStr').setAttribute('d',`M100 244Q${(100+Math.sin(p/10)*5).toFixed(1)} ${(244+(y-244)/2).toFixed(1)} 100 ${y.toFixed(1)}`);
+  $('#popRing').setAttribute('transform',`translate(100 ${(y+10).toFixed(1)})`);
+  const sh=p>55?Math.sin(performance.now()/28)*(p-55)/30:0;$('#popC').setAttribute('transform',`translate(${sh.toFixed(2)} ${(p*.1).toFixed(1)}) rotate(${(sh*.8).toFixed(2)} 100 160)`)}
+function tween(a,b,ms,ease){return new Promise(r=>{const t0=performance.now();(function f(n){const t=Math.min(1,(n-t0)/(RM?1:ms));setPull(a+(b-a)*ease(t));t<1?requestAnimationFrame(f):r()})(t0)})}
+const elastic=t=>t===1?1:1-Math.pow(2,-9*t)*Math.cos(t*10);
+function popArm(){clearTimeout(popIdle);$('#popW').classList.remove('idle');popIdle=setTimeout(()=>{if(!popFired)$('#popW').classList.add('idle')},3500)}
+function showPop(){$('#bqLay').classList.remove('on');$('#wish').classList.remove('on');const L=$('#popLay');popSize();popFired=false;setPull(0);
+  $('#popIn').style.display='';$('#popT').textContent='One more thing…';$('#popS').textContent='ดึงเชือกลงมาแรงๆ เลย';$('#popD').classList.add('hid');
+  L.classList.add('on');HB.sfx.paper();say('ดึงเชือกเลย!');
+  anim($('#popW'),[{transform:`translateY(${innerHeight*.4}px) rotate(-8deg) scale(.8)`,opacity:0},{opacity:1,offset:.3},{transform:'translateY(-8px) rotate(2deg)',offset:.75},{transform:'none'}],{duration:RM?10:1100,easing:'cubic-bezier(.2,.8,.25,1)'});
+  [$('#popT'),$('#popS')].forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:RM?10:700,delay:RM?0:400+i*160,fill:'backwards'}));popArm()}
+function popHide(){clearTimeout(popIdle);$('#popLay').classList.remove('on')}
+const pw=$('#popW');
+pw.addEventListener('pointerdown',e=>{if(popFired)return;e.preventDefault();pw.setPointerCapture(e.pointerId);HB.ac();pdr={y:e.clientY,m:false,k:pw.getBoundingClientRect().height/330,lt:0};clearTimeout(popIdle);pw.classList.remove('idle')});
+pw.addEventListener('pointermove',e=>{if(!pdr)return;const dy=(e.clientY-pdr.y)/pdr.k;if(Math.abs(dy)>5)pdr.m=true;
+  const p=dy<=0?0:dy<80?dy:80+(dy-80)*.35;setPull(Math.min(p,118));if(p-pdr.lt>18){pdr.lt=p;HB.sfx.tap()}});
+function popUp(){if(!pdr)return;const d=pdr;pdr=null;if(pull>=72)popFire();else if(!d.m)tween(0,88,420,t=>t*t).then(popFire);else{tween(pull,0,650,elastic);popArm()}}
+pw.addEventListener('pointerup',popUp);pw.addEventListener('pointercancel',()=>{if(pdr){pdr=null;tween(pull,0,500,elastic)}});
+function streamers(x,y){const C=['#d9432f','#e8b14a','#6fa84e','#f29cab','#7fb6e8','#c9b6e6'],L=$('#popLay');
+  for(let i=0;i<14;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 54 20');s.setAttribute('class','pstr');
+    s.innerHTML=`<path d="M2 10c6-9 11 9 17 0s11 9 17 0s11 9 16 0" fill="none" stroke="${C[i%C.length]}" stroke-width="4" stroke-linecap="round"/>`;L.appendChild(s);
+    const a=-Math.PI/2+(i/13-.5)*2.2+(Math.random()-.5)*.3,d=innerHeight*(.26+Math.random()*.2),dx=Math.cos(a)*d,dy=Math.sin(a)*d,r0=Math.random()*360,r1=r0+(Math.random()-.5)*540;
+    s.animate([{transform:`translate(${x-27}px,${y-10}px) rotate(${r0}deg) scale(.2)`,opacity:1},{transform:`translate(${x-27+dx}px,${y-10+dy}px) rotate(${r1}deg) scale(1.15)`,opacity:1,offset:.32},{transform:`translate(${x-27+dx*1.25}px,${y+dy+innerHeight*.75}px) rotate(${r1+200}deg) scale(1)`,opacity:0}],{duration:RM?300:2600+Math.random()*700,easing:'cubic-bezier(.12,.7,.35,1)',fill:'forwards'}).finished.then(()=>s.remove(),()=>s.remove())}}
+async function popFire(){if(popFired)return;popFired=true;const r=$('#popv').getBoundingClientRect(),mx=r.left+r.width/2,my=r.top+r.height*72/330;
+  HB.sfx.crack();HB.sfx.thump();HB.sfx.confetti();try{navigator.vibrate&&navigator.vibrate([20,30,40])}catch(e){}
+  $('#popIn').style.display='none';tween(pull,0,700,elastic);
+  anim($('#popv'),[{transform:'none'},{transform:'translateY(16px) scale(1.06,.9)',offset:.18},{transform:'translateY(-4px) scale(.98,1.03)',offset:.5},{transform:'none'}],{duration:620,easing:'ease-out'});
+  HB.confetti(cf,mx,my,{n:260});streamers(mx,my);say('ปัง!');
+  await wait(650);$('#popT').textContent='You did it!';$('#popS').textContent='ยินดีด้วยนะ คนเก่ง';
+  [$('#popT'),$('#popS')].forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY(12px) scale(.9)'},{opacity:1,transform:'none'}],{duration:RM?10:600,delay:RM?0:i*140,fill:'backwards'}));
+  HB.sfx.chime();await wait(900);$('#popD').classList.remove('hid')}
+$('#popAgain').addEventListener('click',e=>{e.stopPropagation();HB.sfx.tap();popFired=false;setPull(0);$('#popIn').style.display='';
+  $('#popT').textContent='One more thing…';$('#popS').textContent='ดึงเชือกลงมาแรงๆ เลย';$('#popD').classList.add('hid');
+  anim($('#popIn'),[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:400});popArm()});
+$('#popNext').addEventListener('click',e=>{e.stopPropagation();HB.sfx.tap();popHide();startSeal()});
+
+/* ===== คนรับเก็บจดหมายใส่ซอง ปิดฝา กดค้างปั๊มครั่งเอง ===== */
+let slEnv=null,slStep=0,sdr=null,slPF='';
+function slSet(t,s){$('#slT').textContent=t;const e=$('#slS');e.style.opacity=0;setTimeout(()=>{e.textContent=s;e.style.opacity=1},200)}
+async function startSeal(){phase=5;slStep=0;$('#bar').classList.remove('on');$('#slHd').classList.add('on');slSet('Keep it safe','');say('เก็บจดหมายใส่ซองกัน');
+  if(card.classList.contains('bk')){HB.sfx.flip();await HB.flipFx(card,false,700)}
+  layout();const W=G.W,H=G.H,sw=Math.min(G.cw,(H-200)/1.39,W*.9),ch=sw/1.5,ew=sw/.92,eh=ew/1.5,top=Math.max(118+(G.narrow?30:0),(H-ch-eh)/2+40);
+  const fr=card.getBoundingClientRect(),sr=scene.getBoundingClientRect();card.getAnimations().forEach(a=>a.cancel());
+  const C={x:W/2-sw/2,y:top,w:sw};setBox(card,C);card.style.transform='';card.style.zIndex=8;
+  anim(card,[{transform:`translate(${fr.left-sr.left-C.x}px,${fr.top-sr.top-C.y}px) scale(${fr.width/sw})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:700});
+  const e=slEnv=HB.makeEnv();HB.styleEnv(e,{env:DATA.env,wax:DATA.wax,wl:DATA.wl});e.classList.add('open','nowax');
+  e.querySelector('.hb-eto').textContent='To '+DATA.to;e.querySelector('.hb-efr').textContent='from '+DATA.from;
+  const eTop=top+ch-eh*.02;Object.assign(e.style,{width:ew+'px',left:(W/2-ew/2)+'px',top:eTop+'px',zIndex:3});e.style.setProperty('--u',ew/100+'px');
+  slPF=`perspective(${(ew*2.4).toFixed(0)}px) `;e.querySelector('.hb-flap').style.transform=slPF+'rotateX(180deg)';e.addEventListener('click',slEnvTap);scene.appendChild(e);
+  HB.sfx.slide();await anim(e,[{transform:`translateY(${H-eTop+eh*.2}px) rotate(3deg)`},{transform:'none'}],{duration:1000,easing:'cubic-bezier(.2,.8,.25,1)'});
+  if(slEnv!==e)return;slStep=1;card.classList.add('sl-drag');slSet('Keep it safe','ลากจดหมายลงไปในซอง');
+  if(!RM)card.animate([{translate:'0 0'},{translate:'0 14px'},{translate:'0 0'}],{duration:900,iterations:2,easing:'ease-in-out'})}
+card.addEventListener('pointerdown',e=>{if(phase!==5||slStep!==1)return;e.preventDefault();card.getAnimations().forEach(a=>a.cancel());card.setPointerCapture(e.pointerId);sdr={x:e.clientX,y:e.clientY,m:false,dx:0,dy:0};HB.sfx.lift()});
+card.addEventListener('pointermove',e=>{if(!sdr)return;const dx=e.clientX-sdr.x,dy=e.clientY-sdr.y;if(Math.abs(dx)+Math.abs(dy)>6)sdr.m=true;
+  sdr.dy=dy<0?dy*.3:dy;sdr.dx=dx*.35;card.style.transform=`translate(${sdr.dx}px,${sdr.dy}px) rotate(${sdr.dx*.04}deg)`});
+function slUp(){if(!sdr)return;const d=sdr;sdr=null;if(!d.m||d.dy>card.offsetHeight*.2)slInsert(d.dx,d.dy);else{anim(card,[{transform:card.style.transform},{transform:'none'}],{duration:450});card.style.transform=''}}
+card.addEventListener('pointerup',slUp);card.addEventListener('pointercancel',slUp);
+async function slInsert(dx,dy){slStep=2;card.classList.remove('sl-drag');const e=slEnv;card.getAnimations().forEach(a=>a.cancel());card.style.transform='';
+  await anim(card,[{transform:`translate(${dx}px,${Math.min(dy,card.offsetHeight*.15)}px) rotate(${dx*.04}deg)`},{transform:'none'}],{duration:280});
+  const r0=card.getBoundingClientRect();card.getAnimations().forEach(a=>a.cancel());
+  e.querySelector('.hb-eslot').appendChild(card);Object.assign(card.style,{left:'4%',top:'5%',width:'92%',zIndex:''});
+  const r1=card.getBoundingClientRect(),cu=card.offsetWidth/100,csh=card.querySelector('.hb-shd');HB.sfx.slide();
+  anim(csh,[{transform:`translate(${1.5*cu}px,${1.8*cu}px)`,filter:`blur(${.45*cu}px)`,opacity:1},{transform:`translate(${.25*cu}px,${.25*cu}px)`,filter:`blur(${.25*cu}px)`,opacity:.5}],{duration:950,easing:'cubic-bezier(.45,0,.25,1)'});
+  await anim(card,[{transform:`translateY(${r0.top-r1.top}px)`},{transform:'none'}],{duration:950,easing:'cubic-bezier(.45,0,.25,1)'});
+  ['--sx','--sy','--sb'].forEach(k=>card.style.setProperty(k,.25));card.style.setProperty('--so',.5);csh.getAnimations().forEach(a=>a.cancel());
+  if(slEnv!==e)return;slStep=3;e.classList.add('sl-nudge');slSet('Keep it safe','แตะฝาซองเพื่อปิด');say('ปิดฝาซองเลย')}
+/* ฝาซองหมุนลง (เหมือนตอนลูกค้าปิดซองในฟอร์ม) */
+function closeFlap(env,fl,PF){const fo=fl.querySelector('.hb-fo'),fi=fl.querySelector('.hb-fi'),so=fo.querySelector('.hb-fsd'),si=fi.querySelector('.hb-fsd'),cs=env.querySelector('.hb-fcs'),eu=env.offsetWidth/100;
+  const E=HB.bz(.5,0,.3,1),T=RM?120:820,tm=HB.tAt(E,.5),N=36,K=[],O=[],I=[],C=[];
+  for(let i=0;i<=N;i++){const t=i/N,th=180*(1-E(t)),r=th*Math.PI/180;
+    K.push({offset:t,transform:PF+`rotateX(${th.toFixed(2)}deg)`});
+    O.push({offset:t,opacity:th<90?(.42*Math.pow(th/90,1.2)).toFixed(3):.42});
+    I.push({offset:t,opacity:th>90?(.3*(180-th)/90).toFixed(3):.3});
+    C.push({offset:t,opacity:th<90?(.42*Math.sin(2*r)).toFixed(3):0,transform:`translateY(${(eu*3*Math.sin(Math.min(r,Math.PI/2))).toFixed(2)}px) scaleY(${Math.max(0,Math.cos(r)).toFixed(3)})`})}
+  env.classList.add('hb-fmv');const o={duration:T,easing:'linear',fill:'forwards'};
+  const sw=(e,v0)=>e.animate([{opacity:v0},{opacity:v0,offset:tm},{opacity:1-v0,offset:Math.min(1,tm+.001)},{opacity:1-v0}],o);
+  sw(fo,0);sw(fi,1);so.animate(O,o);si.animate(I,o);cs.animate(C,o);setTimeout(()=>env.classList.remove('open'),T*tm);
+  return fl.animate(K,o).finished.then(()=>{env.classList.remove('hb-fmv','open');[fo,fi,so,si,cs].forEach(e=>e.getAnimations().forEach(a=>a.cancel()))},()=>{})}
+const STAMPER=`<svg viewBox="0 0 60 112"><ellipse cx="30" cy="14" rx="15" ry="12" fill="#8a5a3a" stroke="#3a2421" stroke-width="2.4"/><path d="M24 24c-2 20-6 40-8 56h28c-2-16-6-36-8-56z" fill="#a86f45" stroke="#3a2421" stroke-width="2.4" stroke-linejoin="round"/><path d="M27 30c-1 14-3 30-5 46" stroke="#d9a574" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="11" y="78" width="38" height="12" rx="3" fill="#d6b26a" stroke="#3a2421" stroke-width="2.4"/><path d="M13 90h34l-3 18H16z" fill="#c9a24a" stroke="#3a2421" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 82h24" stroke="#f3dfa0" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="11" r="3" fill="#fff" opacity=".5"/></svg>`;
+function slEnvTap(){const e=slEnv;if(!e||slStep!==3)return;slStep=4;e.classList.remove('sl-nudge');HB.sfx.flip();
+  closeFlap(e,e.querySelector('.hb-flap'),slPF).then(()=>{if(slEnv!==e)return;HB.sfx.paper();slWaxUI(e)})}
+function slWaxUI(e){slStep=5;const w=document.createElement('div');w.className='slw';
+  w.innerHTML=`<svg viewBox="0 0 100 100"><circle class="slr" cx="50" cy="50" r="40" fill="rgba(255,250,241,.35)" stroke="#c2384b" stroke-width="2.2" stroke-dasharray="6 7"/><circle id="slP" cx="50" cy="50" r="40" fill="none" stroke="#c2384b" stroke-width="5" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/></svg><div class="slst">${STAMPER}</div>`;
+  e.appendChild(w);slSet('Seal it with wax','กดค้างที่วงกลมเพื่อปั๊มตราครั่ง');say('กดค้างไว้นะ');
+  const st=w.querySelector('.slst'),pc=w.querySelector('#slP');let t=0,hold=false,raf=0,last=0;
+  anim(st,[{transform:'translate(-50%,-140%)',opacity:0},{transform:'translate(-50%,-34%)',opacity:1}],{duration:600}).then(()=>{st.getAnimations().forEach(a=>a.cancel())});
+  const draw=()=>{pc.setAttribute('stroke-dashoffset',(251.3*(1-t)).toFixed(1));st.style.transform=`translate(-50%,${(-34+30*t).toFixed(1)}%)`};
+  const loop=n=>{const dt=Math.min(50,n-last);last=n;t=Math.max(0,Math.min(1,t+(hold?dt/(RM?200:1100):-dt/400)));draw();
+    if(hold&&Math.random()<.08)HB.sfx.tap();if(t>=1){done();return}if(t>0||hold)raf=requestAnimationFrame(loop);else raf=0};
+  const go=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
+  w.addEventListener('pointerdown',ev=>{if(slStep!==5)return;ev.preventDefault();ev.stopPropagation();w.setPointerCapture(ev.pointerId);hold=true;HB.ac();go()});
+  const up=()=>{if(!hold)return;hold=false;if(t<1&&t>0&&t<.6)slSet('Seal it with wax','กดค้างไว้อีกนิดนะ');go()};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
+  async function done(){slStep=6;hold=false;cancelAnimationFrame(raf);const wx=e.querySelector('.hb-ewax');
+    HB.sfx.thump();HB.sfx.wax();try{navigator.vibrate&&navigator.vibrate(28)}catch(x){}
+    e.classList.remove('nowax');w.querySelector('svg').style.opacity=0;
+    anim(wx,[{transform:'translate(-50%,-50%) scale(.4,.34)'},{transform:'translate(-50%,-50%) scale(1.12,1.05)',offset:.4},{transform:'translate(-50%,-50%) scale(.97)',offset:.72},{transform:'translate(-50%,-50%) scale(1)'}],{duration:560,easing:'cubic-bezier(.25,.8,.3,1)'});
+    anim(e,[{transform:'none'},{transform:'scale(.985) translateY(3px)',offset:.3},{transform:'none'}],{duration:380});
+    await wait(360);await anim(st,[{transform:st.style.transform,opacity:1},{transform:'translate(-50%,-170%) rotate(10deg)',opacity:0}],{duration:650,easing:'cubic-bezier(.4,0,.2,1)'});w.remove();
+    if(slEnv!==e)return;slSet('Sealed with love','');say('เก็บไว้อย่างดีแล้ว');const r=e.getBoundingClientRect();HB.sfx.confetti();HB.confetti(cf,r.left+r.width/2,r.top+r.height*.5,{n:140});
+    await wait(1700);if(slEnv!==e)return;$('#slHd').classList.remove('on');showEnd()}}
+/* ย้อนกลับไปอ่านจดหมาย: เอาการ์ดออกจากซองกลับมากลางจอ */
+function slUndo(){if(!slEnv&&phase!==5)return;const r=card.getBoundingClientRect();card.getAnimations().forEach(a=>a.cancel());scene.appendChild(card);layout();const F=cardFinal();setBox(card,F);
+  Object.assign(card.style,{transform:'',zIndex:8});card.style.setProperty('--sx',1.6);card.style.setProperty('--sy',2);card.style.setProperty('--sb',.5);card.style.setProperty('--so',1);card.classList.remove('sl-drag');
+  if(slEnv){slEnv.remove();slEnv=null}slStep=0;sdr=null;$('#slHd').classList.remove('on');phase=3;card.classList.add('tap');
+  anim(card,[{transform:`translate(${r.left-F.x}px,${r.top-F.y}px) scale(${r.width/F.w})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:700})}
 /* หน้าจบ */
 $('#endLay .ecap').innerHTML=(HB.ST.find(x=>x[0]==='cap')||[0,''])[1];
 function showEnd(){const E=$('#endLay');$('#endM').textContent=DATA.end||'';E.style.setProperty('--wf',HB.FONTS[DATA.font]||HB.FONTS.hand);
   E.classList.remove('in');E.classList.add('on');void E.offsetWidth;E.classList.add('in');HB.sfx.chime();
   setTimeout(()=>{HB.sfx.confetti();HB.confetti(cf,innerWidth/2,innerHeight*.35)},RM?0:450);say('')}
-$('#bqNext').addEventListener('click',e=>{e.stopPropagation();HB.sfx.tap();showEnd()});
-$('#endBack').addEventListener('click',()=>{HB.sfx.tap();$('#endLay').classList.remove('on','in');bqHide();say('แตะจดหมายเพื่อพลิก')});
+$('#bqNext').addEventListener('click',e=>{e.stopPropagation();HB.sfx.tap();showPop()});
+$('#endBack').addEventListener('click',()=>{HB.sfx.tap();$('#endLay').classList.remove('on','in');slUndo();bqHide();say('แตะจดหมายเพื่อพลิก')});
 $('#endAgain').addEventListener('click',()=>{HB.sfx.tap();$('#endLay').classList.remove('on','in');resetScene()});
-addEventListener('resize',()=>{if($('#bqLay').classList.contains('on'))bqSize()});
-function resetScene(){scene.innerHTML='';env.classList.remove('open');env.classList.remove('nowax');env.getAnimations({subtree:true}).forEach(a=>a.cancel());card.getAnimations({subtree:true}).forEach(a=>a.cancel());
+addEventListener('resize',()=>{if($('#bqLay').classList.contains('on'))bqSize();if($('#popLay').classList.contains('on'))popSize()});
+function resetScene(){slEnv=null;slStep=0;sdr=null;$('#slHd').classList.remove('on');popHide();card.classList.remove('sl-drag');scene.innerHTML='';env.classList.remove('open');env.classList.remove('nowax');env.getAnimations({subtree:true}).forEach(a=>a.cancel());card.getAnimations({subtree:true}).forEach(a=>a.cancel());
   card.classList.remove('bk','tap');card.style.cssText='';card.style.setProperty('--pc',HB.paper(DATA.paper));
   const slot=env.querySelector('.hb-eslot');slot.appendChild(card);card.style.position='absolute';card.style.left='4%';card.style.top='5%';card.style.width='92%';
   card.style.setProperty('--sx',.25);card.style.setProperty('--sy',.25);card.style.setProperty('--sb',.25);card.style.setProperty('--so',.5);
@@ -228,7 +374,7 @@ function resetScene(){scene.innerHTML='';env.classList.remove('open');env.classL
   say(SAMPLE?'จดหมายมาส่งแล้ว เปิดเลย':'มีจดหมายมาส่งถึงคนเก่ง');phase=0}
 resetScene();
 {const nl=$('#nlload');Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>nl&&nl.classList.add('off'),150))}
-addEventListener('resize',()=>{layout();if(phase===0)placeIntro();else if(phase>=3){setBox(card,cardFinal())}});
+addEventListener('resize',()=>{layout();if(phase===0)placeIntro();else if(phase>=3&&phase<5){setBox(card,cardFinal())}});
 
 async function open(){if(phase!==0)return;phase=1;HB.ac();startMusic();HB.sfx.paper();$('#intro').classList.add('gone');say('มาแล้ว!');
   env.getAnimations().forEach(a=>a.cancel());
@@ -267,7 +413,7 @@ $('#open').addEventListener('click',open);
 env.addEventListener('click',()=>{if(phase===0)open()});
 
 /* พลิกการ์ด */
-async function flip(){if(phase<3||flipping)return;flipping=true;HB.sfx.flip();const toBack=!card.classList.contains('bk');
+async function flip(){if(phase<3||phase>=5||flipping)return;flipping=true;HB.sfx.flip();const toBack=!card.classList.contains('bk');
   await HB.flipFx(card,toBack,920);
   flipping=false;
   if(toBack){say('แตะอีกทีเพื่อดูรูป');if(!typed)typeMsg();else noteGo(600)}else say('แตะจดหมายเพื่อพลิกอ่าน')}
@@ -278,7 +424,7 @@ async function typeMsg(){const m=card.querySelector('.hb-msg'),t=[...DATA.msg];c
   typing=0;typed=true;noteGo(1300);setTimeout(()=>{const c=m.querySelector('.cur');if(c)c.remove()},1400)}
 $('#again').addEventListener('click',()=>{HB.sfx.tap();resetScene()});
 
-if(QA)window.__qa={open,flip,phase:()=>phase,finishType,DATA,showBq,showEnd,bqd:()=>bqd};
+if(QA)window.__qa={open,flip,phase:()=>phase,finishType,DATA,showBq,showEnd,bqd:()=>bqd,showPop,popFire,startSeal,slStep:()=>slStep,slInsert,slEnvTap};
 })();
 </script>
 </body>

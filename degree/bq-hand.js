@@ -30,13 +30,21 @@ function flower(it){const p=parse(it);if(!p)return null;const [d,m,l]=p.p;let g=
   else g=`<g>${[0,60,120,180,240,300].map(a=>`<path d="M0 0C-7-10-6-24 0-32C6-24 7-10 0 0Z" fill="${m}" ${S} transform="rotate(${a})"/><path d="M0-4V-24" stroke="${d}" stroke-width="1.6" stroke-linecap="round" opacity=".6" transform="rotate(${a})"/>`).join('')}</g>`+
     `<g stroke="#8a6a2a" stroke-width="1.6" stroke-linecap="round">${[-30,0,30].map(a=>`<path d="M0 0L0-15" transform="rotate(${a})"/>`).join('')}</g><g fill="#e59a2b">${[-30,0,30].map(a=>`<circle cx="0" cy="-16" r="2.4" transform="rotate(${a})"/>`).join('')}</g><circle r="4" fill="#c9d67a" ${S} stroke-width="1.8"/>`;
   return g}
-const SLOT=[[150,96,-4],[106,122,-14],[194,122,12],[132,66,-8],[172,68,8],[84,160,-22],[216,160,22]];
+const SLOT=[[150,148,-3],[103,128,-14],[197,128,12],[127,84,-8],[173,86,8],[84,176,-20],[216,176,20]];
+/* ดอกเล็กเติมช่องว่าง (อยู่หลังดอกหลัก) ให้ช่อดูเต็มเสมอ */
+const FILL=[['bud',150,196,'#f2a7b5'],['berry',122,200,0],['mini',178,202,0],['bud',112,176,'#c9a6e6'],['mini',188,176,0],['berry',150,110,0],['bud',150,56,'#f6b98f'],
+  ['mini',104,92,0],['bud',196,92,'#f2a7b5'],['berry',78,140,0],['mini',222,140,0],['bud',62,176,'#f6b98f'],['bud',238,176,'#c9a6e6'],['mini',130,160,0],['mini',170,160,0],['berry',210,110,0],['bud',90,110,'#f2a7b5']];
+function filler(t,x,y,c){const at=`transform="translate(${x} ${y})"`;
+  if(t==='bud')return `<g ${at}><path d="M-9 6C-12-4-6-13 0-13C6-13 12-4 9 6C6 11-6 11-9 6Z" fill="${c}" ${S} stroke-width="2"/><path d="M-3-8Q1-3-1 3" stroke="${K}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-9 6Q-4 2 0 9Q4 2 9 6Q4 12 0 11Q-4 12-9 6Z" fill="#9cc58a" ${S} stroke-width="1.6"/></g>`;
+  if(t==='berry')return `<g ${at}><path d="M0 12Q-2 2-8-4M0 12Q1 0 7-6M0 12V-2" stroke="#7a5a3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>${[[-8,-5],[7,-7],[0,-4],[-3,-12],[5,-14]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="3.6" fill="#e0526a" stroke="${K}" stroke-width="1.4"/>`).join('')}</g>`;
+  return `<g ${at}>${pet(8,3.2,6.5,7,'#fffaf0')}<circle r="3.8" fill="#f6c94a" stroke="${K}" stroke-width="1.5"/></g>`}
 function leaf(x,y,r,s=1){return `<path d="M0 0C10-10 30-10 40 0C30 10 10 10 0 0Z" fill="#9cc58a" ${S} transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/><path d="M4 0H34" stroke="#5f8f52" stroke-width="1.6" stroke-linecap="round" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`}
 function svg(b,P,opt){if(P&&typeof P==='object'){opt=P}opt=opt||{};b=norm(b);const W=WRAPS[b.wrap],R=RIBS[b.rib],n=b.f.length;
-  const order=[3,4,0,1,2,5,6].slice(0,7).filter(i=>i<n);
+  const order=[3,4,1,2,0,5,6].filter(i=>i<n);
   let stems='',fl='';
   order.forEach(i=>{const [x,y,r]=SLOT[i];stems+=`<path d="M${x} ${y+10}Q${(x+150)/2} ${(y+250)/2} 150 262" fill="none" stroke="#6f9a5c" stroke-width="3.2" stroke-linecap="round"/>`;
-    fl+=`<g class="bqf" data-i="${i}" transform="translate(${x} ${y}) rotate(${r}) scale(1.08)"><circle r="32" fill="transparent"/>${flower(b.f[i])}</g>`});
+    fl+=`<g class="bqf" data-i="${i}" transform="translate(${x} ${y}) rotate(${r}) scale(1.22)"><circle r="32" fill="transparent"/>${flower(b.f[i])}</g>`});
+  const fills=FILL.map(a=>filler(...a)).join('')+leaf(112,196,-120,.6)+leaf(188,196,-60,.6)+leaf(150,206,-90,.55);
   let gyp='';if(b.gyp){let sd=11;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
     for(let i=0;i<34;i++){const a=Math.PI*(1.1+rr()*.8),d=60+rr()*80,x=150+Math.cos(a)*d*1.15,y=150+Math.sin(a)*d*.85;if(y>165)continue;
       gyp+=`<path d="M${x.toFixed(1)} ${(y+4).toFixed(1)}l${(rr()*6-3).toFixed(1)} 9" stroke="#7d9a6e" stroke-width="1.2" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.6+rr()*1.6).toFixed(1)}" fill="#fff" stroke="${K}" stroke-width="1.3"/>`}}
@@ -45,7 +53,7 @@ function svg(b,P,opt){if(P&&typeof P==='object'){opt=P}opt=opt||{};b=norm(b);con
   return `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" class="bqsvg">`+
     `<path d="M22 110L60 52L106 80L150 26L194 80L240 52L278 110L178 300H122Z" fill="${W[2]}" ${S}/>`+
     `<path d="M60 52L112 240M240 52L188 240M150 26V230" stroke="${W[1]}" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>`+
-    leaves+stems+gyp+fl+
+    leaves+stems+fills+gyp+fl+
     `<path d="M10 168C54 184 106 208 150 228V306H122Z" fill="${W[3]}" ${S}/>`+
     `<path d="M290 168C246 184 194 208 150 228V306H178Z" fill="${W[2]}" ${S}/>`+
     `<path d="M40 184L128 298M260 182L172 298" stroke="${W[1]}" stroke-width="1.8" stroke-linecap="round" opacity=".35"/>`+
