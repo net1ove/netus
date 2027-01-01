@@ -1,0 +1,36 @@
+/* Proud of You แบบจดหมาย (ร่าง รอบ 5) ต่อจาก ../hbpost/card.css — ด้านหลัง = ใบปริญญา, ตัวการ์ตูนน้องม้วน, พื้นครีม + จุดลอย */
+:root{--bgw:#f7eddc;--bgd:#eedcc0}
+/* ===== ด้านหลังใบปริญญา ===== */
+.dg-back .hb-dt{top:7%}
+.dg-h{position:absolute;left:7%;right:26%;top:14%;font:italic 600 calc(var(--u)*3.5) "Playfair Display",serif;color:#c2384b;letter-spacing:.01em;line-height:1.1;white-space:nowrap}
+.dg-pt{position:absolute;left:7%;top:23.5%;font:500 calc(var(--u)*1.6) "Courier Prime",monospace;letter-spacing:.24em;text-transform:uppercase;color:#9b8f86}
+.dg-back .hb-hi{top:27.5%;right:26%;font-size:calc(var(--u)*4.7*var(--bs,1));line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2e2724}
+.dg-deg{position:absolute;left:7%;right:7%;top:40%;font:500 calc(var(--u)*2.1) "DM Sans","IBM Plex Sans Thai",sans-serif;color:#8a6f5f;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding-bottom:calc(var(--u)*.9);border-bottom:1px solid rgba(194,56,75,.28)}
+.dg-back .hb-msg{top:48%;right:7%;bottom:19%}
+.dg-back .hb-lines{top:calc(48% + var(--u)*4.75*var(--bs,1)*var(--mk,1));bottom:18.5%}
+.dg-back.dg-nodeg .hb-msg{top:42%}
+.dg-back.dg-nodeg .hb-lines{top:calc(42% + var(--u)*4.75*var(--bs,1)*var(--mk,1))}
+.dg-back .hb-fr{bottom:6.5%}
+.dg-seal{position:absolute;left:50%;bottom:5.5%;width:7.5%;aspect-ratio:1;transform:translateX(-50%) rotate(-8deg);opacity:.92;filter:drop-shadow(0 calc(var(--u)*.15) calc(var(--u)*.2) rgba(120,30,40,.3))}
+.dg-seal svg{display:block;width:100%;height:100%}
+/* ===== ตัวการ์ตูนน้องม้วนปริญญา ===== */
+.dg-masc{width:58px;height:64px;flex:0 0 58px}
+.dg-masc .dc,.dgm .dc{fill:#fff;stroke:#fff;stroke-width:11;stroke-linejoin:round;stroke-linecap:round}
+.dg-masc .ln,.dgm .ln{fill:none;stroke:#5b2614;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dg-masc .blk{transform-box:fill-box;transform-origin:center;animation:dgBlk 3.6s infinite}
+.dg-masc .rb{transform-origin:62px 46px;animation:dgRb 1.9s ease-in-out infinite}
+@keyframes dgBlk{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+@keyframes dgRb{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+/* ===== พื้นครีมเรียบ + จุดลอย ===== */
+.dg-bg{background:radial-gradient(120% 90% at 50% 30%,var(--bgw),var(--bgd))}
+.mdots{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.mdots i{position:absolute;border-radius:50%;animation:mdf 7s ease-in-out infinite alternate}
+@keyframes mdf{from{transform:translate(0,0)}to{transform:translate(8px,-14px)}}
+@media (prefers-reduced-motion:reduce){.mdots i,.dg-masc .blk,.dg-masc .rb{animation:none}}
+/* ===== ช่อดอกไม้วาดมือ ===== */
+.bqsvg{display:block;width:100%;height:100%;overflow:visible}
+.bqsvg .bqf{cursor:pointer;transform-box:fill-box}
+/* พื้นครีมสว่าง: ไม่ใช้แสงเทียนแบบกลางคืนของ Birthday Post */
+.dg-bg .hb-glow{opacity:.2}
+.dg-bg .hb-pap{opacity:.45}
