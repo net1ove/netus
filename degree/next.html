@@ -290,28 +290,72 @@ html:not(.sample) .sbadge{display:none}
 @keyframes nlJ{0%,100%{transform:translateY(0) scale(1.1,.88)}14%{transform:translateY(-4px) scale(.94,1.07)}50%{transform:translateY(-30px) scale(1,1)}}
 @keyframes nlS{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.5);opacity:.4}}
 @media (prefers-reduced-motion:reduce){.hint svg.bd,.veil .nlm,.veil .nls,#doods .dl{animation:none!important}#doods .dl{stroke-dashoffset:0}}
+
+/* ===== รอบ 2 (ซินสั่ง 1 ม.ค. 2027): ลายเส้นน่ารักแบบ Make a Wish · พื้นกระดาษพาสเทล 6 สีให้ลูกค้าเลือก · ห้องหนังสือวาดใหม่ ===== */
+:root{--k:#5b2614;--ink:#5b2614;--mute:rgba(91,38,20,.66);--paper:#fffaf2}
+html,body{background:#f7eddc}
+#stage{--bgw:#f7eddc;--bgb:#eedcc0;--g1:#fbf4e8;--g2:var(--bgw);--g3:var(--bgb);--w1:#fffaf2;--w2:var(--bgw);background:var(--bgw)}
+#stage::after{opacity:.07;mix-blend-mode:multiply}
+/* ห้องหนังสือลายเส้น */
+#shelf{filter:none;transform:none}
+.rvig{background:linear-gradient(180deg,var(--bgw) 0,color-mix(in srgb,var(--bgw) 70%,transparent) 14%,color-mix(in srgb,var(--bgw) 0%,transparent) 34%),radial-gradient(64% 50% at 50% 50%,rgba(255,252,246,.62) 0,rgba(255,252,246,.3) 55%,rgba(255,252,246,0) 100%)}
+.rglow{background:radial-gradient(closest-side,rgba(255,226,140,.55),rgba(255,226,140,.2) 50%,rgba(255,226,140,0) 100%);mix-blend-mode:normal}
+.dpool{background:radial-gradient(closest-side,rgba(255,230,150,.6),rgba(255,230,150,0));mix-blend-mode:normal}
+.rdim{background:rgba(48,26,40,.26)}
+.desk{background:linear-gradient(180deg,#f0cf9d 0,#e6bb80 14%,#dcaa6c 100%);border-top:2.6px solid var(--k);box-shadow:0 -4px 0 rgba(91,38,20,.08)}
+.desk::before{opacity:1;background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(91,38,20,.22) 22px 24px),repeating-linear-gradient(90deg,transparent 0 140px,rgba(91,38,20,.18) 140px 142px)}
+.desk::after{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));height:6px}
+.prop svg{filter:drop-shadow(2px 3px 0 rgba(91,38,20,.18))}
+/* ข้อความบนผนัง = หมึก + การ์ดกระดาษ */
+.ttl .en{color:var(--k);text-shadow:2px 3px 0 #fff;background:linear-gradient(transparent 58%,rgba(246,207,91,.75) 58%,rgba(246,207,91,.75) 88%,transparent 88%)}
+.ttl .th{color:var(--k)}
+.msg{color:var(--k);text-shadow:2px 2px 0 rgba(255,255,255,.9)}
+.msg small{color:rgba(91,38,20,.75)}
+.end .tx{color:var(--k);text-shadow:none;display:inline-block;padding:12px 18px 14px;background:var(--paper);border:2.2px solid var(--k);border-radius:var(--wb);box-shadow:3px 4px 0 rgba(91,38,20,.22)}
+.end .nm{color:#c2384b}
+.b,.help,.mus,.toast,.hint span,.bcard .bci{box-shadow:3px 4px 0 rgba(91,38,20,.22)}
+.b.pri{background:#e2607a;color:#fff;box-shadow:3px 4px 0 var(--k)}
+.sbadge{background:var(--paper);color:#e2607a}
+.dim{background:radial-gradient(80% 60% at 50% 45%,rgba(70,34,20,.24),rgba(50,22,12,.5))}
+.hint span::before{background:var(--paper)}
+/* ลายเส้นรอบขอบ = หมึกน้ำตาล + สีพาสเทลเหลื่อม (แบบ Make a Wish) */
+#doods .dl{stroke:var(--k);opacity:1}
+@keyframes dfi{to{opacity:1}}
+.dim.on~#doods{opacity:.35}
+/* หน้าโหลด */
+.veil{background:radial-gradient(circle at 50% 42%,#fffaf2 0%,var(--bgw,#f7eddc) 62%,#ead8bc 100%)}
+.veil .nls{background:rgba(91,38,20,.22)}
+.veil p{color:#e2607a}
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="wall" id="wall"></div><div class="lamp" id="lamp"></div>
   <div id="room"><svg id="shelf" aria-hidden="true"></svg><div class="rglow"></div><div class="rvig"></div><div class="desk"></div><div class="dpool"></div><div class="rdim"></div>
-    <div class="prop" id="pLamp"><svg viewBox="0 0 140 150"><defs><linearGradient id="rmB" x1="0" x2="1"><stop offset="0" stop-color="#6e4a1c"/><stop offset=".45" stop-color="#f3d488"/><stop offset="1" stop-color="#8a5f24"/></linearGradient><linearGradient id="rmS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8a62"/><stop offset=".55" stop-color="#17573d"/><stop offset="1" stop-color="#0a3022"/></linearGradient><radialGradient id="rmG" cx="50%" cy="0" r="80%"><stop offset="0" stop-color="#fff3c8"/><stop offset="1" stop-color="#ffc870" stop-opacity="0"/></radialGradient></defs>
-      <ellipse cx="70" cy="144" rx="46" ry="6" fill="rgba(0,0,0,.35)"/><rect x="28" y="130" width="84" height="12" rx="6" fill="url(#rmB)"/><rect x="40" y="124" width="60" height="9" rx="4.5" fill="url(#rmB)"/>
-      <rect x="66" y="66" width="8" height="60" fill="url(#rmB)"/><rect x="60" y="62" width="20" height="8" rx="3" fill="url(#rmB)"/>
-      <ellipse class="bulb" cx="70" cy="70" rx="46" ry="16" fill="url(#rmG)"/>
-      <path d="M14 66Q16 30 70 26Q124 30 126 66Z" fill="url(#rmS)"/><path d="M14 66H126" stroke="url(#rmB)" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M30 52Q40 36 70 33" stroke="rgba(255,255,255,.38)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="70" cy="24" r="4" fill="url(#rmB)"/>
-      <ellipse class="bulb" cx="70" cy="68" rx="40" ry="4" fill="#fff0c0"/>
-      <g class="chain"><path d="M104 66v26" stroke="#e2c070" stroke-width="1.3" stroke-dasharray="2 1.6"/><circle cx="104" cy="95" r="3.4" fill="url(#rmB)"/></g></svg></div>
-    <div class="prop" id="pBooks"><svg viewBox="0 0 130 70"><rect x="10" y="48" width="112" height="16" rx="2" fill="#5a1a1f"/><rect x="14" y="50" width="104" height="12" fill="#efe3c6"/><path d="M14 53h104M14 56h104M14 59h104" stroke="rgba(150,120,70,.35)" stroke-width=".7"/><rect x="10" y="48" width="8" height="16" rx="2" fill="#6e2026"/><path d="M12 52h4M12 60h4" stroke="#d8b366" stroke-width="1.2"/>
-      <rect x="18" y="32" width="96" height="16" rx="2" fill="#1d2f4d"/><rect x="18" y="34" width="90" height="12" fill="#f3e9d2"/><rect x="106" y="32" width="8" height="16" rx="2" fill="#24395e"/><path d="M108 36h4M108 44h4" stroke="#d8b366" stroke-width="1.2"/>
-      <rect x="12" y="18" width="100" height="14" rx="2" fill="#244a33"/><rect x="16" y="20" width="96" height="10" fill="#efe4c8"/><rect x="12" y="18" width="7" height="14" rx="2" fill="#2c5a3e"/><path d="M14 22h3M14 28h3" stroke="#d8b366" stroke-width="1.2"/></svg></div>
-    <div class="prop" id="pCap"><svg viewBox="0 0 120 80"><path d="M32 40v14c0 8 13 13 28 13s28-5 28-13V40" fill="#1b1b22"/><path d="M36 50c6 6 16 8 24 8s18-2 24-8" stroke="rgba(255,255,255,.08)" stroke-width="2" fill="none"/>
-      <path d="M60 14 6 34l54 20 54-20z" fill="#24242d"/><path d="M60 14 6 34l54 20" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.2"/><circle cx="60" cy="34" r="3.2" fill="#d6ad52"/>
-      <g class="tsl"><path d="M60 34 86 30v26" stroke="#e0b95a" stroke-width="2" fill="none"/><path d="M82 56h8l2 14h-12z" fill="#e0b95a"/><path d="M83 60v9M86 60v10M89 60v9" stroke="#9c7426" stroke-width=".8"/></g></svg></div>
-    <div class="prop" id="pInk"><svg viewBox="0 0 60 90"><g class="ql"><path d="M30 70C24 50 20 28 38 4c4 14 2 34-8 66z" fill="#efe6d6"/><path d="M30 70C31 50 34 26 38 4" stroke="#b9a88c" stroke-width="1" fill="none"/></g>
-      <path d="M14 66h32l4 18H10z" fill="#141a26"/><rect x="18" y="58" width="24" height="9" rx="2" fill="#20293a"/><path d="M15 70h30" stroke="rgba(140,170,220,.35)" stroke-width="1.2"/><rect x="12" y="83" width="36" height="3" rx="1.5" fill="#0b0f17"/></svg></div>
+    <div class="prop" id="pLamp"><svg viewBox="0 0 140 150">
+      <ellipse class="bulb" cx="70" cy="92" rx="54" ry="30" fill="#fff0a8" opacity=".7"/>
+      <ellipse cx="70" cy="145" rx="42" ry="4.5" fill="rgba(91,38,20,.16)"/>
+      <path d="M32 140Q32 124 70 124Q108 124 108 140Z" fill="#f6cf5b" stroke="#5b2614" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M44 132Q56 128 70 128" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+      <rect x="64" y="64" width="12" height="62" rx="6" fill="#f6cf5b" stroke="#5b2614" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <ellipse class="bulb" cx="70" cy="70" rx="24" ry="8" fill="#fff6c8" stroke="#5b2614" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M12 70Q14 26 70 22Q126 26 128 70Q70 80 12 70Z" fill="#9fd9bf" stroke="#5b2614" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M16 66Q24 74 32 68Q40 76 50 70Q60 78 70 71Q80 78 90 70Q100 76 108 68Q116 74 124 66" fill="none" stroke="#f6b3c3" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M30 54Q36 36 60 30" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".85"/>
+      <path d="M52 48l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#fff6c8" stroke="#5b2614" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="70" cy="19" r="5.5" fill="#f6b3c3" stroke="#5b2614" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <g class="chain"><path d="M104 74v20" stroke="#5b2614" stroke-width="2.2" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="104" cy="98" r="5" fill="#f6b3c3" stroke="#5b2614" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></g></svg></div>
+    <div class="prop" id="pBooks"><svg viewBox="0 0 130 70">
+      <rect x="10" y="48" width="112" height="17" rx="4" fill="#f6b3c3" stroke="#5b2614" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 52.5h96M22 56.5h96M22 60.5h96" stroke="#5b2614" stroke-opacity=".35" stroke-width="1.2"/><rect x="18" y="50" width="100" height="13" rx="2" fill="#fffaf2" stroke="#5b2614" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 54h88M24 58h88" stroke="#e7c9b6" stroke-width="1.3"/>
+      <rect x="18" y="32" width="96" height="16" rx="4" fill="#a8d1f0" stroke="#5b2614" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="18" y="34.5" width="88" height="11" rx="2" fill="#fffaf2" stroke="#5b2614" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 38.5h78M24 42h78" stroke="#c9dcea" stroke-width="1.3"/><path d="M110 37.5c-2-2.6-5-.6-3 1.6l3 2.6 3-2.6c2-2.2-1-4.2-3-1.6z" fill="#e2607a"/>
+      <rect x="12" y="17" width="100" height="15" rx="4" fill="#ffe3a3" stroke="#5b2614" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="19.5" width="92" height="10" rx="2" fill="#fffaf2" stroke="#5b2614" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.5 21v7" stroke="#5b2614" stroke-width="2" stroke-linecap="round"/>
+      <path d="M86 17V6l5 4 5-4v11" fill="#e2607a" stroke="#5b2614" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+    <div class="prop" id="pCap"><svg viewBox="0 0 120 80">
+      <path d="M32 40v14c0 8 13 13 28 13s28-5 28-13V40" fill="#5b5a9a" stroke="#5b2614" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 50c6 5 13 7 20 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".45"/>
+      <path d="M60 12 6 33l54 21 54-21z" fill="#6f6eb3" stroke="#5b2614" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 33 60 18" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
+      <circle cx="60" cy="33" r="4" fill="#f6cf5b" stroke="#5b2614" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <g class="tsl"><path d="M60 33 86 30v25" stroke="#5b2614" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M81 55h10l2.5 15h-15z" fill="#f6cf5b" stroke="#5b2614" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M84 60v8M87 60v9M90 60v8" stroke="#5b2614" stroke-width="1.2" stroke-linecap="round"/></g></svg></div>
+    <div class="prop" id="pInk"><svg viewBox="0 0 60 90"><g class="ql"><path d="M30 70C24 50 20 28 38 4c4 14 2 34-8 66z" fill="#fffaf2" stroke="#5b2614" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 68C31 50 33 28 37 10" stroke="#5b2614" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M33 30l5-3M32 40l5-3M31 50l5-3" stroke="#f6b3c3" stroke-width="2" stroke-linecap="round"/></g>
+      <path d="M14 64h32l5 20H9z" fill="#a8d1f0" stroke="#5b2614" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="18" y="56" width="24" height="9" rx="3" fill="#6f6eb3" stroke="#5b2614" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="74" r="1.6" fill="#5b2614"/><circle cx="36" cy="74" r="1.6" fill="#5b2614"/><path d="M28 77q2 2 4 0" stroke="#5b2614" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="77" rx="2.2" ry="1.3" fill="#f6b3c3"/><ellipse cx="40" cy="77" rx="2.2" ry="1.3" fill="#f6b3c3"/></svg></div>
   </div>
     <div class="frame" id="frame"></div>
   <div id="scroll" class="idle">
@@ -438,7 +482,7 @@ const SAMPLE_D={to:'น้ำหวาน',from:'พี่ภูมิ',uni:'ม
 const DATA={to:'',from:'',uni:'',degree:'',message:'',date:'',caption:'',end:'',bqcard:'',font:'',bouquet:null,photo:null,secret:null,wishes:[],music:null,musicStart:0};
 const SAMPLE=!PREVIEW&&!OCODE;if(SAMPLE)root.classList.add('sample');
 function applyDraft(d){if(!d)return;if(d.bouquet&&typeof d.bouquet==='object'){DATA.bouquet=d.bouquet;if(d.bouquet.card&&String(d.bouquet.card).trim())DATA.bqcard=String(d.bouquet.card).trim()}
-  if(typeof d.font==='string')DATA.font=d.font;['to','from','uni','degree','message','date','caption','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=String(d[k]).trim()});
+  if(typeof d.font==='string')DATA.font=d.font;if(typeof d.bg==='string')DATA.bg=d.bg;['to','from','uni','degree','message','date','caption','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=String(d[k]).trim()});
   if(d.photo)DATA.photo=d.photo;if(d.secret)DATA.secret=d.secret;if(Array.isArray(d.wishes))DATA.wishes=d.wishes.map(w=>String(w||'').trim().slice(0,60));if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__degreeDraft}catch(e){}applyDraft(d)}
@@ -461,6 +505,8 @@ const wishOf=i=>DATA.wishes[i]||WISH_DEF[i%WISH_DEF.length];
 $('#cU').textContent=DATA.uni;$('#cN').textContent=DATA.to;$('#cD').textContent=DATA.degree;$('#cM').textContent=DATA.message;$('#cDt').textContent=DATA.date;$('#cF').textContent=DATA.from;
 $('#tagT').textContent='ถึง '+DATA.to;$('#polIm').style.backgroundImage=`url("${PHOTO}")`;$('#shotIm').style.backgroundImage=`url("${PHOTO}")`;$('#shotC').textContent=DATA.caption;if(SECRET)$('#spolIm').style.backgroundImage=`url("${SECRET}")`;$('#spolF').textContent='จาก '+DATA.from;$('#polCap').textContent=DATA.caption;
 $('#endTx').textContent=DATA.end;
+/* สีกระดาษพื้นหลัง 6 สี (ลูกค้าเลือกในฟอร์ม) */
+{const BGP={cream:['#f7eddc','#eedcc0'],pink:['#fbe4e8','#f4ccd5'],peach:['#fde7d6','#f7d0b5'],mint:['#e3f2e6','#c9e6d2'],sky:['#e1edf8','#c9dcf0'],lilac:['#ece4f6','#d9ccee']},qb=(Q.match(/[?&]bg=(\w+)/)||[])[1],c=BGP[QA&&qb?qb:DATA.bg]||BGP.cream;stage.style.setProperty('--bgw',c[0]);stage.style.setProperty('--bgb',c[1]);document.documentElement.style.background=c[0];const v=$('#veil');v&&v.style.setProperty('--bgw',c[0])}
 $('#bqIn').innerHTML=BQ.svg(DATA.bouquet,'bq');$('#bcT').textContent=DATA.bqcard;$('#bcF').textContent='— '+DATA.from;
 /* ฟอนต์ที่ลูกค้าเลือก (ใช้กับข้อความที่ลูกค้าพิมพ์เท่านั้น) */
 const FONTS={charm:['Charm:wght@400;700','"Charm"',1],sriracha:['Sriracha','"Sriracha"',.92],mali:['Mali:wght@500;700','"Mali"',.86],kanit:['Kanit:wght@400;600','"Kanit"',.8],trirong:['Trirong:wght@400;600','"Trirong"',.86]};
@@ -711,23 +757,28 @@ for(let i=0;i<34;i++)DUST.push({x:Math.random(),y:Math.random(),r:.6+Math.random
 /* ===== ห้องหนังสือ ===== */
 const room=$('#room'),shelfSvg=$('#shelf');
 function buildRoom(){let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  const u=clamp(Math.min(W,H)/420,.85,1.5),rh=Math.round(118*u),post=Math.round(14*u),bay=Math.round((W>H?250:180)*u);
-  const PAL=['#6b1f22','#1f2c4a','#22402f','#8a5a22','#4a2e1c','#c2ab7d','#4b2742','#1f4a4a','#7a3b1c','#2e2a3a','#9a7a3a','#5a1a2a'];
-  let o=`<defs><linearGradient id="rmW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3519"/><stop offset=".5" stop-color="#3a2210"/><stop offset="1" stop-color="#1e1108"/></linearGradient><linearGradient id="rmP" x1="0" x2="1"><stop offset="0" stop-color="#2a170b"/><stop offset=".5" stop-color="#4a2c15"/><stop offset="1" stop-color="#22130a"/></linearGradient></defs><rect width="${W}" height="${H}" fill="#150b06"/>`;
+  const u=clamp(Math.min(W,H)/420,.85,1.5),rh=Math.round(122*u),post=Math.round(13*u),bay=Math.round((W>H?250:180)*u),sw=(1.7*u).toFixed(2),K='#5b2614';
+  const PAL=['#f6b3c3','#bfe5d2','#c3cdf3','#ffe3a3','#f9c9a8','#d9c6f0','#a8d1f0','#f6cf5b','#f2a0ab','#b7dcb0','#fffaf2'];
+  let o=`<rect width="${W}" height="${H}" style="fill:var(--bgw)"/>`;
   const rows=Math.ceil(H/rh)+1,bays=Math.ceil(W/bay)+1,x0=-((bays*bay-W)/2);
   for(let r=0;r<rows;r++){const y=r*rh-rh*.35,ih=rh-Math.round(12*u);
-    for(let b=0;b<bays;b++){const bx=x0+b*bay+post,bw=bay-post;let x=bx+3;
-      o+=`<rect x="${bx}" y="${y}" width="${bw}" height="${ih}" fill="#1c0f07"/>`;
-      while(x<bx+bw-8){if(R()<.07){x+=10+R()*18;continue}
-        const w=Math.round((8+R()*13)*u),h=Math.round(ih*(.62+R()*.32)),c=PAL[Math.floor(R()*PAL.length)];if(x+w>bx+bw-2)break;
-        const lean=R()<.06&&x>bx+20?-(6+R()*6):0,by=y+ih-h,cx=x+w/2,pl=Math.round(h*.16);
-        o+=`<g class="bk" style="--pl:${pl}"${lean?` transform="rotate(${lean.toFixed(1)} ${x} ${y+ih})"`:''}><rect x="${x}" y="${by}" width="${w}" height="${h}" rx="1" fill="${c}"/><rect x="${x}" y="${by}" width="${w}" height="${h}" fill="url(#rmP)" opacity=".35"/>`+
-          (R()<.75?`<path d="M${x+1} ${by+h*.16}h${w-2}M${x+1} ${by+h*.2}h${w-2}M${x+1} ${by+h*.82}h${w-2}" stroke="#d6b162" stroke-width="${(.8*u).toFixed(2)}" opacity=".7"/>`:'')+
-          (R()<.4?`<rect x="${cx-w*.28}" y="${by+h*.36}" width="${w*.56}" height="${h*.2}" fill="#e9d9b0" opacity=".55"/>`:'')+`</g>`;
-        x+=w+(R()<.2?2:.6)}
+    for(let b=0;b<bays;b++){const bx=x0+b*bay+post,bw=bay-post;let x=bx+4;
+      o+=`<rect x="${bx}" y="${y}" width="${bw}" height="${ih}" style="fill:var(--bgb)"/>`;
+      while(x<bx+bw-8){const q=R();
+        if(q<.05){const pw=Math.round(22*u);if(x+pw>bx+bw-2)break;const py=y+ih;
+          o+=`<path d="M${x+pw/2} ${py-pw*.62} q${-pw*.5} ${-pw*.5} ${-pw*.1} ${-pw*.95} q${pw*.2} ${pw*.45} ${pw*.1} ${pw*.95}z M${x+pw/2} ${py-pw*.62} q${pw*.5} ${-pw*.45} ${pw*.18} ${-pw*.85} q${-pw*.3} ${pw*.4} ${-pw*.18} ${pw*.85}z" fill="#9fd9bf" stroke="${K}" stroke-width="${sw}" stroke-linejoin="round"/><path d="M${x+pw*.12} ${py-pw*.62}h${pw*.76}l${-pw*.1} ${pw*.62}h${-pw*.56}z" fill="#f9c9a8" stroke="${K}" stroke-width="${sw}" stroke-linejoin="round"/>`;x+=pw+3;continue}
+        if(q<.09){x+=8+R()*14;continue}
+        const w=Math.round((10+R()*12)*u),h=Math.round(ih*(.6+R()*.32)),c=PAL[Math.floor(R()*PAL.length)];if(x+w>bx+bw-2)break;
+        const lean=R()<.07&&x>bx+20?-(6+R()*6):0,by=y+ih-h,cx=x+w/2,pl=Math.round(h*.16),dec=R();
+        o+=`<g class="bk" style="--pl:${pl}"${lean?` transform="rotate(${lean.toFixed(1)} ${x} ${y+ih})"`:''}><rect x="${x}" y="${by}" width="${w}" height="${h}" rx="${(2.4*u).toFixed(1)}" fill="${c}" stroke="${K}" stroke-width="${sw}"/>`+
+          (dec<.34?`<path d="M${x+2} ${by+h*.18}h${w-4}M${x+2} ${by+h*.8}h${w-4}" stroke="${K}" stroke-width="${(1.2*u).toFixed(2)}" stroke-linecap="round" opacity=".7"/>`:
+           dec<.52?`<path d="M${cx} ${by+h*.42}c${-w*.12} ${-w*.16} ${-w*.36} ${-w*.02} ${-w*.16} ${w*.14}l${w*.16} ${w*.14} ${w*.16} ${-w*.14}c${w*.2} ${-w*.16} ${-w*.04} ${-w*.3} ${-w*.16} ${-w*.14}z" fill="#e2607a"/>`:
+           dec<.66?`<rect x="${cx-w*.3}" y="${by+h*.3}" width="${w*.6}" height="${h*.22}" rx="1.5" fill="#fffaf2" stroke="${K}" stroke-width="${(1.1*u).toFixed(2)}"/>`:
+           dec<.74?`<circle cx="${cx}" cy="${by+h*.3}" r="${w*.16}" fill="#fffaf2" stroke="${K}" stroke-width="${(1.1*u).toFixed(2)}"/>`:'')+`</g>`;
+        x+=w+(R()<.2?2.5:1)}
       }
-    o+=`<rect x="-10" y="${y+ih}" width="${W+20}" height="${Math.round(12*u)}" fill="url(#rmW)"/><rect x="-10" y="${y+ih}" width="${W+20}" height="1.5" fill="rgba(255,214,150,.22)"/>`}
-  for(let b=0;b<=bays;b++)o+=`<rect x="${x0+b*bay}" y="-10" width="${post}" height="${H+20}" fill="url(#rmP)"/>`;
+    o+=`<rect x="-10" y="${y+ih}" width="${W+20}" height="${Math.round(12*u)}" fill="#eac99a" stroke="${K}" stroke-width="${sw}"/><path d="M-10 ${y+ih+3*u}H${W+10}" stroke="#fff" stroke-width="${(1.6*u).toFixed(2)}" opacity=".6"/>`}
+  for(let b=0;b<=bays;b++)o+=`<rect x="${x0+b*bay}" y="-10" width="${post}" height="${H+20}" fill="#eac99a" stroke="${K}" stroke-width="${sw}"/>`;
   shelfSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);shelfSvg.innerHTML=o;
   const wide=W>H*1.05,dh=Math.round(clamp(H*(wide?.13:.105),70,130)),lh=Math.round(clamp(Math.min(H*(wide?.24:.17),W*(wide?.16:.34)),110,230));
   room.style.setProperty('--dh',dh+'px');
