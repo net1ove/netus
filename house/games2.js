@@ -58,7 +58,7 @@ const PLAY3=['hunt','tag','hide'],PTX={hunt:'วิ่งเก็บหัว�
 PLAY3.forEach(k=>GV[k]=(g,m,X)=>gate(g,m,X,(k==='hide'?(g.f===m?'เธอเป็นคนซ่อน ':mname()+'เป็นคนซ่อน '):k==='tag'?(g.f===m?'เธอเป็นคนไล่ก่อน ':mname()+'เป็นคนไล่ก่อน '):'')+PTX[k]));
 const Play=window.Play={on:null,tick:null};
 const pStop=()=>{if(!Play.on)return;const g=Play.on;Play.on=null;Play.tick=null;World.spd=1;World.lock=0;World.unmarkAll();World.vis('you',true);document.body.classList.remove('play');['.pbar','.pcov','.pnum'].forEach(s=>{const e=$(s);e&&e.remove()});return g};
-const pRun=g=>{pStop();closeSheet();Play.on=g;const m=g.p.indexOf(Net.pid),t0=T0(g),solo=!g.p[1],D=g.g==='hide'?75:60;document.body.classList.add('play');World.joy(0,0);
+const pRun=g=>{pStop();closeSheet();if(World.out)Garden.cross(0,null,1);Play.on=g;const m=g.p.indexOf(Net.pid),t0=T0(g),solo=!g.p[1],D=g.g==='hide'?75:60;document.body.classList.add('play');World.joy(0,0);
 const nm=h('b'),tm=h('span',{cls:'tm'}),bar=h('div',{cls:'pbar'},nm,tm,ib('x','เลิกเล่น',()=>ask('เลิกเกมนี้ไหม','เลิกเล่น',()=>Net.del('gm')))),num=h('div',{cls:'pnum','aria-live':'assertive'});$('#hud').append(bar,num);const cov=g.g==='hide'&&m!==g.f?h('div',{cls:'pcov'},h('p',null,'หลับตาก่อน '+mname()+'กำลังหาที่ซ่อน')):null;if(cov)$('#hud').append(cov);
 const S={mine:0,yo:0,it:g.t,sw:0,last:-1},near=()=>{const a=World.pos('me'),b=World.pos('you');return a&&b?Math.hypot(a[0]-b[0],a[1]-b[1]):99};
 if(g.g==='hunt')(g.sp||[]).slice(0,40).forEach((p,i)=>{if(Array.isArray(p)&&p.every(num0)&&Net.get('gr/h'+i)==null)World.mark(i,p[0],p[1],i%6===5?'star':'heart')});

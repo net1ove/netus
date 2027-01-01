@@ -9,11 +9,12 @@ const pics=()=>Net.list('mem/').length,SK=()=>'hw-g-'+Net.code,seen=k=>!!LS.g(SK
 const mail=()=>Net.list('le/').filter(l=>l.v.by!==Net.pid);
 const MK=[{i:'home',t:()=>'ตั้งชื่อบ้านกับคำต้อนรับ',ok:()=>!!(Net.get('room')||{}).s,go:()=>nameUI()},
 {i:'lamp',t:()=>'โทนบ้านกับไฟหัวเตียง',ok:()=>Net.time('d/neon')>0,go:()=>goDo('neon',toneUI)},
+{i:'cal',t:()=>'ใส่วันเริ่มคบกับวันเกิด',ok:()=>!!Net.get('cal/s'),go:()=>goDo('cal',()=>Days.ui())},
 {i:'photo',t:()=>'แปะรูปคู่ของเรา '+Math.min(3,pics())+'/3',ok:()=>pics()>=3,go:()=>goDo('memory',memory)},
 {i:'mail',t:()=>'เขียนจดหมายถึงแฟน 1 ฉบับ',ok:()=>Net.list('le/').some(l=>l.v.by===Net.pid),go:()=>goDo('letter',writeLetter),re:()=>goAct('letter')},
 {i:'box',t:()=>'ซ่อนเซอร์ไพรส์ในกล่อง',ok:()=>!!Net.get('sur'),go:()=>goDo('box',()=>surEdit())},
 {i:'lock',t:()=>'เขียนข้อความในห้องลับ',ok:()=>!!Net.get('sec'),go:()=>goDo('case',()=>surEdit('sec','ในห้องลับมีอะไร'))}];
-const VS=[{i:'photo',on:()=>pics()>0,t:()=>'ไปดูรูปของเราบนผนัง',ok:()=>seen('mem'),go:()=>goAct('memory')},
+const VS=[{i:'cal',on:()=>!Days.bd(Net.pid),t:()=>'บอกวันเกิดของเธอไว้ในปฏิทิน',ok:()=>!!Days.bd(Net.pid),go:()=>goAct('cal')},{i:'photo',on:()=>pics()>0,t:()=>'ไปดูรูปของเราบนผนัง',ok:()=>seen('mem'),go:()=>goAct('memory')},
 {i:'mail',on:()=>mail().length>0,t:()=>'มีจดหมายรอให้เปิดอยู่',ok:()=>mail().every(l=>l.v.o),go:()=>goDo('letter',()=>{const l=mail().find(l=>!l.v.o);l?openLetter('le/'+l.id):letters()})},
 {i:'box',on:()=>!!Net.get('sur'),t:()=>'เปิดกล่องเซอร์ไพรส์',ok:()=>seen('box'),go:()=>goAct('box')},
 {i:'game',on:()=>online()||seen('play'),t:()=>'ชวน'+mname()+'เล่นอะไรด้วยกัน',ok:()=>seen('play'),go:()=>goAct('tv')},

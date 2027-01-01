@@ -1,6 +1,6 @@
 /* น้องที่เลี้ยงด้วยกัน: 15 พันธุ์ ปั้นเป็นก้อนโค้งมน ขนฟูทำเป็นชั้นๆ (shell fur) เพิ่มพันธุ์ใหม่ = เพิ่มใน BREED */
 import*as T from'../lib/three.min.js';
-import{KIT}from'./doll.js?v=14';
+import{KIT}from'./doll.js?v=15';
 const{blob,sp,tube,ring,heartG,put,grp,build,occl,soft,kind,C,dk,lt}=KIT,PI=Math.PI,lp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 /* n ชื่อ · sp ชนิด · s ขนาด · lg ขา · b ตัว[กว้าง,สูง,ยาว] · c สีหลัก · w สีท้อง/ปาก · k สีแต้ม · mk แบบแต้ม · f ขน[ตัว,หัว] · e หู · z ปากยาว · t หาง · i สีตา */
 export const BREED={
